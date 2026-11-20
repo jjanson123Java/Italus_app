@@ -1,5 +1,5 @@
 {
-  "content_hash": "caad32c7a21264fc6bfdc46512fdf85429da71bff0e71d823a21aa1e8e5379ad",
+  "content_hash": "b6fe67ee818055f215772a2ad206acdbd4fb3ed9bc05bcceee2ffa66d0bb0de7",
   "hash_algorithm": "sha256:utf8_exact_v1",
   "project_id": "italus-saga",
   "schema_version": "provenance_lineage_v1",
@@ -12,6 +12,15 @@
       "version_ids": [
         "version_ebec1d5fa8294db6a81c4f341df0ef55",
         "review_version_e55fb8800716e3260dd029073be25dbb"
+      ]
+    },
+    "segment_gen_2dbec7cdcd1bd69caf8b754d8c8086a4": {
+      "origin_ids": [
+        "origin_233f2328caa94782baa4acd0423fba54"
+      ],
+      "segment_id": "segment_gen_2dbec7cdcd1bd69caf8b754d8c8086a4",
+      "version_ids": [
+        "version_229931fd523645259204622c581b3d6b"
       ]
     },
     "segment_gen_3dd28da7bc0f921b3a4f6809b7a986fc": {
@@ -119,7 +128,8 @@
       ],
       "segment_id": "segment_gen_a28c52705f41b9e936cf34b04aa34a0d",
       "version_ids": [
-        "version_ac04ef3f0d994b3d857257b2ba50086d"
+        "version_ac04ef3f0d994b3d857257b2ba50086d",
+        "review_version_1d344894cc18cc4c8f4d6db5fde5c370"
       ]
     },
     "segment_gen_c2e62a37fd3514e0a1fdb826c4857797": {
@@ -167,8 +177,8 @@
       ]
     }
   },
-  "source_event_count": 18,
-  "source_origin_count": 16,
+  "source_event_count": 19,
+  "source_origin_count": 17,
   "versions": {
     "review_version_03f096bc0f26b759f37a1ff568b03e28": {
       "actor": "AUTHOR",
@@ -201,6 +211,22 @@
       "source_generation_id": "gen_f66b53921d88e90df6860046b49dcc7e",
       "timestamp": "2026-09-20T13:25:53.728373+00:00",
       "version_id": "review_version_0d6101ca494de7605360af3cba53f653"
+    },
+    "review_version_1d344894cc18cc4c8f4d6db5fde5c370": {
+      "actor": "AUTHOR",
+      "after_hash": "e591b3a09aebc1b8befe90a0d036237796c37af028b1420e8fcd6e371993a78a",
+      "before_hash": "e591b3a09aebc1b8befe90a0d036237796c37af028b1420e8fcd6e371993a78a",
+      "book_number": 1,
+      "chapter_number": 1,
+      "event_id": "review_event_1d344894cc18cc4c8f4d6db5fde5c370",
+      "operation": "AUTHOR_REJECT",
+      "parent_version_ids": [
+        "version_ac04ef3f0d994b3d857257b2ba50086d"
+      ],
+      "segment_id": "segment_gen_a28c52705f41b9e936cf34b04aa34a0d",
+      "source_generation_id": "gen_a28c52705f41b9e936cf34b04aa34a0d",
+      "timestamp": "2026-10-19T00:19:46.778143+00:00",
+      "version_id": "review_version_1d344894cc18cc4c8f4d6db5fde5c370"
     },
     "review_version_2b0790d78341116e415a46c6cf38bcb7": {
       "actor": "AUTHOR",
@@ -527,6 +553,20 @@
       "source_generation_id": "gen_61496be2bc5b92468338ad360e337c66",
       "timestamp": "2026-09-20T21:02:30.838283+00:00",
       "version_id": "version_1723f1ae17004758858e3d3c92f81b54"
+    },
+    "version_229931fd523645259204622c581b3d6b": {
+      "actor": "MODEL",
+      "after_hash": "baca01d164955669854e237d9b1480072abc739c1db0ca285dadf2d08399fa1e",
+      "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "book_number": 1,
+      "chapter_number": 1,
+      "operation": "ORIGIN_CAPTURE",
+      "origin_id": "origin_233f2328caa94782baa4acd0423fba54",
+      "parent_version_ids": [],
+      "segment_id": "segment_gen_2dbec7cdcd1bd69caf8b754d8c8086a4",
+      "source_generation_id": "gen_2dbec7cdcd1bd69caf8b754d8c8086a4",
+      "timestamp": "2026-10-19T00:21:56.564212+00:00",
+      "version_id": "version_229931fd523645259204622c581b3d6b"
     },
     "version_2ae6d0b43dc24f3b86a832f2c48504ba": {
       "actor": "MODEL",

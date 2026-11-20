@@ -9,11 +9,11 @@
 - Project ID: `italus-saga`
 - Book Number: `1`
 - Chapter Number: `1`
-- Generated At: 2026-10-18T21:25:28.002510+00:00
-- Dependency Set SHA-256: `997723935d5d870fcfc16795c532d8960e0112871a6161f308c95684a4d0c312`
+- Generated At: 2026-10-19T00:20:30.759708+00:00
+- Dependency Set SHA-256: `9573073d2c305c4eca99c6ec80bd7437e1c3546f684683ab60ada40141d46914`
 - Book Runtime Context SHA-256: `e9f2f8b66ed75ba77adce9c89070f9fd344bdcb29da2c3ad1ae356c0bc6b5a61`
-- Chapter Plan Revision: `18`
-- Chapter Plan SHA-256: `20a2309c85225a9676aab08ae63f24dcf3f39dd31f0ada546c3f8024a730ba19`
+- Chapter Plan Revision: `19`
+- Chapter Plan SHA-256: `d813529e72fcc801111fa6fab3a25f145ccac0c9bf6154394caf17d6b313fa31`
 - Story Control Revision: `9`
 - Story Control SHA-256: `7050177c644c8809bf204bf0e15fd117d6ea22904997362a48b1ad573f7e29e7`
 - Approved Continuity Revision: ``
