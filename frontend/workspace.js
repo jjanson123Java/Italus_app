@@ -78,9 +78,11 @@
     authorReviewLoading: false,
     authorReviewSaving: false,
     authorReviewPendingAction: '',
+    authorReviewEditorDraft: null,
     authorReviewResolutionSaving: false,
     authorReviewSemanticValidationRunning: false,
     authorReviewSemanticValidationIdempotencyKey: '',
+    authorReviewEscalationStatus: null,
     authorValidationReportDirty: false,
     approvedContinuitySaving: false,
     authorReviewError: '',
@@ -90,6 +92,7 @@
     generationExecuting: false,
     generationRequestKind: '',
     generationResult: null,
+    generationFailure: null,
     generationError: '',
     generationBookNumber: 1,
     generationChapterNumber: 1,
@@ -231,6 +234,54 @@
   }
 
   function bindTopMenu() {
+    for (const name of ['ledger', 'settings']) {
+      const menu = document.getElementById(name + '-nav');
+      const trigger = document.getElementById(name + '-trigger');
+      const options = document.getElementById(name + '-options');
+
+      function closeMenu() {
+        if (options.hidden) return;
+        if (name === 'settings') closeWorkspaceViewMenu();
+        options.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+
+      trigger.addEventListener('click', event => {
+        event.preventDefault();
+        if (!options.hidden) {
+          closeMenu();
+          return;
+        }
+        options.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+        options.querySelector('button').focus();
+      });
+      options.addEventListener('click', event => {
+        const command = event.target.closest('[data-ledger-section], [data-top-menu]');
+        if (!command || command.dataset.topMenu === 'view') return;
+        closeMenu();
+        trigger.focus();
+        if (command.dataset.ledgerSection) renderSection(command.dataset.ledgerSection);
+      });
+      menu.addEventListener('focusout', event => {
+        if (!menu.contains(event.relatedTarget)) closeMenu();
+      });
+      document.addEventListener('click', event => {
+        if (!menu.contains(event.target)) closeMenu();
+      });
+      menu.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || options.hidden) return;
+        event.preventDefault();
+        const view = document.getElementById('workspace-view-menu-panel');
+        if (name === 'settings' && !view.hidden) {
+          closeWorkspaceViewMenu();
+          document.getElementById('workspace-view-trigger').focus();
+        } else {
+          closeMenu();
+          trigger.focus();
+        }
+      });
+    }
     document.querySelectorAll('[data-top-menu]').forEach((link) => {
       link.addEventListener('click', (event) => {
         const menu = link.dataset.topMenu;
@@ -257,6 +308,7 @@
 
         closeWorkspaceViewMenu();
         if (menu === 'project') renderSection('dashboard');
+        if (menu === 'engine') renderSection('engine');
         if (menu === 'generate') renderSection('generation');
         if (menu === 'validation') renderSection('validation');
         if (menu === 'settings') renderSection('settings');
@@ -296,10 +348,6 @@
     document.addEventListener('click', (event) => {
       const menu = document.querySelector('.workspace-view-menu');
       if (menu && !menu.contains(event.target)) closeWorkspaceViewMenu();
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeWorkspaceViewMenu();
     });
 
     updatePlannerViewMenuSelection('book_plan');
@@ -763,6 +811,16 @@
   }
 
   function generationErrorMessage(error) {
+    const detail = error && error.detail && typeof error.detail === 'object'
+      ? error.detail
+      : null;
+    const code = String((detail && detail.code) || (error && error.code) || '');
+    const structuredMessage = String((detail && detail.message) || '').trim();
+    if (code === 'H5_COMPOSITION_TRUNCATED') {
+      return `${structuredMessage || 'The composition pass reached the provider output limit.'} ` +
+        'No new candidate or validation cards were created. The prior review draft and its cards remain selected.';
+    }
+    if (structuredMessage) return structuredMessage;
     const raw = error && error.message !== undefined ? error.message : error;
     if (raw && typeof raw === 'object') {
       return String(raw.message || raw.code || JSON.stringify(raw));
@@ -902,6 +960,7 @@
     state.generationExecuting = true;
     state.generationRequestKind = replacement ? 'replacement' : 'chapter';
     state.generationError = '';
+    state.generationFailure = null;
     if (replacement) state.authorReviewError = '';
     state.generationResult = null;
     await renderExecutionState();
@@ -955,6 +1014,10 @@
       );
     } catch (error) {
       state.generationError = generationErrorMessage(error);
+      state.generationFailure = {
+        code: String((error && error.code) || ((error && error.detail) || {}).code || ''),
+        message: state.generationError
+      };
       if (replacement) state.authorReviewError = state.generationError;
       setLog(
         `Generation did not complete: ${state.generationError}. ` +
@@ -1148,6 +1211,14 @@
       },
       manuscript_plan: () => renderManuscriptPlan(manifest, budget, wizard, summary),
       budget_plan: () => { void renderBudgetPlan(budget, manifest); },
+      book_ledger: () => {
+        setHeading('Book Ledger');
+        void window.ItalusBookLedger.mount(mainPanel, projectId, state.bookPlanBookNumber);
+      },
+      budget_ledger: () => {
+        setHeading('Budget Ledger');
+        void window.ItalusBudgetLedger.mount(mainPanel, projectId);
+      },
       books: () => { void renderAuthorLibrary('books', bootstrap); },
       chapters: () => { void renderAuthorLibrary('chapters', bootstrap); },
       scenes: () => { void renderAuthorLibrary('scenes', bootstrap); },
@@ -1164,6 +1235,7 @@
         }
       },
       generation: () => { void renderGenerationPanel(bootstrap); },
+      engine: () => { void renderEnginePanel(); },
       book_runtime_context: () => renderBookRuntimeContext(bootstrap),
       settings: () => { void renderSettings(manifest, context, bootstrap); },
       provider_status: () => { void renderProviderStatusPanel(manifest, bootstrap); },
@@ -1181,6 +1253,58 @@
 
     const renderer = viewMap[state.activeSection] || viewMap.dashboard;
     renderer();
+  }
+
+  async function renderEnginePanel() {
+    setHeading('Engine');
+    mainPanel.innerHTML = '<div class="workspace-content"><p class="placeholder">Checking the local semantic engine…</p></div>';
+    let status;
+    try {
+      status = await apiFetch('/api/engine/local-semantic/status', { cache: 'no-store' });
+    } catch (error) {
+      mainPanel.innerHTML = `<div class="workspace-content"><section class="workspace-panel"><h3>Local Semantic Engine</h3><div class="workspace-author-review-error">${escapeHtml(error.message || String(error))}</div></section></div>`;
+      return;
+    }
+    if (state.activeSection !== 'engine') return;
+    const readiness = status.startup_readiness || {};
+    const ready = readiness.ready === true;
+    const reason = String(readiness.reason || (status.configured ? 'not_checked' : 'local_model_not_configured'));
+    const installed = readiness.model_installed === true;
+    mainPanel.innerHTML = `<div class="workspace-content">
+      <p class="placeholder">Manage the nonbillable local validator used by Save &amp; Revalidate.</p>
+      <section class="workspace-panel">
+        <h3>Ollama / Local Semantic Model</h3>
+        <div class="workspace-author-review-check-grid">
+          ${definition('Overall Status', ready ? 'READY' : 'NOT READY')}
+          ${definition('Ollama Reachable', readiness.service_reachable === true ? 'Yes' : 'No')}
+          ${definition('Configured Model', status.model || 'Not configured')}
+          ${definition('Model Installed', installed ? 'Yes' : 'No')}
+          ${definition('Context Capacity', readiness.model_context_capacity || 'Unknown')}
+          ${definition('Readiness Detail', reason)}
+        </div>
+        <div class="workspace-author-review-actions">
+          <button type="button" id="engine-local-start" class="primary">Start Ollama &amp; Verify Model</button>
+          <button type="button" id="engine-local-recheck">Recheck Status</button>
+        </div>
+        <div class="workspace-author-review-boundary"><strong>Local only:</strong> These controls do not call Claude or any billable provider. Starting Ollama verifies that the configured local semantic model is installed; the configured model is loaded when chapter-planning validation runs.</div>
+      </section>
+    </div>`;
+    const run = async (path, label) => {
+      const startButton = document.getElementById('engine-local-start');
+      const checkButton = document.getElementById('engine-local-recheck');
+      if (startButton) startButton.disabled = true;
+      if (checkButton) checkButton.disabled = true;
+      setLog(label);
+      try {
+        const result = await apiFetch(path, { method: 'POST', headers: { Accept: 'application/json' } });
+        setLog(result.ready === true ? 'Local Ollama semantic engine is ready.' : `Local semantic engine is not ready: ${String(result.reason || 'unknown reason')}.`);
+      } catch (error) {
+        setLog(`Local semantic engine action failed: ${error.message || String(error)}`);
+      }
+      if (state.activeSection === 'engine') await renderEnginePanel();
+    };
+    document.getElementById('engine-local-start')?.addEventListener('click', () => { void run('/api/engine/local-semantic/start', 'Starting Ollama and verifying the configured model…'); });
+    document.getElementById('engine-local-recheck')?.addEventListener('click', () => { void run('/api/engine/local-semantic/recheck', 'Rechecking Ollama model readiness…'); });
   }
 
   function renderDashboard(manifest, budget, wizard, bootstrap) {
@@ -1512,6 +1636,8 @@
     const profileDefaultModelId = String(control.profile_default_model_id || '');
     const locked = Boolean(control.locked);
     const canChange = Boolean(control.can_change) && !locked;
+    const canMigrate = locked && Boolean(profileDefaultModelId) && profileDefaultModelId !== effectiveModelId
+      && availableModels.some((model) => String((model && model.model_id) || '') === profileDefaultModelId);
     const currentPresent = availableModels.some(
       (model) => String((model && model.model_id) || '') === effectiveModelId
     );
@@ -1563,11 +1689,64 @@
             class="primary-action compact-action"
             ${canChange && availableModels.length ? '' : 'disabled'}
           >Save Project Model</button>
+          <button
+            type="button"
+            id="workspace-provider-model-migrate"
+            class="primary-action compact-action"
+            ${canMigrate ? '' : 'disabled'}
+          >Migrate Project Model</button>
         </div>
         <p id="workspace-provider-model-status" class="placeholder" aria-live="polite"></p>
         ${lockNote}
       </div>
     `;
+  }
+
+
+  async function migrateWorkspaceProjectModel(providerSummary, budget, manifest) {
+    const binding = (providerSummary && providerSummary.binding) || {};
+    const control = (providerSummary && providerSummary.project_model_control) || {};
+    const button = document.getElementById('workspace-provider-model-migrate');
+    const status = document.getElementById('workspace-provider-model-status');
+    const currentModel = String(binding.model_id || '').trim();
+    const targetModel = String(control.profile_default_model_id || '').trim();
+    const bindingId = String(binding.binding_instance_id || '').trim();
+    if (!button || !status || !currentModel || !targetModel || !bindingId) return;
+    const confirmed = window.confirm(
+      `Migrate this project from ${currentModel} to ${targetModel}? ` +
+      'Historical drafts, receipts, pricing, usage, and authorship lineage remain unchanged. ' +
+      'The migration itself does not call Claude and is not billable. Future generations use the new model.'
+    );
+    if (!confirmed) return;
+    button.disabled = true;
+    status.textContent = 'Migrating project model without a provider generation call…';
+    const idempotencyKey = `project-model-migration-${bindingId}-${targetModel}`.slice(0, 256);
+    try {
+      await apiFetch(`/api/provider/projects/${encodeURIComponent(projectId)}/migration`, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          idempotency_key: idempotencyKey,
+          expected_current_binding_instance_id: bindingId,
+          target_provider_id: String(binding.provider_id || '').trim(),
+          target_model_id: targetModel,
+          service_tier: String(binding.service_tier || 'standard'),
+          inference_scope: String(binding.inference_scope || 'global')
+        })
+      });
+      const preflight = await apiFetch(
+        `/api/provider/projects/${encodeURIComponent(projectId)}/preflight`,
+        { method: 'POST', headers: { Accept: 'application/json' } }
+      );
+      state.providerWorkspaceSummary = null;
+      status.textContent = preflight.ready === true
+        ? `Project migrated to ${targetModel}. Non-generating provider preflight passed.`
+        : `Project migrated to ${targetModel}, but provider preflight needs attention.`;
+      await renderBudgetPlan(budget, manifest);
+    } catch (error) {
+      status.textContent = error.message || String(error);
+      button.disabled = false;
+    }
   }
 
 
@@ -1627,10 +1806,17 @@
 
   function bindWorkspaceProjectModelControl(providerSummary, budget, manifest) {
     const button = document.getElementById('workspace-provider-model-save');
-    if (!button || button.disabled) return;
-    button.addEventListener('click', () => {
-      saveWorkspaceProjectModel(providerSummary, budget, manifest);
-    });
+    if (button && !button.disabled) {
+      button.addEventListener('click', () => {
+        saveWorkspaceProjectModel(providerSummary, budget, manifest);
+      });
+    }
+    const migrationButton = document.getElementById('workspace-provider-model-migrate');
+    if (migrationButton && !migrationButton.disabled) {
+      migrationButton.addEventListener('click', () => {
+        migrateWorkspaceProjectModel(providerSummary, budget, manifest);
+      });
+    }
   }
 
 
@@ -6643,6 +6829,7 @@
 
   async function loadAuthorReviewGeneration(generationId, options = {}) {
     const selected = String(generationId || '').trim();
+    state.authorReviewEditorDraft = null;
     if (!selected) {
       state.authorReviewGenerationId = '';
       state.authorReviewValidation = null;
@@ -6710,8 +6897,9 @@
   }
 
   function authorValidationReportStatus(item) {
+    if (((item || {}).details || {}).operationally_unevaluated === true) return 'NOT EVALUATED';
     const status = String((item || {}).status || 'REVIEW').toUpperCase();
-    if (status === 'PASS' || status === 'FAIL') return status;
+    if (status === 'PASS' || status === 'PASS_BY_AUTHOR' || status === 'FAIL') return status;
     return 'REVIEW';
   }
 
@@ -6802,7 +6990,15 @@
     const resolution = item.resolution || {};
     const authorContext = options.technical === true ? '' : authorValidationSourceContext(item);
     const technicalDetails = options.technical === true ? authorValidationTechnicalDetailsMarkup(item) : '';
-    return `<article class="validation-check ${status.toLowerCase()}"><div class="check-heading"><strong>${escapeHtml(authorValidationRuleLabel(item))}</strong><span>${escapeHtml(status)}</span></div><p>${escapeHtml(item.message || item.instruction || 'No validation message was provided.')}</p>${metricSummary}${item.instruction && item.instruction !== item.message ? `<p><strong>Author action:</strong> ${escapeHtml(item.instruction)}</p>` : ''}${authorContext}${resolution.author_note ? `<p class="resolution-note"><strong>Author resolution:</strong> ${escapeHtml(resolution.author_note)}</p>` : ''}${authorValidationEvidenceMarkup(item)}${technicalDetails}</article>`;
+    const entity = String(details.rule_entity || '').trim();
+    const governingRule = String(details.governing_rule || '').trim();
+    const authorAction = String(details.author_action || '').trim();
+    const reconciliationGuidance = options.technical === true ? '' : [
+      entity ? `<p><strong>Entity:</strong> ${escapeHtml(entity)}</p>` : '',
+      governingRule ? `<p><strong>Governing rule:</strong> ${escapeHtml(governingRule)}</p>` : '',
+      authorAction ? `<p><strong>What to do:</strong> ${escapeHtml(authorAction)}</p>` : ''
+    ].join('');
+    return `<article class="validation-check ${status.toLowerCase()}"><div class="check-heading"><strong>${escapeHtml(authorValidationRuleLabel(item))}</strong><span>${escapeHtml(status)}</span></div><p>${escapeHtml(item.message || item.instruction || 'No validation message was provided.')}</p>${metricSummary}${reconciliationGuidance}${item.instruction && item.instruction !== item.message && !authorAction ? `<p><strong>Author action:</strong> ${escapeHtml(item.instruction)}</p>` : ''}${authorContext}${resolution.author_note ? `<p class="resolution-note"><strong>Author resolution:</strong> ${escapeHtml(resolution.author_note)}</p>` : ''}${authorValidationEvidenceMarkup(item)}${technicalDetails}</article>`;
   }
 
   function authorValidationStatusBlock(label, status, items, options = {}) {
@@ -6815,16 +7011,18 @@
     const failed = group.items.filter((item) => authorValidationReportStatus(item) === 'FAIL').length;
     const review = group.items.filter((item) => authorValidationReportStatus(item) === 'REVIEW').length;
     const passed = group.items.filter((item) => authorValidationReportStatus(item) === 'PASS').length;
-    return { failed, review, passed };
+    const notEvaluated = group.items.filter((item) => authorValidationReportStatus(item) === 'NOT EVALUATED').length;
+    return { failed, review, passed, notEvaluated };
   }
 
   function authorValidationGroupMarkup(group) {
     const failed = group.items.filter((item) => authorValidationReportStatus(item) === 'FAIL');
     const review = group.items.filter((item) => authorValidationReportStatus(item) === 'REVIEW');
+    const notEvaluated = group.items.filter((item) => authorValidationReportStatus(item) === 'NOT EVALUATED');
     const passed = group.items.filter((item) => authorValidationReportStatus(item) === 'PASS');
     const counts = authorValidationGroupCounts(group);
-    const statusSummary = `<div class="group-status-summary"><span class="is-fail">${counts.failed} failure${counts.failed === 1 ? '' : 's'}</span><span class="is-review">${counts.review} review</span><span class="is-pass">${counts.passed} passed</span></div>`;
-    const body = authorValidationStatusBlock('Detected Failures', 'FAIL', failed) + authorValidationStatusBlock('Author Review Required', 'REVIEW', review) + `<details class="passed-rules"><summary>Passed Rules <span>${passed.length}</span></summary>${passed.length ? passed.map((item) => authorValidationCheckMarkup(item)).join('') : '<div class="empty pass">No passed rules are available in this group.</div>'}</details>`;
+    const statusSummary = `<div class="group-status-summary"><span class="is-fail">${counts.failed} failure${counts.failed === 1 ? '' : 's'}</span><span class="is-review">${counts.review} review</span><span class="is-review">${counts.notEvaluated} not evaluated</span><span class="is-pass">${counts.passed} passed</span></div>`;
+    const body = authorValidationStatusBlock('Detected Failures', 'FAIL', failed) + authorValidationStatusBlock('Not Evaluated — Operational Recovery Required', 'NOT EVALUATED', notEvaluated) + authorValidationStatusBlock('Author Review Required', 'REVIEW', review) + `<details class="passed-rules"><summary>Passed Rules <span>${passed.length}</span></summary>${passed.length ? passed.map((item) => authorValidationCheckMarkup(item)).join('') : '<div class="empty pass">No passed rules are available in this group.</div>'}</details>`;
     return `<section class="report-group"><header class="group-heading"><div><h2>${escapeHtml(group.label)}</h2><p>${escapeHtml(group.description)}</p>${statusSummary}</div><span class="count">${group.items.length} checks total</span></header>${body}</section>`;
   }
 
@@ -6875,6 +7073,7 @@
     const authorItems = authorGroups.flatMap((group) => group.items);
     const failed = authorItems.filter((item) => authorValidationReportStatus(item) === 'FAIL').length;
     const reviewRequired = authorItems.filter((item) => authorValidationReportStatus(item) === 'REVIEW').length;
+    const notEvaluated = authorItems.filter((item) => authorValidationReportStatus(item) === 'NOT EVALUATED').length;
     const passed = authorItems.filter((item) => authorValidationReportStatus(item) === 'PASS').length;
     const generatedAt = new Date().toLocaleString();
     const groupMarkup = authorGroups.map(authorValidationGroupMarkup).join('') + authorValidationTechnicalGroupMarkup(technicalGroup, validation, context);
@@ -6891,8 +7090,8 @@
       .notice{padding:12px 14px;border-radius:9px;margin:16px 0;line-height:1.45}.attention{background:rgba(120,53,15,.64);border:1px solid #d99b2b;color:#fff0c2}.ready{background:rgba(6,78,59,.66);border:1px solid #2f9f72;color:#d1fae5}.report-group{margin-top:28px}.group-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--report-border);padding-bottom:10px;margin-bottom:12px}.group-heading p{margin-bottom:0;font-size:.9rem}.count{white-space:nowrap}.group-status-summary{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.group-status-summary span{border:1px solid var(--report-border);border-radius:999px;padding:4px 8px;font-size:.76rem;font-weight:700}.group-status-summary .is-fail{border-color:#dc5d5d;color:#ffb4b4}.group-status-summary .is-review{border-color:#d99b2b;color:#ffd27a}.group-status-summary .is-pass{border-color:#2f9f72;color:#9be7bf}.validation-check{background:var(--report-panel);border:1px solid var(--report-border);border-left-width:5px;border-radius:10px;padding:15px;margin:10px 0;box-shadow:0 12px 28px rgba(0,0,0,.18)}.validation-check.fail{border-left-color:#ef4444}.validation-check.review{border-left-color:#f59e0b}.validation-check.pass{border-left-color:#10b981}
       .check-heading,.evidence-heading{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.check-heading>span{font-size:.73rem;font-weight:800;letter-spacing:.05em}.validation-check.fail .check-heading>span{color:#fca5a5}.validation-check.review .check-heading>span{color:#fbbf24}.validation-check.pass .check-heading>span{color:#86efac}.validation-check p{margin:10px 0;line-height:1.5}.metric,.resolution-note,.evidence-notice,.author-source-context{background:var(--report-input);border-radius:7px;padding:9px 11px}.author-source-context{margin-top:10px;color:var(--report-muted);font-size:.84rem}.author-source-context strong{color:var(--report-text)}dl{display:grid;grid-template-columns:92px 1fr;gap:4px 10px;margin-bottom:0;font-size:.8rem}dt{color:var(--report-muted)}dd{margin:0;overflow-wrap:anywhere}.evidence-list,.passed-rules{margin-top:12px}.evidence-list>summary,.passed-rules>summary{cursor:pointer;color:var(--report-accent);font-weight:700}.evidence-list ol{padding-left:26px}.evidence-row{padding:10px 0;border-bottom:1px solid var(--report-border)}.evidence-heading{color:var(--report-muted);font-size:.8rem}blockquote{margin:8px 0;padding:10px 12px;border-left:3px solid var(--report-accent);background:var(--report-input);line-height:1.5;white-space:pre-wrap}code{color:var(--report-accent)}button.locate-evidence{border:1px solid var(--report-border);border-radius:7px;background:var(--report-panel-soft);color:var(--report-text);padding:7px 10px;cursor:pointer}button.locate-evidence:hover,button.locate-evidence:focus-visible{border-color:var(--report-accent);color:var(--report-accent);outline:none}.empty{padding:10px 12px;border:1px solid var(--report-border);border-radius:8px;color:var(--report-muted);background:var(--report-input)}.passed-rules{padding-top:6px}.technical-validation{margin-top:30px;border:1px solid var(--report-border);border-radius:10px;background:var(--report-panel-soft)}.technical-validation>summary{display:flex;justify-content:space-between;gap:16px;cursor:pointer;padding:14px 16px;color:var(--report-accent);font-weight:700}.technical-validation>summary strong{color:var(--report-muted);font-size:.86rem}.technical-validation-body{padding:0 16px 16px}.technical-validation-body>p{color:var(--report-muted);line-height:1.5}.technical-identity{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}.technical-identity>div{background:var(--report-input);border-radius:7px;padding:9px 11px;overflow-wrap:anywhere;font-size:.8rem}.technical-identity strong{display:block;color:var(--report-muted);font-size:.72rem;text-transform:uppercase;margin-bottom:3px}.footer{margin-top:28px;font-size:.82rem}@media(max-width:680px){main{padding:16px}.result-summary{grid-template-columns:1fr}.group-heading,.check-heading,.technical-validation>summary{display:block}.count{display:inline-block;margin-top:8px}dl{grid-template-columns:1fr}}
     </style></head><body><main><h1>Italus Validation Report</h1><p class="subtitle">Keep this themed report open on a second screen while editing the saved draft in the main workspace.</p>
-      ${state.authorValidationReportDirty ? '<div class="notice attention"><strong>Unsaved editor changes:</strong> this report still describes the last saved version. Click Save &amp; Revalidate to refresh it.</div>' : failed || reviewRequired ? '<div class="notice attention"><strong>The saved draft is not acceptance-ready.</strong> Correct detected failures and review every unresolved canon or narrative requirement.</div>' : '<div class="notice ready"><strong>All required checks passed.</strong> The saved draft is acceptance-ready.</div>'}
-      <div class="summary result-summary"><div class="failed">${failed}<span>Detected Failures</span></div><div class="review">${reviewRequired}<span>Author Review</span></div><div class="passed">${passed}<span>Passed Author Rules</span></div></div><div class="summary"><div><strong>Position</strong>${context.book_number && context.chapter_number ? `Book ${escapeHtml(context.book_number)}, Chapter ${escapeHtml(context.chapter_number)}` : '—'}</div><div><strong>Validation state</strong>${escapeHtml(labelFor(validation.validation_state || '—'))}</div><div><strong>Acceptance ready</strong>${validation.acceptable_for_author_acceptance === true ? 'Yes' : 'No'}</div></div>${groupMarkup}<p class="footer">Updated ${escapeHtml(generatedAt)}. Exact excerpts identify deterministic findings. Related canon passages are review aids, not automatic verdicts. Technical lineage checks are available in the collapsed Technical Validation section and do not require author action when they pass. This read-only report refreshes after Save &amp; Revalidate or narrative-rule resolution.</p></main><script>document.querySelectorAll('.locate-evidence').forEach(function(button){button.addEventListener('click',function(){if(!window.opener)return;window.opener.postMessage({type:'italus:validation-report-locate',start_offset:Number(button.dataset.startOffset),end_offset:Number(button.dataset.endOffset)},window.location.origin);});});</script></body></html>`);
+      ${state.authorValidationReportDirty ? '<div class="notice attention"><strong>Unsaved editor changes:</strong> this report still describes the last saved version. Click Save &amp; Revalidate to refresh it.</div>' : notEvaluated ? `<div class="notice attention"><strong>${notEvaluated} rule${notEvaluated === 1 ? ' was' : 's were'} not evaluated.</strong> Local semantic recovery did not complete coverage. These are operational gaps, not author judgments; acceptance remains blocked.</div>` : failed || reviewRequired ? '<div class="notice attention"><strong>The saved draft is not acceptance-ready.</strong> Correct detected failures and review every unresolved canon or narrative requirement.</div>' : '<div class="notice ready"><strong>All required checks passed.</strong> The saved draft is acceptance-ready.</div>'}
+      <div class="summary result-summary"><div class="failed">${failed}<span>Detected Failures</span></div><div class="review">${notEvaluated}<span>Not Evaluated</span></div><div class="review">${reviewRequired}<span>Author Review</span></div><div class="passed">${passed}<span>Passed Author Rules</span></div></div><div class="summary"><div><strong>Position</strong>${context.book_number && context.chapter_number ? `Book ${escapeHtml(context.book_number)}, Chapter ${escapeHtml(context.chapter_number)}` : '—'}</div><div><strong>Validation state</strong>${escapeHtml(labelFor(validation.validation_state || '—'))}</div><div><strong>Acceptance ready</strong>${validation.acceptable_for_author_acceptance === true ? 'Yes' : 'No'}</div></div>${groupMarkup}<p class="footer">Updated ${escapeHtml(generatedAt)}. Exact excerpts identify deterministic findings. Related canon passages are review aids, not automatic verdicts. Technical lineage checks are available in the collapsed Technical Validation section and do not require author action when they pass. This read-only report refreshes after Save &amp; Revalidate or narrative-rule resolution.</p></main><script>document.querySelectorAll('.locate-evidence').forEach(function(button){button.addEventListener('click',function(){if(!window.opener)return;window.opener.postMessage({type:'italus:validation-report-locate',start_offset:Number(button.dataset.startOffset),end_offset:Number(button.dataset.endOffset)},window.location.origin);});});</script></body></html>`);
     report.close();
     syncAuthorValidationReportButton();
   }
@@ -6918,6 +7117,29 @@
     const manualRules = Array.isArray(validation.manual_resolution_required)
       ? validation.manual_resolution_required
       : [];
+    const semanticEscalationRules = checks.filter((item) => {
+      const mode = String(item.evaluation_mode || '').toUpperCase();
+      const status = String(item.status || '').toUpperCase();
+      return ['MANUAL', 'SEMANTIC'].includes(mode) && !['PASS', 'PASS_BY_AUTHOR'].includes(status);
+    });
+    const semanticExecution = validation.semantic_validation_execution || {};
+    const localSemanticModel = validation.local_semantic_model || {};
+    const semanticExecutionStatus = String(semanticExecution.status || 'not_started');
+    const semanticPending = semanticExecutionStatus === 'provider_call_pending';
+    const semanticFailure = semanticExecution.failure || {};
+    const localReadiness = localSemanticModel.startup_readiness || {};
+    const localSemanticStatusMarkup = localSemanticModel.configured === false
+      ? `<div class="workspace-author-review-boundary"><strong>Local semantic validation unavailable:</strong> Configure ${escapeHtml('ITALUS_SEMANTIC_VALIDATION_MODEL')} with an installed Ollama model. Narrative cards remain UNKNOWN until local validation or an optional paid escalation completes. <button type="button" data-open-engine>Open Engine</button></div>`
+      : localReadiness.checked === true && localReadiness.ready !== true
+        ? `<div class="workspace-author-review-boundary"><strong>Local semantic validator not ready:</strong> ${escapeHtml(localReadiness.reason || 'Ollama model readiness check failed')}. Narrative cards remain UNKNOWN until the service and configured model are ready. <button type="button" data-open-engine>Open Engine</button></div>`
+        : localReadiness.ready === true
+          ? `<div class="workspace-author-review-boundary"><strong>Local semantic validator ready:</strong> ${escapeHtml(localSemanticModel.model || 'configured model')} is installed and Ollama responded to the startup health check.</div>`
+          : '';
+    const semanticStatusMarkup = semanticPending
+      ? '<div class="workspace-author-review-boundary"><strong>Semantic validation in progress:</strong> The provider request is pending. Keep this draft unchanged; results will appear in Validation Results when complete.</div>'
+      : ['failed', 'reconciliation_required'].includes(semanticExecutionStatus)
+        ? `<div class="workspace-author-review-boundary"><strong>Semantic validation did not complete:</strong> ${escapeHtml(semanticFailure.message || semanticExecutionStatus)} ${semanticExecutionStatus === 'reconciliation_required' ? 'Reconciliation is required before retrying.' : ''}</div>`
+        : '';
     const reviewable = validation.reviewable === true;
     const acceptanceReady = validation.acceptable_for_author_acceptance === true;
     const terminal = review.terminal === true;
@@ -6934,9 +7156,12 @@
       selected ? 'loading' : 'no_candidate_selected'
     ));
     const rejected = terminal && reviewState === 'rejected';
-    const currentContent = String(
+    const persistedCurrentContent = String(
       review.current_content != null ? review.current_content : (candidate.text || '')
     );
+    const currentContent = state.authorReviewEditorDraft !== null
+      ? String(state.authorReviewEditorDraft)
+      : persistedCurrentContent;
     const currentVersionId = String(review.current_version_id || candidate.model_origin_version_id || '');
     const reviewedHash = String(review.current_content_sha256 || '');
     const validatedVersionId = String(validatorContext.current_content_version_id || '');
@@ -6950,6 +7175,14 @@
       || validationGenerationId !== selected || reviewGenerationId !== selected
       || currentVersionId !== validatedVersionId || reviewedHash !== validatedHash
     );
+    const localRevalidationRunning = state.authorReviewSaving && state.authorReviewPendingAction === 'edit';
+    const localValidatorName = String(localSemanticModel.model || '').trim() || 'The configured local validator';
+    const localRevalidationMarkup = localRevalidationRunning
+      ? `<div class="workspace-local-validation-progress" role="status" aria-live="polite">
+          <span class="workspace-local-validation-spinner" aria-hidden="true"></span>
+          <span><strong>Local validation in progress</strong> ${escapeHtml(localValidatorName)} is checking the newly saved text. This can take several minutes. The current validation cards remain visible while ${escapeHtml(localValidatorName)} checks the saved edit; Italus will replace them only after an exact-content receipt completes.</span>
+        </div>`
+      : '';
     const bookNumber = Number(validatorContext.book_number || 0);
     const chapterNumber = Number(validatorContext.chapter_number || 0);
     const generationOptions = options.map((item) => {
@@ -6962,22 +7195,33 @@
 
     // A manual-resolution requirement does not negate a semantic result.
     // Preserve FAIL/REVIEW/PASS evidence; hide only integrity diagnostics.
-    const authorFacingChecks = (staleValidation ? [] : checks).filter((item) => (
+    const authorFacingChecks = checks.filter((item) => (
       authorValidationReportCategory(item) !== 'integrity'
     ));
     const checkCards = authorFacingChecks.length
       ? authorFacingChecks.map((item) => {
           const status = String(item.status || (item.passed ? 'PASS' : 'FAIL')).toUpperCase();
-          const statusClass = status === 'PASS'
+          const statusClass = status === 'PASS' || status === 'PASS_BY_AUTHOR'
             ? 'is-pass'
             : status === 'FAIL'
               ? 'is-blocked'
               : 'is-review';
+          const details = item.details || {};
+          const evidence = Array.isArray(details.evidence) ? details.evidence : [];
+          const riskEvidence = evidence.filter((entry) => String((entry || {}).evidence_type || '') === 'entity_aware_candidate_risk');
+          const riskMarkup = riskEvidence.length
+            ? `<div class="workspace-author-review-boundary"><strong>Exact passage to review:</strong>${riskEvidence.slice(0, 3).map((entry) => `<blockquote>${escapeHtml(entry.excerpt || '')}</blockquote>`).join('')}${details.rule_entity ? `<p><strong>Entity:</strong> ${escapeHtml(details.rule_entity)}</p>` : ''}${details.governing_rule ? `<p><strong>Rule:</strong> ${escapeHtml(details.governing_rule)}</p>` : ''}${details.author_action ? `<p><strong>What to do:</strong> ${escapeHtml(details.author_action)}</p>` : ''}</div>`
+            : '';
+          const authorDecisionMarkup = String(details.resolution_authority || '') === 'author_confirmed_compliant'
+            ? `<div class="workspace-author-review-boundary"><strong>Author editorial decision:</strong> This exact content was approved by the author after local semantic review.${details.semantic_verdict_before_author_decision ? `<p><strong>Gemma result before approval:</strong> ${escapeHtml(details.semantic_verdict_before_author_decision)}</p>` : ''}${details.semantic_rationale_before_author_decision ? `<p>${escapeHtml(details.semantic_rationale_before_author_decision)}</p>` : ''}</div>`
+            : '';
           return `
             <article class="workspace-author-review-check ${statusClass}">
               <strong>${escapeHtml(authorValidationRuleLabel(item))}</strong>
               <span>${escapeHtml(status)}</span>
               <p>${escapeHtml(item.message || '')}</p>
+              ${riskMarkup}
+              ${authorDecisionMarkup}
             </article>
           `;
         }).join('')
@@ -6994,7 +7238,7 @@
       `
       : '';
 
-    const manualResolutionMarkup = !staleValidation && manualRules.length
+    const manualResolutionMarkup = !staleValidation && semanticEscalationRules.length
       ? `
         <section class="workspace-panel">
           <div class="workspace-author-review-heading">
@@ -7002,23 +7246,30 @@
               <p class="eyebrow">Narrative Contract Review</p>
               <h3>Author Resolution Required</h3>
             </div>
-            <span class="workspace-author-review-state">${manualRules.length} unresolved</span>
+            <span class="workspace-author-review-state">${semanticEscalationRules.length} unresolved</span>
           </div>
           <div class="workspace-author-review-boundary">
-            These checks require narrative judgment. You may review them manually, or run an
+            These editorial checks remain unresolved. Eligible REVIEW results and audited Simile Limit failures may be resolved manually, or you may run an
             explicit billable semantic validation against this exact saved draft. Semantic
             validation may return PASS, FAIL, or UNKNOWN. UNKNOWN remains author-review work.
             A content edit invalidates these semantic verdicts and author confirmations automatically.
           </div>
           <div class="workspace-author-review-actions">
             <button type="button" id="author-validation-run-semantic"
-              ${busy || terminal || readOnly ? 'disabled' : ''}>
-              ${state.authorReviewSemanticValidationRunning
+              ${busy || semanticPending || terminal || readOnly ? 'disabled' : ''}>
+              ${state.authorReviewSemanticValidationRunning || semanticPending
                 ? 'Running Semantic Validation…'
-                : 'Run Semantic Validation (billable)'}
+                : 'Escalate Semantic Validation (billable)'}
             </button>
           </div>
-          <div class="workspace-approved-continuity-options">
+          ${state.authorReviewEscalationStatus ? `
+            <div id="workspace-escalation-status" class="workspace-escalation-status ${escapeHtml(state.authorReviewEscalationStatus.kind || 'info')}" role="status" aria-live="polite">
+              <strong>${escapeHtml(state.authorReviewEscalationStatus.title || 'Provider escalation')}</strong>
+              <span>${escapeHtml(state.authorReviewEscalationStatus.message || '')}</span>
+            </div>
+          ` : ''}
+          ${localSemanticStatusMarkup}${semanticStatusMarkup}
+          ${manualRules.length ? `<div class="workspace-approved-continuity-options">
             ${manualRules.map((item) => `
               <label class="workspace-approved-continuity-option">
                 <input type="checkbox"
@@ -7031,7 +7282,7 @@
                 </span>
               </label>
             `).join('')}
-          </div>
+          </div>` : '<div class="workspace-disabled-note">No cards in this result are eligible for an author editorial override. Provider escalation remains available.</div>'}
           <label class="workspace-author-review-editor-label" for="author-validation-resolution-note">
             Resolution note
           </label>
@@ -7189,16 +7440,18 @@
           <dl class="workspace-definition-list">
             ${definition('Book / Chapter', bookNumber && chapterNumber ? `Book ${bookNumber}, Chapter ${chapterNumber}` : '—')}
             ${definition('Provider / Model', [validatorContext.provider_id, validatorContext.model_id].filter(Boolean).join(' / ') || '—')}
-            ${definition('Validation State', staleValidation ? 'STALE — revalidate this draft' : labelFor(validation.validation_state || '—'))}
+            ${definition('Validation State', localRevalidationRunning ? 'REVALIDATING — previous results remain visible' : staleValidation ? 'STALE — revalidate this draft' : labelFor(validation.validation_state || '—'))}
             ${definition('Acceptance Ready', !staleValidation && acceptanceReady ? 'Yes' : 'No')}
             ${definition('Approved Continuity', continuityCommitted ? 'Committed' : labelFor(continuityStatus))}
           </dl>
 
+          ${localRevalidationMarkup}
+
           ${validation.provider_generation_quality_gate && validation.provider_generation_quality_gate.passed === false
-            ? `<div class="workspace-author-review-boundary"><strong>Generated prose needs correction:</strong> The original provider output failed deterministic prose limits. Review the current Validation Results, edit, and revalidate before acceptance.</div>`
+            ? `<div class="workspace-author-review-boundary"><strong>Editorial correction incomplete:</strong> The final editorial pass still failed one or more hard writing requirements. Review the listed failures; this draft is not represented as compliant.</div>`
             : ''}
 
-          ${staleValidation ? '<div class="workspace-author-review-boundary"><strong>Stale validation:</strong> The validation does not match the currently displayed generation, version, and content. Reload and revalidate this draft before relying on results or accepting it.</div>' : blockerMarkup}
+          ${staleValidation ? (localRevalidationRunning ? '<div class="workspace-author-review-boundary"><strong>Revalidation in progress:</strong> The displayed cards apply to the previous saved version and remain visible for reference. Italus will replace them after the configured local validator completes and an exact-content receipt is accepted.</div>' : '<div class="workspace-author-review-boundary"><strong>Validation is out of date:</strong> These results do not match the currently displayed draft. Save &amp; Revalidate before relying on them or accepting the draft.</div>') : blockerMarkup}
 
           <label class="workspace-author-review-editor-label" for="author-review-content">
             Draft text
@@ -7208,9 +7461,13 @@
             class="workspace-author-review-editor"
             rows="24"
             ${terminal || readOnly || !reviewable ? 'readonly' : ''}
-          >${escapeHtml(currentContent)}</textarea>
+          ></textarea>
 
           <div class="workspace-author-review-actions">
+            <button type="button" data-author-review-action="save"
+              ${busy || terminal || readOnly || validation.ready_for_author_review !== true ? 'disabled' : ''}>
+              ${state.authorReviewSaving && state.authorReviewPendingAction === 'save' ? 'Saving…' : 'Save current text'}
+            </button>
             <button type="button" data-author-review-action="edit"
               ${busy || terminal || readOnly || validation.ready_for_author_review !== true ? 'disabled' : ''}>
               ${state.authorReviewSaving && state.authorReviewPendingAction === 'edit' ? 'Saving & Revalidating…' : 'Save & Revalidate'}
@@ -7224,6 +7481,7 @@
               Reject Draft
             </button>
           </div>
+          <div class="workspace-author-review-boundary"><strong>Save &amp; Revalidate is local:</strong> Italus checks the saved text with deterministic rules and the configured local validator. No billable authoring-model call was made.</div>
 
           ${rejected ? `<div class="workspace-author-review-boundary"><strong>Rejected draft:</strong> This draft remains in project history. Generate Replacement Draft starts a separate billable provider call for Book ${bookNumber}, Chapter ${chapterNumber}.<div class="workspace-author-review-actions"><button type="button" id="author-review-generate-replacement" class="primary" ${busy || readOnly ? 'disabled' : ''}>${state.generationExecuting && state.generationRequestKind === 'replacement' ? 'Generating Replacement Draft…' : 'Generate Replacement Draft'}</button></div></div>` : ''}
 
@@ -7235,7 +7493,7 @@
 
         <section class="workspace-panel">
           <div class="workspace-author-review-heading"><div><h3>Validation Results</h3><p>Review completed writing and story checks here. The detailed report includes supporting evidence and collapsed technical diagnostics.</p></div><button type="button" id="author-validation-report-popout" ${staleValidation ? 'disabled' : ''}>${authorValidationReportIsOpen() ? 'Bring Report to Front' : 'Open Validation Report'}</button></div>
-          ${staleValidation ? '<div class="workspace-disabled-note">Validation results withheld because the current draft identity differs from the validated candidate.</div>' : `<div class="workspace-author-review-check-grid">${checkCards}</div>`}
+          ${staleValidation ? `<div class="workspace-author-review-boundary"><strong>Previous validation — not current:</strong> These cards belong to the previously saved text. They remain visible for comparison but do not authorize acceptance of the current draft. Use Save &amp; Revalidate to create an exact-content result.</div><div class="workspace-author-review-check-grid is-historical">${checkCards}</div>` : `<div class="workspace-author-review-check-grid">${checkCards}</div>`}
         </section>
 
         ${manualResolutionMarkup}
@@ -7283,6 +7541,7 @@
     `;
 
     document.getElementById('author-review-generation')?.addEventListener('change', (event) => {
+      state.authorReviewEditorDraft = null;
       state.authorReviewValidation = null;
       state.authorReviewStatus = null;
       state.authorReviewClassification = null;
@@ -7321,12 +7580,19 @@
     });
 
     document.getElementById('author-validation-report-popout')?.addEventListener('click', openAuthorValidationReport);
+    mainPanel.querySelectorAll('[data-open-engine]').forEach((button) => button.addEventListener('click', () => renderSection('engine')));
     document.getElementById('author-review-generate-replacement')?.addEventListener('click', () => { void executeReplacementGeneration(bootstrap); });
 
     const authorReviewEditor = document.getElementById('author-review-content');
+    if (authorReviewEditor) {
+      // Populate through the DOM so a leading return is preserved on every repaint.
+      authorReviewEditor.defaultValue = persistedCurrentContent;
+      authorReviewEditor.value = currentContent;
+    }
     const authorAcceptButton = mainPanel.querySelector('[data-author-review-action="accept"]');
     authorReviewEditor?.addEventListener('input', () => {
-      const dirty = String(authorReviewEditor.value || '') !== currentContent;
+      const dirty = authorReviewEditor.value !== persistedCurrentContent.replace(/\r\n?/g, '\n');
+      state.authorReviewEditorDraft = dirty ? String(authorReviewEditor.value || '') : null;
       state.authorValidationReportDirty = dirty;
       if (authorAcceptButton) authorAcceptButton.disabled = busy || terminal || readOnly || !acceptanceReady || dirty;
       renderAuthorValidationReport();
@@ -7354,17 +7620,150 @@
     return state.authorReviewSemanticValidationIdempotencyKey;
   }
 
+  const SEMANTIC_ESCALATION_EXECUTION_CONTRACT = 'bounded_semantic_segments_v1';
+
+  function escalationPlanAuthorizationSignature(plan) {
+    return JSON.stringify({
+      executionContractId: String((plan || {}).execution_contract_id || ''),
+      providerId: String((plan || {}).provider_id || ''),
+      modelId: String((plan || {}).model_id || ''),
+      pricingVersionId: String((plan || {}).pricing_version_id || ''),
+      plannedCallCount: Number((plan || {}).planned_call_count || 0),
+      estimatedMaximumCost: Number((plan || {}).estimated_maximum_cost || 0)
+    });
+  }
+
+  async function loadEscalationPlan(generationId) {
+    const plan = await apiFetch(
+      `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/semantic-validation/plan`,
+      { cache: 'no-store' }
+    );
+    if (String(plan.execution_contract_id || '') !== SEMANTIC_ESCALATION_EXECUTION_CONTRACT) {
+      throw new Error('The Italus server must be restarted before escalation. No provider request was sent.');
+    }
+    if (plan.provider_ready !== true) {
+      throw new Error('The bound provider did not pass the non-billable escalation readiness check.');
+    }
+    return plan;
+  }
+
+  function confirmEscalationPlan(plan, { hasUnsavedEdits = false, refreshed = false } = {}) {
+    return new Promise((resolve) => {
+      document.getElementById('author-semantic-escalation-modal')?.remove();
+      const modal = document.createElement('div');
+      modal.id = 'author-semantic-escalation-modal';
+      modal.className = 'workspace-modal-backdrop workspace-escalation-modal';
+      const rates = plan.rates_per_mtok || {};
+      const saveNotice = hasUnsavedEdits
+        ? 'Unsaved prose edits will be saved before escalation.'
+        : 'The current prose is already saved. No author-edit ledger event will be created.';
+      const refreshedNotice = refreshed
+        ? '<p class="workspace-warning-note">The escalation plan changed after saving the current prose. Review the refreshed plan before billing.</p>'
+        : '';
+      modal.innerHTML = `
+        <div class="workspace-escalation-modal-card" role="dialog" aria-modal="true" aria-labelledby="author-semantic-escalation-title">
+          <h3 id="author-semantic-escalation-title">Escalate Validation to Provider</h3>
+          <p>This checks the current prose; it does not generate replacement prose.</p>
+          ${refreshedNotice}
+          <dl class="workspace-definition-list">
+            ${definition('Provider / Model', `${plan.provider_id || '—'} / ${plan.model_id || '—'}`)}
+            ${definition('Unresolved cards', String(plan.unresolved_rule_count || 0))}
+            ${definition('Planned billable calls', String(plan.planned_call_count || 0))}
+            ${definition('Pricing', `USD ${rates.input_per_mtok || '0'} input / ${rates.output_per_mtok || '0'} output per MTok`)}
+            ${definition('Estimated maximum cost', `USD $${Number(plan.estimated_maximum_cost || 0).toFixed(6)}`)}
+          </dl>
+          <p>${saveNotice}</p>
+          <p>Cards update only after Italus accepts the complete escalation for the exact saved text.</p>
+          <div class="workspace-escalation-actions">
+            <button type="button" class="workspace-escalation-primary" id="author-semantic-save-escalate">Escalate to Provider</button>
+            <button type="button" class="workspace-escalation-secondary" id="author-semantic-cancel">Continue Editing</button>
+          </div>
+        </div>`;
+      mainPanel.appendChild(modal);
+      modal.querySelector('#author-semantic-save-escalate')?.addEventListener('click', () => { modal.remove(); resolve('escalate'); });
+      modal.querySelector('#author-semantic-cancel')?.addEventListener('click', () => { modal.remove(); resolve('cancel'); });
+    });
+  }
+
   async function executeAuthorSemanticValidation() {
     const generationId = String(state.authorReviewGenerationId || '').trim();
     if (!generationId || state.authorReviewSemanticValidationRunning) return;
 
-    const confirmed = window.confirm(
-      'Run semantic validation for this exact saved draft? This is a separate billable provider call using the project-bound provider/model. It may return PASS, FAIL, or UNKNOWN for unresolved narrative rules. UNKNOWN remains available for manual author resolution.'
-    );
-    if (!confirmed) return;
+    let plan;
+    state.authorReviewEscalationStatus = {
+      kind: 'working', title: 'Preparing escalation', message: 'Checking the saved draft, provider binding, pricing, and bounded call plan.'
+    };
+    try {
+      plan = await loadEscalationPlan(generationId);
+    } catch (error) {
+      const escalationReason = error.message || String(error);
+      const noEligibleRules = escalationReason.includes('This exact saved candidate has no unresolved narrative rules eligible for semantic validation.');
+      if (noEligibleRules) {
+        state.authorReviewError = '';
+        state.authorReviewEscalationStatus = {
+          kind: 'success',
+          title: 'No escalation needed',
+          message: 'All narrative requirements eligible for provider validation already pass for this saved draft. Nothing was sent to the provider, and no charge was incurred.'
+        };
+      } else {
+        state.authorReviewError = `Escalation estimate could not be prepared: ${escalationReason}`;
+        state.authorReviewEscalationStatus = { kind: 'error', title: 'Escalation could not start', message: `${state.authorReviewError} No provider request was sent.` };
+      }
+      paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+      return;
+    }
+    const hasUnsavedEdits = state.authorReviewEditorDraft !== null;
+    let choice = await confirmEscalationPlan(plan, { hasUnsavedEdits });
+    if (choice === 'cancel') return;
+    const editor = document.getElementById('author-review-content');
+    const displayedText = editor ? editor.value : '';
+    const savedText = editor ? editor.defaultValue : '';
+    const content = displayedText === savedText.replace(/\r\n?/g, '\n') ? savedText : displayedText;
+    state.authorReviewEscalationStatus = {
+      kind: 'working', title: 'Saving current prose', message: hasUnsavedEdits ? 'Saving the author’s current edits before escalation.' : 'The prose is unchanged; no author-edit ledger event will be created.'
+    };
+    try {
+      const saved = await apiFetch(
+        `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/review`,
+        {
+          method: 'POST',
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save', content })
+        }
+      );
+      state.authorReviewStatus = saved;
+      state.authorReviewEditorDraft = null;
+    } catch (error) {
+      state.authorReviewError = `Current text could not be saved for escalation: ${error.message || String(error)}`;
+      state.authorReviewEscalationStatus = { kind: 'error', title: 'Escalation could not start', message: `${state.authorReviewError} No provider request was sent.` };
+      paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+      return;
+    }
+
+    try {
+      state.authorReviewEscalationStatus = {
+        kind: 'working', title: 'Authorizing escalation', message: 'Refreshing provider, model, pricing, call count, and maximum-cost authorization.'
+      };
+      const refreshedPlan = await loadEscalationPlan(generationId);
+      if (escalationPlanAuthorizationSignature(plan) !== escalationPlanAuthorizationSignature(refreshedPlan)) {
+        choice = await confirmEscalationPlan(refreshedPlan, { refreshed: true });
+        if (choice === 'cancel') return;
+      }
+      plan = refreshedPlan;
+    } catch (error) {
+      state.authorReviewError = `Escalation estimate could not be refreshed: ${error.message || String(error)}`;
+      state.authorReviewEscalationStatus = { kind: 'error', title: 'Escalation could not start', message: `${state.authorReviewError} No provider request was sent.` };
+      paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+      return;
+    }
 
     state.authorReviewSemanticValidationRunning = true;
     state.authorReviewError = '';
+    state.authorReviewEscalationStatus = {
+      kind: 'working',
+      title: 'Provider escalation in progress',
+      message: `Submitting ${Number(plan.planned_call_count || 0)} bounded billable call${Number(plan.planned_call_count || 0) === 1 ? '' : 's'}. Cards remain unchanged until the complete receipt is accepted.`
+    };
     paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
     const idempotencyKey = semanticValidationIdempotencyKey(generationId);
     try {
@@ -7374,7 +7773,12 @@
           method: 'POST',
           headers: {
             Accept: 'application/json',
-            'Idempotency-Key': idempotencyKey
+            'Idempotency-Key': idempotencyKey,
+            'X-Italus-Provider-Id': String(plan.provider_id || ''),
+            'X-Italus-Model-Id': String(plan.model_id || ''),
+            'X-Italus-Pricing-Version-Id': String(plan.pricing_version_id || ''),
+            'X-Italus-Maximum-Cost': String(plan.estimated_maximum_cost || '0'),
+            'X-Italus-Execution-Contract': String(plan.execution_contract_id || '')
           }
         }
       );
@@ -7389,8 +7793,20 @@
       setLog(
         `Semantic validation completed: ${counts.PASS || 0} PASS, ${counts.FAIL || 0} FAIL, ${counts.UNKNOWN || 0} UNKNOWN.`
       );
+      state.authorReviewEscalationStatus = {
+        kind: 'success', title: 'Provider escalation completed',
+        message: `${counts.PASS || 0} PASS, ${counts.FAIL || 0} FAIL, ${counts.UNKNOWN || 0} UNKNOWN. The cards now reflect the accepted complete receipt.`
+      };
     } catch (error) {
       state.authorReviewError = error.message || String(error);
+      const attemptState = error && error.detail && error.detail.details
+        ? error.detail.details.provider_call_attempted
+        : null;
+      if (attemptState === false) state.authorReviewSemanticValidationIdempotencyKey = '';
+      state.authorReviewEscalationStatus = {
+        kind: 'error', title: 'Provider escalation did not complete',
+        message: `${state.authorReviewError}${attemptState === false ? ' No provider request was sent.' : ' Italus retained the request identity to prevent duplicate billing.'}`
+      };
       setLog(`Semantic validation failed: ${state.authorReviewError}`);
     } finally {
       state.authorReviewSemanticValidationRunning = false;
@@ -7412,7 +7828,7 @@
     const note = String(noteElement ? noteElement.value : '').trim();
 
     if (!selectedRuleIds.length) {
-      state.authorReviewError = 'Select at least one unresolved narrative validation rule.';
+      state.authorReviewError = 'Select at least one eligible non-PASS editorial validation rule.';
       paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
       return;
     }
@@ -7463,10 +7879,12 @@
     if (!generationId || state.authorReviewSaving) return;
 
     const normalizedAction = String(action || '').trim().toLowerCase();
-    if (!['edit', 'accept', 'reject'].includes(normalizedAction)) return;
+    if (!['save', 'edit', 'accept', 'reject'].includes(normalizedAction)) return;
 
     const editor = document.getElementById('author-review-content');
-    const content = String(editor ? editor.value : '');
+    const displayedText = editor ? editor.value : '';
+    const savedText = editor ? editor.defaultValue : '';
+    const content = displayedText === savedText.replace(/\r\n?/g, '\n') ? savedText : displayedText;
     if (normalizedAction === 'reject') {
       const confirmed = window.confirm(
         'Reject this generated draft? The rejection is recorded in provenance and cannot be replaced by a different terminal decision. No provider call starts automatically; Generate Replacement Draft will become available afterward.'
@@ -7474,18 +7892,20 @@
       if (!confirmed) return;
     }
 
+    if (normalizedAction === 'save' || normalizedAction === 'edit' || normalizedAction === 'accept') {
+      state.authorReviewEditorDraft = content;
+    }
     state.authorReviewSaving = true;
     state.authorReviewPendingAction = normalizedAction;
     state.authorReviewError = '';
     paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
     try {
-      const body = { action: normalizedAction };
-      if (normalizedAction === 'edit' || normalizedAction === 'accept') {
-        body.content = content;
-      }
+      const revalidate = normalizedAction === 'edit';
+      const body = revalidate ? { content } : { action: normalizedAction };
+      if (!revalidate && (normalizedAction === 'save' || normalizedAction === 'accept')) body.content = content;
 
       const response = await apiFetch(
-        `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/review`,
+        `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/review${revalidate ? '/revalidate' : ''}`,
         {
           method: 'POST',
           headers: {
@@ -7497,7 +7917,10 @@
       );
 
       state.authorReviewStatus = response;
-      state.authorReviewValidation = response.validation || state.authorReviewValidation;
+      if (normalizedAction !== 'save') {
+        state.authorReviewValidation = response.validation || state.authorReviewValidation;
+      }
+      state.authorReviewEditorDraft = null;
       if (normalizedAction === 'edit') state.authorValidationReportDirty = false;
       try {
         state.authorReviewClassification = await apiFetch(
@@ -7525,7 +7948,7 @@
         );
       }
       const stateLabel = labelFor(response.review_state || normalizedAction);
-      setLog(`Author review recorded: ${stateLabel}. Approved Continuity readiness refreshed.`);
+      setLog(`Author review recorded: ${stateLabel}. ${localSemanticValidationMessage(response.local_semantic_validation)}`);
     } catch (error) {
       state.authorReviewError = error.message || String(error);
       setLog(`Author review could not be recorded: ${state.authorReviewError}`);
@@ -7537,6 +7960,21 @@
     if (state.activeSection === 'validation') {
       paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
     }
+  }
+
+  function localSemanticValidationMessage(result) {
+    const value = result && typeof result === 'object' ? result : {};
+    const status = String(value.status || '').toLowerCase();
+    if (status === 'completed') {
+      return value.idempotent_replay
+        ? 'Local semantic validation was replayed for this exact policy and model. No billable authoring model was called.'
+        : 'Locally revalidated with Ollama against the current policy and model. No billable authoring model was called.';
+    }
+    if (status === 'in_progress') return 'Local semantic validation is already in progress. No billable authoring model was called.';
+    if (status === 'not_required') return 'No eligible local semantic rules required evaluation. No billable authoring model was called.';
+    if (status === 'unavailable') return `${String(value.author_message || 'Local validator unavailable—no semantic cards were updated.')} ${String(value.message || value.reason || 'unknown reason')}. No billable authoring model was called.`;
+    if (status === 'skipped') return `Local semantic validation was skipped: ${String(value.reason || 'candidate not reviewable')}. No billable authoring model was called.`;
+    return 'Local semantic validation returned no execution status. No billable authoring model was called.';
   }
 
   async function submitApprovedContinuityCommit() {
@@ -8190,7 +8628,15 @@
     }
 
     if (!response.ok) {
-      throw new Error(payload.detail || response.statusText || 'Request failed');
+      const detail = payload.detail;
+      const message = payload.detail && typeof payload.detail === 'object'
+        ? String(payload.detail.message || payload.detail.code || response.statusText || 'Request failed')
+        : String(detail || response.statusText || 'Request failed');
+      const requestError = new Error(message);
+      requestError.detail = detail && typeof detail === 'object' ? detail : null;
+      requestError.code = String((requestError.detail && requestError.detail.code) || '');
+      requestError.httpStatus = response.status;
+      throw requestError;
     }
 
     return payload;

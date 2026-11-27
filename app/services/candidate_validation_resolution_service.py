@@ -31,6 +31,18 @@ RESOLUTION_LOCK_FILENAME = ".candidate_validation_resolutions.lock"
 LOCK_TIMEOUT_SECONDS = 5.0
 STALE_LOCK_SECONDS = 300.0
 AUTHOR_CONFIRMED_COMPLIANT = "author_confirmed_compliant"
+EDITORIAL_RULE_TYPES = frozenset({
+    "CHAPTER_RESTRICTION",
+    "RESTRICTION",
+    "REVEAL",
+    "FORBIDDEN_FUTURE_KNOWLEDGE",
+    "STORY_CONTROL_COMPLIANCE",
+    "REQUIRED_EVENT_SEQUENCE",
+    "REQUIRED_PARTICIPANTS",
+    "REQUIRED_LOCATIONS",
+    "POV_CONTRACT",
+    "PROSE_HEURISTIC_METRIC",
+})
 
 
 class CandidateValidationResolutionError(RuntimeError):
@@ -52,6 +64,46 @@ def _canonical_json(value: Any) -> str:
 
 def _sha256(value: Any) -> str:
     return hashlib.sha256(_canonical_json(value).encode("utf-8")).hexdigest()
+
+
+def is_author_editorial_resolution_eligible(rule: dict[str, Any]) -> bool:
+    """Allow audited author judgment for eligible unresolved editorial rules."""
+    details = rule.get("details") if isinstance(rule.get("details"), dict) else {}
+    status = str(rule.get("status") or "").upper()
+    mode = str(rule.get("evaluation_mode") or "").upper()
+    rule_type = str(rule.get("rule_type") or "").upper()
+    parameters = rule.get("parameters") if isinstance(rule.get("parameters"), dict) else {}
+    if (
+        mode not in {"MANUAL", "SEMANTIC"}
+        or details.get("operationally_unevaluated") is True
+        or rule_type not in EDITORIAL_RULE_TYPES
+    ):
+        return False
+    if status == "UNKNOWN":
+        return (
+            details.get("author_resolution_eligible") is True
+            and str(details.get("local_classification") or "").upper() == "REVIEW"
+        )
+    return (
+        status == "FAIL"
+        and rule_type == "PROSE_HEURISTIC_METRIC"
+        and str(parameters.get("metric") or "").lower() == "similes"
+        and details.get("semantic_verdict_produced") is True
+        and str(details.get("semantic_verdict") or "").upper() == "FAIL"
+    )
+
+
+def verify_record_integrity(record: dict[str, Any]) -> None:
+    """Reject altered or foreign author-resolution records before use."""
+    if str(record.get("schema_version") or "") != VALIDATION_RESOLUTION_SCHEMA_VERSION:
+        raise CandidateValidationResolutionError("validation resolution schema is invalid")
+    if str(record.get("service") or "") != VALIDATION_RESOLUTION_SERVICE_MARKER:
+        raise CandidateValidationResolutionError("validation resolution service marker is invalid")
+    supplied = str(record.get("record_sha256") or "")
+    unsigned = deepcopy(record)
+    unsigned.pop("record_sha256", None)
+    if supplied != _sha256(unsigned):
+        raise CandidateValidationResolutionError("validation resolution record hash is invalid")
 
 
 def _required_text(value: Any, field_name: str, *, maximum: int = 512) -> str:
@@ -156,6 +208,7 @@ def _load_records(path: Path) -> list[dict[str, Any]]:
                 raise CandidateValidationResolutionError(
                     f"validation resolution record {line_number} is not an object"
                 )
+            verify_record_integrity(item)
             records.append(item)
     except (OSError, json.JSONDecodeError) as exc:
         raise CandidateValidationResolutionError(

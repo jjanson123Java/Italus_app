@@ -95,6 +95,16 @@ CHAPTER_EVENT_ROLE_VALUES = frozenset(
     }
 )
 
+_KICKOFF_START_RE = re.compile(r"(?is)\b(?:start|begin|open)\b.{0,180}")
+_AUTHORITY_TOKEN_RE = re.compile(r"[a-z0-9]+", flags=re.IGNORECASE)
+_AUTHORITY_STOPWORDS = frozenset(
+    {
+        "after", "before", "chapter", "during", "event", "first", "immediately",
+        "opening", "return", "scene", "start", "begin", "with", "from", "into",
+        "then", "that", "this", "the", "and", "for", "mainline", "flashback",
+    }
+)
+
 
 class ChapterPlanError(RuntimeError):
     """Base error for Chapter Plan operations."""
@@ -106,6 +116,188 @@ class ChapterPlanContractError(ChapterPlanError):
 
 class ChapterPlanStateConflictError(ChapterPlanError):
     """Raised when current planning dependencies make a mutation unsafe."""
+
+
+def validate_planner_authority_integrity(
+    event_placements: Any,
+    generation_kickoff: Any,
+) -> dict[str, Any]:
+    """Validate genre-neutral agreement between structured plan authority and kickoff.
+
+    Structured event placements own narrative order. Free-text kickoff may explain
+    that order, but it may not assign a different event as the opening authority.
+    """
+
+    placements = event_placements if isinstance(event_placements, list) else []
+    issues: list[dict[str, Any]] = []
+    event_ids: set[str] = set()
+    opening_ids: list[str] = []
+    positioned_opening_ids: list[str] = []
+
+    for index, item in enumerate(placements):
+        if not isinstance(item, dict):
+            continue
+        event = item.get("event_ref") if isinstance(item.get("event_ref"), dict) else {}
+        anchor = (
+            item.get("anchor_event_ref")
+            if isinstance(item.get("anchor_event_ref"), dict)
+            else {}
+        )
+        event_id = str(event.get("record_id") or "").strip()
+        anchor_id = str(anchor.get("record_id") or "").strip()
+        relationship = str(item.get("relationship_to_anchor") or "").strip()
+        position = str(item.get("position") or "").strip()
+        role = str(item.get("chapter_role") or "").strip()
+        if event_id:
+            event_ids.add(event_id)
+        if event_id and (position == "opening" or role == "opening"):
+            opening_ids.append(event_id)
+        if event_id and position == "opening":
+            positioned_opening_ids.append(event_id)
+        if relationship and not anchor_id:
+            issues.append(
+                {
+                    "code": "event_relationship_anchor_missing",
+                    "field": "event_placements",
+                    "event_id": event_id,
+                    "index": index,
+                    "message": "An event relationship requires an explicit anchor event.",
+                }
+            )
+        if anchor_id and not relationship:
+            issues.append(
+                {
+                    "code": "event_anchor_relationship_missing",
+                    "field": "event_placements",
+                    "event_id": event_id,
+                    "index": index,
+                    "message": "An anchored event requires an explicit relationship to its anchor.",
+                }
+            )
+
+    distinct_openings = list(dict.fromkeys(opening_ids))
+    if len(distinct_openings) > 1:
+        issues.append(
+            {
+                "code": "multiple_opening_events",
+                "field": "event_placements",
+                "event_ids": distinct_openings,
+                "message": "Only one event may own the chapter opening authority.",
+            }
+        )
+
+    for index, item in enumerate(placements):
+        if not isinstance(item, dict):
+            continue
+        event = item.get("event_ref") if isinstance(item.get("event_ref"), dict) else {}
+        anchor = (
+            item.get("anchor_event_ref")
+            if isinstance(item.get("anchor_event_ref"), dict)
+            else {}
+        )
+        anchor_id = str(anchor.get("record_id") or "").strip()
+        if anchor_id and anchor_id not in event_ids:
+            issues.append(
+                {
+                    "code": "event_anchor_not_placed",
+                    "field": "event_placements",
+                    "event_id": str(event.get("record_id") or ""),
+                    "anchor_event_id": anchor_id,
+                    "index": index,
+                    "message": "An anchor event must be present in the chapter event sequence.",
+                }
+            )
+
+    kickoff = str(generation_kickoff or "").strip()
+    distinct_positioned_openings = list(dict.fromkeys(positioned_opening_ids))
+    authoritative_opening_id = (
+        distinct_positioned_openings[0]
+        if len(distinct_positioned_openings) == 1
+        else distinct_openings[0]
+        if len(distinct_openings) == 1
+        else ""
+    )
+    if kickoff and authoritative_opening_id and len(placements) > 1:
+        marker_map = _planner_event_marker_map(placements)
+        opener_id = authoritative_opening_id
+        opener_markers = marker_map.get(opener_id, set())
+        for directive in _KICKOFF_START_RE.findall(kickoff):
+            directive_markers = _planner_authority_markers(directive)
+            opener_named = bool(opener_markers & directive_markers)
+            conflicting_ids = [
+                event_id
+                for event_id, markers in marker_map.items()
+                if event_id != opener_id and markers & directive_markers
+            ]
+            if conflicting_ids and not opener_named:
+                issues.append(
+                    {
+                        "code": "kickoff_opening_conflict",
+                        "field": "generation_kickoff",
+                        "opening_event_id": opener_id,
+                        "conflicting_event_ids": conflicting_ids,
+                        "message": (
+                            "Generation Kickoff assigns the start to an event that does "
+                            "not own structured opening authority."
+                        ),
+                    }
+                )
+                break
+
+    return {"valid": not issues, "issues": issues}
+
+
+def assert_planner_authority_integrity(
+    event_placements: Any,
+    generation_kickoff: Any,
+) -> None:
+    result = validate_planner_authority_integrity(
+        event_placements,
+        generation_kickoff,
+    )
+    if result["valid"]:
+        return
+    details = "; ".join(
+        f"{issue.get('code')}: {issue.get('message')}"
+        for issue in result["issues"]
+    )
+    raise ChapterPlanContractError(
+        "Chapter Plan authority is contradictory: " + details
+    )
+
+
+def _planner_event_marker_map(
+    placements: list[Any],
+) -> dict[str, set[str]]:
+    raw: dict[str, set[str]] = {}
+    counts: dict[str, int] = {}
+    for item in placements:
+        if not isinstance(item, dict):
+            continue
+        event = item.get("event_ref") if isinstance(item.get("event_ref"), dict) else {}
+        event_id = str(event.get("record_id") or "").strip()
+        if not event_id:
+            continue
+        markers = _planner_authority_markers(
+            f"{event.get('label') or ''} {item.get('objective') or ''}"
+        )
+        raw[event_id] = markers
+        for marker in markers:
+            counts[marker] = counts.get(marker, 0) + 1
+    return {
+        event_id: {marker for marker in markers if counts.get(marker) == 1}
+        for event_id, markers in raw.items()
+    }
+
+
+def _planner_authority_markers(value: Any) -> set[str]:
+    markers = {
+        token.casefold()
+        for token in _AUTHORITY_TOKEN_RE.findall(str(value or ""))
+        if (token.isdigit() and len(token) >= 3)
+        or (len(token) >= 5 and token.casefold() not in _AUTHORITY_STOPWORDS)
+    }
+    return markers
 
 
 def chapter_plan_path(project_id: str) -> Path:
@@ -432,6 +624,7 @@ def save_chapter_draft_for_context(
             if str(label).casefold() in hidden_names:
                 raise ChapterPlanContractError("Presentation label may not equal a hidden Canon name.")
     generation_kickoff = _clean_text(payload.get("generation_kickoff"))
+    assert_planner_authority_integrity(event_placements, generation_kickoff)
     chapter_objective = _clean_text(payload.get("chapter_objective"))
     restrictions = _clean_string_list(payload.get("restrictions", []), "restrictions")
     story_control_refs = _clean_string_list(
@@ -1012,6 +1205,14 @@ def _decorate_chapter(
             "field": "event_placements",
             "message": str(exc),
         })
+
+    planner_authority = validate_planner_authority_integrity(
+        chapter.get("event_placements"),
+        chapter.get("generation_kickoff"),
+    )
+    if not planner_authority["valid"]:
+        hard_conflict = True
+        issues.extend(deepcopy(planner_authority["issues"]))
 
     control_validation = story_control_service.validate_story_control_refs(
         context.project_id,

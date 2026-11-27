@@ -65,7 +65,7 @@ locally, and hydrates the setup form when an existing project is resumed.
     let status = 'OK';
     if (estimatedTokensTotal > projectBasics.token_budget_total) {
       status = 'EXCEEDS_BUDGET';
-    } else if (estimatedTokensTotal >= projectBasics.token_budget_total * WARNING_THRESHOLD) {
+    } else if (estimatedTokensTotal >= Math.floor(projectBasics.token_budget_total * WARNING_THRESHOLD)) {
       status = 'WARNING';
     }
 
@@ -77,6 +77,7 @@ locally, and hydrates the setup form when an existing project is resumed.
       estimated_tokens_per_chapter: estimatedTokensPerChapter,
       estimated_generation_passes_required: estimatedGenerationPasses,
       token_budget_status: status,
+      token_budget_total: projectBasics.token_budget_total,
       recommendations: []
     };
   }
@@ -90,32 +91,43 @@ locally, and hydrates the setup form when an existing project is resumed.
     return new Intl.NumberFormat().format(Number(value || 0));
   }
 
+  function budgetStatusLabel(status) {
+    return {OK: 'Within budget', WARNING: 'Near your budget limit',
+      EXCEEDS_BUDGET: 'Over budget'}[status] || 'Budget unavailable';
+  }
+
   function renderBudgetPreview(target, estimate) {
     if (!target || !estimate) return;
 
     const plan = normalizeBackendBudgetPlan(estimate);
     const status = plan.token_budget_status || 'OK';
-    const statusText = {
-      OK: 'Within planning budget.',
-      WARNING: 'Approaching the total token budget.',
-      EXCEEDS_BUDGET: 'Projected story size exceeds the total token budget.'
-    }[status] || 'Budget status unavailable.';
-
-    const recommendations = Array.isArray(plan.recommendations) && plan.recommendations.length
-      ? `<ul class="budget-recommendations">${plan.recommendations.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
-      : '';
+    let guidance = '';
+    if (status === 'WARNING' || status === 'EXCEEDS_BUDGET') {
+      // Local previews and older saved plans have no server-calculated suggestion.
+      const tokens = Number(plan.estimated_tokens_total);
+      const budget = Number(plan.token_budget_total);
+      const threshold = Number(plan.warning_threshold ?? WARNING_THRESHOLD);
+      const suggested = plan.suggested_total_token_budget ??
+        (threshold > 0 ? 1000 * Math.max(Math.ceil(tokens / 1000), Math.ceil((tokens + 1) / (1000 * threshold))) : null);
+      if (Number.isFinite(tokens) && tokens > 0) {
+        guidance = `<p>Your manuscript is estimated at ${formatNumber(tokens)} tokens.${
+          budget > 0 ? ' Your current project budget is ' + formatNumber(budget) + ' tokens.' : ''}</p>`;
+        if (Number.isFinite(suggested) && suggested > 0) {
+          guidance += `<p>Set <b>Total Token Budget</b> to <b>${formatNumber(suggested)} tokens</b> to keep your current writing plan with room to spare.</p>`;
+        }
+      }
+    }
 
     target.dataset.status = status;
     target.innerHTML = `
-      <strong>Budget Estimate: ${escapeHtml(status)}</strong>
-      <span>${escapeHtml(statusText)}</span>
+      <strong>Budget estimate — ${budgetStatusLabel(status)}</strong>
+      ${guidance}
       <dl>
         <div><dt>Total Words</dt><dd>${formatNumber(plan.estimated_words_total || plan.target_total_words)}</dd></div>
         <div><dt>Total Tokens</dt><dd>${formatNumber(plan.estimated_tokens_total)}</dd></div>
         <div><dt>Tokens / Chapter</dt><dd>${formatNumber(plan.estimated_tokens_per_chapter)}</dd></div>
         <div><dt>Generation Passes</dt><dd>${formatNumber(plan.estimated_generation_passes_required)}</dd></div>
       </dl>
-      ${recommendations}
     `;
   }
 
@@ -155,6 +167,7 @@ locally, and hydrates the setup form when an existing project is resumed.
     buildProjectPayload,
     collectProjectBasics,
     estimateBudget,
+    budgetStatusLabel,
     normalizeBackendBudgetPlan,
     renderBudgetPreview,
     hydrateProjectForm,

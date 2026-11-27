@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import re
 from typing import Any
 
 from app.services import prose_rulebook_service
@@ -47,6 +48,25 @@ def evaluate_output(
             "code": "INCOMPLETE_PROVIDER_OUTPUT",
             "message": f"Provider stopped because of output limit: {reason}.",
             "stop_reason": reason,
+        })
+
+    heading_match = re.search(r"(?m)^\s{0,3}#{1,6}\s+\S.*$", text)
+    if heading_match:
+        blockers.append({
+            "code": "UNAUTHORIZED_PROSE_HEADING",
+            "message": "Provider output contains an unauthorized Markdown heading.",
+            "evidence": heading_match.group(0),
+        })
+
+    separator_match = re.search(
+        r"(?m)^\s{0,3}(?:\*\s*){3,}$|^\s{0,3}(?:_\s*){3,}$|^\s{0,3}(?:-\s*){3,}$",
+        text,
+    )
+    if separator_match:
+        blockers.append({
+            "code": "DECORATIVE_SCENE_SEPARATOR",
+            "message": "Provider output contains an unauthorized decorative separator.",
+            "evidence": separator_match.group(0),
         })
 
     try:

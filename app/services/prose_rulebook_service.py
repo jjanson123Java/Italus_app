@@ -10,14 +10,15 @@ validation receive the same deterministic prose-mechanics contract.
 from __future__ import annotations
 
 import hashlib
+from copy import deepcopy
 from pathlib import Path
 import re
 from typing import Any
 
 
-PROSE_RULEBOOK_SERVICE_MARKER = "system-prose-generation-rulebook-20260823"
-PROSE_RULEBOOK_VERSION = "1.1"
-PROSE_RULEBOOK_FILENAME = "generic_prose_generation_rulebook_v1_1.md"
+PROSE_RULEBOOK_SERVICE_MARKER = "system-prose-generation-rulebook-20261121"
+PROSE_RULEBOOK_VERSION = "1.2"
+PROSE_RULEBOOK_FILENAME = "generic_prose_generation_rulebook_v1_2.md"
 PROSE_RULEBOOK_PATH = (
     Path(__file__).resolve().parents[1] / "rules" / PROSE_RULEBOOK_FILENAME
 )
@@ -88,6 +89,26 @@ def get_prose_rulebook_contract() -> dict[str, Any]:
     }
 
 
+def get_effective_prose_rulebook_contract(
+    project_target_words: int | None,
+) -> dict[str, Any]:
+    """Return the rulebook with its project-specific effective word minimum."""
+
+    contract = get_prose_rulebook_contract()
+    metrics = deepcopy(contract["quantitative_metrics"])
+    try:
+        configured = int(project_target_words or 0)
+    except (TypeError, ValueError):
+        configured = 0
+    if configured > 0:
+        metrics["word_count"]["minimum"] = configured
+        metrics["word_count"]["minimum_source"] = "project_manifest"
+    else:
+        metrics["word_count"]["minimum_source"] = "rulebook_default"
+    contract["quantitative_metrics"] = metrics
+    return contract
+
+
 def measure_prose(text: str) -> dict[str, int]:
     """Return the single application-owned deterministic prose measurements.
 
@@ -127,15 +148,21 @@ def deterministic_metric_result(
         minimum = int(metric_contract.get("minimum") or 0)
         if minimum < 1:
             raise ProseRulebookError("word_count minimum is missing or invalid")
-        passed = int(measurement) >= minimum
+        hard_maximum = int(metric_contract.get("hard_maximum") or 0)
+        if hard_maximum and hard_maximum < minimum:
+            raise ProseRulebookError("word_count hard_maximum is below minimum")
+        passed = int(measurement) >= minimum and (
+            not hard_maximum or int(measurement) <= hard_maximum
+        )
         return {
             "metric": name,
             "measurement": int(measurement),
-            "operator": "minimum",
-            "threshold": minimum,
+            "operator": "bounded_range" if hard_maximum else "minimum",
+            "threshold": {"minimum": minimum, "hard_maximum": hard_maximum} if hard_maximum else minimum,
             "passed": passed,
             "message": (
-                f"Word count is {int(measurement)}; minimum is {minimum}."
+                f"Word count is {int(measurement)}; minimum is {minimum}"
+                + (f" and hard maximum is {hard_maximum}." if hard_maximum else ".")
             ),
         }
 

@@ -260,6 +260,13 @@ def snapshot_generation_validator_contract(
         raise CandidateValidationContractError(
             "Chapter Knowledge sidecar does not contain validator_sidecar"
         )
+    validator_sidecar = deepcopy(validator_sidecar)
+    typed_facts = source_payload.get("typed_authorized_facts")
+    if not isinstance(typed_facts, dict) or not isinstance(typed_facts.get("claims"), list) or not typed_facts["claims"]:
+        raise CandidateValidationContractError(
+            "Chapter Knowledge sidecar lacks typed authorized facts for semantic validation"
+        )
+    validator_sidecar["typed_authorized_facts"] = deepcopy(typed_facts)
 
     snapshot_relative_path = (
         VALIDATION_CONTRACT_SNAPSHOT_DIRECTORY / f"{generation}.json"
@@ -277,7 +284,7 @@ def snapshot_generation_validator_contract(
             "schema_version": str(source_payload.get("schema_version") or ""),
         },
         "validator_contract_sha256": _canonical_sha256(validator_sidecar),
-        "validator_sidecar": deepcopy(validator_sidecar),
+        "validator_sidecar": validator_sidecar,
     }
     payload["snapshot_sha256"] = _canonical_sha256(payload)
 
@@ -458,6 +465,13 @@ def resolve_generation_validator_contract(
         raise CandidateValidationContractError(
             "Reconstructed Chapter Knowledge sidecar has no validator_sidecar"
         )
+    validator_sidecar = deepcopy(validator_sidecar)
+    typed_facts = source_payload.get("typed_authorized_facts")
+    if not isinstance(typed_facts, dict) or not isinstance(typed_facts.get("claims"), list) or not typed_facts["claims"]:
+        raise CandidateValidationContractError(
+            "Reconstructed Chapter Knowledge sidecar lacks typed authorized facts"
+        )
+    validator_sidecar["typed_authorized_facts"] = deepcopy(typed_facts)
 
     return {
         "status": "resolved",
@@ -470,7 +484,7 @@ def resolve_generation_validator_contract(
         "validator_contract_sha256": _canonical_sha256(validator_sidecar),
         "validator_snapshot_sha256": "",
         "validator_snapshot_project_relative_path": "",
-        "validator_sidecar": deepcopy(validator_sidecar),
+        "validator_sidecar": validator_sidecar,
         "source_sidecar_project_relative_path": source_relative_path,
         "historical_contract_proven": True,
     }

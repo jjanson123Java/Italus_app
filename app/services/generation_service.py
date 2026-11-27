@@ -32,7 +32,33 @@ GENERATION_REQUEST_SERVICE_MARKER = (
 )
 GENERATION_REQUEST_SCHEMA_VERSION = "generation_request_envelope_v2"
 LOCAL_INPUT_ESTIMATOR_VERSION = "utf8_bytes_div_4_v1"
-OUTPUT_POLICY_VERSION = "prose_goal_x1_30_with_x1_25_headroom_v1"
+OUTPUT_POLICY_VERSION = "project_word_contract_x1_30_with_x2_10_two_pass_safety_v3"
+
+
+def derive_output_length_contract(
+    project_target_words: int,
+    rulebook_minimum_words: int,
+) -> dict[str, int | str]:
+    """Derive one project-specific prose range and provider safety ceiling."""
+    configured = int(project_target_words)
+    fallback = int(rulebook_minimum_words)
+    minimum = configured if configured > 0 else fallback
+    preferred_maximum = (minimum * 105 + 99) // 100
+    hard_maximum = (minimum * 110 + 99) // 100
+    estimated_tokens_at_hard_maximum = (hard_maximum * 130 + 99) // 100
+    # Composition and editorial passes each receive this ceiling.  The former
+    # x1.40 reserve was consumed by Sonnet while producing a 4,000-word draft,
+    # preventing the editorial pass and every downstream validation stage.
+    requested_ceiling = (estimated_tokens_at_hard_maximum * 210 + 99) // 100
+    return {
+        "target_words": minimum,
+        "minimum_words": minimum,
+        "preferred_maximum_words": preferred_maximum,
+        "hard_maximum_words": hard_maximum,
+        "estimated_tokens_at_hard_maximum": estimated_tokens_at_hard_maximum,
+        "requested_output_token_ceiling": requested_ceiling,
+        "policy_version": OUTPUT_POLICY_VERSION,
+    }
 
 
 class GenerationRequestBuildError(RuntimeError):
@@ -204,7 +230,10 @@ def build_generation_request_envelope(
         code="chapter_prompt_contract_missing",
         message="Project manifest does not define a positive chapter word target.",
     )
-    prose_goal_words = max(project_target_words, minimum_words)
+    output_length_contract = derive_output_length_contract(
+        project_target_words, minimum_words
+    )
+    prose_goal_words = int(output_length_contract["target_words"])
 
     try:
         author_voice_projection = (
@@ -235,6 +264,21 @@ def build_generation_request_envelope(
         )
 
     generation_guardrails = _build_generation_guardrails(sidecar)
+    word_contract = dict(
+        (generation_guardrails.get("hard_prose_metrics") or {}).get("word_count")
+        or {}
+    )
+    word_contract.update({
+        "minimum": int(output_length_contract["minimum_words"]),
+        "preferred_maximum": int(output_length_contract["preferred_maximum_words"]),
+        "hard_maximum": int(output_length_contract["hard_maximum_words"]),
+        "hard_fail_below_minimum": True,
+        "hard_fail_above_maximum": True,
+    })
+    generation_guardrails["hard_prose_metrics"] = dict(
+        generation_guardrails.get("hard_prose_metrics") or {}
+    )
+    generation_guardrails["hard_prose_metrics"]["word_count"] = word_contract
     generation_guardrails["full_prose_rulebook"] = {
         "version": current_rulebook["version"],
         "sha256": current_rulebook["sha256"],
@@ -419,6 +463,7 @@ def build_generation_request_envelope(
         chapter_knowledge_text=str(projection_result["projection_text"]),
         generation_guardrails=generation_guardrails,
         target_words=prose_goal_words,
+        word_count_contract=output_length_contract,
         author_voice_projection=author_voice_projection,
         replacement_correction_context=replacement_correction_context,
     )
@@ -447,9 +492,11 @@ def build_generation_request_envelope(
     provider_user_bytes = provider_user_text.encode("utf-8")
     provider_input_bytes = len(provider_system_bytes) + len(provider_user_bytes)
     local_input_tokens = int(math.ceil(provider_input_bytes / 4.0))
-    estimated_output_tokens = int(math.ceil(prose_goal_words * 1.30))
+    estimated_output_tokens = int(
+        output_length_contract["estimated_tokens_at_hard_maximum"]
+    )
     requested_output_token_ceiling = int(
-        math.ceil(estimated_output_tokens * 1.25)
+        output_length_contract["requested_output_token_ceiling"]
     )
 
     source_artifacts = {
@@ -534,6 +581,9 @@ def build_generation_request_envelope(
         "project_target_words": project_target_words,
         "prose_rulebook_minimum_words": minimum_words,
         "prose_goal_words": prose_goal_words,
+        "preferred_maximum_words": int(output_length_contract["preferred_maximum_words"]),
+        "hard_maximum_words": int(output_length_contract["hard_maximum_words"]),
+        "word_count_contract": dict(output_length_contract),
         "estimated_output_tokens": estimated_output_tokens,
         "requested_output_token_ceiling": requested_output_token_ceiling,
         "output_policy_version": OUTPUT_POLICY_VERSION,

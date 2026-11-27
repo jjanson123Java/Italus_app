@@ -190,6 +190,45 @@ def list_usage_events(project_id: str, *, limit: int = 100) -> dict[str, Any]:
     }
 
 
+def read_budget_ledger(project_id: str) -> dict[str, Any]:
+    """Project-wide costs in journal posting order, using the original charge per event."""
+    with _LOCK:
+        events = _read_all_events(project_id)
+        if len(events) != get_usage_ledger_event_count(project_id):
+            raise ProviderUsageError("A usage record is unreadable. The total cannot be verified.")
+    fields = ("usage_event_id", "recorded_at", "provider_id", "model_id", "pricing_version_id",
+              "generation_id", "provider_request_id", "actual_input_tokens", "actual_output_tokens",
+              "cache_read_tokens", "cache_write_tokens", "provider_stop_reason", "provider_status",
+              "semantic_validation_id", "provider_invoice_reconciled", "provider_pass_role",
+              "requested_output_token_ceiling", "semantic_validation_batch_index", "semantic_validation_batch_count")
+    totals = {}
+    calls = []
+    seen = set()
+    for event in events:
+        row = {key: event.get(key) for key in fields}
+        identity = row["usage_event_id"]
+        currency = event.get("currency")
+        if (not identity or identity in seen or not currency or not row["provider_id"] or
+                not row["model_id"] or event.get("actual_cost") in (None, "")):
+            raise ProviderUsageError("An incomplete or duplicate usage record prevents a verified total.")
+        seen.add(identity)
+        cost = _decimal_field(event, "actual_cost")
+        totals[currency] = totals.get(currency, Decimal(0)) + cost
+        operation = event.get("operation_kind")
+        role = event.get("provider_pass_role")
+        if operation == "semantic_validation":
+            label = "Escalated validation"
+            if event.get("semantic_validation_batch_index"):
+                label += f" · Batch {event['semantic_validation_batch_index']} of {event['semantic_validation_batch_count']}"
+        else:
+            label = str(event.get("generation_type") or operation or "Generation").replace("_", " ").capitalize()
+            if role:
+                label += " · " + role.capitalize() + " pass"
+        calls.append(dict(row, operation=label, currency=currency, actual_cost=_cost_string(cost),
+                          running_cost=_cost_string(totals[currency])))
+    return {"calls": calls, "totals": {code: _cost_string(cost) for code, cost in totals.items()}}
+
+
 def get_usage_summary(project_id: str) -> dict[str, Any]:
     """Return the derived usage summary, rebuilding it from the ledger when safe.
 

@@ -8,6 +8,7 @@ control runtime prompt packing or generation context.
 from __future__ import annotations
 
 from decimal import Decimal, InvalidOperation
+from math import ceil
 from typing import Any
 
 
@@ -53,6 +54,12 @@ def estimate_project_budget(
     elif estimated_tokens_total >= int(token_budget_total * warning_threshold):
         status = "WARNING"
 
+    suggested_budget = None
+    if status != "OK" and warning_threshold > 0:
+        # The form accepts multiples of 1,000. Equality still triggers the warning.
+        suggested_budget = 1000 * max(_ceil_div(estimated_tokens_total, 1000),
+                                      ceil((estimated_tokens_total + 1) / (1000 * warning_threshold)))
+
     return {
         "book_count": book_count,
         "chapters_per_book": chapters_per_book,
@@ -70,7 +77,8 @@ def estimate_project_budget(
         "estimated_tokens_per_chapter": estimated_tokens_per_chapter,
         "estimated_generation_passes_required": estimated_generation_passes_required,
         "token_budget_status": status,
-        "recommendations": _recommendations(status),
+        "suggested_total_token_budget": suggested_budget,
+        "recommendations": _recommendations(status, estimated_tokens_total, token_budget_total, suggested_budget),
     }
 
 
@@ -164,16 +172,10 @@ def _ceil_div(numerator: int, denominator: int) -> int:
     return -(-numerator // denominator)
 
 
-def _recommendations(status: str) -> list[str]:
+def _recommendations(status: str, estimate: int, budget: int, suggested: int | None) -> list[str]:
     if status == "OK":
         return []
-    if status == "WARNING":
-        return [
-            "Review chapter word targets before continuing.",
-            "Consider increasing the total token budget or lowering target words per chapter.",
-        ]
-    return [
-        "Increase token_budget_total.",
-        "Reduce book_count, chapters_per_book, or target_words_per_chapter.",
-        "Review token_budget_per_generation before canon setup.",
-    ]
+    lines = [f"Your manuscript is estimated at {estimate:,} tokens. Your current project budget is {budget:,} tokens."]
+    if suggested is not None:
+        lines.append(f"Set Total Token Budget to {suggested:,} tokens to keep your current writing plan with room to spare.")
+    return lines

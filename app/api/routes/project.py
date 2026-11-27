@@ -6,6 +6,8 @@ from fastapi import APIRouter, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 
 from app.projects.project_loader import InvalidProjectIdError, ProjectNotFoundError
+from app.services import book_ledger_service
+from app.services import chapter_capacity_service
 from app.services import (
     project_service,
     application_settings_service,
@@ -49,6 +51,7 @@ from app.services import (
     provider_preflight_service,
     provider_execution_service,
     candidate_semantic_validation_execution_service,
+    candidate_local_semantic_validation_service,
     validation_service,
     author_review_service,
     planner_reveal_catalog_service,
@@ -56,6 +59,26 @@ from app.services import (
 
 
 router = APIRouter(tags=["Project"])
+
+
+class ChapterCapacityRequest(BaseModel):
+    words: int = Field(gt=0, le=9007199254740991, strict=True)
+    provider: str
+    model: str
+    live: bool = False
+
+
+@router.get("/api/planning/chapter-capacity/models")
+def chapter_capacity_models():
+    return chapter_capacity_service.models()
+
+
+@router.post("/api/planning/chapter-capacity")
+def check_chapter_capacity(req: ChapterCapacityRequest):
+    try:
+        return chapter_capacity_service.check(req.provider, req.model, req.words, req.live)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 class ProjectRequest(BaseModel):
@@ -231,6 +254,15 @@ class AuthorReviewDecisionRequest(BaseModel):
 
     action: str = Field(min_length=1, max_length=16)
     content: str | None = Field(default=None, max_length=2_000_000)
+
+    class Config:
+        extra = "forbid"
+
+
+class AuthorRevalidateRequest(BaseModel):
+    """Exact editor buffer for the distinct local Save & Revalidate path."""
+
+    content: str = Field(min_length=1, max_length=2_000_000)
 
     class Config:
         extra = "forbid"
@@ -2167,7 +2199,7 @@ def execute_project_provider_generation(
         )
 
     try:
-        return provider_execution_service.execute_provider_generation(
+        result = provider_execution_service.execute_provider_generation(
             project_id,
             book_number=payload.book_number,
             chapter_number=payload.chapter_number,
@@ -2175,6 +2207,15 @@ def execute_project_provider_generation(
             replacement_for_generation_id=payload.replacement_for_generation_id,
             repair_for_generation_id=payload.repair_for_generation_id,
         )
+        generation_id = str(result.get("generation_id") or "")
+        result["local_semantic_validation"] = (
+            candidate_local_semantic_validation_service.safe_execute_local_semantic_validation(
+                project_id, generation_id
+            )
+            if generation_id
+            else {"status": "skipped", "reason": "generation_identity_missing", "billable": False}
+        )
+        return book_ledger_service.capture_check(project_id, generation_id, "generate", result)
     except (ProjectNotFoundError, InvalidProjectIdError) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except provider_execution_service.ProviderExecutionError as exc:
@@ -2237,6 +2278,11 @@ def execute_project_provider_generation_semantic_validation(
             project_id,
             generation_id,
             idempotency_key=idempotency_key,
+            authorized_provider_id=http_request.headers.get("X-Italus-Provider-Id"),
+            authorized_model_id=http_request.headers.get("X-Italus-Model-Id"),
+            authorized_pricing_version_id=http_request.headers.get("X-Italus-Pricing-Version-Id"),
+            authorized_maximum_cost=http_request.headers.get("X-Italus-Maximum-Cost"),
+            authorized_execution_contract_id=http_request.headers.get("X-Italus-Execution-Contract"),
         )
     except (ProjectNotFoundError, InvalidProjectIdError) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
@@ -2247,6 +2293,42 @@ def execute_project_provider_generation_semantic_validation(
             status_code=_semantic_validation_http_status(exc),
             detail=exc.to_detail(),
         ) from exc
+
+
+@router.get(
+    "/api/provider/projects/{project_id}/generation/{generation_id}/semantic-validation/plan"
+)
+def plan_semantic_validation(project_id: str, generation_id: str):
+    """Return the exact bound model, segmented call plan, and maximum estimated cost."""
+    try:
+        validation = validation_service.validate_generation_candidate(project_id, generation_id)
+        lineage = provider_execution_service._current_lineage(project_id)
+        preflight = provider_preflight_service.run_project_provider_preflight(project_id)
+        provider_execution_service._validate_preflight(preflight, lineage)
+        snapshot_result = provider_pricing_service.get_pricing_version_snapshot(
+            lineage["pricing_version_id"]
+        )
+        snapshot = snapshot_result.get("pricing") or {}
+        plan = candidate_semantic_validation_execution_service.plan_semantic_validation_execution(
+            validation,
+            provider_id=lineage["provider_id"],
+            model_id=lineage["model_id"],
+            pricing_version_id=lineage["pricing_version_id"],
+            rates_per_mtok=snapshot.get("rates_per_mtok") or {},
+        )
+        plan["provider_ready"] = True
+        plan["provider_preflight_result"] = str(preflight.get("result") or "PASS")
+        return plan
+    except (ProjectNotFoundError, InvalidProjectIdError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except (
+        validation_service.CandidateValidationError,
+        provider_execution_service.ProviderExecutionError,
+        provider_pricing_service.ProviderPricingError,
+        candidate_semantic_validation_execution_service.CandidateSemanticValidationExecutionError,
+    ) as exc:
+        detail = exc.to_detail() if hasattr(exc, "to_detail") else str(exc)
+        raise HTTPException(status_code=409, detail=detail) from exc
 
 
 @router.get(
@@ -2326,6 +2408,32 @@ def get_project_provider_generation_provenance_classification(
     except author_review_service.AuthorReviewError as exc:
         raise HTTPException(status_code=409, detail=exc.to_detail()) from exc
     except authorship_classification_service.AuthorshipClassificationError as exc:
+        raise HTTPException(status_code=409, detail=exc.to_detail()) from exc
+
+
+@router.post(
+    "/api/provider/projects/{project_id}/generation/{generation_id}/review/revalidate"
+)
+def revalidate_project_provider_generation_review(
+    project_id: str,
+    generation_id: str,
+    payload: AuthorRevalidateRequest,
+):
+    """Save the exact editor buffer and run the non-billable local validator."""
+
+    try:
+        result = author_review_service.record_author_review(
+            project_id,
+            generation_id,
+            action="edit",
+            content=payload.content,
+        )
+        return book_ledger_service.capture_check(project_id, generation_id, "revalidate", result)
+    except (ProjectNotFoundError, InvalidProjectIdError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except validation_service.CandidateValidationError as exc:
+        raise HTTPException(status_code=409, detail=exc.to_detail()) from exc
+    except author_review_service.AuthorReviewError as exc:
         raise HTTPException(status_code=409, detail=exc.to_detail()) from exc
 
 

@@ -42,6 +42,11 @@ def semantic_validation_id_for(
     content_sha256: str,
     validator_contract_sha256: str,
     idempotency_key: str,
+    reconciliation_policy_version: str = "",
+    prompt_version: str = "",
+    model_id: str = "",
+    model_digest: str = "",
+    rule_set_sha256: str = "",
 ) -> str:
     project = project_loader.validate_project_id(project_id)
     key = str(idempotency_key or "").strip()
@@ -55,6 +60,11 @@ def semantic_validation_id_for(
         "content_sha256": str(content_sha256 or "").strip().lower(),
         "validator_contract_sha256": str(validator_contract_sha256 or "").strip().lower(),
         "idempotency_key": key,
+        "reconciliation_policy_version": str(reconciliation_policy_version or ""),
+        "prompt_version": str(prompt_version or ""),
+        "model_id": str(model_id or ""),
+        "model_digest": str(model_digest or ""),
+        "rule_set_sha256": str(rule_set_sha256 or "").lower(),
     }
     return "semval_" + _sha256(identity)[:32]
 
@@ -77,6 +87,33 @@ def receipt_path(project_id: str, semantic_validation_id: str) -> Path:
 
 def intent_path(project_id: str, semantic_validation_id: str) -> Path:
     return _root(project_id) / "semantic_validation_intents" / f"{_safe_id(semantic_validation_id)}.json"
+
+
+def record_local_output_diagnostic(
+    project_id: str,
+    semantic_validation_id: str,
+    *,
+    output_text: str,
+    code: str,
+) -> dict[str, Any]:
+    """Persist bounded untrusted local output for diagnosis, never as authority."""
+    sem_id = _safe_id(semantic_validation_id)
+    text = str(output_text or "")
+    excerpt = text[:16384]
+    path = _root(project_id) / "local_semantic_validation_diagnostics" / f"{sem_id}.json"
+    payload = {
+        "schema_version": "local_semantic_validation_diagnostic_v1",
+        "semantic_validation_id": sem_id,
+        "failure_code": str(code or "LOCAL_SEMANTIC_VALIDATION_FAILED"),
+        "output_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        "output_utf8_bytes": len(text.encode("utf-8")),
+        "output_excerpt": excerpt,
+        "output_truncated": len(excerpt) != len(text),
+        "trusted_semantic_authority": False,
+        "created_at": _utc_iso(),
+    }
+    _write_json_atomic(path, payload)
+    return {"path": str(path), "output_sha256": payload["output_sha256"]}
 
 
 def _read_json(path: Path) -> dict[str, Any] | None:
@@ -174,6 +211,135 @@ def release_intent(project_id: str, semantic_validation_id: str) -> None:
         path.unlink()
     except FileNotFoundError:
         pass
+
+
+def recover_stale_local_intent(
+    project_id: str, semantic_validation_id: str, *, stale_after_seconds: int = 600,
+) -> dict[str, Any]:
+    """Audit and release only an abandoned non-billable local execution intent."""
+    sem_id = _safe_id(semantic_validation_id)
+    path = intent_path(project_id, sem_id)
+    payload = _read_json(path)
+    if payload is None:
+        return {"recovered": False, "reason": "intent_missing"}
+    if str((payload.get("identity") or {}).get("provider_id") or "ollama_local") != "ollama_local":
+        return {"recovered": False, "reason": "not_local"}
+    try:
+        created = datetime.fromisoformat(str(payload.get("created_at") or "").replace("Z", "+00:00"))
+    except ValueError:
+        return {"recovered": False, "reason": "created_at_invalid"}
+    age = (datetime.now(timezone.utc) - created).total_seconds()
+    if str(payload.get("status") or "") != "provider_call_pending" or age < max(int(stale_after_seconds), 60):
+        return {"recovered": False, "reason": "intent_active", "age_seconds": age}
+    event = {
+        "schema_version": "local_semantic_recovery_event_v1",
+        "semantic_validation_id": sem_id, "prior_status": payload.get("status"),
+        "prior_identity_sha256": payload.get("identity_sha256"),
+        "reason": "lease_expired", "age_seconds": int(age), "recovered_at": _utc_iso(),
+        "billable": False,
+    }
+    recovery = _root(project_id) / "semantic_validation_recovery_events" / f"{sem_id}.json"
+    _write_json_atomic(recovery, event)
+    path.unlink()
+    return {"recovered": True, **event}
+
+
+def mark_intent_failed(
+    project_id: str,
+    semantic_validation_id: str,
+    *,
+    code: str,
+    message: str,
+    reconciliation_required: bool,
+) -> dict[str, Any]:
+    """Durably close a started intent without erasing paid-call evidence."""
+    path = intent_path(project_id, semantic_validation_id)
+    payload = _read_json(path)
+    if payload is None:
+        return {"status": "missing", "semantic_validation_id": _safe_id(semantic_validation_id)}
+    if str(payload.get("status") or "") != "provider_call_pending":
+        return payload
+    payload["status"] = "reconciliation_required" if reconciliation_required else "failed"
+    payload["failed_at"] = _utc_iso()
+    payload["failure"] = {
+        "code": str(code or "SEMANTIC_VALIDATION_FAILED"),
+        "message": str(message or "Semantic validation failed."),
+        "reconciliation_required": bool(reconciliation_required),
+    }
+    _write_json_atomic(path, payload)
+    return payload
+
+
+def latest_intent_for_generation(
+    project_id: str,
+    generation_id: str,
+    *,
+    content_sha256: str | None = None,
+    validator_contract_sha256: str | None = None,
+) -> dict[str, Any] | None:
+    root = _root(project_id) / "semantic_validation_intents"
+    if not root.exists():
+        return None
+    matches = []
+    for path in root.glob("semval_*.json"):
+        payload = _read_json(path)
+        identity = payload.get("identity") if isinstance(payload, dict) else {}
+        if (
+            isinstance(identity, dict)
+            and str(identity.get("generation_id") or "") == str(generation_id or "")
+            and (
+                content_sha256 is None
+                or str(identity.get("content_sha256") or "").lower()
+                == str(content_sha256 or "").lower()
+            )
+            and (
+                validator_contract_sha256 is None
+                or str(identity.get("validator_contract_sha256") or "").lower()
+                == str(validator_contract_sha256 or "").lower()
+            )
+        ):
+            matches.append(payload)
+    if not matches:
+        return None
+    matches.sort(key=lambda item: (str(item.get("created_at") or ""), str(item.get("semantic_validation_id") or "")))
+    return deepcopy(matches[-1])
+
+
+def latest_execution_status(
+    project_id: str,
+    generation_id: str,
+    *,
+    content_sha256: str,
+    validator_contract_sha256: str,
+) -> dict[str, Any]:
+    """Resolve status across receipts and retained intents for one exact draft."""
+    receipt = latest_exact_receipt(
+        project_id, generation_id,
+        content_sha256=content_sha256,
+        validator_contract_sha256=validator_contract_sha256,
+    )
+    intent = latest_intent_for_generation(
+        project_id,
+        generation_id,
+        content_sha256=content_sha256,
+        validator_contract_sha256=validator_contract_sha256,
+    )
+    receipt_time = str((receipt or {}).get("completed_at") or "")
+    intent_time = str((intent or {}).get("failed_at") or (intent or {}).get("created_at") or "")
+    if receipt is not None and (not intent_time or receipt_time >= intent_time):
+        verdicts = receipt.get("verdicts") if isinstance(receipt.get("verdicts"), list) else []
+        counts = {"PASS": 0, "FAIL": 0, "UNKNOWN": 0}
+        for item in verdicts:
+            verdict = str((item or {}).get("verdict") or "UNKNOWN").upper()
+            counts[verdict if verdict in counts else "UNKNOWN"] += 1
+        return {
+            "status": "completed",
+            "semantic_validation_id": str(receipt.get("semantic_validation_id") or ""),
+            "completed_at": receipt_time,
+            "verdict_counts": counts,
+            "qualified_partial_result": bool((receipt.get("evidence_reconciliation") or {}).get("qualified_partial_result")),
+        }
+    return deepcopy(intent) if intent is not None else {"status": "not_started"}
 
 
 def complete(

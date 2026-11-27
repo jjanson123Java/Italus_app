@@ -900,6 +900,17 @@ body.modal-open {
   flex-wrap: wrap;
 }
 
+.capacity-check-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 12px 20px;
+  margin-top: 12px;
+}
+
+.capacity-check-options p {
+  margin: 6px 0 0;
+}
+
 .primary-button,
 .secondary-button {
   border-radius: 999px;

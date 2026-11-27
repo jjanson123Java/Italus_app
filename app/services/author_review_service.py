@@ -18,6 +18,7 @@ from typing import Any
 from app.services import (
     authorship_provenance_service,
     candidate_validation_resolution_service,
+    candidate_local_semantic_validation_service,
     validation_service,
 )
 
@@ -27,8 +28,9 @@ AUTHOR_REVIEW_SCHEMA_VERSION = "primary34_author_review_v1"
 
 ACTION_ACCEPT = "accept"
 ACTION_EDIT = "edit"
+ACTION_SAVE = "save"
 ACTION_REJECT = "reject"
-ACTIONS = frozenset({ACTION_ACCEPT, ACTION_EDIT, ACTION_REJECT})
+ACTIONS = frozenset({ACTION_ACCEPT, ACTION_EDIT, ACTION_SAVE, ACTION_REJECT})
 
 _TERMINAL_OPERATIONS = frozenset({"AUTHOR_ACCEPT", "AUTHOR_REJECT"})
 _TRUSTED_TRANSFORMATIONS = {
@@ -382,7 +384,7 @@ def record_author_review(
     if action_value not in ACTIONS:
         raise AuthorReviewError(
             "AUTHOR_REVIEW_ACTION_INVALID",
-            "action must be one of: accept, edit, reject.",
+            "action must be one of: accept, edit, save, reject.",
         )
 
     validation = validation_service.validate_generation_candidate(
@@ -427,7 +429,7 @@ def record_author_review(
             },
         )
 
-    if action_value == ACTION_EDIT:
+    if action_value == ACTION_SAVE:
         desired_text = _content(content)
         if _digest(desired_text) == _digest(current_text):
             status = get_author_review_status(project_id, generation_id)
@@ -440,10 +442,37 @@ def record_author_review(
             actor=authorship_provenance_service.ACTOR_AUTHOR,
             operation="AUTHOR_EDIT",
             content_after=desired_text,
-            review_action=ACTION_EDIT,
+            review_action=ACTION_SAVE,
         )
         status = get_author_review_status(project_id, generation_id)
         status["review_write"] = result.get("status")
+        return status
+
+    if action_value == ACTION_EDIT:
+        desired_text = _content(content)
+        if _digest(desired_text) == _digest(current_text):
+            local_validation = candidate_local_semantic_validation_service.safe_execute_local_semantic_validation(
+                project_id, generation_id
+            )
+            status = get_author_review_status(project_id, generation_id)
+            status["review_write"] = "no_op"
+            status["local_semantic_validation"] = local_validation
+            return status
+        result = _record_event(
+            project_id,
+            validation=validation,
+            parent_version_id=parent_version_id,
+            actor=authorship_provenance_service.ACTOR_AUTHOR,
+            operation="AUTHOR_EDIT",
+            content_after=desired_text,
+            review_action=ACTION_EDIT,
+        )
+        local_validation = candidate_local_semantic_validation_service.safe_execute_local_semantic_validation(
+            project_id, generation_id
+        )
+        status = get_author_review_status(project_id, generation_id)
+        status["review_write"] = result.get("status")
+        status["local_semantic_validation"] = local_validation
         return status
 
     if action_value == ACTION_REJECT:
@@ -578,6 +607,7 @@ def record_author_validation_resolutions(
         str(item.get("rule_id") or ""): item
         for item in (validation.get("manual_resolution_required") or [])
         if str(item.get("rule_id") or "")
+        and candidate_validation_resolution_service.is_author_editorial_resolution_eligible(item)
     }
     invalid = [rule_id for rule_id in requested if rule_id not in unresolved]
     if invalid:

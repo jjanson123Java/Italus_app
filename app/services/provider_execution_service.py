@@ -19,9 +19,11 @@ from app.services import (
     provider_direct_generation_service,
     provider_generation_receipt_service,
     provider_preflight_service,
+    provider_prompt_authority_verification_service,
     provider_pricing_service,
     provider_usage_service,
     replacement_generation_context_service,
+    two_pass_editorial_service,
 )
 
 
@@ -68,6 +70,39 @@ def _required_text(payload: dict[str, Any], key: str, code: str) -> str:
     if not value:
         raise ProviderExecutionError(code, f"{key} is required for provider execution.")
     return value
+
+
+def _h5_pass_usage_event(
+    *, generation_id: str, pass_role: str, pass_record: dict[str, Any],
+    lineage: dict[str, Any], request_content_sha256: str, prompt_sha256: str,
+    provider_system_sha256: str, provider_user_prompt_sha256: str,
+    generation_type: str, max_output_tokens: int,
+) -> dict[str, Any]:
+    usage = dict(pass_record.get("usage") or {})
+    return {
+        "usage_event_id": f"usage_{generation_id[4:]}_{pass_role}",
+        "generation_id": generation_id,
+        "provider_id": lineage["provider_id"], "model_id": lineage["model_id"],
+        "pricing_version_id": lineage["pricing_version_id"],
+        "credential_instance_id": lineage["credential_instance_id"],
+        "binding_instance_id": lineage["binding_instance_id"],
+        "actual_input_tokens": usage.get("actual_input_tokens"),
+        "actual_output_tokens": usage.get("actual_output_tokens"),
+        "cache_write_5m_tokens": usage.get("cache_write_5m_tokens", 0),
+        "cache_write_1h_tokens": usage.get("cache_write_1h_tokens", 0),
+        "cache_read_tokens": usage.get("cache_read_tokens", 0),
+        "provider_request_id": pass_record.get("provider_request_id"),
+        "provider_status": pass_record.get("provider_status"),
+        "provider_stop_reason": pass_record.get("stop_reason"),
+        "request_content_sha256": request_content_sha256,
+        "prompt_sha256": prompt_sha256,
+        "provider_system_sha256": provider_system_sha256,
+        "provider_user_prompt_sha256": provider_user_prompt_sha256,
+        "provider_execution_schema_version": PROVIDER_EXECUTION_SCHEMA_VERSION,
+        "generation_type": generation_type,
+        "provider_pass_role": pass_role,
+        "requested_output_token_ceiling": max_output_tokens,
+    }
 
 
 def _current_lineage(project_id: str) -> dict[str, Any]:
@@ -780,7 +815,15 @@ def execute_provider_generation(
                 "The immutable provider receipt is missing its committed usage event.",
                 reconciliation_required=True,
             )
+        composition_usage_event = existing_receipt.get("composition_usage_event")
+        if not isinstance(composition_usage_event, dict):
+            raise ProviderExecutionError(
+                "RECEIPT_USAGE_MISSING",
+                "The immutable two-pass receipt is missing composition usage.",
+                reconciliation_required=True,
+            )
         try:
+            provider_usage_service.append_usage_event(project_id, composition_usage_event)
             provider_usage_service.append_usage_event(project_id, usage_event)
         except provider_usage_service.ProviderUsageError as exc:
             raise ProviderExecutionError(
@@ -841,6 +884,27 @@ def execute_provider_generation(
     )
 
     lineage = _current_lineage(project_id)
+
+    # H3 verifies the exact final provider payload after idempotent replay has
+    # been resolved, but before preflight, execution intent, credential access,
+    # or any paid provider call.
+    token_planning = envelope.get("token_planning")
+    token_planning = token_planning if isinstance(token_planning, dict) else {}
+    try:
+        authority_verification = provider_prompt_authority_verification_service.verify_provider_bound_authority(
+            provider_id=lineage["provider_id"],
+            model_id=lineage["model_id"],
+            prompt=prompt,
+            expected_system_sha256=provider_system_sha256,
+            expected_user_sha256=provider_user_prompt_sha256,
+            requested_output_tokens=max_output_tokens,
+            locally_estimated_input_tokens=int(token_planning.get("exact_request_locally_estimated_input_tokens")),
+            source_artifacts=envelope.get("source_artifacts") or {},
+        )
+    except (TypeError, ValueError, provider_prompt_authority_verification_service.ProviderPromptAuthorityError) as exc:
+        code = getattr(exc, "code", "PROVIDER_AUTHORITY_VERIFICATION_FAILED")
+        details = getattr(exc, "details", {})
+        raise ProviderExecutionError(code, str(exc), details=details) from exc
 
     preflight = provider_preflight_service.run_project_provider_preflight(
         project_id,
@@ -905,7 +969,15 @@ def execute_provider_generation(
                 "The immutable provider receipt is missing its committed usage event.",
                 reconciliation_required=True,
             )
+        composition_usage_event = receipt.get("composition_usage_event")
+        if not isinstance(composition_usage_event, dict):
+            raise ProviderExecutionError(
+                "RECEIPT_USAGE_MISSING",
+                "The immutable two-pass receipt is missing composition usage.",
+                reconciliation_required=True,
+            )
         try:
+            provider_usage_service.append_usage_event(project_id, composition_usage_event)
             provider_usage_service.append_usage_event(project_id, usage_event)
         except provider_usage_service.ProviderUsageError as exc:
             raise ProviderExecutionError(
@@ -971,16 +1043,52 @@ def execute_provider_generation(
         )
 
     executor = direct_executor or provider_direct_generation_service.execute_direct_generation
+    validator_sidecar = validation_snapshot.get("validator_sidecar")
+    validator_sidecar = validator_sidecar if isinstance(validator_sidecar, dict) else {}
+    validation_rules = validator_sidecar.get("validation_rules")
+    validation_rules = validation_rules if isinstance(validation_rules, list) else []
+    semantic_authority = {
+        "typed_authorized_facts": dict(validator_sidecar.get("typed_authorized_facts") or {}),
+        "chapter_execution_contract": dict(validator_sidecar.get("chapter_execution_contract") or {}),
+    }
     try:
-        provider_result = executor(
+        two_pass_result = two_pass_editorial_service.execute_two_pass(
+            executor=executor,
             provider_id=lineage["provider_id"],
             model_id=lineage["model_id"],
             system_text=system_text,
-            prompt_text=prompt_text,
+            composition_prompt_text=prompt_text,
             max_output_tokens=max_output_tokens,
             api_key=api_key,
             timeout_seconds=float(timeout_seconds),
+            hard_prose_metrics=hard_prose_metrics,
+            target_output=target_output,
+            validation_rules=validation_rules,
+            semantic_authority=semantic_authority,
         )
+        provider_result = dict(two_pass_result["final_result"])
+    except two_pass_editorial_service.TwoPassEditorialError as exc:
+        pass_record = dict(exc.pass_result or {})
+        usage_event = _h5_pass_usage_event(
+            generation_id=generation_id, pass_role="composition", pass_record=pass_record,
+            lineage=lineage, request_content_sha256=request_content_sha256,
+            prompt_sha256=prompt_sha256, provider_system_sha256=provider_system_sha256,
+            provider_user_prompt_sha256=provider_user_prompt_sha256,
+            generation_type="replacement" if replacement_enabled else ("repair" if repair_source else "original"),
+            max_output_tokens=max_output_tokens,
+        )
+        try:
+            provider_usage_service.append_usage_event(project_id, usage_event)
+        except provider_usage_service.ProviderUsageError:
+            pass
+        provider_generation_receipt_service.mark_reconciliation_required(
+            project_id, generation_id, fingerprint=fingerprint, code=exc.code,
+            message=str(exc), provider_request_id=pass_record.get("provider_request_id"),
+        )
+        raise ProviderExecutionError(
+            exc.code, str(exc), details={"completed_pass": pass_record},
+            reconciliation_required=True,
+        ) from exc
     except provider_direct_generation_service.ProviderDirectGenerationError as exc:
         if exc.reconciliation_required:
             provider_generation_receipt_service.mark_reconciliation_required(
@@ -1029,6 +1137,69 @@ def execute_provider_generation(
             reconciliation_required=True,
         )
 
+    composition_pass = dict(two_pass_result.get("composition_pass") or {})
+    composition_model = str(composition_pass.get("returned_model_id") or "").strip()
+    if composition_model and composition_model != lineage["model_id"]:
+        provider_generation_receipt_service.mark_reconciliation_required(
+            project_id, generation_id, fingerprint=fingerprint,
+            code="MODEL_IDENTITY_MISMATCH",
+            message="The composition pass returned a different model identity than the project binding.",
+            provider_request_id=composition_pass.get("provider_request_id"),
+        )
+        raise ProviderExecutionError(
+            "MODEL_IDENTITY_MISMATCH",
+            "The composition pass returned a different model identity than the project binding.",
+            reconciliation_required=True,
+        )
+
+    composition_usage = dict(composition_pass.get("usage") or {})
+    composition_usage_event = {
+        "usage_event_id": f"usage_{generation_id[4:]}_composition",
+        "generation_id": generation_id,
+        "provider_id": lineage["provider_id"],
+        "model_id": lineage["model_id"],
+        "pricing_version_id": lineage["pricing_version_id"],
+        "credential_instance_id": lineage["credential_instance_id"],
+        "binding_instance_id": lineage["binding_instance_id"],
+        "actual_input_tokens": composition_usage.get("actual_input_tokens"),
+        "actual_output_tokens": composition_usage.get("actual_output_tokens"),
+        "cache_write_5m_tokens": composition_usage.get("cache_write_5m_tokens", 0),
+        "cache_write_1h_tokens": composition_usage.get("cache_write_1h_tokens", 0),
+        "cache_read_tokens": composition_usage.get("cache_read_tokens", 0),
+        "provider_request_id": composition_pass.get("provider_request_id"),
+        "provider_status": composition_pass.get("provider_status"),
+        "provider_stop_reason": composition_pass.get("stop_reason"),
+        "request_content_sha256": request_content_sha256,
+        "prompt_sha256": prompt_sha256,
+        "provider_system_sha256": provider_system_sha256,
+        "provider_user_prompt_sha256": provider_user_prompt_sha256,
+        "provider_execution_schema_version": PROVIDER_EXECUTION_SCHEMA_VERSION,
+        "generation_type": "replacement" if replacement_enabled else ("repair" if repair_source else "original"),
+        "provider_pass_role": "composition",
+        "requested_output_token_ceiling": max_output_tokens,
+    }
+    try:
+        composition_usage_result = provider_usage_service.append_usage_event(
+            project_id, composition_usage_event
+        )
+    except provider_usage_service.ProviderUsageError as exc:
+        provider_generation_receipt_service.mark_reconciliation_required(
+            project_id, generation_id, fingerprint=fingerprint,
+            code="COMPOSITION_USAGE_LEDGER_COMMIT_FAILED",
+            message="Composition usage could not be committed; automatic replay is blocked.",
+            provider_request_id=composition_pass.get("provider_request_id"),
+        )
+        raise ProviderExecutionError(
+            "COMPOSITION_USAGE_LEDGER_COMMIT_FAILED", str(exc), reconciliation_required=True
+        ) from exc
+    committed_composition_usage = composition_usage_result.get("event")
+    if not isinstance(committed_composition_usage, dict):
+        raise ProviderExecutionError(
+            "COMPOSITION_USAGE_LEDGER_COMMIT_INVALID",
+            "The usage ledger did not return the committed composition usage event.",
+            reconciliation_required=True,
+        )
+
     output_text = str(provider_result.get("output_text") or "")
     try:
         quality_gate_report = generation_quality_gate_service.evaluate_output(
@@ -1046,7 +1217,7 @@ def execute_provider_generation(
 
     usage = provider_result.get("usage")
     usage = usage if isinstance(usage, dict) else {}
-    usage_event_id = f"usage_{generation_id[4:]}"
+    usage_event_id = f"usage_{generation_id[4:]}_editorial"
     usage_event = {
         "usage_event_id": usage_event_id,
         "generation_id": generation_id,
@@ -1073,6 +1244,14 @@ def execute_provider_generation(
         "provider_user_prompt_sha256": provider_user_prompt_sha256,
         "provider_execution_schema_version": PROVIDER_EXECUTION_SCHEMA_VERSION,
         "generation_quality_gate_passed": quality_gate_report.get("passed") is True,
+        "generation_type": "replacement" if replacement_enabled else ("repair" if repair_source else "original"),
+        "target_words": target_output.get("project_target_words"),
+        "minimum_words": target_output.get("prose_rulebook_minimum_words"),
+        "preferred_maximum_words": target_output.get("preferred_maximum_words"),
+        "hard_maximum_words": target_output.get("hard_maximum_words"),
+        "requested_output_token_ceiling": max_output_tokens,
+        "actual_word_count": ((quality_gate_report.get("deterministic_metrics") or {}).get("word_count") or {}).get("measurement"),
+        "output_truncated": str(provider_result.get("stop_reason") or "").strip().lower() in {"max_tokens", "max_output_tokens", "length", "token_limit"},
         "candidate_promoted_to_author_review": bool(
             output_text.strip()
             and all(
@@ -1081,6 +1260,7 @@ def execute_provider_generation(
                 for blocker in quality_gate_report.get("blockers") or []
             )
         ),
+        "provider_pass_role": "editorial",
     }
     if replacement_enabled:
         usage_event["replacement_for_generation_id"] = (
@@ -1187,7 +1367,20 @@ def execute_provider_generation(
             output_text.encode("utf-8")
         ).hexdigest(),
         "generation_quality_gate": quality_gate_report,
+        "target_output": dict(target_output),
         "usage_event": committed_event,
+        "composition_usage_event": committed_composition_usage,
+        "two_pass_execution": {
+            "schema_version": two_pass_result.get("schema_version"),
+            "composition_pass": two_pass_result.get("composition_pass"),
+            "composition_quality_gate": two_pass_result.get("composition_quality_gate"),
+            "correction_manifest": two_pass_result.get("correction_manifest"),
+            "editorial_pass": two_pass_result.get("editorial_pass"),
+            "editorial_request": two_pass_result.get("editorial_request"),
+            "editorial_quality_gate": two_pass_result.get("editorial_quality_gate"),
+            "editorial_status": two_pass_result.get("editorial_status"),
+            "bounded_repair": two_pass_result.get("bounded_repair"),
+        },
         "author_review_persisted": False,
         "approved_continuity_committed": False,
     }

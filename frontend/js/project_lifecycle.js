@@ -330,7 +330,7 @@ and saved in place with PATCH /api/project/{id}.
           <div><dt>Book Name</dt><dd>${escapeHtml(projectName)}</dd></div>
           <div><dt>Lifecycle</dt><dd class="human-readable-value">${escapeHtml(humanizeIdentifier(lifecycle, lifecycleLabels))}</dd></div>
           <div><dt>Genre</dt><dd class="human-readable-value">${escapeHtml(humanizeIdentifier(manifest.genre))}</dd></div>
-          <div><dt>Budget</dt><dd>${escapeHtml(budget.token_budget_status || '—')}</dd></div>
+          <div><dt>Budget</dt><dd>${escapeHtml(window.ItalusProjectWizard.budgetStatusLabel(budget.token_budget_status))}</dd></div>
         </dl>
         <p class="setup-note">Resume: ${escapeHtml(humanizeIdentifier(resume.resume_target || 'project_metadata'))}</p>
         <button type="button" class="primary-button project-card-action" ${actionAttr}="${escapeHtml(projectId)}">

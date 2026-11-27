@@ -13,6 +13,8 @@ import json
 import re
 from typing import Any
 
+from app.services import typed_authorized_fact_service
+
 
 SERVICE_MARKER = "primary45c-reveal-safe-generation-projection-v1"
 SCHEMA_VERSION = "generation_knowledge_projection_v1"
@@ -234,6 +236,15 @@ def build_projection(
             "record_type": record_type,
             "approved_facts": list(claims),
         })
+    try:
+        typed_authorized_facts = typed_authorized_fact_service.validate_contract(
+            sidecar.get("typed_authorized_facts"),
+            selected_record_ids={record_id for record_id, _ in selected_keys},
+            book_number=int(sidecar.get("book_number") or 0),
+            chapter_number=int(sidecar.get("chapter_number") or 0),
+        )
+    except typed_authorized_fact_service.TypedAuthorizedFactError as exc:
+        raise GenerationKnowledgeProjectionError(str(exc)) from exc
     prior = sidecar.get("prior_ending_context")
     prior = prior if isinstance(prior, dict) else {}
     continuity = sidecar.get("continuity")
@@ -432,6 +443,7 @@ def build_projection(
         "hidden_character_names": hidden_names,
         "hidden_character_presentations": hidden_presentations,
         "chapter_safe_canon_facts": safe_chapter_facts,
+        "typed_authorized_facts": typed_authorized_facts,
         **({"chapter_narrative_brief": safe_narrative} if safe_narrative is not None else {}),
         "chapter_disclosure_authority": chapter_disclosures,
         "story_controls": controls,

@@ -273,6 +273,7 @@ def _http_failure(
     status: int,
     *,
     request_id: str | None,
+    details: dict[str, Any] | None = None,
 ) -> ProviderDirectGenerationError:
     if status in (401, 403):
         code = "AUTHENTICATION_FAILED"
@@ -299,6 +300,7 @@ def _http_failure(
         http_status=status,
         request_id=request_id,
         reconciliation_required=False,
+        details=details,
     )
 
 
@@ -359,10 +361,29 @@ def _post_json(
             "x-request-id",
             "request-id",
         )
+        provider_details: dict[str, Any] = {}
+        try:
+            raw_error = exc.read(MAX_RESPONSE_BYTES + 1)
+            if len(raw_error) <= MAX_RESPONSE_BYTES:
+                error_payload = json.loads(raw_error.decode("utf-8"))
+                error_object = error_payload.get("error") if isinstance(error_payload, dict) else None
+                if isinstance(error_object, dict):
+                    error_type = str(error_object.get("type") or "").strip()
+                    error_message = str(error_object.get("message") or "").strip()
+                    if error_type:
+                        provider_details["provider_error_type"] = error_type[:160]
+                    if error_message:
+                        provider_details["provider_error_message"] = error_message[:2000]
+                payload_request_id = str(error_payload.get("request_id") or "").strip() if isinstance(error_payload, dict) else ""
+                if not request_id and payload_request_id:
+                    request_id = payload_request_id[:256]
+        except (AttributeError, UnicodeDecodeError, json.JSONDecodeError, ValueError, OSError):
+            provider_details = {}
         raise _http_failure(
             provider_id,
             int(exc.code),
             request_id=request_id,
+            details=provider_details,
         ) from exc
     except (urllib.error.URLError, TimeoutError, socket.timeout, OSError) as exc:
         raise ProviderDirectGenerationError(
@@ -385,7 +406,24 @@ def _openai_generate(
     api_key: str,
     timeout_seconds: float,
     opener: Callable[..., Any],
+    response_schema: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    body = {
+        "model": model_id,
+        "instructions": system_text,
+        "input": prompt_text,
+        "max_output_tokens": int(max_output_tokens),
+        "store": False,
+    }
+    if response_schema:
+        body["text"] = {
+            "format": {
+                "type": "json_schema",
+                "name": "italus_semantic_validation",
+                "strict": True,
+                "schema": response_schema,
+            }
+        }
     payload, status, header_request_id = _post_json(
         provider_id="openai",
         url=OPENAI_RESPONSES_URL,
@@ -393,13 +431,7 @@ def _openai_generate(
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
         },
-        body={
-            "model": model_id,
-            "instructions": system_text,
-            "input": prompt_text,
-            "max_output_tokens": int(max_output_tokens),
-            "store": False,
-        },
+        body=body,
         timeout_seconds=timeout_seconds,
         opener=opener,
     )
@@ -434,7 +466,21 @@ def _anthropic_generate(
     api_key: str,
     timeout_seconds: float,
     opener: Callable[..., Any],
+    response_schema: dict[str, Any] | None = None,
+    disable_reasoning: bool = False,
 ) -> dict[str, Any]:
+    body = {
+        "model": model_id,
+        "system": system_text,
+        "max_tokens": int(max_output_tokens),
+        "messages": [{"role": "user", "content": prompt_text}],
+    }
+    if response_schema:
+        body["output_config"] = {
+            "format": {"type": "json_schema", "schema": response_schema}
+        }
+    if disable_reasoning:
+        body["thinking"] = {"type": "disabled"}
     payload, status, header_request_id = _post_json(
         provider_id="anthropic",
         url=ANTHROPIC_MESSAGES_URL,
@@ -443,12 +489,7 @@ def _anthropic_generate(
             "anthropic-version": ANTHROPIC_VERSION,
             "Content-Type": "application/json",
         },
-        body={
-            "model": model_id,
-            "system": system_text,
-            "max_tokens": int(max_output_tokens),
-            "messages": [{"role": "user", "content": prompt_text}],
-        },
+        body=body,
         timeout_seconds=timeout_seconds,
         opener=opener,
     )
@@ -490,6 +531,8 @@ def execute_direct_generation(
     api_key: str,
     timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
     opener: Callable[..., Any] | None = None,
+    response_schema: dict[str, Any] | None = None,
+    disable_reasoning: bool = False,
 ) -> dict[str, Any]:
     """Execute one direct-provider text generation request.
 
@@ -556,6 +599,7 @@ def execute_direct_generation(
             api_key=secret,
             timeout_seconds=float(timeout_seconds),
             opener=call,
+            response_schema=response_schema,
         )
     return _anthropic_generate(
         model_id=model,
@@ -565,4 +609,6 @@ def execute_direct_generation(
         api_key=secret,
         timeout_seconds=float(timeout_seconds),
         opener=call,
+        response_schema=response_schema,
+        disable_reasoning=bool(disable_reasoning),
     )

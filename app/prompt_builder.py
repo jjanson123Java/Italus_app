@@ -86,6 +86,7 @@ def build_project_local_generation_prompt(
     chapter_knowledge_text: str,
     generation_guardrails: dict,
     target_words: int,
+    word_count_contract: dict | None = None,
     author_voice_projection: dict | None = None,
     replacement_correction_context: dict | None = None,
 ) -> dict:
@@ -103,6 +104,7 @@ def build_project_local_generation_prompt(
     target = int(target_words or 0)
     guardrails = dict(generation_guardrails or {})
     correction = dict(replacement_correction_context or {})
+    length_contract = dict(word_count_contract or {})
 
     if not chapter_text.strip():
         raise ValueError("chapter_knowledge_text must not be empty")
@@ -213,6 +215,13 @@ def build_project_local_generation_prompt(
     generation_task = {
         "task": "draft_chapter_prose",
         "target_words": target,
+        "word_count_contract": length_contract,
+        "length_instruction": (
+            f"Write a complete chapter of at least {length_contract.get('minimum_words', target)} words, "
+            f"preferably no more than {length_contract.get('preferred_maximum_words', target)} words, "
+            f"and never more than {length_contract.get('hard_maximum_words', target)} words. "
+            "Compress remaining required material before the upper boundary and finish naturally."
+        ),
         "output_content_type": "text/plain",
     }
     # Surface compiler-authorized planning text as a directly readable writing
@@ -227,6 +236,9 @@ def build_project_local_generation_prompt(
     # view omits sensitive negative disclosure descriptions rather than feeding
     # the generator the secrets it is instructed not to disclose.
     provider_reference = dict(projected_reference)
+    # Typed facts are repeated under system authority and the generation task.
+    # Remove the third reference-context copy to keep the user payload bounded.
+    provider_reference.pop("typed_authorized_facts", None)
     hidden_names = provider_reference.pop("hidden_character_names", [])
     hidden_presentations = provider_reference.pop("hidden_character_presentations", [])
     if not isinstance(hidden_presentations, list):
@@ -329,6 +341,11 @@ def build_project_local_generation_prompt(
     if canon_profiles:
         provider_guardrails["required_authorized_canon_facts"] = canon_profiles
         generation_task["required_authorized_canon_facts"] = canon_profiles
+    typed_facts = projected_reference.get("typed_authorized_facts")
+    if not isinstance(typed_facts, dict) or not (typed_facts.get("claims") or []):
+        raise ValueError("Missing required typed authorized facts.")
+    provider_guardrails["required_typed_authorized_facts"] = typed_facts
+    generation_task["required_typed_authorized_facts"] = typed_facts
     projected_disclosures = []
     for record in projected_reference.get("chapter_disclosure_authority") or []:
         if not isinstance(record, dict):

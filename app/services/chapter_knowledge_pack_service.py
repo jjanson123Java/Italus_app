@@ -42,6 +42,7 @@ from app.services import (
     pov_contract_service,
     progression_override_service,
     prose_rulebook_service,
+    typed_authorized_fact_service,
     story_control_service,
     story_eligibility_service,
 )
@@ -586,7 +587,9 @@ def get_chapter_knowledge_pack_status_for_context(
         context,
         target_ref=None,
     )
-    prose_rulebook = prose_rulebook_service.get_prose_rulebook_contract()
+    prose_rulebook = prose_rulebook_service.get_effective_prose_rulebook_contract(
+        manifest.get("target_words_per_chapter")
+    )
 
     source = {
         "book_runtime_context_sha256": str((book_target or {}).get("sha256") or ""),
@@ -811,7 +814,7 @@ def compile_chapter_knowledge_pack_for_context(
     chapter_safe_facts: list[dict[str, Any]] = []
     if safe_facts_path.exists():
         safe_document = project_loader.read_json(safe_facts_path)
-        if not isinstance(safe_document, dict) or safe_document.get("schema_version") != 1:
+        if not isinstance(safe_document, dict) or safe_document.get("schema_version") != 2:
             raise ChapterKnowledgePackNotReadyError(
                 "Chapter-safe Canon permissions have an invalid schema."
             )
@@ -862,8 +865,28 @@ def compile_chapter_knowledge_pack_for_context(
                 "selected_story_control_id": control_id,
                 "approved_facts": list(facts),
             })
+        typed_contracts = safe_document.get("typed_chapter_contracts")
+        if not isinstance(typed_contracts, list):
+            raise ChapterKnowledgePackNotReadyError("Typed chapter contracts must be a list.")
+        matching_typed = [item for item in typed_contracts if isinstance(item, dict) and (item.get("book_number"), item.get("chapter_number")) == (int(book_number), int(chapter_number))]
+        if len(matching_typed) != 1:
+            raise ChapterKnowledgePackNotReadyError("Exactly one typed authorized-fact contract is required for the chapter.")
+        selected_record_ids = set(selected_ref_map)
+        try:
+            typed_authorized_facts = typed_authorized_fact_service.validate_contract(
+                matching_typed[0].get("contract"),
+                selected_record_ids=selected_record_ids,
+                book_number=book_number,
+                chapter_number=chapter_number,
+            )
+        except typed_authorized_fact_service.TypedAuthorizedFactError as exc:
+            raise ChapterKnowledgePackNotReadyError(str(exc)) from exc
+    else:
+        raise ChapterKnowledgePackNotReadyError("Typed chapter authorization source is required.")
     chapter_execution_contract = _build_chapter_execution_contract(chapter)
-    prose_rulebook = prose_rulebook_service.get_prose_rulebook_contract()
+    prose_rulebook = prose_rulebook_service.get_effective_prose_rulebook_contract(
+        manifest.get("target_words_per_chapter")
+    )
 
     plan = book_plan_service.get_book_plan_for_context(context, manifest)["plan"]
     book = next(
@@ -1030,6 +1053,7 @@ def compile_chapter_knowledge_pack_for_context(
         "event_placements": deepcopy(chapter.get("event_placements") or []),
         "chapter_event_sequence": deepcopy(chapter.get("event_placements") or []),
         "chapter_safe_canon_facts": deepcopy(chapter_safe_facts),
+        "typed_authorized_facts": deepcopy(typed_authorized_facts),
         "chapter_execution_contract": deepcopy(chapter_execution_contract),
         "chapter_narrative_source": {
             "chapter_objective": str(chapter.get("chapter_objective") or "").strip(),

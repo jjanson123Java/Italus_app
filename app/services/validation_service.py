@@ -26,6 +26,7 @@ from app.services import (
     candidate_validation_contract_service,
     candidate_validation_resolution_service,
     candidate_semantic_validation_store_service,
+    local_semantic_model_adapter,
     chapter_knowledge_pack_service,
     prose_rulebook_service,
     provider_generation_receipt_service,
@@ -424,7 +425,7 @@ def _content_rule_results(
                 == candidate_validation_resolution_service.AUTHOR_CONFIRMED_COMPLIANT
             ):
                 passed = True
-                status = "PASS"
+                status = "PASS_BY_AUTHOR"
                 code = ""
                 message = (
                     "Author explicitly confirmed this rule for the exact current "
@@ -432,17 +433,36 @@ def _content_rule_results(
                 )
                 details = {
                     "resolution_authority": "author_confirmed_compliant",
-                    "semantic_verdict_produced": False,
+                    "semantic_verdict_produced": isinstance(semantic_verdict, dict),
+                    "semantic_verdict_before_author_decision": str((semantic_verdict or {}).get("verdict") or ""),
+                    "semantic_rationale_before_author_decision": str((semantic_verdict or {}).get("rationale") or ""),
+                    "semantic_evidence_before_author_decision": deepcopy((semantic_verdict or {}).get("evidence_excerpts") or []),
+                    "semantic_validation_id": str((semantic_verdict or {}).get("semantic_validation_id") or ""),
+                    "provider_id": str((semantic_verdict or {}).get("provider_id") or ""),
+                    "model_id": str((semantic_verdict or {}).get("model_id") or ""),
                 }
             elif isinstance(semantic_verdict, dict):
                 verdict = str(semantic_verdict.get("verdict") or "").upper()
+                operationally_unevaluated = semantic_verdict.get("operationally_unevaluated") is True
                 rationale = str(semantic_verdict.get("rationale") or "")
                 evidence_excerpts = [
                     str(value)
                     for value in (semantic_verdict.get("evidence_excerpts") or [])
                     if str(value)
                 ]
-                if verdict == "PASS":
+                reconciliation = semantic_verdict.get("evidence_reconciliation")
+                reconciliation = reconciliation if isinstance(reconciliation, dict) else {}
+                author_reconciliation = semantic_verdict.get("author_reconciliation")
+                author_reconciliation = author_reconciliation if isinstance(author_reconciliation, dict) else {}
+                risk_passages = author_reconciliation.get("risk_passages") or reconciliation.get("candidate_risk_evidence") or []
+                risk_passages = [item for item in risk_passages if isinstance(item, dict)]
+                stored_pass_risk = reconciliation.get("pass_downgraded_for_unresolved_risk") is True
+                if operationally_unevaluated:
+                    passed = False
+                    status = "UNKNOWN"
+                    code = "SEMANTIC_NOT_EVALUATED_OPERATIONAL"
+                    message = rationale or "This rule was not evaluated because local semantic execution did not complete."
+                elif verdict == "PASS":
                     passed = True
                     status = "PASS"
                     code = ""
@@ -456,10 +476,26 @@ def _content_rule_results(
                     passed = False
                     status = "UNKNOWN"
                     code = "SEMANTIC_VALIDATION_UNRESOLVED"
-                    message = rationale or (
+                    message = str(author_reconciliation.get("summary") or "") or rationale or (
                         "Audited semantic validation could not resolve this rule reliably."
                     )
                 semantic_evidence = []
+                for risk in risk_passages:
+                    excerpt = str(risk.get("excerpt") or "")
+                    start_offset = int(risk.get("start_offset") or -1)
+                    if not excerpt or start_offset < 0 or current_content[start_offset:start_offset + len(excerpt)] != excerpt:
+                        start_offset = current_content.find(excerpt)
+                    if start_offset < 0:
+                        continue
+                    enriched = deepcopy(risk)
+                    enriched.update({
+                        "evidence_type": "entity_aware_candidate_risk",
+                        "start_offset": start_offset,
+                        "end_offset": start_offset + len(excerpt),
+                        "context_start_offset": start_offset,
+                        "context_end_offset": start_offset + len(excerpt),
+                    })
+                    semantic_evidence.append(enriched)
                 for excerpt in evidence_excerpts:
                     start_offset = current_content.find(excerpt)
                     if start_offset < 0:
@@ -481,6 +517,17 @@ def _content_rule_results(
                 details = {
                     "semantic_verdict_produced": True,
                     "semantic_verdict": verdict or "UNKNOWN",
+                    "local_classification": str(semantic_verdict.get("local_classification") or ""),
+                    "author_resolution_eligible": semantic_verdict.get("author_resolution_eligible") is True,
+                    "entity_ids": deepcopy(semantic_verdict.get("entity_ids") or []),
+                    "deterministic_application_verdict": semantic_verdict.get("deterministic_application_verdict") is True,
+                    "operationally_unevaluated": operationally_unevaluated,
+                    "post_receipt_risk_downgrade": stored_pass_risk,
+                    "author_reconciliation": deepcopy(author_reconciliation),
+                    "rule_entity": str(author_reconciliation.get("entity") or ""),
+                    "governing_rule": str(author_reconciliation.get("governing_rule") or instruction),
+                    "author_action": str(author_reconciliation.get("author_action") or ""),
+                    "validation_execution": "local_nonbillable" if str(semantic_verdict.get("provider_id") or "") == "ollama_local" else "audited_semantic",
                     "semantic_rationale": rationale,
                     "semantic_evidence_excerpts": evidence_excerpts,
                     "evidence": semantic_evidence,
@@ -538,6 +585,7 @@ def _content_rule_results(
             "code": code,
             "message": message,
             "instruction": instruction,
+            "parameters": deepcopy(parameters),
             "details": details,
         }
         if resolution is not None:
@@ -549,6 +597,27 @@ def _content_rule_results(
             }
         results.append(result_item)
     return results
+
+
+def _semantic_authority_projection(validator_sidecar: dict[str, Any]) -> dict[str, Any]:
+    """Return only the exact frozen authority needed by the semantic validator."""
+
+    typed = validator_sidecar.get("typed_authorized_facts")
+    execution = validator_sidecar.get("chapter_execution_contract")
+    if not isinstance(typed, dict) or not isinstance(typed.get("claims"), list) or not typed["claims"]:
+        return {"schema_version": "italus.semantic_authority.v1", "available": False, "reason": "typed_authorized_facts_missing"}
+    if not isinstance(execution, dict) or not execution:
+        return {"schema_version": "italus.semantic_authority.v1", "available": False, "reason": "chapter_execution_contract_missing"}
+    return {
+        "schema_version": "italus.semantic_authority.v1",
+        "available": True,
+        "typed_authorized_facts": deepcopy(typed),
+        "chapter_execution_contract": deepcopy(execution),
+        "story_controls": deepcopy(validator_sidecar.get("story_controls") or []),
+        "chapter_restrictions": deepcopy(validator_sidecar.get("chapter_restrictions") or []),
+        "allowed_reveals": deepcopy(validator_sidecar.get("allowed_reveals") or []),
+        "forbidden_future_knowledge": deepcopy(validator_sidecar.get("forbidden_future_knowledge") or []),
+    }
 
 
 def validate_generation_candidate(
@@ -809,6 +878,7 @@ def validate_generation_candidate(
     validator_sidecar_sha256 = ""
     validator_snapshot_sha256 = ""
     contract_resolution_mode = "unresolved"
+    sidecar: dict[str, Any] = {}
 
     if contract is None:
         contract_blocker = {
@@ -896,7 +966,7 @@ def validate_generation_candidate(
         for item in content_rules
         if item.get("severity") == "BLOCKER"
         and item.get("evaluation_mode") in {"MANUAL", "SEMANTIC"}
-        and item.get("status") != "PASS"
+        and item.get("passed") is not True
     ]
     semantic_failures = [
         item
@@ -1039,9 +1109,19 @@ def validate_generation_candidate(
         "diagnostic_checks": diagnostic_checks,
         "integrity_checks": integrity_checks,
         "content_rules": content_rules,
+        "semantic_authority": _semantic_authority_projection(sidecar),
+        "semantic_validation_execution": (
+            candidate_semantic_validation_store_service.latest_execution_status(
+                project_id, generation,
+                content_sha256=current_content_sha256,
+                validator_contract_sha256=validator_contract_sha256,
+            )
+        ),
+        "local_semantic_model": local_semantic_model_adapter.get_status(),
         "manual_resolution_required": [
             deepcopy(item)
             for item in unresolved_narrative
+            if candidate_validation_resolution_service.is_author_editorial_resolution_eligible(item)
         ],
         "blockers": blockers,
         "validator_context": validator_context,

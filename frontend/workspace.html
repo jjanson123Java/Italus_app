@@ -15,7 +15,7 @@
   </script>
 
   <link rel="stylesheet" href="styles.css?v=20260825-responsive-display-v1-1-full-viewport" />
-  <link rel="stylesheet" href="workspace.css?v=20260907-primary36d-approved-continuity-ui-v1" />
+  <link rel="stylesheet" href="workspace.css?v=settings-menu-1" />
   <link rel="stylesheet" href="/assets/themes/themes.css?v=20260903-primary33-2-1a2-project-model-theme-alignment-v1" />
 </head>
 
@@ -31,61 +31,72 @@
       <nav aria-label="Workspace commands">
         <a href="/" data-top-menu="file">Home</a>
         <a href="#project" data-top-menu="project">Dashboard</a>
-        <a href="#engine" data-top-menu="engine" class="disabled-link" aria-disabled="true"
-           title="Generation activity, token usage, and generation cost will appear here when AI generation is enabled.">Engine</a>
         <a href="#generate" data-top-menu="generate" aria-disabled="false"
            title="Generate a chapter candidate through the project-local runtime after readiness passes and you confirm the provider call.">Generate</a>
         <a href="#validation" data-top-menu="validation"
            title="Review generated drafts, record author decisions, inspect provenance, and commit terminally accepted prose to Approved Continuity.">Validation &amp; Review</a>
-        <div class="workspace-nav-menu workspace-view-menu">
-          <a href="#view" data-top-menu="view" id="workspace-view-trigger"
-             aria-haspopup="true" aria-expanded="false" aria-controls="workspace-view-menu-panel">View</a>
-          <div class="workspace-view-menu-panel" id="workspace-view-menu-panel" role="menu" hidden>
-            <div class="workspace-view-menu-heading">Planner Views</div>
-
-            <div class="workspace-view-submenu" data-view-submenu="book_plan">
-              <button type="button" class="workspace-view-submenu-trigger"
-                      data-view-submenu-trigger="book_plan" aria-expanded="false">
-                <span>Book Planner</span><span aria-hidden="true">›</span>
-              </button>
-              <div class="workspace-view-submenu-options" data-view-submenu-options="book_plan" role="group"
-                   aria-label="Book Planner view" hidden>
-                <button type="button" data-planner-view-target="book_plan" data-planner-view-mode="default" aria-pressed="true">Default</button>
-                <button type="button" data-planner-view-target="book_plan" data-planner-view-mode="collapse">Collapse All</button>
-                <button type="button" data-planner-view-target="book_plan" data-planner-view-mode="expand">Expand All</button>
-              </div>
-            </div>
-
-            <div class="workspace-view-submenu" data-view-submenu="chapter_planner">
-              <button type="button" class="workspace-view-submenu-trigger"
-                      data-view-submenu-trigger="chapter_planner" aria-expanded="false">
-                <span>Chapter Planner</span><span aria-hidden="true">›</span>
-              </button>
-              <div class="workspace-view-submenu-options" data-view-submenu-options="chapter_planner" role="group"
-                   aria-label="Chapter Planner view" hidden>
-                <button type="button" data-planner-view-target="chapter_planner" data-planner-view-mode="default" aria-pressed="true">Default</button>
-                <button type="button" data-planner-view-target="chapter_planner" data-planner-view-mode="collapse">Collapse All</button>
-                <button type="button" data-planner-view-target="chapter_planner" data-planner-view-mode="expand">Expand All</button>
-              </div>
-            </div>
-
-            <div class="workspace-view-submenu" data-view-submenu="library">
-              <button type="button" class="workspace-view-submenu-trigger"
-                      data-view-submenu-trigger="library" aria-expanded="false">
-                <span>Library</span><span aria-hidden="true">›</span>
-              </button>
-              <div class="workspace-view-submenu-options" data-view-submenu-options="library" role="group"
-                   aria-label="Library view" hidden>
-                <button type="button" data-planner-view-target="library" data-planner-view-mode="default" aria-pressed="true">Default</button>
-                <button type="button" data-planner-view-target="library" data-planner-view-mode="collapse">Collapse All</button>
-                <button type="button" data-planner-view-target="library" data-planner-view-mode="expand">Expand All</button>
-              </div>
-            </div>
-
-            <div class="workspace-view-future-slot" data-view-future-slot aria-hidden="true"></div>
+        <div class="workspace-nav-menu" id="ledger-nav">
+          <a href="#book-ledger" id="ledger-trigger" aria-expanded="false" aria-controls="ledger-options">Ledger</a>
+          <div class="workspace-view-menu-panel" id="ledger-options" hidden>
+            <button type="button" class="workspace-view-submenu-trigger" data-ledger-section="book_ledger">Book Ledger</button>
+            <button type="button" class="workspace-view-submenu-trigger" data-ledger-section="budget_ledger">Budget Ledger</button>
           </div>
         </div>
-        <a href="#settings" data-top-menu="settings">Settings</a>
+        <div class="workspace-nav-menu" id="settings-nav">
+          <a href="#settings" id="settings-trigger" aria-expanded="false" aria-controls="settings-options">Settings</a>
+          <div class="workspace-view-menu-panel" id="settings-options" hidden>
+            <button type="button" class="workspace-view-submenu-trigger" data-top-menu="engine"
+                    title="Inspect and recover the local semantic engine.">Engine</button>
+            <div class="workspace-view-menu">
+              <button type="button" class="workspace-view-submenu-trigger" data-top-menu="view" id="workspace-view-trigger"
+                      aria-expanded="false" aria-controls="workspace-view-menu-panel">View <span aria-hidden="true">›</span></button>
+              <div id="workspace-view-menu-panel" hidden>
+                <div class="workspace-view-menu-heading">Planner Views</div>
+
+                <div class="workspace-view-submenu" data-view-submenu="book_plan">
+                  <button type="button" class="workspace-view-submenu-trigger"
+                          data-view-submenu-trigger="book_plan" aria-expanded="false">
+                    <span>Book Planner</span><span aria-hidden="true">›</span>
+                  </button>
+                  <div class="workspace-view-submenu-options" data-view-submenu-options="book_plan" role="group"
+                       aria-label="Book Planner view" hidden>
+                    <button type="button" data-planner-view-target="book_plan" data-planner-view-mode="default" aria-pressed="true">Default</button>
+                    <button type="button" data-planner-view-target="book_plan" data-planner-view-mode="collapse">Collapse All</button>
+                    <button type="button" data-planner-view-target="book_plan" data-planner-view-mode="expand">Expand All</button>
+                  </div>
+                </div>
+
+                <div class="workspace-view-submenu" data-view-submenu="chapter_planner">
+                  <button type="button" class="workspace-view-submenu-trigger"
+                          data-view-submenu-trigger="chapter_planner" aria-expanded="false">
+                    <span>Chapter Planner</span><span aria-hidden="true">›</span>
+                  </button>
+                  <div class="workspace-view-submenu-options" data-view-submenu-options="chapter_planner" role="group"
+                       aria-label="Chapter Planner view" hidden>
+                    <button type="button" data-planner-view-target="chapter_planner" data-planner-view-mode="default" aria-pressed="true">Default</button>
+                    <button type="button" data-planner-view-target="chapter_planner" data-planner-view-mode="collapse">Collapse All</button>
+                    <button type="button" data-planner-view-target="chapter_planner" data-planner-view-mode="expand">Expand All</button>
+                  </div>
+                </div>
+
+                <div class="workspace-view-submenu" data-view-submenu="library">
+                  <button type="button" class="workspace-view-submenu-trigger"
+                          data-view-submenu-trigger="library" aria-expanded="false">
+                    <span>Library</span><span aria-hidden="true">›</span>
+                  </button>
+                  <div class="workspace-view-submenu-options" data-view-submenu-options="library" role="group"
+                       aria-label="Library view" hidden>
+                    <button type="button" data-planner-view-target="library" data-planner-view-mode="default" aria-pressed="true">Default</button>
+                    <button type="button" data-planner-view-target="library" data-planner-view-mode="collapse">Collapse All</button>
+                    <button type="button" data-planner-view-target="library" data-planner-view-mode="expand">Expand All</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <button type="button" class="workspace-view-submenu-trigger" data-top-menu="settings">Project Settings</button>
+          </div>
+        </div>
         <a href="/help?v=20260825-fantasy-theme-v1-1-layout-art">Help</a>
       </nav>
     </header>
@@ -166,6 +177,8 @@
   </div>
 
   <script src="/js/theme_manager.js?v=20260825-fantasy-theme-v1-1-layout-art"></script>
-  <script src="workspace.js?v=20260908-primary40b-generation-cutover-v1"></script>
+  <script src="/js/book_ledger.js?v=provider-outcomes-1"></script>
+  <script src="/js/budget_ledger.js?v=provider-outcomes-1"></script>
+  <script src="workspace.js?v=settings-menu-1"></script>
 </body>
 </html>
