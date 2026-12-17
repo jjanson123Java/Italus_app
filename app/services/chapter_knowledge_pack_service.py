@@ -38,6 +38,7 @@ from app.services import (
     book_knowledge_pack_service,
     book_plan_service,
     canon_index_service,
+    chapter_direction_service,
     chapter_plan_service,
     pov_contract_service,
     progression_override_service,
@@ -82,6 +83,68 @@ class ChapterKnowledgePackNotReadyError(ChapterKnowledgePackError):
 
 class ChapterKnowledgePackSourceMissingError(ChapterKnowledgePackError):
     """Raised when a required project-local source artifact is unavailable."""
+
+
+def build_chapter_direction_authority(
+    chapter: dict[str, Any],
+    *,
+    source_plan_sha256: str,
+    source_continuity_sha256: str = "",
+) -> dict[str, Any]:
+    """Build positive direction authority without inventing chapter content."""
+
+    chapter = chapter if isinstance(chapter, dict) else {}
+    direction = deepcopy(chapter.get("chapter_direction") or {})
+    if not direction:
+        return {}
+    if str(direction.get("source_plan_sha256") or "") != str(source_plan_sha256 or ""):
+        raise ChapterKnowledgePackNotReadyError("Chapter Direction is stale for the saved Chapter Plan.")
+    expected_continuity = str(source_continuity_sha256 or "")
+    if expected_continuity and str(direction.get("source_continuity_sha256") or "") != expected_continuity:
+        raise ChapterKnowledgePackNotReadyError("Chapter Direction is stale for Approved Continuity.")
+    if direction.get("author_confirmed") is not True:
+        raise ChapterKnowledgePackNotReadyError("Chapter Direction requires author confirmation.")
+
+    eligible: list[dict[str, Any]] = []
+    for beat in chapter.get("optional_beats") or []:
+        if not isinstance(beat, dict) or beat.get("approved") is not True or beat.get("enabled") is not True:
+            continue
+        if str(beat.get("source_plan_sha256") or "") != str(source_plan_sha256 or ""):
+            raise ChapterKnowledgePackNotReadyError("An enabled Chapter Beat is stale for the saved Chapter Plan.")
+        if expected_continuity and str(beat.get("source_continuity_sha256") or "") != expected_continuity:
+            raise ChapterKnowledgePackNotReadyError("An enabled Chapter Beat is stale for Approved Continuity.")
+        eligible.append(deepcopy(beat))
+    eligible.sort(key=lambda value: (int(value.get("ordinal") or 0), str(value.get("beat_id") or "")))
+
+    required = [beat for beat in eligible if beat.get("required_in_prose") is True]
+    advisory = [beat for beat in eligible if beat.get("required_in_prose") is not True]
+    active: list[dict[str, str]] = []
+    refs = [direction.get("primary_development_ref"), *(direction.get("secondary_development_refs") or [])]
+    for ref in refs:
+        if not isinstance(ref, dict) or not str(ref.get("development_id") or "").strip():
+            continue
+        active.append({"kind": str(ref.get("kind") or ""), "development_id": str(ref.get("development_id") or "")})
+    event_ids = [
+        str((item.get("event_ref") or {}).get("record_id") or "")
+        for item in chapter.get("event_placements") or []
+        if isinstance(item, dict) and str((item.get("event_ref") or {}).get("record_id") or "")
+    ]
+    authority = {
+        "schema_version": "chapter_direction_generation_authority_v1",
+        "chapter_direction": direction,
+        "required_beats": required,
+        "advisory_beats": advisory,
+        "active_developments": active,
+        "authority_dependencies": {
+            "source_plan_sha256": str(source_plan_sha256 or ""),
+            "source_continuity_sha256": expected_continuity,
+            "event_ids": event_ids,
+            "beat_dependency_hashes": [str(beat.get("dependency_hash") or "") for beat in eligible],
+            "direction_policy_version": str(direction.get("policy_version") or ""),
+        },
+    }
+    authority["authority_dependencies"]["authority_sha256"] = _json_hash(authority)
+    return authority
 
 
 VALIDATOR_RULES_SCHEMA_VERSION = "candidate_validator_rules_v3_canonical_provenance"
@@ -1022,6 +1085,22 @@ def compile_chapter_knowledge_pack_for_context(
         if chapter_number > 1
         else {}
     )
+    chapter_direction_authority = (
+        build_chapter_direction_authority(
+            chapter,
+            source_plan_sha256=str(status["source"].get("chapter_plan_sha256") or ""),
+            source_continuity_sha256=(
+                str(continuity.get("content_hash") or "")
+                if int(chapter_number) > 1
+                else ""
+            ),
+        )
+        if (
+            chapter_direction_service.chapter_planning_vnext_state()["enabled"]
+            and chapter.get("chapter_direction")
+        )
+        else {}
+    )
 
     # Approved Continuity is the sole provenance for an earlier chapter's ending.
     # Never trust arbitrary caller-supplied prose as author-approved text.
@@ -1159,6 +1238,7 @@ def compile_chapter_knowledge_pack_for_context(
         "provider_safe_constraints": deepcopy(provider_safe_constraints),
         "typed_authorized_facts": deepcopy(typed_authorized_facts),
         "chapter_execution_contract": deepcopy(chapter_execution_contract),
+        "chapter_direction_authority": deepcopy(chapter_direction_authority),
         "chapter_narrative_source": {
             "chapter_objective": str(chapter.get("chapter_objective") or "").strip(),
             "generation_kickoff": str(chapter.get("generation_kickoff") or "").strip(),

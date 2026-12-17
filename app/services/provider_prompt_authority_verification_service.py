@@ -93,6 +93,28 @@ def verify_provider_bound_authority(
     if task.get("required_typed_authorized_facts") != typed:
         raise ProviderPromptAuthorityError("PROVIDER_AUTHORITY_CHANNEL_MISMATCH", "Typed Canon differs between system and task authority.")
 
+    direction_authority = guardrails.get("chapter_direction_authority")
+    if direction_authority is not None:
+        if not isinstance(direction_authority, dict):
+            raise ProviderPromptAuthorityError(
+                "PROVIDER_DIRECTION_AUTHORITY_MISSING",
+                "Chapter Direction authority is malformed.",
+            )
+        direction_keys = (
+            "chapter_direction",
+            "required_beats",
+            "advisory_beats",
+            "active_developments",
+            "authority_dependencies",
+        )
+        task_authority = {key: task.get(key) for key in direction_keys}
+        reference_authority = reference.get("chapter_direction_authority")
+        if task_authority != {key: direction_authority.get(key) for key in direction_keys} or reference_authority != direction_authority:
+            raise ProviderPromptAuthorityError(
+                "PROVIDER_DIRECTION_AUTHORITY_MISMATCH",
+                "Chapter Direction authority differs between provider channels.",
+            )
+
     chapter_execution = _require_object(reference, "chapter_execution")
     for key in ("required_event_sequence", "required_participants", "required_locations"):
         _require_list(chapter_execution, key)
@@ -132,4 +154,47 @@ def verify_provider_bound_authority(
         "requested_output_tokens": output_tokens,
         "context_window_tokens": context_window,
         "authority_manifest_sha256": hashlib.sha256(_canonical({"precedence": precedence, "guardrails": guardrails, "reference": reference, "task": task, "book_authority": book_authority}).encode("utf-8")).hexdigest(),
+    }
+
+
+def verify_provider_authority_parity(pass_payloads: list[dict[str, Any]]) -> dict[str, Any]:
+    """Fail closed unless every provider pass carries identical direction authority."""
+
+    if not isinstance(pass_payloads, list) or not pass_payloads:
+        raise ProviderPromptAuthorityError(
+            "PROVIDER_DIRECTION_AUTHORITY_MISSING",
+            "No provider pass authority was supplied.",
+        )
+    roles: list[str] = []
+    expected: str | None = None
+    required_keys = (
+        "chapter_direction",
+        "required_beats",
+        "advisory_beats",
+        "active_developments",
+        "authority_dependencies",
+    )
+    for payload in pass_payloads:
+        task = payload.get("generation_task") if isinstance(payload, dict) else None
+        dependencies = task.get("authority_dependencies") if isinstance(task, dict) else None
+        authority_sha = str((dependencies or {}).get("authority_sha256") or "")
+        if not isinstance(task, dict) or not authority_sha or any(key not in task for key in required_keys):
+            raise ProviderPromptAuthorityError(
+                "PROVIDER_DIRECTION_AUTHORITY_MISSING",
+                "A provider pass lacks complete Chapter Direction authority.",
+            )
+        canonical = _canonical({key: task[key] for key in required_keys})
+        if expected is None:
+            expected = canonical
+        elif canonical != expected:
+            raise ProviderPromptAuthorityError(
+                "PROVIDER_DIRECTION_AUTHORITY_MISMATCH",
+                "Provider passes do not carry identical Chapter Direction authority.",
+            )
+        roles.append(str(payload.get("role") or ""))
+    return {
+        "schema_version": "italus.provider_direction_authority_parity.v1",
+        "status": "pass",
+        "roles": roles,
+        "authority_sha256": hashlib.sha256(str(expected).encode("utf-8")).hexdigest(),
     }

@@ -1,0 +1,192 @@
+from __future__ import annotations
+
+import json
+import unittest
+
+from app import prompt_builder
+from app.services import chapter_knowledge_pack_service
+
+
+class ChapterDirectionGenerationProjectionTests(unittest.TestCase):
+    def _chapter(self, *, beats: list[dict] | None = None, events: list[dict] | None = None) -> dict:
+        return {
+            "chapter_direction": {
+                "schema_version": "chapter_direction_v1",
+                "development_type": "continue",
+                "primary_development_ref": {
+                    "kind": "author_development",
+                    "development_id": "route-problem",
+                },
+                "secondary_development_refs": [],
+                "starting_state": {"summary": "Luca needs a credible ordinary route."},
+                "progression_obligation": {
+                    "summary": "Luca tests whether the longer route appears ordinary.",
+                    "source_refs": ["chapter_objective"],
+                },
+                "ending_condition": {
+                    "summary": "Luca identifies one practical limitation.",
+                    "development_state_after": "continuing",
+                },
+                "chapter_shape": "continuous_scene",
+                "unresolved_refs": ["route-problem"],
+                "author_confirmed": True,
+                "source_plan_sha256": "plan-1",
+                "source_continuity_sha256": "continuity-1",
+                "policy_version": "chapter_direction_policy_v1",
+            },
+            "optional_beats": beats or [],
+            "event_placements": events or [],
+        }
+
+    def test_continuity_driven_chapter_projects_direction_without_events(self) -> None:
+        projected = chapter_knowledge_pack_service.build_chapter_direction_authority(
+            self._chapter(),
+            source_plan_sha256="plan-1",
+            source_continuity_sha256="continuity-1",
+        )
+        self.assertEqual(projected["chapter_direction"]["development_type"], "continue")
+        self.assertEqual(projected["required_beats"], [])
+        self.assertEqual(projected["advisory_beats"], [])
+        self.assertEqual(projected["active_developments"][0]["development_id"], "route-problem")
+        self.assertTrue(projected["authority_dependencies"]["authority_sha256"])
+
+    def test_only_approved_enabled_beats_are_projected(self) -> None:
+        beats = [
+            {
+                "beat_id": "beat-required",
+                "title": "Test the route",
+                "instruction": "Show Luca testing the longer route.",
+                "origin": "author",
+                "approved": True,
+                "enabled": True,
+                "required_in_prose": True,
+                "source_refs": ["chapter_objective"],
+                "dependencies": [],
+                "ordinal": 1,
+                "source_plan_sha256": "plan-1",
+                "source_continuity_sha256": "continuity-1",
+                "dependency_hash": "required-hash",
+            },
+            {
+                "beat_id": "beat-advisory",
+                "title": "Notice the cost",
+                "instruction": "Let Luca notice the cost of the longer route.",
+                "origin": "author",
+                "approved": True,
+                "enabled": True,
+                "required_in_prose": False,
+                "source_refs": ["ending_condition"],
+                "dependencies": ["beat-required"],
+                "ordinal": 2,
+                "source_plan_sha256": "plan-1",
+                "source_continuity_sha256": "continuity-1",
+                "dependency_hash": "advisory-hash",
+            },
+            {
+                "beat_id": "beat-disabled",
+                "title": "Disabled",
+                "instruction": "This must not reach the provider.",
+                "origin": "author",
+                "approved": True,
+                "enabled": False,
+                "required_in_prose": True,
+                "source_refs": ["chapter_objective"],
+                "dependencies": [],
+                "ordinal": 3,
+                "source_plan_sha256": "plan-1",
+                "source_continuity_sha256": "continuity-1",
+                "dependency_hash": "disabled-hash",
+            },
+        ]
+        projected = chapter_knowledge_pack_service.build_chapter_direction_authority(
+            self._chapter(beats=beats),
+            source_plan_sha256="plan-1",
+            source_continuity_sha256="continuity-1",
+        )
+        self.assertEqual([b["beat_id"] for b in projected["required_beats"]], ["beat-required"])
+        self.assertEqual([b["beat_id"] for b in projected["advisory_beats"]], ["beat-advisory"])
+        self.assertNotIn("beat-disabled", str(projected))
+
+    def test_event_driven_direction_keeps_event_dependency(self) -> None:
+        event = {"event_ref": {"record_id": "evt-1", "label": "Roadside news"}}
+        projected = chapter_knowledge_pack_service.build_chapter_direction_authority(
+            self._chapter(events=[event]),
+            source_plan_sha256="plan-1",
+            source_continuity_sha256="continuity-1",
+        )
+        self.assertEqual(projected["authority_dependencies"]["event_ids"], ["evt-1"])
+
+    def test_provider_prompt_repeats_exact_direction_under_system_and_task_authority(self) -> None:
+        authority = chapter_knowledge_pack_service.build_chapter_direction_authority(
+            self._chapter(),
+            source_plan_sha256="plan-1",
+            source_continuity_sha256="continuity-1",
+        )
+        projection = {
+            "authority": "reveal_safe_provider_reference",
+            "raw_chapter_knowledge_included": False,
+            "chapter_direction_authority": authority,
+            "chapter_safe_canon_facts": [],
+            "typed_authorized_facts": {
+                "claims": [{"claim_id": "claim-1", "subject_id": "luca", "predicate": "is", "object": "present"}]
+            },
+            "chapter_disclosure_authority": [],
+            "story_controls": [],
+            "chapter_narrative_brief": {
+                "chapter_objective": "Advance the route problem.",
+                "generation_kickoff": "Open with Luca testing the route.",
+                "chapter_plan_sha256": "plan-1",
+            },
+            "chapter_execution": {
+                "required_participants": [],
+                "required_locations": [],
+                "required_event_sequence": [],
+                "pov_contract": {
+                    "configured": True,
+                    "pov_type": "third_person_limited",
+                    "narrator_scope": "limited",
+                    "interior_access": "luca",
+                    "head_hopping": False,
+                    "omniscient_style": "",
+                    "authorized_characters": ["luca"],
+                    "prompt_rules": ["Keep interior access with Luca."],
+                },
+            },
+        }
+        guardrails = {
+            "required_event_sequence": [],
+            "required_participants": [],
+            "required_locations": [],
+            "story_controls": [],
+            "pov_contract": {
+                "configured": True,
+                "pov_type": "third_person_limited",
+                "narrator_scope": "limited",
+                "interior_access": "luca",
+                "head_hopping": False,
+                "omniscient_style": "",
+                "authorized_characters": ["luca"],
+                "prompt_rules": ["Keep interior access with Luca."],
+            },
+            "hard_prose_metrics": {"word_count": {"minimum": 4000}},
+            "full_prose_rulebook": {"sha256": "rules-1", "prompt_text": "Write compliant prose."},
+            "provider_safe_constraints": [],
+            "chapter_restrictions": [],
+            "forbidden_future_knowledge": [],
+        }
+        prompt = prompt_builder.build_project_local_generation_prompt(
+            chapter_knowledge_text=json.dumps(projection),
+            generation_guardrails=guardrails,
+            target_words=4000,
+            word_count_contract={"minimum_words": 4000, "drafting_target_words": 4300},
+        )
+        self.assertEqual(
+            prompt["provider_system"]["generation_guardrails"]["chapter_direction_authority"],
+            authority,
+        )
+        for key in ("chapter_direction", "required_beats", "advisory_beats", "active_developments", "authority_dependencies"):
+            self.assertEqual(prompt["generation_task"][key], authority[key])
+
+
+if __name__ == "__main__":
+    unittest.main()

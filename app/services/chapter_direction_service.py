@@ -53,7 +53,7 @@ def chapter_planning_vnext_state() -> dict[str, Any]:
         "mode": mode,
         "enabled": mode == "on",
         "shadow": mode == "shadow",
-        "provider_projection_enabled": False,
+        "provider_projection_enabled": mode == "on",
         "schema_version": DIRECTION_SCHEMA_VERSION,
         "policy_version": DIRECTION_POLICY_VERSION,
     }

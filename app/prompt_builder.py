@@ -399,6 +399,28 @@ def build_project_local_generation_prompt(
             "required_authorized_beats": list(allowed),
         })
     provider_reference["story_controls"] = provider_story_controls
+    direction_authority = provider_reference.get("chapter_direction_authority")
+    if direction_authority is not None:
+        if not isinstance(direction_authority, dict) or not str(
+            (direction_authority.get("authority_dependencies") or {}).get(
+                "authority_sha256"
+            )
+            or ""
+        ):
+            raise ValueError("Chapter Direction authority is invalid.")
+        for key in (
+            "chapter_direction",
+            "required_beats",
+            "advisory_beats",
+            "active_developments",
+            "authority_dependencies",
+        ):
+            generation_task[key] = direction_authority.get(key) or (
+                []
+                if key in {"required_beats", "advisory_beats", "active_developments"}
+                else {}
+            )
+        provider_guardrails["chapter_direction_authority"] = direction_authority
     narrative_brief = projected_reference.get("chapter_narrative_brief")
     if narrative_brief is not None:
         if not isinstance(narrative_brief, dict):

@@ -8,6 +8,7 @@ copies the raw Chapter Knowledge markdown or full Canon records.
 
 from __future__ import annotations
 
+from copy import deepcopy
 import hashlib
 import json
 import re
@@ -453,6 +454,15 @@ def build_projection(
             "required_event_sequence": _safe_event_sequence(execution.get("required_event_sequence") or []),
             "pov_contract": _safe_pov(execution.get("pov_contract") or {}),
         },
+        **(
+            {
+                "chapter_direction_authority": deepcopy(
+                    sidecar.get("chapter_direction_authority") or {}
+                )
+            }
+            if sidecar.get("chapter_direction_authority")
+            else {}
+        ),
         "prior_ending_context": {
             "included": prior.get("included") is True,
             "sha256": str(prior.get("sha256") or ""),

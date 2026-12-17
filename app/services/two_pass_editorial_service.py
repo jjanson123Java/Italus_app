@@ -9,6 +9,7 @@ from typing import Any, Callable
 
 from app.services import (
     generation_quality_gate_service,
+    provider_prompt_authority_verification_service,
     semantic_risk_evidence_service,
     semantic_rule_pipeline_service,
 )
@@ -186,6 +187,18 @@ def build_correction_manifest(
             "Preserve authorized facts, event sequence, POV, participants, locations, and required beats.",
         ],
     }
+    task = dict(generation_task or {})
+    authority_keys = (
+        "chapter_direction",
+        "required_beats",
+        "advisory_beats",
+        "active_developments",
+        "authority_dependencies",
+    )
+    if all(key in task for key in authority_keys):
+        payload["generation_authority"] = {
+            key: task[key] for key in authority_keys
+        }
     word_failure = metrics.get("word_count")
     if isinstance(word_failure, dict):
         task = dict(generation_task or {})
@@ -239,6 +252,9 @@ def build_editorial_request(
         + json.dumps(dict(target_output or {}), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         + "\nPASS1_CORRECTION_MANIFEST_JSON:\n"
         + json.dumps(dict(correction_manifest or {}), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        + "\nGENERATION_AUTHORITY_JSON\n"
+        + json.dumps(dict(correction_manifest.get("generation_authority") or {}), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        + "\n\n"
         + "\nAUTHOR_VOICE_STYLE_CONTEXT_JSON:\n"
         + json.dumps(dict(author_voice_style_context or {}), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         + "\nBEGIN_EXACT_COMPOSITION\n"
@@ -293,6 +309,7 @@ def build_bounded_repair_request(
     target_output: dict[str, Any], simile_screen: dict[str, Any],
     repair_reasons: list[str], author_voice_style_context: dict[str, Any] | None = None,
     authorized_expansion_surfaces: list[str] | None = None,
+    generation_authority: dict[str, Any] | None = None,
 ) -> dict[str, str]:
     word_metric = dict(
         (editorial_quality_gate.get("deterministic_metrics") or {}).get("word_count") or {}
@@ -372,6 +389,9 @@ def build_bounded_repair_request(
         + json.dumps(dict(target_output or {}), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         + "\nPASSING_HARD_METRICS_TO_PRESERVE_JSON:\n"
         + json.dumps(passing_metrics, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        + "\nGENERATION_AUTHORITY_JSON\n"
+        + json.dumps(dict(generation_authority or {}), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        + "\n\n"
         + "\nAUTHOR_VOICE_STYLE_CONTEXT_JSON:\n"
         + json.dumps(dict(author_voice_style_context or {}), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         + "\nBEGIN_EXACT_PASS2_PROSE\n"
@@ -461,6 +481,14 @@ def execute_two_pass(
         correction_manifest=correction_manifest,
         author_voice_style_context=author_voice_style_context,
     )
+    generation_authority = dict(correction_manifest.get("generation_authority") or {})
+    if generation_authority:
+        provider_prompt_authority_verification_service.verify_provider_authority_parity(
+            [
+                {"role": "composition", "generation_task": generation_task},
+                {"role": "editorial", "generation_task": generation_authority},
+            ]
+        )
     try:
         if progress_callback:
             progress_callback({"phase": "editorial_started", "pass_number": 2, "pass_total": 2})
@@ -550,7 +578,18 @@ def execute_two_pass(
             authorized_expansion_surfaces=list(
                 generation_task.get("authorized_expansion_surfaces") or []
             ),
+            generation_authority=dict(
+                correction_manifest.get("generation_authority") or {}
+            ),
         )
+        if generation_authority:
+            provider_prompt_authority_verification_service.verify_provider_authority_parity(
+                [
+                    {"role": "composition", "generation_task": generation_task},
+                    {"role": "editorial", "generation_task": generation_authority},
+                    {"role": "bounded_repair", "generation_task": generation_authority},
+                ]
+            )
         try:
             if progress_callback:
                 progress_callback({
