@@ -44,6 +44,7 @@ _CHAPTER_SEMANTIC_RULE_TYPES = {
     "CHAPTER_RESTRICTION",
     "CHAPTER_KICKOFF_REQUIREMENT",
     "CHAPTER_OBJECTIVE_REQUIREMENT",
+    "CHAPTER_DIRECTION",
     "RESTRICTION",
     "REVEAL",
     "FORBIDDEN_FUTURE_KNOWLEDGE",
@@ -58,6 +59,7 @@ _CHAPTER_SEMANTIC_RULE_TYPES = {
 _POSITIVE_PASS_EVIDENCE_RULE_TYPES = {
     "CHAPTER_KICKOFF_REQUIREMENT",
     "CHAPTER_OBJECTIVE_REQUIREMENT",
+    "CHAPTER_DIRECTION",
     "STORY_CONTROL_COMPLIANCE",
     "REQUIRED_EVENT_SEQUENCE",
     "REQUIRED_PARTICIPANTS",
@@ -814,6 +816,29 @@ def build_semantic_provider_input(
                         if str(participant.get("record_id") or "").strip()
                     ],
                 }]
+        elif rule_type == "CHAPTER_DIRECTION":
+            components = [
+                component
+                for component in (rule.get("parameters") or {}).get("components") or []
+                if isinstance(component, dict)
+                and str(component.get("component_id") or "")
+                and str(component.get("requirement") or "").strip()
+            ]
+            grounding_contract.update({
+                "compilation_status": "COMPILED",
+                "validation_scope": "complete_chapter",
+                "authority_sha256": str((rule.get("parameters") or {}).get("authority_sha256") or ""),
+                "clauses": [
+                    {
+                        "clause_id": str(component.get("component_id") or ""),
+                        "kind": "required_content",
+                        "label": str(component.get("requirement") or "").strip(),
+                        "author_label": str(component.get("author_label") or "Chapter direction requirement"),
+                        "component_type": str(component.get("component_type") or "direction"),
+                    }
+                    for component in components
+                ],
+            })
         elif rule_type == "POV_CONTRACT":
             pov_contract = deepcopy(execution_contract.get("pov_contract") or {})
             grounding_contract["pov_contract"] = pov_contract
@@ -1990,6 +2015,16 @@ def validate_provider_verdicts(
                     != "AUTHORIZED_CONTEXT"
                 ):
                     clause_verdict = "UNKNOWN"
+                if (
+                    rule_type == "CHAPTER_DIRECTION"
+                    and kind == "required_content"
+                    and clause_verdict == "FAIL"
+                    and not clause_evidence
+                    and reconciliation_source == "semantic_provider"
+                ):
+                    clause_verdict = "UNKNOWN"
+                    reconciliation_source = "required_content_fail_exact_evidence_missing"
+                    grounding_reasons.append("required_content_fail_exact_evidence_missing")
                 if kind == "ordered_presence" and clause_evidence:
                     clause_offsets.append(candidate_text.find(clause_evidence[0]))
                 if kind == "qualitative_policy" and clause_verdict == "FAIL":

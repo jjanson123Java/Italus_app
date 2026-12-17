@@ -63,9 +63,20 @@
         value: authorized.join('; ')
       });
       if (headHopping) rows.push({ label: 'Head-hopping', value: headHopping });
+    } else if (type === 'CHAPTER_DIRECTION') {
+      const development = humanize(parameters.development_type);
+      if (development) rows.push({ label: 'Development', value: development });
+      (Array.isArray(parameters.components) ? parameters.components : []).forEach((component) => {
+        const label = text((component || {}).author_label);
+        const requirement = text((component || {}).requirement);
+        if (label && requirement) rows.push({ label, value: requirement });
+      });
     }
 
-    return rows.length ? { summary: 'What passed', rows } : null;
+    return rows.length ? {
+      summary: type === 'CHAPTER_DIRECTION' ? 'Chapter Direction details' : 'What passed',
+      rows
+    } : null;
   }
 
   function describeReview(item) {
@@ -81,9 +92,24 @@
     if (rule) rows.push({ label: 'Governing rule', value: rule });
     if (entity) rows.push({ label: 'Entity', value: entity });
     if (action) rows.push({ label: 'Author action', value: action });
+    if (text(card.rule_type).toUpperCase() === 'CHAPTER_DIRECTION') {
+      const development = humanize((card.parameters || {}).development_type);
+      if (development) rows.push({ label: 'Development', value: development });
+      (Array.isArray(details.component_results) ? details.component_results : []).forEach((component) => {
+        const label = text((component || {}).author_label);
+        const componentStatus = humanize((component || {}).status);
+        if (label) rows.push({ label, value: componentStatus || 'Review' });
+      });
+    }
     const evidence = (Array.isArray(details.evidence) ? details.evidence : [])
       .map((entry) => text((entry || {}).excerpt))
       .filter(Boolean);
+    (Array.isArray(details.component_results) ? details.component_results : []).forEach((component) => {
+      (Array.isArray((component || {}).evidence) ? component.evidence : []).forEach((value) => {
+        const excerpt = text(value);
+        if (excerpt && !evidence.includes(excerpt)) evidence.push(excerpt);
+      });
+    });
 
     if (!rows.length && !evidence.length) return null;
     return { summary: 'What to review', rows, evidence };

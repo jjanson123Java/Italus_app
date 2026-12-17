@@ -149,7 +149,7 @@ def build_chapter_direction_authority(
     return authority
 
 
-VALIDATOR_RULES_SCHEMA_VERSION = "candidate_validator_rules_v3_canonical_provenance"
+VALIDATOR_RULES_SCHEMA_VERSION = "candidate_validator_rules_v4_chapter_direction_grouping"
 VALIDATION_MODE_DETERMINISTIC = "DETERMINISTIC"
 VALIDATION_MODE_MANUAL = "MANUAL"
 VALIDATION_MODE_SEMANTIC = "SEMANTIC"
@@ -187,6 +187,100 @@ def build_candidate_validation_rules(
     prose = prose if isinstance(prose, dict) else {}
     metrics = prose.get("quantitative_metrics")
     metrics = metrics if isinstance(metrics, dict) else {}
+
+    direction_authority = validator_sidecar.get("chapter_direction_authority")
+    direction_authority = direction_authority if isinstance(direction_authority, dict) else {}
+    direction = direction_authority.get("chapter_direction")
+    direction = direction if isinstance(direction, dict) else {}
+    dependencies = direction_authority.get("authority_dependencies")
+    dependencies = dependencies if isinstance(dependencies, dict) else {}
+    if direction and direction.get("author_confirmed") is True:
+        components: list[dict[str, Any]] = []
+
+        def add_component(component_id: str, component_type: str, label: str, requirement: Any) -> None:
+            text = str(requirement or "").strip()
+            if text:
+                components.append({
+                    "component_id": component_id,
+                    "component_type": component_type,
+                    "author_label": label,
+                    "requirement": text,
+                })
+
+        add_component(
+            "direction_starting_state",
+            "starting_state",
+            "Starting state",
+            (direction.get("starting_state") or {}).get("summary"),
+        )
+        add_component(
+            "direction_progression",
+            "progression",
+            "What advanced",
+            (direction.get("progression_obligation") or {}).get("summary"),
+        )
+        add_component(
+            "direction_ending_state",
+            "ending_state",
+            "Ending condition",
+            (direction.get("ending_condition") or {}).get("summary"),
+        )
+        active_by_id = {
+            str(item.get("development_id") or ""): item
+            for item in direction_authority.get("active_developments") or []
+            if isinstance(item, dict) and str(item.get("development_id") or "")
+        }
+        for index, unresolved_ref in enumerate(direction.get("unresolved_refs") or [], start=1):
+            active = active_by_id.get(str(unresolved_ref or ""), {})
+            subject = str(active.get("title") or "the active development").strip()
+            add_component(
+                f"direction_unresolved_{index}",
+                "unresolved_item",
+                "Unresolved development remains open",
+                f"Keep {subject} unresolved at this chapter's ending.",
+            )
+        for index, beat in enumerate(direction_authority.get("required_beats") or [], start=1):
+            if not isinstance(beat, dict):
+                continue
+            title = str(beat.get("title") or f"Required beat {index}").strip()
+            add_component(
+                f"direction_required_beat_{index}",
+                "required_beat",
+                f"Required beat: {title}",
+                beat.get("instruction"),
+            )
+
+        expected_plan = str(dependencies.get("chapter_plan_sha256") or "")
+        expected_continuity = str(dependencies.get("approved_continuity_sha256") or "")
+        stale_reasons = []
+        if expected_plan and str(direction.get("source_plan_sha256") or "") != expected_plan:
+            stale_reasons.append("The saved Chapter Plan source has changed.")
+        if expected_continuity and str(direction.get("source_continuity_sha256") or "") != expected_continuity:
+            stale_reasons.append("Approved Continuity has changed.")
+        if components:
+            rules.append({
+                "rule_id": "chapter.direction.grouped",
+                "rule_type": "CHAPTER_DIRECTION",
+                "source_type": "CHAPTER_DIRECTION",
+                "source_ref": str(dependencies.get("authority_sha256") or ""),
+                "severity": VALIDATION_SEVERITY_BLOCKER,
+                "evaluation_mode": VALIDATION_MODE_SEMANTIC,
+                "instruction": (
+                    "Confirm the saved prose establishes the author-confirmed Chapter Direction "
+                    "and every required chapter beat."
+                ),
+                "parameters": {
+                    "development_type": str(direction.get("development_type") or ""),
+                    "authority_sha256": str(dependencies.get("authority_sha256") or ""),
+                    "source_plan_sha256": str(direction.get("source_plan_sha256") or ""),
+                    "source_continuity_sha256": str(direction.get("source_continuity_sha256") or ""),
+                    "expected_plan_sha256": expected_plan,
+                    "expected_continuity_sha256": expected_continuity,
+                    "stale": bool(stale_reasons),
+                    "stale_reasons": stale_reasons,
+                    "components": components,
+                },
+            })
 
     for item in validator_sidecar.get("hidden_character_names") or []:
         if (
@@ -1295,6 +1389,7 @@ def compile_chapter_knowledge_pack_for_context(
                 and ref.get("hide_name_in_prose") is True
             ],
             "chapter_execution_contract": deepcopy(chapter_execution_contract),
+            "chapter_direction_authority": deepcopy(chapter_direction_authority),
             "prose_rulebook": {
                 "version": str(prose_rulebook.get("version") or ""),
                 "sha256": str(prose_rulebook.get("sha256") or ""),

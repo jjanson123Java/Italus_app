@@ -370,7 +370,16 @@ def _content_rule_results(
         details: dict[str, Any] = {}
         resolution: dict[str, Any] | None = None
 
-        if mode == "DETERMINISTIC":
+        if rule_type == "CHAPTER_DIRECTION" and parameters.get("stale") is True:
+            status = "STALE"
+            passed = False
+            code = "CHAPTER_DIRECTION_STALE"
+            message = "Chapter Direction changed after this validation contract was prepared."
+            details = {
+                "stale_reasons": deepcopy(parameters.get("stale_reasons") or []),
+                "components": deepcopy(parameters.get("components") or []),
+            }
+        elif mode == "DETERMINISTIC":
             if rule_type == "CANONICAL_NAME_PROHIBITION":
                 import re
                 name = str(parameters.get("canonical_name") or "").strip()
@@ -574,6 +583,32 @@ def _content_rule_results(
                         "receipt for this exact content and validator contract."
                     ),
                 }
+                if rule_type == "CHAPTER_DIRECTION":
+                    components_by_id = {
+                        str(component.get("component_id") or ""): component
+                        for component in parameters.get("components") or []
+                        if isinstance(component, dict)
+                    }
+                    details["component_results"] = [
+                        {
+                            "author_label": str(
+                                components_by_id.get(str(component.get("clause_id") or ""), {}).get("author_label")
+                                or "Chapter direction requirement"
+                            ),
+                            "component_type": str(
+                                components_by_id.get(str(component.get("clause_id") or ""), {}).get("component_type")
+                                or "direction"
+                            ),
+                            "status": (
+                                "PASS" if str(component.get("verdict") or "").upper() == "PASS"
+                                else "FAIL" if str(component.get("verdict") or "").upper() == "FAIL"
+                                else "REVIEW"
+                            ),
+                            "evidence": deepcopy(component.get("evidence_excerpts") or []),
+                        }
+                        for component in semantic_verdict.get("clause_results") or []
+                        if isinstance(component, dict)
+                    ]
             else:
                 status = "UNKNOWN"
                 code = (
@@ -683,6 +718,9 @@ def _semantic_authority_projection(validator_sidecar: dict[str, Any]) -> dict[st
         "available": True,
         "typed_authorized_facts": deepcopy(typed),
         "chapter_execution_contract": deepcopy(execution),
+        "chapter_direction_authority": deepcopy(
+            validator_sidecar.get("chapter_direction_authority") or {}
+        ),
         "chapter_narrative_source": deepcopy(
             validator_sidecar.get("chapter_narrative_source") or {}
         ),

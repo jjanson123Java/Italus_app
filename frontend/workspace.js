@@ -7595,6 +7595,7 @@
     const ruleId = String(item.rule_id || '');
     if (String(item.rule_type || '') === 'INTEGRITY' || String(item.source_type || '') === 'PROVIDER_PROVENANCE' || ruleId.startsWith('integrity.') || ruleId.startsWith('contract.')) return 'integrity';
     if (String(item.source_type || '') === 'PROSE_RULEBOOK' || ruleId.startsWith('prose.')) return 'writing';
+    if (String(item.rule_type || '') === 'CHAPTER_DIRECTION') return 'chapter_direction';
     return 'canon';
   }
 
@@ -7602,6 +7603,7 @@
     const items = authorValidationReportItems(validation);
     return [
       { id: 'writing', label: 'Writing Rules', description: 'Prose measurements, punctuation limits, and style diagnostics from the saved draft.', items: items.filter((item) => authorValidationReportCategory(item) === 'writing') },
+      { id: 'chapter_direction', label: 'Chapter Direction', description: 'Starting state, required advancement, ending condition, unresolved developments, and required beats.', items: items.filter((item) => authorValidationReportCategory(item) === 'chapter_direction') },
       { id: 'canon', label: 'Canon & Narrative Rules', description: 'Chapter restrictions, reveal boundaries, story controls, required execution, and POV.', items: items.filter((item) => authorValidationReportCategory(item) === 'canon') },
       { id: 'integrity', label: 'Technical Validation', description: 'System integrity, provenance, exact-content, and validator-contract checks.', items: items.filter((item) => authorValidationReportCategory(item) === 'integrity') }
     ];
@@ -7616,7 +7618,8 @@
       'chapter.execution.required_event_sequence': 'Required Event Sequence',
       'chapter.execution.required_participants': 'Required Participants',
       'chapter.execution.required_locations': 'Required Locations',
-      'chapter.execution.pov_contract': 'POV Contract'
+      'chapter.execution.pov_contract': 'POV Contract',
+      'chapter.direction.grouped': 'Chapter Direction'
     };
     const ruleId = String(item.rule_id || '');
     if (labels[ruleId]) return labels[ruleId];
