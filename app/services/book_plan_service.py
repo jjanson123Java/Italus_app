@@ -1524,6 +1524,23 @@ def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
             temporary.unlink()
 
 
+def update_chapter_development_lifecycle(
+    *,
+    book_plan: dict[str, Any],
+    direction: dict[str, Any],
+    continuity_result: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Apply the vNext development lifecycle without coupling persistence layers."""
+
+    from app.services import chapter_direction_service
+
+    return chapter_direction_service.update_development_lifecycle(
+        book_plan=book_plan,
+        direction=direction,
+        continuity_result=continuity_result,
+    )
+
+
 def _execution_locks() -> dict[str, bool]:
     return {
         "approval_workflow_enabled": True,

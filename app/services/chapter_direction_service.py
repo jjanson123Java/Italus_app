@@ -201,12 +201,209 @@ def compile_direction(
     )
     if not direction["development_type"] and selected:
         direction["development_type"] = _development_type(selected, strict=True)
+    if not direction["primary_development_ref"] and isinstance(development, dict):
+        direction["primary_development_ref"] = _normalize_development_ref(
+            development.get("primary_development_ref")
+        )
+    if not direction["secondary_development_refs"] and isinstance(development, dict):
+        direction["secondary_development_refs"] = _normalize_development_refs(
+            development.get("secondary_development_refs")
+        )
+
+    if not direction["starting_state"]["summary"]:
+        starting_summary = _first_text(
+            continuity.get("handoff_summary") if isinstance(continuity, dict) else "",
+            (continuity.get("starting_state") or {}).get("summary")
+            if isinstance(continuity, dict) and isinstance(continuity.get("starting_state"), dict)
+            else "",
+            continuity.get("prior_ending_context") if isinstance(continuity, dict) else "",
+            book_plan.get("opening_state") if isinstance(book_plan, dict) else "",
+            book_plan.get("primary_arc") if isinstance(book_plan, dict) else "",
+        )
+        direction["starting_state"].update(
+            {
+                "summary": starting_summary,
+                "approved_continuity_revision": _clean(
+                    continuity.get("revision") if isinstance(continuity, dict) else ""
+                ),
+                "source_chapter": deepcopy(
+                    continuity.get("source_chapter")
+                    if isinstance(continuity, dict)
+                    and isinstance(continuity.get("source_chapter"), dict)
+                    else {}
+                ),
+                "locked": bool(starting_summary),
+            }
+        )
+
+    if not direction["progression_obligation"]["summary"]:
+        progression_summary, progression_sources = _progression_from_plan(plan)
+        direction["progression_obligation"].update(
+            {"summary": progression_summary, "source_refs": progression_sources}
+        )
+
+    if not direction["ending_condition"]["summary"]:
+        raw_ending = plan.get("ending_condition")
+        ending_summary = (
+            _clean(raw_ending.get("summary"))
+            if isinstance(raw_ending, dict)
+            else _clean(raw_ending)
+        )
+        direction["ending_condition"]["summary"] = ending_summary
+    if not direction["ending_condition"]["development_state_after"]:
+        direction["ending_condition"]["development_state_after"] = _state_after(
+            direction["development_type"]
+        )
+
+    if not direction["chapter_shape"]:
+        direction["chapter_shape"] = _derive_chapter_shape(plan, direction["development_type"])
+    if not direction["unresolved_refs"] and isinstance(continuity, dict):
+        direction["unresolved_refs"] = _clean_list(
+            continuity.get("unresolved_refs") or continuity.get("unresolved_obligations") or []
+        )
+    if not direction["author_confirmed"] and isinstance(development, dict):
+        direction["author_confirmed"] = development.get("author_confirmed") is True
     direction["recommendation"] = recommend_development(
         plan=plan,
         continuity=continuity,
         book_plan=book_plan,
     )
     return direction
+
+
+def validate_direction(
+    direction: dict[str, Any],
+    *,
+    authority: dict[str, Any],
+) -> dict[str, Any]:
+    """Classify the compiled planning contract without semantic model calls."""
+
+    if not isinstance(direction, dict):
+        return {"status": "FAIL", "reasons": ["Chapter Direction is missing."]}
+    authority = authority if isinstance(authority, dict) else {}
+    stale_reasons: list[str] = []
+    expected_plan = _clean(authority.get("source_plan_sha256"))
+    expected_continuity = _clean(authority.get("source_continuity_sha256"))
+    if expected_plan and _clean(direction.get("source_plan_sha256")) != expected_plan:
+        stale_reasons.append("The saved Chapter Plan source has changed.")
+    if expected_continuity and _clean(direction.get("source_continuity_sha256")) != expected_continuity:
+        stale_reasons.append("Approved Continuity has changed.")
+    if stale_reasons:
+        return {"status": "STALE", "reasons": stale_reasons}
+
+    fail_reasons: list[str] = []
+    if _development_type(direction.get("development_type")) == "":
+        fail_reasons.append("Choose a supported Chapter Development.")
+    if not _clean((direction.get("starting_state") or {}).get("summary")):
+        fail_reasons.append("Define where this chapter starts.")
+    if not _clean((direction.get("progression_obligation") or {}).get("summary")):
+        fail_reasons.append("Define what must advance in this chapter.")
+    if not _clean((direction.get("ending_condition") or {}).get("summary")):
+        fail_reasons.append("Define where this chapter leaves the story.")
+    if _clean(direction.get("chapter_shape")) not in CHAPTER_SHAPES - {""}:
+        fail_reasons.append("Choose a valid Chapter shape.")
+    if authority.get("conflicts"):
+        fail_reasons.append("Resolve the authority conflict before preparing Chapter Knowledge.")
+    if fail_reasons:
+        return {"status": "FAIL", "reasons": fail_reasons}
+    if direction.get("author_confirmed") is not True:
+        return {
+            "status": "REVIEW",
+            "reasons": ["Review and confirm the compiled Chapter Direction."],
+        }
+    return {"status": "PASS", "reasons": ["The Chapter Direction is current and author-confirmed."]}
+
+
+def update_development_lifecycle(
+    *,
+    book_plan: dict[str, Any],
+    direction: dict[str, Any],
+    continuity_result: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Record planned state separately from state established by continuity."""
+
+    result = deepcopy(book_plan) if isinstance(book_plan, dict) else {}
+    developments = result.get("active_developments")
+    if not isinstance(developments, list):
+        developments = []
+    primary = direction.get("primary_development_ref") or {}
+    development_id = _clean(primary.get("development_id"))
+    if not development_id:
+        result["active_developments"] = developments
+        return result
+    item = next(
+        (
+            candidate
+            for candidate in developments
+            if isinstance(candidate, dict)
+            and _clean(candidate.get("development_id")) == development_id
+        ),
+        None,
+    )
+    if item is None:
+        item = {
+            "development_id": development_id,
+            "kind": _clean(primary.get("kind")),
+            "title": _clean(primary.get("label")),
+            "actual_state": "",
+        }
+        developments.append(item)
+    planned_state = _clean(
+        (direction.get("ending_condition") or {}).get("development_state_after")
+    ) or _state_after(_development_type(direction.get("development_type")))
+    item["planned_state"] = planned_state
+    item["planned_development_type"] = _development_type(direction.get("development_type"))
+    continuity_result = continuity_result if isinstance(continuity_result, dict) else {}
+    if continuity_result.get("approved") is True and _clean(continuity_result.get("status")).upper() == "PASS":
+        item["actual_state"] = planned_state
+        item["actual_continuity_revision"] = _clean(continuity_result.get("revision"))
+    result["active_developments"] = developments
+    return result
+
+
+def _progression_from_plan(plan: dict[str, Any]) -> tuple[str, list[str]]:
+    objective = _clean(plan.get("chapter_objective"))
+    if objective:
+        return objective, ["chapter_objective"]
+    event_objectives = [
+        (_clean(item.get("objective")), f"event_placements[{index}].objective")
+        for index, item in enumerate(plan.get("event_placements") or [])
+        if isinstance(item, dict) and _clean(item.get("objective"))
+    ]
+    if event_objectives:
+        return " ".join(item[0] for item in event_objectives), [item[1] for item in event_objectives]
+    kickoff = _clean(plan.get("generation_kickoff"))
+    if kickoff:
+        return kickoff, ["generation_kickoff"]
+    return "", []
+
+
+def _derive_chapter_shape(plan: dict[str, Any], development_type: str) -> str:
+    explicit = _clean(plan.get("chapter_shape"))
+    if explicit in CHAPTER_SHAPES - {""}:
+        return explicit
+    if development_type == "transition":
+        return "transition"
+    if development_type == "aftermath":
+        return "aftermath"
+    placements = plan.get("event_placements") or []
+    return "multiple_scenes" if len(placements) > 1 else "continuous_scene"
+
+
+def _state_after(development_type: str) -> str:
+    return {
+        "introduce": "introduced",
+        "continue": "continuing",
+        "escalate": "escalating",
+        "apex": "apex",
+        "resolve": "resolved",
+        "aftermath": "aftermath",
+        "transition": "continuing",
+    }.get(development_type, "")
+
+
+def _first_text(*values: Any) -> str:
+    return next((_clean(value) for value in values if _clean(value)), "")
 
 
 def _development_type(value: Any, *, strict: bool = False) -> str:
