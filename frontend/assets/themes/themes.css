@@ -6914,3 +6914,49 @@ html[data-theme="fantasy"] :is(#generation-check-readiness, #generation-execute)
   box-shadow: 0 0 0 3px rgba(243, 160, 222, 0.11) !important;
 }
 
+/* Chapter Planning vNext native selectors keep readable popup colors per theme. */
+html[data-theme="sci-fi"] .chapter-development-card select {
+  color-scheme: dark !important;
+  background: #030f23 !important;
+  color: #e7f5ff !important;
+  border-color: rgba(70, 217, 255, 0.72) !important;
+}
+html[data-theme="sci-fi"] .chapter-development-card select option {
+  background: #030f23 !important;
+  color: #e7f5ff !important;
+}
+html[data-theme="sci-fi"] .chapter-development-card select option:checked {
+  background: #49337f !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="mystery"] .chapter-development-card select {
+  color-scheme: dark !important;
+  background: #120c0a !important;
+  color: #f5e9d4 !important;
+  border-color: #c9a15d !important;
+}
+html[data-theme="mystery"] .chapter-development-card select option {
+  background: #120c0a !important;
+  color: #f5e9d4 !important;
+}
+html[data-theme="mystery"] .chapter-development-card select option:checked {
+  background: #532331 !important;
+  color: #fff4e3 !important;
+}
+
+html[data-theme="fantasy"] .chapter-development-card select {
+  color-scheme: dark !important;
+  background: #160c25 !important;
+  color: #fff2fb !important;
+  border-color: rgba(243, 160, 222, 0.52) !important;
+}
+html[data-theme="fantasy"] .chapter-development-card select option {
+  background: #160c25 !important;
+  color: #fff2fb !important;
+}
+html[data-theme="fantasy"] .chapter-development-card select option:checked {
+  background: #7d4aa9 !important;
+  color: #ffffff !important;
+}
+

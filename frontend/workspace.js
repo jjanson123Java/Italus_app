@@ -3802,7 +3802,8 @@
         author_confirmed: directionConfirmed
       },
       optional_beats: optionalBeats,
-      include_approved_beats: document.getElementById('chapter-beats-enabled')?.checked === true,
+      include_approved_beats: optionalBeats.length > 0
+        && document.getElementById('chapter-beats-enabled')?.checked === true,
       story_control_refs: storyControlRefs,
       story_control_form: {
         control_type: String(document.getElementById('story-control-type')?.value || ''),
@@ -4223,6 +4224,7 @@
     const chapterDevelopment = chapter.chapter_development || {};
     const chapterDirection = chapter.chapter_direction || {};
     const chapterBeats = chapter.optional_beats || [];
+    const beatMasterDisabled = chapterBeats.length === 0;
     const vnext = response.chapter_planning_vnext || {};
     const directionRecommendation = chapterDirection.recommendation || vnext.recommendation || {};
     const selectedDevelopmentType = String(chapterDevelopment.selected_type || chapterDirection.development_type || '');
@@ -4812,10 +4814,10 @@
         </details>
 
         <details id="chapter-optional-beats-section" class="chapter-planner-card chapter-optional-beats-card">
-          <summary><strong>Optional Chapter Beats</strong> — ${number(chapterBeats.length)}</summary>
+          <summary><strong>Optional Chapter Beats</strong> — ${chapterBeats.length ? number(chapterBeats.length) : 'No beats added'}</summary>
           <p class="chapter-direction-help">Detailed beats are optional and remain off until you enable them. They divide the confirmed direction into smaller actions; they do not replace Canon, events, Story Controls, POV, kickoff, objective, or restrictions.</p>
-          <label class="chapter-beats-master"><input type="checkbox" id="chapter-beats-enabled" ${chapter.include_approved_beats === true ? 'checked' : ''} ${readOnly || loading ? 'disabled' : ''}> Enable approved beats for this chapter</label>
-          <div class="chapter-beat-list">${beatRows || '<div class="workspace-disabled-note">No beats are defined. Add one only when extra scene guidance would help.</div>'}</div>
+          <label class="chapter-beats-master"><input type="checkbox" id="chapter-beats-enabled" ${chapterBeats.length > 0 && chapter.include_approved_beats === true ? 'checked' : ''} ${readOnly || loading || beatMasterDisabled ? 'disabled' : ''}><span>Enable approved beats for this chapter</span></label>
+          <div class="chapter-beat-list">${beatRows || '<div class="workspace-disabled-note">No optional beats added. This is valid. Add a beat before enabling beat guidance, and only when extra scene direction would help.</div>'}</div>
           <div class="chapter-planner-actions"><button type="button" id="chapter-beat-add" class="secondary-action" ${readOnly || loading ? 'disabled' : ''}>Add Optional Beat</button></div>
         </details>
 

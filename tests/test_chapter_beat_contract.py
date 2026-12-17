@@ -6,6 +6,20 @@ from app.services import chapter_beat_service
 
 
 class ChapterBeatContractTests(unittest.TestCase):
+    def test_master_inclusion_is_false_when_no_beats_exist(self) -> None:
+        self.assertFalse(
+            chapter_beat_service.effective_include_approved_beats(
+                requested=True,
+                beats=[],
+            )
+        )
+        self.assertTrue(
+            chapter_beat_service.effective_include_approved_beats(
+                requested=True,
+                beats=[{"beat_id": "beat_test"}],
+            )
+        )
+
     def test_normalizes_author_extracted_and_suggested_beats(self) -> None:
         authority = {
             "source_plan_sha256": "plan-sha",

@@ -774,10 +774,14 @@ def save_chapter_draft_for_context(
         else current.get("optional_beats") or [],
         authority=vnext_authority,
     )
-    include_approved_beats = (
+    include_approved_beats_requested = (
         payload.get("include_approved_beats") is True
         if "include_approved_beats" in payload
         else current.get("include_approved_beats") is True
+    )
+    include_approved_beats = chapter_beat_service.effective_include_approved_beats(
+        requested=include_approved_beats_requested,
+        beats=optional_beats,
     )
 
     candidate = {

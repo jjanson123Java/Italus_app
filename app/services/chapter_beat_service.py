@@ -17,6 +17,16 @@ class ChapterBeatContractError(ValueError):
     """Raised when explicit optional-beat data is structurally invalid."""
 
 
+def effective_include_approved_beats(
+    *,
+    requested: bool,
+    beats: list[dict[str, Any]],
+) -> bool:
+    """Return true only when the master switch can include an actual beat."""
+
+    return requested is True and isinstance(beats, list) and len(beats) > 0
+
+
 def normalize_beats(
     values: list[dict[str, Any]],
     *,

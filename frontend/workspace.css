@@ -328,6 +328,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .9rem;
+  margin-top: .9rem;
 }
 .chapter-direction-grid label,
 .chapter-beat-row label {
@@ -343,13 +344,41 @@
   min-width: 0;
   box-sizing: border-box;
 }
+.chapter-development-card :is(#chapter-development-type, #chapter-direction-shape) {
+  color-scheme: dark;
+  width: 100%;
+  min-height: 44px;
+  background: #0c1510;
+  color: #f3dfaa;
+}
+.chapter-development-card :is(#chapter-development-type, #chapter-direction-shape) option {
+  background: #0c1510;
+  color: #f3dfaa;
+}
+.chapter-development-card :is(#chapter-development-type, #chapter-direction-shape) option:checked {
+  background: #315b43;
+  color: #fff8e8;
+}
 .chapter-direction-confirmation,
 .chapter-beats-master {
   display: flex;
   gap: .6rem;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: flex-start;
   margin: 1rem 0;
   font-weight: 700;
+  text-align: left;
+}
+.chapter-direction-confirmation input[type="checkbox"],
+.chapter-beats-master input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+}
+.chapter-beats-master input[type="checkbox"]:disabled {
+  cursor: not-allowed;
 }
 .chapter-direction-status {
   padding: .75rem .9rem;

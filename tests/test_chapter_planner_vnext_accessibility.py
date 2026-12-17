@@ -35,6 +35,19 @@ class ChapterPlannerVNextAccessibilityTests(unittest.TestCase):
         self.assertIn("--mystery-", THEMES)
         self.assertIn("--fantasy-", THEMES)
 
+    def test_new_selectors_and_master_checkboxes_are_readable_in_every_theme(self) -> None:
+        self.assertIn("#chapter-development-type", CSS)
+        self.assertIn("#chapter-direction-shape", CSS)
+        self.assertIn("color-scheme: dark", CSS)
+        self.assertIn("margin-top: .9rem", CSS)
+        self.assertIn('.chapter-beats-master input[type="checkbox"]', CSS)
+        self.assertIn("flex: 0 0 auto", CSS)
+        for theme in ("sci-fi", "mystery", "fantasy"):
+            self.assertIn(
+                f'html[data-theme="{theme}"] .chapter-development-card select',
+                THEMES,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
