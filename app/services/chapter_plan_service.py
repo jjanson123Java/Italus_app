@@ -33,6 +33,8 @@ from app.services import (
     book_plan_service,
     book_scope_service,
     canon_index_service,
+    chapter_beat_service,
+    chapter_direction_service,
     pov_contract_service,
     story_eligibility_service,
     story_control_service,
@@ -352,6 +354,10 @@ def get_chapter_plan_contract() -> dict[str, Any]:
             "restrictions": "optional author text list",
             "story_control_refs": "optional Story Control IDs; registry is introduced in Patch 24",
             "advanced_sequence": "optional advanced author-authored sequence",
+            "chapter_development": "additive vNext author-selected development metadata",
+            "chapter_direction": "additive vNext positive chapter direction",
+            "optional_beats": "optional author-reviewed beat drafts; disabled by default",
+            "include_approved_beats": "default-off inclusion control for approved beats",
         },
         "placement_positions": sorted(PLACEMENT_POSITIONS),
         "event_relationship_types": sorted(EVENT_RELATIONSHIP_TYPES),
@@ -371,8 +377,10 @@ def get_chapter_plan_contract() -> dict[str, Any]:
             "prospective_book_scope_amendment": False,
             "chapter_knowledge_pack": False,
             "generation": False,
+            "chapter_planning_vnext": chapter_direction_service.chapter_planning_vnext_state(),
         },
         "execution_locks": _execution_locks(),
+        "chapter_planning_vnext": chapter_direction_service.chapter_planning_vnext_state(),
     }
 
 
@@ -425,6 +433,7 @@ def get_chapter_plan_for_context(
             "books": decorated_books,
         },
         "execution_locks": _execution_locks(),
+        "chapter_planning_vnext": chapter_direction_service.chapter_planning_vnext_state(),
     }
 
 
@@ -725,6 +734,59 @@ def save_chapter_draft_for_context(
         book["chapters"].append(current)
         book["chapters"].sort(key=lambda item: int(item["chapter_number"]))
 
+    chapter_development = _normalize_chapter_development(
+        payload.get("chapter_development")
+        if "chapter_development" in payload
+        else current.get("chapter_development")
+    )
+    raw_direction = (
+        payload.get("chapter_direction")
+        if "chapter_direction" in payload
+        else current.get("chapter_direction") or {}
+    )
+    current_direction = current.get("chapter_direction") or {}
+    vnext_authority = {
+        "source_plan_sha256": str(
+            (raw_direction.get("source_plan_sha256") if isinstance(raw_direction, dict) else "")
+            or (
+                current_direction.get("source_plan_sha256")
+                if isinstance(current_direction, dict)
+                else ""
+            )
+            or current.get("content_hash")
+            or ""
+        ),
+        "source_continuity_sha256": str(
+            (
+                raw_direction.get("source_continuity_sha256")
+                if isinstance(raw_direction, dict)
+                else ""
+            )
+            or (
+                current_direction.get("source_continuity_sha256")
+                if isinstance(current_direction, dict)
+                else ""
+            )
+            or current.get("continuity_revision")
+            or ""
+        ),
+    }
+    chapter_direction = _normalize_chapter_direction(
+        raw_direction,
+        authority=vnext_authority,
+    )
+    optional_beats = _normalize_optional_beats(
+        payload.get("optional_beats")
+        if "optional_beats" in payload
+        else current.get("optional_beats") or [],
+        authority=vnext_authority,
+    )
+    include_approved_beats = (
+        payload.get("include_approved_beats") is True
+        if "include_approved_beats" in payload
+        else current.get("include_approved_beats") is True
+    )
+
     candidate = {
         **deepcopy(current),
         "book_number": book_number,
@@ -747,6 +809,12 @@ def save_chapter_draft_for_context(
         "restrictions": restrictions,
         "story_control_refs": story_control_refs,
         "advanced_sequence": advanced_sequence,
+        "chapter_development": chapter_development,
+        "chapter_direction": chapter_direction,
+        "optional_beats": optional_beats,
+        "include_approved_beats": include_approved_beats,
+        "chapter_planning_vnext_schema": "chapter_plan_vnext_v1",
+        "chapter_planning_vnext_policy": chapter_direction_service.DIRECTION_POLICY_VERSION,
     }
     candidate_hash = _content_hash(candidate)
     revision = int(current.get("revision") or 0)
@@ -1020,6 +1088,12 @@ def _empty_chapter(book_number: int, chapter_number: int) -> dict[str, Any]:
         "restrictions": [],
         "story_control_refs": [],
         "advanced_sequence": [],
+        "chapter_development": {},
+        "chapter_direction": {},
+        "optional_beats": [],
+        "include_approved_beats": False,
+        "chapter_planning_vnext_schema": "chapter_plan_vnext_v1",
+        "chapter_planning_vnext_policy": chapter_direction_service.DIRECTION_POLICY_VERSION,
         "created_at": "",
         "updated_at": "",
     }
@@ -1140,6 +1214,47 @@ def _normalize_existing_document(
                     ),
                     "advanced_sequence": _normalize_advanced_sequence(
                         raw_chapter.get("advanced_sequence", [])
+                    ),
+                    "chapter_development": _normalize_chapter_development(
+                        raw_chapter.get("chapter_development")
+                    ),
+                    "chapter_direction": _normalize_chapter_direction(
+                        raw_chapter.get("chapter_direction") or {},
+                        authority={
+                            "source_plan_sha256": str(
+                                (raw_chapter.get("chapter_direction") or {}).get("source_plan_sha256")
+                                if isinstance(raw_chapter.get("chapter_direction"), dict)
+                                else ""
+                            ),
+                            "source_continuity_sha256": str(
+                                (raw_chapter.get("chapter_direction") or {}).get("source_continuity_sha256")
+                                if isinstance(raw_chapter.get("chapter_direction"), dict)
+                                else ""
+                            ),
+                        },
+                    ),
+                    "optional_beats": _normalize_optional_beats(
+                        raw_chapter.get("optional_beats") or [],
+                        authority={
+                            "source_plan_sha256": str(
+                                (raw_chapter.get("chapter_direction") or {}).get("source_plan_sha256")
+                                if isinstance(raw_chapter.get("chapter_direction"), dict)
+                                else ""
+                            ),
+                            "source_continuity_sha256": str(
+                                (raw_chapter.get("chapter_direction") or {}).get("source_continuity_sha256")
+                                if isinstance(raw_chapter.get("chapter_direction"), dict)
+                                else ""
+                            ),
+                        },
+                    ),
+                    "include_approved_beats": raw_chapter.get("include_approved_beats") is True,
+                    "chapter_planning_vnext_schema": str(
+                        raw_chapter.get("chapter_planning_vnext_schema") or "chapter_plan_vnext_v1"
+                    ),
+                    "chapter_planning_vnext_policy": str(
+                        raw_chapter.get("chapter_planning_vnext_policy")
+                        or chapter_direction_service.DIRECTION_POLICY_VERSION
                     ),
                     "created_at": str(raw_chapter.get("created_at") or ""),
                     "updated_at": str(raw_chapter.get("updated_at") or ""),
@@ -1349,6 +1464,17 @@ def _decorate_chapter(
     else:
         lifecycle = CHAPTER_STATUS_DRAFT
 
+    vnext_state = chapter_direction_service.chapter_planning_vnext_state()
+    vnext_metadata: dict[str, Any] = {"capability": vnext_state}
+    if vnext_state["mode"] in {"shadow", "on"}:
+        vnext_metadata["unsaved_recommendation"] = (
+            chapter_direction_service.recommend_development(
+                plan=chapter,
+                continuity={},
+                book_plan={},
+            )
+        )
+
     return {
         **deepcopy(chapter),
         "status": CHAPTER_STATUS_COMPLETE if has_content else CHAPTER_STATUS_DRAFT,
@@ -1372,6 +1498,7 @@ def _decorate_chapter(
                 else "Chapter planning dependencies are not yet fully approved/current."
             ),
         },
+        "chapter_planning_vnext": vnext_metadata,
     }
 
 
@@ -1756,6 +1883,15 @@ def _content_hash(chapter: dict[str, Any]) -> str:
         payload["pov_type"] = pov_type
     if pov_omniscient_style:
         payload["pov_omniscient_style"] = pov_omniscient_style
+    if _has_vnext_content(chapter):
+        payload.update(
+            {
+                "chapter_development": deepcopy(chapter.get("chapter_development") or {}),
+                "chapter_direction": deepcopy(chapter.get("chapter_direction") or {}),
+                "optional_beats": deepcopy(chapter.get("optional_beats") or []),
+                "include_approved_beats": chapter.get("include_approved_beats") is True,
+            }
+        )
     encoded = json.dumps(
         payload,
         sort_keys=True,
@@ -1787,6 +1923,31 @@ def _has_planning_content(chapter: dict[str, Any]) -> bool:
         or chapter.get("restrictions")
         or chapter.get("story_control_refs")
         or chapter.get("advanced_sequence")
+        or _has_vnext_content(chapter)
+    )
+
+
+def _has_vnext_content(chapter: dict[str, Any]) -> bool:
+    direction = chapter.get("chapter_direction") or {}
+    meaningful_direction = bool(
+        isinstance(direction, dict)
+        and (
+            direction.get("development_type")
+            or direction.get("primary_development_ref")
+            or direction.get("secondary_development_refs")
+            or (direction.get("starting_state") or {}).get("summary")
+            or (direction.get("progression_obligation") or {}).get("summary")
+            or (direction.get("ending_condition") or {}).get("summary")
+            or direction.get("chapter_shape")
+            or direction.get("unresolved_refs")
+            or direction.get("author_confirmed") is True
+        )
+    )
+    return bool(
+        chapter.get("chapter_development")
+        or meaningful_direction
+        or chapter.get("optional_beats")
+        or chapter.get("include_approved_beats") is True
     )
 
 
@@ -1822,6 +1983,12 @@ def _stored_document(document: dict[str, Any]) -> dict[str, Any]:
                         "restrictions",
                         "story_control_refs",
                         "advanced_sequence",
+                        "chapter_development",
+                        "chapter_direction",
+                        "optional_beats",
+                        "include_approved_beats",
+                        "chapter_planning_vnext_schema",
+                        "chapter_planning_vnext_policy",
                         "created_at",
                         "updated_at",
                     )
@@ -1840,6 +2007,55 @@ def _stored_document(document: dict[str, Any]) -> dict[str, Any]:
         "created_at": str(document.get("created_at") or ""),
         "updated_at": str(document.get("updated_at") or ""),
     }
+
+
+def _normalize_chapter_development(raw: Any) -> dict[str, Any]:
+    if raw in (None, ""):
+        return {}
+    if not isinstance(raw, dict):
+        raise ChapterPlanContractError("chapter_development must be an object.")
+    normalized = deepcopy(raw)
+    selected = str(raw.get("selected_type") or "").strip().casefold()
+    if selected and selected not in chapter_direction_service.DEVELOPMENT_TYPES:
+        raise ChapterPlanContractError(
+            "chapter_development.selected_type is not a supported Chapter Development."
+        )
+    normalized.update(
+        {
+            "selected_type": selected,
+            "author_confirmed": raw.get("author_confirmed") is True,
+            "policy_version": chapter_direction_service.DIRECTION_POLICY_VERSION,
+        }
+    )
+    return normalized
+
+
+def _normalize_chapter_direction(
+    raw: Any,
+    *,
+    authority: dict[str, Any],
+) -> dict[str, Any]:
+    try:
+        return chapter_direction_service.normalize_direction(
+            raw or {},
+            authority=authority,
+        )
+    except chapter_direction_service.ChapterDirectionContractError as exc:
+        raise ChapterPlanContractError(str(exc)) from exc
+
+
+def _normalize_optional_beats(
+    raw: Any,
+    *,
+    authority: dict[str, Any],
+) -> list[dict[str, Any]]:
+    try:
+        return chapter_beat_service.normalize_beats(
+            raw or [],
+            authority=authority,
+        )
+    except chapter_beat_service.ChapterBeatContractError as exc:
+        raise ChapterPlanContractError(str(exc)) from exc
 
 
 def _book_by_number(

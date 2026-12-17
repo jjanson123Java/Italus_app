@@ -224,6 +224,35 @@ class ChapterPlanDraftRequest(BaseModel):
     restrictions: list[str] = Field(default_factory=list)
     story_control_refs: list[str] = Field(default_factory=list)
     advanced_sequence: list[Any] = Field(default_factory=list)
+    chapter_development: dict[str, Any] = Field(default_factory=dict)
+    chapter_direction: dict[str, Any] = Field(default_factory=dict)
+    optional_beats: list[dict[str, Any]] = Field(default_factory=list)
+    include_approved_beats: bool = Field(default=False)
+
+
+_CHAPTER_PLAN_VNEXT_REQUEST_FIELDS = frozenset(
+    {
+        "chapter_development",
+        "chapter_direction",
+        "optional_beats",
+        "include_approved_beats",
+    }
+)
+
+
+def _chapter_plan_request_payload(request: ChapterPlanDraftRequest) -> dict[str, Any]:
+    """Keep absent additive fields absent so legacy clients cannot erase vNext data."""
+
+    payload = _model_to_dict(request)
+    fields_set_value = (
+        request.model_fields_set
+        if hasattr(request, "model_fields_set")
+        else getattr(request, "__fields_set__", set())
+    )
+    fields_set = set(fields_set_value)
+    for field_name in _CHAPTER_PLAN_VNEXT_REQUEST_FIELDS - fields_set:
+        payload.pop(field_name, None)
+    return payload
 
 
 class ChapterKnowledgePackCompileRequest(BaseModel):
@@ -871,7 +900,7 @@ def save_chapter_plan_chapter(
             project_id,
             book_number=book_number,
             chapter_number=chapter_number,
-            payload=_model_to_dict(request),
+            payload=_chapter_plan_request_payload(request),
         )
     except (ProjectNotFoundError, InvalidProjectIdError) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
