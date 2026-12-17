@@ -896,12 +896,30 @@ def save_chapter_plan_chapter(
 ):
     """Persist one lightweight Chapter Plan draft."""
     try:
-        return chapter_plan_service.save_chapter_draft(
+        before = chapter_plan_service.get_chapter(
+            project_id,
+            book_number=book_number,
+            chapter_number=chapter_number,
+        )
+        result = chapter_plan_service.save_chapter_draft(
             project_id,
             book_number=book_number,
             chapter_number=chapter_number,
             payload=_chapter_plan_request_payload(request),
         )
+        after = chapter_plan_service.get_chapter(
+            project_id,
+            book_number=book_number,
+            chapter_number=chapter_number,
+        )
+        result["chapter_planning_ledger"] = book_ledger_service.capture_chapter_plan_save(
+            project_id,
+            book_number=book_number,
+            chapter_number=chapter_number,
+            before=before,
+            after=after,
+        )
+        return result
     except (ProjectNotFoundError, InvalidProjectIdError) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except chapter_plan_service.ChapterPlanContractError as exc:
@@ -2898,10 +2916,13 @@ def commit_project_provider_generation_approved_continuity(
     """Commit exact author-accepted prose through the Primary 36B boundary."""
 
     try:
-        return approved_continuity_integration_service.commit_generation_approved_continuity(
+        result = approved_continuity_integration_service.commit_generation_approved_continuity(
             project_id,
             generation_id,
             established=[item.dict() for item in payload.established],
+        )
+        return book_ledger_service.capture_continuity_result(
+            project_id, generation_id, result
         )
     except (ProjectNotFoundError, InvalidProjectIdError) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc

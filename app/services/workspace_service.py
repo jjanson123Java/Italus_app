@@ -650,6 +650,16 @@ def _author_library_payload(
             {},
         )
         reopening_mode = str(continuity_reopening.get("mode") or "")
+        chapter_development = item.get("chapter_development") or {}
+        chapter_direction = item.get("chapter_direction") or {}
+        optional_beats = item.get("optional_beats") or []
+        enabled_beats = [
+            beat
+            for beat in optional_beats
+            if isinstance(beat, dict)
+            and beat.get("enabled") is True
+            and beat.get("approved") is True
+        ]
         chapter_items.append(
             {
                 "book_number": book_number,
@@ -672,6 +682,16 @@ def _author_library_payload(
                     if isinstance(ref, dict) and str(ref.get("label") or ref.get("event_summary") or ref.get("record_id") or ref.get("event_id") or "").strip()
                 ],
                 "kickoff": str(item.get("generation_kickoff") or ""),
+                "chapter_development_type": str(
+                    chapter_development.get("selected_type")
+                    or chapter_direction.get("development_type")
+                    or ""
+                ),
+                "chapter_direction_confirmed": bool(
+                    chapter_direction.get("author_confirmed") is True
+                    or chapter_development.get("author_confirmed") is True
+                ),
+                "enabled_optional_beat_count": len(enabled_beats),
                 "continuity_locked": bool(continuity_commit),
                 "planner_locked": bool(continuity_commit) or reopening_mode == "text_correction" or bool(upstream_correction),
                 "generation_locked": bool(continuity_commit) or bool(continuity_reopening) or bool(upstream_correction),

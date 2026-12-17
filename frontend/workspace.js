@@ -2734,6 +2734,9 @@
             <div><strong>Selected Canon</strong><span>${number(chapter.canon_count)}</span></div>
             <div><strong>Assigned Events</strong><span>${number(chapter.event_count)}</span></div>
             <div><strong>Saved Version</strong><span>${number(chapter.revision)}</span></div>
+             <div><strong>Chapter Development</strong><span>${escapeHtml(String(chapter.chapter_development_type || 'Not selected').replaceAll('_', ' '))}</span></div>
+             <div><strong>Chapter Direction</strong><span>${chapter.chapter_direction_confirmed ? 'Author confirmed' : 'Not confirmed'}</span></div>
+             <div><strong>Optional Beats</strong><span>${number(chapter.enabled_optional_beat_count)} enabled</span></div>
           </div>
           ${(chapter.selected_canon_labels || []).length ? `<div class="library-chapter-detail-block"><strong>Canon Used</strong><div class="library-chip-list">${chapter.selected_canon_labels.map((label) => `<span>${escapeHtml(label)}</span>`).join('')}</div></div>` : ''}
           ${(chapter.assigned_event_labels || []).length ? `<div class="library-chapter-detail-block"><strong>Events Used</strong><div class="library-readable-text"><ul>${chapter.assigned_event_labels.map((label) => `<li>${escapeHtml(label)}</li>`).join('')}</ul></div></div>` : ''}

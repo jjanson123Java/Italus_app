@@ -1,6 +1,7 @@
 """Read-only book development history projected from project-local evidence."""
 from __future__ import annotations
 
+from copy import deepcopy
 import hashlib
 import json
 import re
@@ -62,6 +63,254 @@ def capture_check(project_id, generation_id, operation, result):
         logging.getLogger(__name__).exception("Could not record supplemental Book Ledger check")
         result["ledger_notice"] = "The check completed but its supplemental Ledger entry could not be saved."
     return result
+
+
+def _write_immutable_event(project_id, directory_name, record):
+    """Write one content-addressed audit event without changing source state."""
+    directory = project_loader.project_dir(project_id) / directory_name
+    directory.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps(record, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    path = directory / (hashlib.sha256(raw).hexdigest() + ".json")
+    if path.exists():
+        if path.read_bytes() != raw:
+            raise ValueError("Immutable Ledger event identity collision.")
+        return path.stem
+    tmp = directory / (uuid4().hex + ".tmp")
+    try:
+        tmp.write_bytes(raw)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+    return path.stem
+
+
+def capture_chapter_plan_save(
+    project_id,
+    *,
+    book_number,
+    chapter_number,
+    before,
+    after,
+):
+    """Record an exact Chapter Plan transition after a successful save."""
+    before_chapter = deepcopy((before or {}).get("chapter") or {})
+    after_chapter = deepcopy((after or {}).get("chapter") or {})
+    before_hash = str(before_chapter.get("content_hash") or "")
+    after_hash = str(after_chapter.get("content_hash") or "")
+    if before_hash and before_hash == after_hash:
+        return {"status": "no_change", "event_key": ""}
+
+    recommendation = deepcopy(
+        (((before_chapter.get("chapter_planning_vnext") or {}).get(
+            "unsaved_recommendation"
+        )) or {})
+    )
+    development = deepcopy(after_chapter.get("chapter_development") or {})
+    direction = deepcopy(after_chapter.get("chapter_direction") or {})
+    beats = [deepcopy(item) for item in after_chapter.get("optional_beats") or []]
+    previous_development = deepcopy(before_chapter.get("chapter_development") or {})
+    previous_direction = deepcopy(before_chapter.get("chapter_direction") or {})
+    previous_beats = [
+        deepcopy(item) for item in before_chapter.get("optional_beats") or []
+    ]
+    changes = []
+    for label, old, new in (
+        ("Chapter development", previous_development, development),
+        ("Chapter direction", previous_direction, direction),
+        ("Optional chapter beats", previous_beats, beats),
+        (
+            "Use approved optional beats",
+            before_chapter.get("include_approved_beats") is True,
+            after_chapter.get("include_approved_beats") is True,
+        ),
+    ):
+        if old != new:
+            changes.append(label)
+    record = {
+        "schema_version": "chapter_planning_ledger_event_v1",
+        "event_type": "chapter_plan_saved",
+        "project_id": project_id,
+        "book_number": int(book_number),
+        "chapter_number": int(chapter_number),
+        "recorded_at": str(after_chapter.get("updated_at") or datetime.now(timezone.utc).isoformat()),
+        "before": {
+            "revision": int(before_chapter.get("revision") or 0),
+            "content_sha256": before_hash,
+        },
+        "after": {
+            "revision": int(after_chapter.get("revision") or 0),
+            "content_sha256": after_hash,
+        },
+        "recommendation": {
+            "recommended_development_type": str(
+                recommendation.get("recommended_development_type") or ""
+            ),
+            "reason": str(recommendation.get("reason") or ""),
+            "method": str(recommendation.get("method") or ""),
+            "policy_version": str(recommendation.get("policy_version") or ""),
+        },
+        "author_selection": {
+            "development_type": str(
+                development.get("selected_type")
+                or direction.get("development_type")
+                or ""
+            ),
+            "author_confirmed": bool(
+                development.get("author_confirmed") is True
+                or direction.get("author_confirmed") is True
+            ),
+            "included_approved_beats": after_chapter.get("include_approved_beats") is True,
+        },
+        "direction": direction,
+        "optional_beats": beats,
+        "previous_chapter_development": previous_development,
+        "previous_direction": previous_direction,
+        "previous_optional_beats": previous_beats,
+        "changes": changes,
+        "authority": {
+            "source_plan_sha256": str(direction.get("source_plan_sha256") or ""),
+            "source_continuity_sha256": str(
+                direction.get("source_continuity_sha256") or ""
+            ),
+            "policy_version": str(direction.get("policy_version") or ""),
+        },
+    }
+    return {
+        "status": "recorded",
+        "event_key": _write_immutable_event(
+            project_id, "chapter_planning_ledger", record
+        ),
+    }
+
+
+def capture_continuity_result(project_id, generation_id, result):
+    """Record continuity/reopen propagation without mutating its authority."""
+    commit = deepcopy((result or {}).get("commit") or {})
+    refresh = deepcopy((result or {}).get("next_chapter_knowledge_refresh") or {})
+    record = {
+        "schema_version": "chapter_planning_ledger_event_v1",
+        "event_type": "approved_continuity_committed",
+        "project_id": project_id,
+        "generation_id": generation_id,
+        "book_number": int(commit.get("book_number") or 0),
+        "chapter_number": int(commit.get("chapter_number") or 0),
+        "recorded_at": str(
+            commit.get("committed_at") or datetime.now(timezone.utc).isoformat()
+        ),
+        "commit": selected(
+            commit,
+            "commit_id accepted_version_id accepted_content_sha256 committed_at",
+        ),
+        "downstream_refresh": refresh,
+    }
+    event_key = _write_immutable_event(
+        project_id, "chapter_planning_ledger", record
+    )
+    result["chapter_planning_ledger_event_key"] = event_key
+    return result
+
+
+def _author_facing_planning_event(record):
+    event_type = str(record.get("event_type") or "")
+    public = {
+        "event_type": event_type,
+        "book_number": int(record.get("book_number") or 0),
+        "chapter_number": int(record.get("chapter_number") or 0),
+        "recorded_at": str(record.get("recorded_at") or ""),
+    }
+    if event_type == "chapter_plan_saved":
+        direction = record.get("direction") or {}
+        public.update(
+            {
+                "before": deepcopy(record.get("before") or {}),
+                "after": deepcopy(record.get("after") or {}),
+                "recommendation": deepcopy(record.get("recommendation") or {}),
+                "author_selection": deepcopy(record.get("author_selection") or {}),
+                "changes": [str(item) for item in record.get("changes") or []],
+                "direction": {
+                    "development_type": str(direction.get("development_type") or ""),
+                    "starting_state": str(
+                        (direction.get("starting_state") or {}).get("summary") or ""
+                    ),
+                    "progression_obligation": str(
+                        (direction.get("progression_obligation") or {}).get("summary") or ""
+                    ),
+                    "ending_condition": str(
+                        (direction.get("ending_condition") or {}).get("summary") or ""
+                    ),
+                    "chapter_shape": str(direction.get("chapter_shape") or ""),
+                    "author_confirmed": direction.get("author_confirmed") is True,
+                },
+                "beats": [
+                    {
+                        "title": str(item.get("title") or ""),
+                        "instruction": str(item.get("instruction") or ""),
+                        "origin": str(item.get("origin") or ""),
+                        "approved": item.get("approved") is True,
+                        "enabled": item.get("enabled") is True,
+                        "required_in_prose": item.get("required_in_prose") is True,
+                        "ordinal": int(item.get("ordinal") or 0),
+                    }
+                    for item in record.get("optional_beats") or []
+                ],
+                "authority": deepcopy(record.get("authority") or {}),
+            }
+        )
+    elif event_type == "approved_continuity_committed":
+        refresh = record.get("downstream_refresh") or {}
+        impact = refresh.get("impact") or {}
+        public.update(
+            {
+                "commit": deepcopy(record.get("commit") or {}),
+                "downstream_refresh": {
+                    "status": str(refresh.get("status") or ""),
+                    "reason": str(refresh.get("reason") or ""),
+                    "message": str(refresh.get("message") or ""),
+                    "book_number": int(refresh.get("book_number") or 0),
+                    "chapter_number": int(refresh.get("chapter_number") or 0),
+                    "calls_provider": refresh.get("calls_provider") is True,
+                    "continuity_remains_committed": refresh.get(
+                        "continuity_remains_committed"
+                    ) is True,
+                    "stopped_at": deepcopy(refresh.get("stopped_at") or {}),
+                    "refreshed_chapters": [
+                        {
+                            "book_number": int(item.get("book_number") or 0),
+                            "chapter_number": int(item.get("chapter_number") or 0),
+                        }
+                        for item in refresh.get("refreshed_chapters") or []
+                        if isinstance(item, dict)
+                    ],
+                    "impact": {
+                        "status": str(impact.get("status") or ""),
+                        "author_message": str(impact.get("author_message") or ""),
+                        "automatic_refresh_allowed": impact.get(
+                            "automatic_refresh_allowed"
+                        ) is True,
+                        "card": deepcopy(impact.get("card") or {}),
+                    },
+                },
+            }
+        )
+    return public
+
+
+def read_planning_history(project_id, *, book_number, chapter_number=0):
+    directory = project_loader.project_dir(project_id) / "chapter_planning_ledger"
+    rows = []
+    for path in sorted(directory.glob("*.json")) if directory.exists() else []:
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != path.stem:
+            raise ValueError("Chapter planning Ledger event failed its integrity check.")
+        record = json.loads(raw)
+        if record.get("project_id") != project_id:
+            raise ValueError("Chapter planning Ledger project identity mismatch.")
+        if int(record.get("book_number") or 0) != int(book_number):
+            continue
+        if chapter_number and int(record.get("chapter_number") or 0) != int(chapter_number):
+            continue
+        rows.append(_author_facing_planning_event(record))
+    return sorted(rows, key=lambda item: (item.get("recorded_at") or "", item["event_type"]))
 
 
 def compare(before, after, previous_labels, added_label):
@@ -179,7 +428,17 @@ def read_book(project_id, number, chapter=0):
             kind = "Repaired draft" if r.get("repair_for_generation_id") else "Generated replacement draft"
         timeline = [{"title": kind, "time": r["recorded_at"], "version": version, "sha": sha,
                      "passes": passes, "parent": parent, "parent_archived": parent in excluded,
-                     "model": r["model_id"], "origin": dict(Counter(labels))}]
+                      "model": r["model_id"], "origin": dict(Counter(labels)),
+                      "planning_authority": {
+                          **selected(
+                              r,
+                              "validator_contract_sha256 validator_sidecar_sha256 provider_system_sha256 provider_user_prompt_sha256",
+                          ),
+                          **selected(
+                              r.get("target_output") or {},
+                              "chapter_direction_authority_sha256",
+                          ),
+                      }}]
         state = "Working draft"
         for event in events[gid]:
             next_text = event["content_after"]
@@ -238,7 +497,8 @@ def read_book(project_id, number, chapter=0):
                              "sha": row["content_sha256"], "note": row["author_note"], "rule": row["rule_instruction"]})
         draft = {"id": gid, "chapter": r["chapter_number"], "created": r["recorded_at"],
                  "provider": r["provider_id"], "model": r["model_id"], "state": state, "version": version, "sha": sha,
-                 "origin": dict(Counter(versions[(gid, version)][1])), "events": timeline}
+                  "origin": dict(Counter(versions[(gid, version)][1])), "events": timeline,
+                  "planning_authority": deepcopy(timeline[0].get("planning_authority") or {})}
         result.append(draft)
         by_generation[gid] = draft
     for path in sorted((root / "usage/semantic_validation_receipts").glob("semval_*.json")):
@@ -326,6 +586,9 @@ def read_book(project_id, number, chapter=0):
             "chapter_decorators": chapter_decorators,
             "books": manifest.book_count, "chapters": manifest.chapters_per_book,
             "chapter": chapter, "drafts": result, "texts": texts, "warnings": warnings,
+            "planning_history": read_planning_history(
+                project_id, book_number=number, chapter_number=chapter
+            ),
             "recorded_cost": {k: str(v) for k,v in counts.items()}}
 
 

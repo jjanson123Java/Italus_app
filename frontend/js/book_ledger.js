@@ -120,6 +120,48 @@ window.ItalusBookLedger = (() => {
     }
     return node;
   }
+  function drawPlanningEvent(row) {
+    const label = row.event_type === 'approved_continuity_committed'
+      ? 'Approved Continuity recorded'
+      : 'Chapter Plan saved';
+    const node = section(date(row.recorded_at) + ' · ' + label);
+    if (row.event_type === 'chapter_plan_saved') {
+      const recommendation = row.recommendation || {};
+      const selection = row.author_selection || {};
+      const direction = row.direction || {};
+      if (recommendation.recommended_development_type) node.append(el('p',
+        'Italus suggested ' + recommendation.recommended_development_type + '. ' + (recommendation.reason || '')));
+      node.append(el('p',
+        'Author selected ' + (selection.development_type || 'no development type') +
+        (selection.author_confirmed ? ' and confirmed the direction.' : '; confirmation remained open.')));
+      if ((row.changes || []).length) node.append(el('p', 'Changed · ' + row.changes.join(' · ')));
+      for (const [name, value] of [
+        ['Starting state', direction.starting_state],
+        ['Required advancement', direction.progression_obligation],
+        ['Ending condition', direction.ending_condition]
+      ]) if (value) node.append(el('p', name + ' · ' + value));
+      if (direction.chapter_shape) node.append(el('p', 'Chapter shape · ' + direction.chapter_shape.replaceAll('_', ' ')));
+      const beats = row.beats || [];
+      if (beats.length) {
+        const beatBox = section(beats.length + ' optional chapter beat' + (beats.length === 1 ? '' : 's'));
+        for (const beat of beats) beatBox.append(el('p',
+          (beat.ordinal ? beat.ordinal + '. ' : '') + (beat.title || 'Untitled beat') + ' · ' + (beat.instruction || '') +
+          (beat.approved ? ' · Author approved' : ' · Not approved') +
+          (beat.enabled ? ' · Enabled' : ' · Disabled') +
+          (beat.required_in_prose ? ' · Required in prose' : '')));
+        node.append(beatBox);
+      }
+    } else {
+      const refresh = row.downstream_refresh || {};
+      node.append(el('p', refresh.status === 'refreshed'
+        ? 'Compatible downstream Chapter Knowledge refreshed automatically.'
+        : refresh.status === 'review_required'
+          ? 'A downstream chapter requires author review before its Knowledge is refreshed.'
+          : 'Continuity was recorded. No downstream refresh was required.'));
+      if ((refresh.impact || {}).author_message) node.append(el('p', refresh.impact.author_message));
+    }
+    return node;
+  }
 
   async function mount(panel, projectId, bookNumber) {
     const root = el('div', null, 'workspace-content ledger-screen');
@@ -155,6 +197,12 @@ window.ItalusBookLedger = (() => {
           const area = el('section',null,'workspace-panel'); root.append(area);
           if (tab === 'Chapter history') {
             area.append(el('h3','How was this book developed?'));
+            const planning = data.planning_history || [];
+            if (planning.length) {
+              const planningBox = section('Chapter planning and continuity · ' + planning.length + ' recorded action' + (planning.length === 1 ? '' : 's'));
+              for (const row of [...planning].reverse()) planningBox.append(drawPlanningEvent(row));
+              area.append(planningBox);
+            }
             if (!data.drafts.length) area.append(el('p','No completed production drafts for this selection.'));
             for (const draft of [...data.drafts].reverse()) {
               const box = section(chapterLabel(data,draft.chapter) + ' · ' + date(draft.created) + ' · ' + draft.state);

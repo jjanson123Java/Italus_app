@@ -168,6 +168,52 @@ def report_rows(data, request, highlights=None):
         if title:
             heading += (f"\n{decorator}" if decorator else "") + f"\n{title}"
         rows.append(("chapter_heading", heading))
+        if request.private_history:
+            planning_rows = [
+                item for item in data.get("planning_history") or []
+                if int(item.get("chapter_number") or 0) == ch
+            ]
+            if planning_rows:
+                rows.append(("label", "Chapter planning and continuity"))
+            for item in planning_rows:
+                when = item.get("recorded_at") or "Date unavailable"
+                if item.get("event_type") == "chapter_plan_saved":
+                    recommendation = item.get("recommendation") or {}
+                    selection = item.get("author_selection") or {}
+                    rows.append(("meta", when + " · Chapter Plan saved"))
+                    if recommendation.get("recommended_development_type"):
+                        rows.append(("text", "Italus recommendation · " + str(
+                            recommendation["recommended_development_type"]
+                        ) + " · " + str(recommendation.get("reason") or "")))
+                    rows.append(("text", "Author-selected chapter development · " + str(
+                        selection.get("development_type") or "Not selected"
+                    )))
+                    if item.get("changes"):
+                        rows.append(("text", "Changed · " + " · ".join(
+                            str(value) for value in item["changes"]
+                        )))
+                    direction = item.get("direction") or {}
+                    for label, key in (
+                        ("Starting state", "starting_state"),
+                        ("Required advancement", "progression_obligation"),
+                        ("Ending condition", "ending_condition"),
+                    ):
+                        if direction.get(key):
+                            rows.append(("text", label + " · " + str(direction[key])))
+                    for beat in item.get("beats") or []:
+                        rows.append(("text", "Optional beat · " + str(
+                            beat.get("title") or "Untitled beat"
+                        ) + " · " + str(beat.get("instruction") or "") + (
+                            " · Author approved" if beat.get("approved") else " · Not approved"
+                        ) + (
+                            " · Enabled" if beat.get("enabled") else " · Disabled"
+                        )))
+                elif item.get("event_type") == "approved_continuity_committed":
+                    rows.append(("meta", when + " · Approved Continuity recorded"))
+                    refresh = item.get("downstream_refresh") or {}
+                    rows.append(("text", "Downstream Chapter Knowledge · " + str(
+                        refresh.get("status") or "No refresh required"
+                    ).replace("_", " ")))
         history = []
         for other in data["drafts"]:
             if other["chapter"] == ch:
@@ -260,6 +306,15 @@ def report_rows(data, request, highlights=None):
                 for k in ("version", "sha", "receipt", "model", "outcome", "note", "rule", "executions", "reused_batches"):
                     if k in e:
                         rows.append(("text", k.replace("_"," ").title() + " · " + str(e[k])))
+                authority = e.get("planning_authority") or {}
+                if authority.get("chapter_direction_authority_sha256"):
+                    rows.append(("text", "Chapter Direction sent to the provider · SHA-256 " + str(
+                        authority["chapter_direction_authority_sha256"]
+                    )))
+                if authority.get("validator_sidecar_sha256"):
+                    rows.append(("text", "Validation authority snapshot · SHA-256 " + str(
+                        authority["validator_sidecar_sha256"]
+                    )))
                 if e.get("origin"):
                     rows.append(("text", "Wording in this version · " + ", ".join(f"{n:,} {k}" for k,n in e["origin"].items())))
                 if e.get("declaration"):
