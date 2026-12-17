@@ -38,6 +38,7 @@ from app.services import (
     book_knowledge_pack_service,
     book_plan_service,
     canon_index_service,
+    chapter_beat_service,
     chapter_direction_service,
     chapter_plan_service,
     pov_contract_service,
@@ -90,6 +91,7 @@ def build_chapter_direction_authority(
     *,
     source_plan_sha256: str,
     source_continuity_sha256: str = "",
+    allow_compatible_continuity_rebind: bool = False,
 ) -> dict[str, Any]:
     """Build positive direction authority without inventing chapter content."""
 
@@ -101,7 +103,10 @@ def build_chapter_direction_authority(
         raise ChapterKnowledgePackNotReadyError("Chapter Direction is stale for the saved Chapter Plan.")
     expected_continuity = str(source_continuity_sha256 or "")
     if expected_continuity and str(direction.get("source_continuity_sha256") or "") != expected_continuity:
-        raise ChapterKnowledgePackNotReadyError("Chapter Direction is stale for Approved Continuity.")
+        if allow_compatible_continuity_rebind:
+            direction["source_continuity_sha256"] = expected_continuity
+        else:
+            raise ChapterKnowledgePackNotReadyError("Chapter Direction is stale for Approved Continuity.")
     if direction.get("author_confirmed") is not True:
         raise ChapterKnowledgePackNotReadyError("Chapter Direction requires author confirmation.")
 
@@ -113,9 +118,20 @@ def build_chapter_direction_authority(
             continue
         if str(beat.get("source_plan_sha256") or "") != str(source_plan_sha256 or ""):
             raise ChapterKnowledgePackNotReadyError("An enabled Chapter Beat is stale for the saved Chapter Plan.")
-        if expected_continuity and str(beat.get("source_continuity_sha256") or "") != expected_continuity:
-            raise ChapterKnowledgePackNotReadyError("An enabled Chapter Beat is stale for Approved Continuity.")
-        eligible.append(deepcopy(beat))
+        normalized_beat = deepcopy(beat)
+        if expected_continuity and str(normalized_beat.get("source_continuity_sha256") or "") != expected_continuity:
+            if allow_compatible_continuity_rebind:
+                normalized_beat["source_continuity_sha256"] = expected_continuity
+                normalized_beat["dependency_hash"] = chapter_beat_service.beat_dependency_hash(
+                    beat=normalized_beat,
+                    authority={
+                        "source_plan_sha256": source_plan_sha256,
+                        "source_continuity_sha256": expected_continuity,
+                    },
+                )
+            else:
+                raise ChapterKnowledgePackNotReadyError("An enabled Chapter Beat is stale for Approved Continuity.")
+        eligible.append(normalized_beat)
     eligible.sort(key=lambda value: (int(value.get("ordinal") or 0), str(value.get("beat_id") or "")))
 
     required = [beat for beat in eligible if beat.get("required_in_prose") is True]
@@ -1055,6 +1071,7 @@ def compile_chapter_knowledge_pack(
     book_number: int,
     chapter_number: int,
     prior_ending_context: str = "",
+    compatible_continuity_refresh: bool = False,
 ) -> dict[str, Any]:
     manifest_obj = project_loader.load_manifest(project_id)
     context = build_project_context(manifest_obj)
@@ -1064,6 +1081,7 @@ def compile_chapter_knowledge_pack(
         book_number=book_number,
         chapter_number=chapter_number,
         prior_ending_context=prior_ending_context,
+        compatible_continuity_refresh=compatible_continuity_refresh,
     )
 
 
@@ -1074,6 +1092,7 @@ def compile_chapter_knowledge_pack_for_context(
     book_number: int,
     chapter_number: int,
     prior_ending_context: str = "",
+    compatible_continuity_refresh: bool = False,
 ) -> dict[str, Any]:
     status = get_chapter_knowledge_pack_status_for_context(
         context,
@@ -1190,6 +1209,7 @@ def compile_chapter_knowledge_pack_for_context(
                 if int(chapter_number) > 1
                 else ""
             ),
+            allow_compatible_continuity_rebind=compatible_continuity_refresh,
         )
         if (
             chapter_direction_service.chapter_planning_vnext_state()["enabled"]

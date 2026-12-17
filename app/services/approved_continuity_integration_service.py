@@ -32,6 +32,7 @@ from app.services import (
     authorship_classification_service,
     authorship_ledger_service,
     candidate_validation_contract_service,
+    chapter_continuity_impact_service,
     chapter_knowledge_pack_service,
     chapter_plan_service,
     provider_generation_receipt_service,
@@ -44,6 +45,174 @@ APPROVED_CONTINUITY_INTEGRATION_SERVICE_MARKER = (
 SUPPORTED_ESTABLISHMENT_TYPES = frozenset(
     {"event_established", "reveal_established"}
 )
+
+
+def _assess_recommit_impact(
+    *,
+    prior_commit: dict[str, Any],
+    new_commit: dict[str, Any],
+    downstream_plan: dict[str, Any],
+    downstream_draft: dict[str, Any] | None,
+) -> dict[str, Any]:
+    return chapter_continuity_impact_service.assess_downstream_impact(
+        prior_commit=prior_commit,
+        new_commit=new_commit,
+        downstream_plan=downstream_plan,
+        downstream_draft=downstream_draft,
+    )
+
+
+def _latest_downstream_draft(
+    project_id: str,
+    *,
+    book_number: int,
+    chapter_number: int,
+) -> dict[str, Any] | None:
+    """Return bounded draft state without mutating receipts or invoking validation."""
+
+    try:
+        root = (
+            project_loader.project_dir(project_id)
+            / "usage"
+            / "provider_generation_receipts"
+        )
+        if not root.is_dir():
+            return None
+        continuity = approved_continuity_service.read_approved_continuity_document(
+            project_id
+        ).get("document") or {}
+        accepted_generation_ids = {
+            str(item.get("generation_id") or "")
+            for item in continuity.get("commits") or []
+            if isinstance(item, dict)
+        }
+        matches: list[dict[str, Any]] = []
+        for path in root.glob("gen_*.json"):
+            receipt = provider_generation_receipt_service.get_receipt(
+                project_id, path.stem
+            )
+            if not isinstance(receipt, dict):
+                continue
+            if (
+                int(receipt.get("book_number") or 0) == int(book_number)
+                and int(receipt.get("chapter_number") or 0) == int(chapter_number)
+            ):
+                matches.append(receipt)
+        if not matches:
+            return None
+        matches.sort(
+            key=lambda item: str(
+                item.get("completed_at")
+                or item.get("received_at")
+                or item.get("created_at")
+                or ""
+            )
+        )
+        latest = matches[-1]
+        generation_id = str(latest.get("generation_id") or "")
+        return {
+            "generation_id": generation_id,
+            "accepted": generation_id in accepted_generation_ids,
+            "content_sha256": str(latest.get("output_text_sha256") or ""),
+        }
+    except Exception as exc:
+        # Fail closed: an unreadable draft inventory cannot authorize an
+        # automatic downstream refresh.
+        return {"lookup_unavailable": True, "error": type(exc).__name__}
+
+
+def _refresh_compatible_downstream_knowledge(
+    project_id: str,
+    *,
+    prior_commit: dict[str, Any],
+    new_commit: dict[str, Any],
+    start_book: int,
+    start_chapter: int,
+    book_count: int,
+    chapters_per_book: int,
+) -> dict[str, Any]:
+    """Refresh a compatible planned cascade without re-saving author plans."""
+
+    refreshed: list[dict[str, Any]] = []
+    book, chapter = int(start_book), int(start_chapter)
+    while book <= int(book_count):
+        if chapter > int(chapters_per_book):
+            book += 1
+            chapter = 1
+            continue
+        if book > int(book_count):
+            break
+        try:
+            downstream_plan = chapter_plan_service.get_chapter(
+                project_id,
+                book_number=book,
+                chapter_number=chapter,
+            )["chapter"]
+        except Exception as exc:
+            return {
+                "status": "error",
+                "message": "Italus could not read a downstream Chapter Plan after recommit.",
+                "details": {"error": str(exc)},
+                "book_number": book,
+                "chapter_number": chapter,
+                "continuity_remains_committed": True,
+                "retry_is_safe": True,
+                "calls_provider": False,
+            }
+        if str(downstream_plan.get("status") or "") != chapter_plan_service.CHAPTER_STATUS_COMPLETE:
+            break
+        impact = _assess_recommit_impact(
+            prior_commit=prior_commit,
+            new_commit=new_commit,
+            downstream_plan=downstream_plan,
+            downstream_draft=_latest_downstream_draft(
+                project_id,
+                book_number=book,
+                chapter_number=chapter,
+            ),
+        )
+        if impact.get("automatic_refresh_allowed") is not True:
+            return {
+                "status": "review_required",
+                "stopped_at": {"book_number": book, "chapter_number": chapter},
+                "impact": deepcopy(impact),
+                "refreshed_chapters": refreshed,
+                "continuity_remains_committed": True,
+                "calls_provider": False,
+            }
+        try:
+            compiled = chapter_knowledge_pack_service.compile_chapter_knowledge_pack(
+                project_id,
+                book_number=book,
+                chapter_number=chapter,
+                compatible_continuity_refresh=True,
+            )
+        except Exception as exc:
+            return {
+                "status": "error",
+                "message": (
+                    "Approved Continuity was recommitted, but Italus could not refresh "
+                    "compatible downstream Chapter Knowledge. Retry is safe."
+                ),
+                "details": {"error": str(exc)},
+                "book_number": book,
+                "chapter_number": chapter,
+                "continuity_remains_committed": True,
+                "retry_is_safe": True,
+                "calls_provider": False,
+            }
+        refreshed.append({
+            "book_number": book,
+            "chapter_number": chapter,
+            "knowledge": deepcopy(compiled),
+        })
+        chapter += 1
+    return {
+        "status": "compiled" if refreshed else "not_required",
+        "reason": "compatible_downstream_refresh" if refreshed else "no_planned_downstream_chapter",
+        "refreshed_chapters": refreshed,
+        "calls_provider": False,
+    }
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -250,14 +419,37 @@ def commit_generation_approved_continuity(
     continuity_before = approved_continuity_service.read_approved_continuity_document(
         project_id
     )
-    was_open_recommit = any(
-        str(item.get("status") or "") == "open"
-        and int(item.get("book_number") or 0) == int(prepared["book_number"])
-        and int(item.get("chapter_number") or 0) == int(prepared["chapter_number"])
-        for item in (
-            (continuity_before.get("document") or {}).get("reopenings") or []
-        )
+    prior_document = continuity_before.get("document") or {}
+    open_reopening = next(
+        (
+            item
+            for item in prior_document.get("reopenings") or []
+            if str(item.get("status") or "") == "open"
+            and int(item.get("book_number") or 0) == int(prepared["book_number"])
+            and int(item.get("chapter_number") or 0) == int(prepared["chapter_number"])
+        ),
+        None,
     )
+    was_open_recommit = open_reopening is not None
+    prior_commit: dict[str, Any] = {}
+    if open_reopening is not None:
+        prior_commit_id = str(open_reopening.get("superseded_commit_id") or "")
+        prior_commit = deepcopy(next(
+            (
+                item
+                for item in (
+                    list(prior_document.get("superseded_commits") or [])
+                    + list(prior_document.get("commits") or [])
+                )
+                if str(item.get("commit_id") or "") == prior_commit_id
+            ),
+            {},
+        ))
+        if prior_commit:
+            prior_commit["supersession_mode"] = str(open_reopening.get("mode") or "")
+            prior_commit["document_content_hash"] = str(
+                open_reopening.get("prior_document_content_hash") or ""
+            )
     normalized_established = _validate_requested_establishments(
         established or [],
         allowed=prepared["allowed_establishments"],
@@ -299,33 +491,22 @@ def commit_generation_approved_continuity(
                     "calls_provider": False,
                 }
             else:
-                next_plan = chapter_plan_service.get_chapter(
+                new_commit = deepcopy(result.get("commit") or {})
+                new_commit["document_content_hash"] = str(
+                    (result.get("document") or {}).get("content_hash") or ""
+                )
+                next_chapter_knowledge_refresh = _refresh_compatible_downstream_knowledge(
                     project_id,
-                    book_number=next_book,
-                    chapter_number=next_chapter,
-                )["chapter"]
-                if str(next_plan.get("status") or "") != chapter_plan_service.CHAPTER_STATUS_COMPLETE:
-                    next_chapter_knowledge_refresh = {
-                        "status": "not_required",
-                        "reason": "next_chapter_not_planned",
-                        "book_number": next_book,
-                        "chapter_number": next_chapter,
-                        "calls_provider": False,
-                    }
-                else:
-                    compiled = chapter_knowledge_pack_service.compile_chapter_knowledge_pack(
-                        project_id,
-                        book_number=next_book,
-                        chapter_number=next_chapter,
-                    )
-                    next_chapter_knowledge_refresh = {
-                        **deepcopy(compiled),
-                        "status": "compiled",
-                        "book_number": next_book,
-                        "chapter_number": next_chapter,
-                        "trigger": "approved_continuity_recommit",
-                        "calls_provider": False,
-                    }
+                    prior_commit=prior_commit,
+                    new_commit=new_commit,
+                    start_book=next_book,
+                    start_chapter=next_chapter,
+                    book_count=int(manifest.book_count),
+                    chapters_per_book=int(manifest.chapters_per_book),
+                )
+                next_chapter_knowledge_refresh["trigger"] = (
+                    "approved_continuity_recommit"
+                )
         except Exception as exc:
             next_chapter_knowledge_refresh = {
                 "status": "error",

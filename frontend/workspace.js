@@ -100,6 +100,7 @@
     authorReviewEscalationStatus: null,
     authorValidationReportDirty: false,
     approvedContinuitySaving: false,
+    approvedContinuityRefreshResult: null,
     approvedContinuityReopening: false,
     authorReviewError: '',
     approvedContinuityError: '',
@@ -7424,6 +7425,7 @@
     state.authorReviewSelectedVersionId = '';
     state.authorReviewError = '';
     state.approvedContinuityError = '';
+    state.approvedContinuityRefreshResult = null;
     state.authorReviewPreloadGenerationId = generationId;
 
     const preload = Promise.allSettled([
@@ -7515,6 +7517,7 @@
       state.authorValidationReportDirty = false;
       state.authorReviewError = '';
       state.approvedContinuityError = '';
+      state.approvedContinuityRefreshResult = null;
       if (options.render !== false && state.activeSection === 'validation') {
         paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
       }
@@ -7523,6 +7526,7 @@
 
     if (state.authorReviewGenerationId !== selected) {
       state.authorReviewSemanticValidationIdempotencyKey = '';
+      state.approvedContinuityRefreshResult = null;
     }
     state.authorReviewGenerationId = selected;
     state.authorReviewLoading = true;
@@ -8370,6 +8374,16 @@
           ${state.approvedContinuityError
             ? `<div class="workspace-author-review-error">${escapeHtml(state.approvedContinuityError)}</div>`
             : ''}
+          ${(() => {
+            const presentation = approvedContinuityState.downstreamRefreshPresentation(
+              state.approvedContinuityRefreshResult
+            );
+            if (!presentation) return '';
+            const noteClass = presentation.tone === 'success'
+              ? 'workspace-success-note'
+              : 'workspace-warning-note';
+            return `<div class="${noteClass}"><strong>${escapeHtml(presentation.title)}</strong><p>${escapeHtml(presentation.message)}</p></div>`;
+          })()}
         </section>
       `
       : '';
@@ -8882,7 +8896,7 @@
     state.authorReviewError = '';
     paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
     try {
-      await apiFetch(
+      const commitResult = await apiFetch(
         `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/review`,
         {
           method: 'POST',
@@ -8890,6 +8904,7 @@
           body: JSON.stringify({ action: 'save', content: String(revision.content || '') })
         }
       );
+      state.approvedContinuityRefreshResult = commitResult.next_chapter_knowledge_refresh || null;
       await loadAuthorReviewGeneration(generationId, { render: false });
       setLog('Historical wording was copied into a new append-only author revision. Earlier versions remain unchanged.');
     } catch (error) {

@@ -52,6 +52,27 @@ const presentation = state.acceptedPresentation('accepted_pending_approved_conti
 assert.strictEqual(presentation.buttonLabel, 'Draft Accepted');
 assert.match(presentation.instruction, /Commit Approved Continuity/);
 assert.strictEqual(state.acceptedPresentation('candidate_ready'), null);
+
+const refreshed = state.downstreamRefreshPresentation({
+  status: 'compiled',
+  refreshed_chapters: [{ book_number: 1, chapter_number: 2 }]
+});
+assert.strictEqual(refreshed.tone, 'success');
+assert.match(refreshed.message, /refreshed automatically/);
+assert.doesNotMatch(refreshed.message, /internal|sha|commit_id/i);
+
+const review = state.downstreamRefreshPresentation({
+  status: 'review_required',
+  stopped_at: { book_number: 1, chapter_number: 3 },
+  impact: { removed_authority_refs: ['evt_internal'] }
+});
+assert.strictEqual(review.tone, 'warning');
+assert.match(review.message, /Book 1, Chapter 3/);
+assert.doesNotMatch(review.message, /evt_internal/);
+
+const recovery = state.downstreamRefreshPresentation({ status: 'error' });
+assert.match(recovery.title, /Continuity Saved/);
+assert.match(recovery.message, /Retry/);
 """
         completed = subprocess.run(
             ["node", "-e", script, str(MODULE)],

@@ -145,6 +145,44 @@ class ChapterDirectionGenerationProjectionTests(unittest.TestCase):
         )
         self.assertEqual(projected["authority_dependencies"]["event_ids"], ["evt-1"])
 
+    def test_compatible_recommit_rebinds_derived_authority_without_mutating_plan(self) -> None:
+        beat = {
+            "beat_id": "beat-required",
+            "title": "Test the route",
+            "instruction": "Show Luca testing the longer route.",
+            "origin": "author",
+            "approved": True,
+            "enabled": True,
+            "required_in_prose": True,
+            "source_refs": ["chapter_objective"],
+            "dependencies": [],
+            "ordinal": 1,
+            "source_plan_sha256": "plan-1",
+            "source_continuity_sha256": "continuity-1",
+            "dependency_hash": "old-hash",
+        }
+        chapter = self._chapter(beats=[beat])
+        projected = chapter_knowledge_pack_service.build_chapter_direction_authority(
+            chapter,
+            source_plan_sha256="plan-1",
+            source_continuity_sha256="continuity-2",
+            allow_compatible_continuity_rebind=True,
+        )
+        self.assertEqual(
+            "continuity-2",
+            projected["chapter_direction"]["source_continuity_sha256"],
+        )
+        self.assertEqual(
+            "continuity-2",
+            projected["required_beats"][0]["source_continuity_sha256"],
+        )
+        self.assertNotEqual("old-hash", projected["required_beats"][0]["dependency_hash"])
+        self.assertEqual(
+            "continuity-1",
+            chapter["chapter_direction"]["source_continuity_sha256"],
+            "the saved author plan must not be rewritten by a derived knowledge refresh",
+        )
+
     def test_provider_prompt_repeats_exact_direction_under_system_and_task_authority(self) -> None:
         authority = chapter_knowledge_pack_service.build_chapter_direction_authority(
             self._chapter(),

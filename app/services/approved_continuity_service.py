@@ -643,6 +643,7 @@ def reopen_latest_approved_continuity(
             "accepted_content_sha256": str(
                 latest.get("accepted_content_sha256") or ""
             ),
+            "prior_document_content_hash": str(document.get("content_hash") or ""),
             "reason": reopening_reason,
             "mode": reopening_mode,
             "status": "open",
