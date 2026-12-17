@@ -1,10 +1,14 @@
 from __future__ import annotations
 
 import json
+import os
+from pathlib import Path
 import unittest
 
 from app import prompt_builder
+from app.projects import project_loader
 from app.services import chapter_knowledge_pack_service
+from app.services import generation_service
 
 
 class ChapterDirectionGenerationProjectionTests(unittest.TestCase):
@@ -253,6 +257,41 @@ class ChapterDirectionGenerationProjectionTests(unittest.TestCase):
         )
         for key in ("chapter_direction", "required_beats", "advisory_beats", "active_developments", "authority_dependencies"):
             self.assertEqual(prompt["generation_task"][key], authority[key])
+
+    def test_generation_target_records_the_exact_direction_authority_hash(self) -> None:
+        original_projects_root = os.environ.get("ITALUS_TEST_PROJECTS_ROOT")
+        original_feature_flag = os.environ.get("ITALUS_CHAPTER_PLANNING_VNEXT")
+        isolated_projects_root = (
+            r"C:\Users\jajanson\.codex\visualizations\2026\11\20\01a1f9c3-b1c6-7170-a492-3be677f80946"
+            r"\chapter_planning_vnext_live_projects"
+        )
+        original_loader_root = project_loader.PROJECTS_ROOT
+        os.environ["ITALUS_TEST_PROJECTS_ROOT"] = isolated_projects_root
+        project_loader.PROJECTS_ROOT = Path(isolated_projects_root)
+        os.environ["ITALUS_CHAPTER_PLANNING_VNEXT"] = "on"
+        try:
+            envelope = generation_service.build_generation_request_envelope(
+                "italus-saga", book_number=1, chapter_number=4
+            )
+        finally:
+            if original_projects_root is None:
+                os.environ.pop("ITALUS_TEST_PROJECTS_ROOT", None)
+            else:
+                os.environ["ITALUS_TEST_PROJECTS_ROOT"] = original_projects_root
+            project_loader.PROJECTS_ROOT = original_loader_root
+            if original_feature_flag is None:
+                os.environ.pop("ITALUS_CHAPTER_PLANNING_VNEXT", None)
+            else:
+                os.environ["ITALUS_CHAPTER_PLANNING_VNEXT"] = original_feature_flag
+
+        expected = envelope["prompt"]["generation_task"]["authority_dependencies"][
+            "authority_sha256"
+        ]
+        self.assertTrue(expected)
+        self.assertEqual(
+            expected,
+            envelope["target_output"]["chapter_direction_authority_sha256"],
+        )
 
 
 if __name__ == "__main__":

@@ -3565,19 +3565,23 @@ def execute_semantic_validation(
                 disable_reasoning=True,
             )
         except provider_direct_generation_service.ProviderDirectGenerationError as exc:
-            if committed_usage_events:
-                candidate_semantic_validation_store_service.mark_intent_failed(
-                    project_id, sem_id, code="SEMANTIC_PROVIDER_EXECUTION_FAILED",
-                    message=str(exc), reconciliation_required=True,
-                )
-            else:
-                candidate_semantic_validation_store_service.release_intent(project_id, sem_id)
             provider_error_message = str(
                 (exc.details or {}).get("provider_error_message") or ""
             ).strip()
             message = str(exc)
             if provider_error_message:
                 message = f"{message} Provider detail: {provider_error_message}"
+            candidate_semantic_validation_store_service.mark_intent_failed(
+                project_id, sem_id, code="SEMANTIC_PROVIDER_EXECUTION_FAILED",
+                message=message,
+                reconciliation_required=bool(committed_usage_events) or bool(exc.reconciliation_required),
+                details={
+                    "completed_segment_count": len(committed_usage_events),
+                    "provider_http_status": exc.http_status,
+                    "provider_request_id": exc.request_id,
+                    **dict(exc.details or {}),
+                },
+            )
             raise CandidateSemanticValidationExecutionError(
                 "SEMANTIC_PROVIDER_EXECUTION_FAILED", message,
                 details={

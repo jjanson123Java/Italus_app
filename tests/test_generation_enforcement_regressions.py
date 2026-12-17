@@ -459,6 +459,60 @@ class RequiredParticipantReconciliationTests(unittest.TestCase):
 
 
 class WordCountRepairTests(unittest.TestCase):
+    def test_editorial_hard_punctuation_failure_gets_single_bounded_repair(self) -> None:
+        outputs = iter(
+            [
+                "Italus spoke softly to Luca.",
+                "Italus remained still: Luca watched: goats grazed: wind faded: morning passed.",
+                "Italus remained still. Luca watched. Goats grazed. Wind faded. Morning passed.",
+            ]
+        )
+        calls: list[dict[str, object]] = []
+
+        def executor(**kwargs):
+            calls.append(dict(kwargs))
+            return {
+                "output_text": next(outputs),
+                "stop_reason": "end_turn",
+                "provider_status": "completed",
+            }
+
+        metrics = {
+            name: dict(contract)
+            for name, contract in prose_rulebook_service.QUANTITATIVE_METRICS.items()
+            if name in prose_rulebook_service.DETERMINISTIC_METRICS
+        }
+        metrics["word_count"] = {"minimum": 1}
+        result = two_pass_editorial_service.execute_two_pass(
+            executor=executor,
+            provider_id="test_provider",
+            model_id="test_model",
+            system_text="Obey the supplied rules.",
+            composition_prompt_text="{}",
+            max_output_tokens=1000,
+            api_key="test",
+            timeout_seconds=10,
+            hard_prose_metrics=metrics,
+            target_output={"word_count_contract": {"minimum_words": 1}},
+            validation_rules=[
+                {
+                    "rule_id": "chapter.restriction.test",
+                    "rule_type": "CHAPTER_RESTRICTION",
+                    "source_type": "CHAPTER_PLAN",
+                    "evaluation_mode": "MANUAL",
+                    "instruction": "Keep Italus biological and non-linguistic. No speech.",
+                }
+            ],
+        )
+
+        self.assertTrue(result["correction_manifest"]["rule_specific_corrections"])
+        self.assertEqual(len(calls), 3)
+        self.assertIn("colons", result["bounded_repair"]["repair_reasons"])
+        self.assertEqual(result["final_selection"]["selected_pass"], "bounded_repair")
+        self.assertEqual(result["final_selection"]["reason"], "bounded_repair_accepted")
+        self.assertTrue(result["bounded_repair_quality_gate"]["passed"])
+        self.assertIn("colons", str(calls[2]["prompt_text"]))
+
     def test_word_count_only_failure_repairs_even_with_rule_specific_corrections(self) -> None:
         outputs = iter(
             [

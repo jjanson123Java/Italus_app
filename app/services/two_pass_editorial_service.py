@@ -328,6 +328,18 @@ def build_bounded_repair_request(
         or minimum_words
     )
     word_count_repair_required = "word_count" in repair_reasons
+    deterministic_metric_repairs = {
+        str(item.get("metric") or ""): {
+            "measurement": item.get("measurement"),
+            "operator": item.get("operator"),
+            "threshold": item.get("threshold"),
+            "message": item.get("message"),
+        }
+        for item in list(editorial_quality_gate.get("blockers") or [])
+        if isinstance(item, dict)
+        and item.get("code") == "DETERMINISTIC_PROSE_FAILURE"
+        and str(item.get("metric") or "") in repair_reasons
+    }
     safety_target = actual_words
     if word_count_repair_required:
         safety_target = max(minimum_words, drafting_target)
@@ -349,8 +361,11 @@ def build_bounded_repair_request(
             else "comparison_reduction"
             if "simile_limit" in repair_reasons
             else "additive_only"
+            if set(repair_reasons) == {"word_count"}
+            else "targeted_hard_metric_correction"
         ),
         "repair_reasons": list(repair_reasons),
+        "deterministic_metric_repairs": deterministic_metric_repairs,
         "authorized_expansion_surfaces": list(authorized_expansion_surfaces or []),
         "simile_contract": {
             "hard_maximum": int(simile_screen.get("hard_maximum") or 0),
@@ -370,9 +385,10 @@ def build_bounded_repair_request(
     repair_system = (
         str(system_text).rstrip()
         + "\n\nBOUNDED PROSE REPAIR (lower precedence than all authority above): "
-        "Repair only the stated word-count and simile-limit defects in the exact Pass 2 prose. "
+        "Repair only the hard prose metric defects named in repair_reasons in the exact Pass 2 prose. "
         "When word count is deficient, insert consequential authorized scene development to reach the stated repair target. "
         "When the simile screen exceeds its hard maximum, reduce figurative comparisons by converting the listed candidate passages to direct literal prose. "
+        "For punctuation metrics, make the smallest punctuation-only edits needed to return within the stated hard bound. "
         "Do not remove story information merely to reduce comparisons. Outside those comparison phrases, retain the existing narrative order and meaning. "
         "Preserve canon, chronology, reveal boundaries, POV, participants, locations, required beats, and all passing hard metrics. "
         "Do not recap, replay, or re-explain established material. Add consequential scene development within the authorized chapter plan. "
@@ -382,7 +398,7 @@ def build_bounded_repair_request(
         "Repair the exact Pass 2 chapter below. This is the single permitted bounded repair call. "
         "Return the full chapter after correcting only the defects named in repair_reasons. "
         "When simile_limit is listed, reduce figurative comparisons in the supplied candidate passages while preserving their story information. "
-        "Before returning, verify the complete chapter reaches repair_target_words when word_count is listed and contains no more than simile_contract.hard_maximum figurative similes when simile_limit is listed.\n"
+        "Before returning, verify every deterministic_metric_repairs bound, verify the complete chapter reaches repair_target_words when word_count is listed, and contains no more than simile_contract.hard_maximum figurative similes when simile_limit is listed.\n"
         "BOUNDED_REPAIR_CONTRACT_JSON:\n"
         + json.dumps(repair_contract, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         + "\nTARGET_OUTPUT_CONTRACT_JSON:\n"
@@ -408,6 +424,20 @@ def _word_count_is_only_hard_blocker(quality_gate: dict[str, Any]) -> bool:
         and str(item.get("metric") or "") == "word_count"
         for item in blockers
     )
+
+
+def _repairable_hard_metric_names(quality_gate: dict[str, Any]) -> list[str]:
+    blockers = [item for item in list(quality_gate.get("blockers") or []) if isinstance(item, dict)]
+    if not blockers:
+        return []
+    repairable = {"word_count", "em_dashes", "semicolons", "colons", "ellipses"}
+    if not all(
+        item.get("code") == "DETERMINISTIC_PROSE_FAILURE"
+        and str(item.get("metric") or "") in repairable
+        for item in blockers
+    ):
+        return []
+    return list(dict.fromkeys(str(item.get("metric") or "") for item in blockers))
 
 
 def execute_two_pass(
@@ -527,9 +557,7 @@ def execute_two_pass(
     bounded_repair_pass = None
     bounded_repair_request = None
     bounded_repair_quality = None
-    repair_reasons: list[str] = []
-    if _word_count_is_only_hard_blocker(editorial_quality):
-        repair_reasons.append("word_count")
+    repair_reasons: list[str] = _repairable_hard_metric_names(editorial_quality)
     if (
         editorial_simile_screen.get("configured") is True
         and int(editorial_simile_screen.get("candidate_count") or 0)
@@ -540,7 +568,7 @@ def execute_two_pass(
     automatic_bounded_repair = bool(
         repair_reasons
         and not use_composition_fallback
-        and (not hard_blockers or _word_count_is_only_hard_blocker(editorial_quality))
+        and (not hard_blockers or bool(_repairable_hard_metric_names(editorial_quality)))
     )
     word_count_only_repair = automatic_bounded_repair and repair_reasons == ["word_count"]
     repair_base_pass = "editorial"

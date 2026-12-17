@@ -1,0 +1,83 @@
+{
+  "generation_id": "gen_fa0e636f65a445615f166cedf457f2d2",
+  "idempotency_key": "cpv-live-semantic-2fe89cc23991432da72a3a5bbbc8008b",
+  "plan": {
+    "estimated_maximum_cost": 0.749214,
+    "execution_contract_id": "bounded_semantic_segments_v1",
+    "model_id": "claude-sonnet-5",
+    "planned_call_count": 7,
+    "pricing_version_id": "pricing_e363f8078174eaf9a791",
+    "provider_id": "anthropic",
+    "provider_preflight_result": "PASS",
+    "provider_ready": true,
+    "semantic_rule_count": 17,
+    "unresolved_rule_count": 17
+  },
+  "progress": [
+    {
+      "completed_batches": null,
+      "message": null,
+      "model_id": null,
+      "percent": null,
+      "phase": null,
+      "semantic_validation_id": null,
+      "status": "not_running",
+      "total_batches": null
+    },
+    {
+      "completed_batches": null,
+      "message": null,
+      "model_id": "claude-sonnet-5",
+      "percent": null,
+      "phase": "preparing_provider_audit",
+      "semantic_validation_id": "semval_042720174ad722d0564683b089be79f9",
+      "status": "running",
+      "total_batches": null
+    },
+    {
+      "completed_batches": null,
+      "message": null,
+      "model_id": "claude-sonnet-5",
+      "percent": null,
+      "phase": "provider_semantic_review",
+      "semantic_validation_id": "semval_042720174ad722d0564683b089be79f9",
+      "status": "running",
+      "total_batches": null
+    }
+  ],
+  "project_id": "italus-saga",
+  "replay": {
+    "same_receipt": true,
+    "semantic_validation_id": "semval_042720174ad722d0564683b089be79f9",
+    "usage_event_count": 0
+  },
+  "result": {
+    "actual_cost": "0.229812",
+    "provider_request_ids": [],
+    "rule_ids": [
+      "chapter.direction.grouped",
+      "chapter.execution.pov_contract",
+      "chapter.execution.required_locations",
+      "chapter.execution.required_participants",
+      "chapter.kickoff.f5c34b3768b79b02",
+      "chapter.objective.dd40776627e06284",
+      "chapter.restriction.24ab65ef234c85f2",
+      "chapter.restriction.3483c7976fca6980",
+      "chapter.restriction.96b444dc73b8228a",
+      "chapter.restriction.a76d9acf97a832f5",
+      "chapter.restriction.deef82ec3e2f42f6",
+      "prose.ellipses.narrative_justification",
+      "prose.similes.hard_maximum",
+      "reveal.forbidden_future.1be440df3d0fce1c",
+      "reveal.forbidden_future.4242585dd085fee8",
+      "reveal.forbidden_future.4310c37952b70f08",
+      "reveal.forbidden_future.5720968dbb75143d"
+    ],
+    "schema_version": "candidate_semantic_validation_execution_v1",
+    "semantic_validation_id": "semval_042720174ad722d0564683b089be79f9",
+    "status": "ok",
+    "usage_event_count": 0,
+    "verdict_count": 17
+  },
+  "schema_version": "chapter_planning_vnext_live_escalation_report_v1"
+}

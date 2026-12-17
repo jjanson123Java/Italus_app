@@ -623,6 +623,9 @@ def build_generation_request_envelope(
 
     target_output = {
         "content_type": "text/plain",
+        "chapter_direction_authority_sha256": str(
+            contract_manifest.get("chapter_direction_authority_sha256") or ""
+        ),
         "project_target_words": project_target_words,
         "prose_rulebook_minimum_words": minimum_words,
         "prose_goal_words": prose_goal_words,

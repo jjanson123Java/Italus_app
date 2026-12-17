@@ -370,6 +370,7 @@ def mark_intent_failed(
     code: str,
     message: str,
     reconciliation_required: bool,
+    details: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Durably close a started intent without erasing paid-call evidence."""
     path = intent_path(project_id, semantic_validation_id)
@@ -384,6 +385,7 @@ def mark_intent_failed(
         "code": str(code or "SEMANTIC_VALIDATION_FAILED"),
         "message": str(message or "Semantic validation failed."),
         "reconciliation_required": bool(reconciliation_required),
+        "details": deepcopy(details or {}),
     }
     _write_json_atomic(path, payload)
     return payload

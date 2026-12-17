@@ -1,0 +1,39 @@
+{
+  "project_id": "italus-saga",
+  "book_number": 1,
+  "chapter_number": 4,
+  "max_cost_usd": "999999",
+  "execute_authorized": false,
+  "progress": [],
+  "scenario": "new_reveal_beats_on",
+  "scenario_preparation": {
+    "plan_status": "saved",
+    "plan_hash": null,
+    "knowledge_status": "compiled",
+    "knowledge_sha256": "44670d62708dba77e764f934e79ebc169efb936ed97dbf8dc5a544dc5bfbc083",
+    "development_type": "introduce",
+    "chapter_shape": "multiple_scenes",
+    "beats_enabled": true,
+    "event_count": 1
+  },
+  "binding": {
+    "provider_id": "anthropic",
+    "model_id": "claude-sonnet-5",
+    "service_tier": "standard",
+    "inference_scope": "global"
+  },
+  "readiness": {
+    "ready": true,
+    "service": "generation-readiness-gate-vnext-20260817",
+    "blocker_count": 0
+  },
+  "provider_preflight": {
+    "ready": true,
+    "provider_id": "anthropic",
+    "model_id": "claude-sonnet-5",
+    "returned_model_id": "claude-sonnet-5",
+    "provider_probe_status": "pass",
+    "generation_attempted": false,
+    "usage_recorded": false
+  }
+}

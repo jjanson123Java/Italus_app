@@ -12,6 +12,43 @@ from app.services import chapter_plan_service
 
 
 class ChapterPlanVNextMigrationTests(unittest.TestCase):
+    def test_plan_content_identity_excludes_its_own_derived_authority_hash(self) -> None:
+        chapter = {
+            "book_number": 1,
+            "chapter_number": 4,
+            "chapter_development": {
+                "selected_type": "continue",
+                "author_confirmed": True,
+            },
+            "chapter_direction": {
+                "development_type": "continue",
+                "starting_state": {"summary": "Continue from the road."},
+                "progression_obligation": {"summary": "Test the longer route."},
+                "ending_condition": {"summary": "Choose the next path."},
+                "author_confirmed": True,
+                "source_plan_sha256": "old-plan-hash",
+                "source_continuity_sha256": "continuity-hash",
+            },
+            "optional_beats": [
+                {
+                    "beat_id": "beat-one",
+                    "title": "Test the road",
+                    "instruction": "Luca tests the longer route.",
+                    "approved": True,
+                    "enabled": True,
+                    "source_plan_sha256": "old-plan-hash",
+                    "source_continuity_sha256": "continuity-hash",
+                    "dependency_hash": "old-dependency-hash",
+                }
+            ],
+            "include_approved_beats": True,
+        }
+        before = chapter_plan_service._content_hash(chapter)
+        chapter["chapter_direction"]["source_plan_sha256"] = before
+        chapter["optional_beats"][0]["source_plan_sha256"] = before
+        chapter["optional_beats"][0]["dependency_hash"] = "new-dependency-hash"
+        self.assertEqual(before, chapter_plan_service._content_hash(chapter))
+
     def test_existing_request_contains_disabled_additive_defaults(self) -> None:
         payload = _model_to_dict(ChapterPlanDraftRequest())
         self.assertEqual(payload["chapter_development"], {})

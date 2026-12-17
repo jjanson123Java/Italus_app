@@ -576,6 +576,9 @@ def save_chapter_draft_for_context(
     continuity = approved_continuity_service.read_approved_continuity_document(
         context.project_id
     )["document"]
+    continuity_sha256 = (
+        str(continuity.get("content_hash") or "") if chapter_number > 1 else ""
+    )
     upstream_correction = approved_continuity_service.get_upstream_correction_boundary(
         context.project_id,
         book_number=book_number,
@@ -756,20 +759,10 @@ def save_chapter_draft_for_context(
             or current.get("content_hash")
             or ""
         ),
-        "source_continuity_sha256": str(
-            (
-                raw_direction.get("source_continuity_sha256")
-                if isinstance(raw_direction, dict)
-                else ""
-            )
-            or (
-                current_direction.get("source_continuity_sha256")
-                if isinstance(current_direction, dict)
-                else ""
-            )
-            or current.get("continuity_revision")
-            or ""
-        ),
+        # Approved Continuity identity is backend-owned. A browser may carry a
+        # stale prior value while the author edits, so never accept it as the
+        # authority for a newly saved direction.
+        "source_continuity_sha256": continuity_sha256,
     }
     chapter_direction = _normalize_chapter_direction(
         raw_direction,
@@ -795,7 +788,7 @@ def save_chapter_draft_for_context(
         "book_scope_hash": dependency["book_scope_hash"],
         "book_plan_revision": dependency["book_plan_revision"],
         "book_plan_hash": dependency["book_plan_hash"],
-        "continuity_revision": dependency["continuity_revision"],
+        "continuity_revision": continuity_sha256 or dependency["continuity_revision"],
         "chapter_title": chapter_title,
         "chapter_decorator": chapter_decorator,
         "selected_canon_refs": selected_canon_refs,
@@ -817,6 +810,20 @@ def save_chapter_draft_for_context(
         "chapter_planning_vnext_policy": chapter_direction_service.DIRECTION_POLICY_VERSION,
     }
     candidate_hash = _content_hash(candidate)
+    if _has_vnext_content(candidate):
+        chapter_direction["source_plan_sha256"] = candidate_hash
+        beat_authority = {
+            "source_plan_sha256": candidate_hash,
+            "source_continuity_sha256": str(
+                chapter_direction.get("source_continuity_sha256") or ""
+            ),
+        }
+        for beat in optional_beats:
+            beat["source_plan_sha256"] = candidate_hash
+            beat["dependency_hash"] = chapter_beat_service.beat_dependency_hash(
+                beat=beat,
+                authority=beat_authority,
+            )
     revision = int(current.get("revision") or 0)
     if candidate_hash != str(current.get("content_hash") or ""):
         revision += 1
@@ -1888,11 +1895,19 @@ def _content_hash(chapter: dict[str, Any]) -> str:
     if pov_omniscient_style:
         payload["pov_omniscient_style"] = pov_omniscient_style
     if _has_vnext_content(chapter):
+        direction_identity = deepcopy(chapter.get("chapter_direction") or {})
+        direction_identity.pop("source_plan_sha256", None)
+        beat_identities = []
+        for beat in chapter.get("optional_beats") or []:
+            beat_identity = deepcopy(beat)
+            beat_identity.pop("source_plan_sha256", None)
+            beat_identity.pop("dependency_hash", None)
+            beat_identities.append(beat_identity)
         payload.update(
             {
                 "chapter_development": deepcopy(chapter.get("chapter_development") or {}),
-                "chapter_direction": deepcopy(chapter.get("chapter_direction") or {}),
-                "optional_beats": deepcopy(chapter.get("optional_beats") or []),
+                "chapter_direction": direction_identity,
+                "optional_beats": beat_identities,
                 "include_approved_beats": chapter.get("include_approved_beats") is True,
             }
         )

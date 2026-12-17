@@ -16,6 +16,30 @@ ANTHROPIC_MESSAGES_URL = "https://api.anthropic.com/v1/messages"
 ANTHROPIC_VERSION = "2023-06-01"
 
 
+_ANTHROPIC_UNSUPPORTED_ARRAY_SCHEMA_KEYWORDS = frozenset(
+    {"minItems", "maxItems", "uniqueItems", "contains", "minContains", "maxContains"}
+)
+
+
+def _anthropic_compatible_schema(value: Any) -> Any:
+    """Project Italus contracts onto Anthropic's supported JSON-schema subset.
+
+    Cardinality remains enforced by Italus when the response is reconciled.  It
+    is also present in the prompt's response contract; only the provider API's
+    structured-output schema loses keywords the API rejects.
+    """
+
+    if isinstance(value, list):
+        return [_anthropic_compatible_schema(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    return {
+        key: _anthropic_compatible_schema(item)
+        for key, item in value.items()
+        if key not in _ANTHROPIC_UNSUPPORTED_ARRAY_SCHEMA_KEYWORDS
+    }
+
+
 class ProviderDirectGenerationError(RuntimeError):
     """Raised when a direct provider generation cannot be completed safely."""
 
@@ -477,7 +501,10 @@ def _anthropic_generate(
     }
     if response_schema:
         body["output_config"] = {
-            "format": {"type": "json_schema", "schema": response_schema}
+            "format": {
+                "type": "json_schema",
+                "schema": _anthropic_compatible_schema(response_schema),
+            }
         }
     if disable_reasoning:
         body["thinking"] = {"type": "disabled"}

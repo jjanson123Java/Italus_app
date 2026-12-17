@@ -1,0 +1,57 @@
+{
+  "project_id": "italus-saga",
+  "book_number": 1,
+  "chapter_number": 4,
+  "max_cost_usd": "999999",
+  "execute_authorized": false,
+  "progress": [],
+  "scenario": "resolution",
+  "scenario_preparation": {
+    "plan_status": "saved",
+    "plan_hash": null,
+    "knowledge_status": "compiled",
+    "knowledge_sha256": "0b53e2f2297894e2b2a995e26ff35be8e1cc15d04348de3bc215858ecf6e01ef",
+    "development_type": "resolve",
+    "chapter_shape": "continuous_scene",
+    "beats_enabled": false,
+    "event_count": 0
+  },
+  "binding": {
+    "provider_id": "anthropic",
+    "model_id": "claude-sonnet-5",
+    "service_tier": "standard",
+    "inference_scope": "global"
+  },
+  "readiness": {
+    "ready": true,
+    "service": "generation-readiness-gate-vnext-20260817",
+    "blocker_count": 0
+  },
+  "request_authority_check": {
+    "passed": true,
+    "errors": [],
+    "scenario": "resolution",
+    "development_type": "resolve",
+    "chapter_shape": "continuous_scene",
+    "authority_sha256": "d3b38ff3c4919f68895b26cb8b37e83de74084439a196a4a71f04b1be6358e03",
+    "required_beat_count": 0,
+    "event_count": 0,
+    "participant_labels": [
+      "Luca"
+    ],
+    "location_labels": [
+      "Pollino grove",
+      "Calabria uplands"
+    ],
+    "pov_type": "third_person_omniscient"
+  },
+  "provider_preflight": {
+    "ready": true,
+    "provider_id": "anthropic",
+    "model_id": "claude-sonnet-5",
+    "returned_model_id": "claude-sonnet-5",
+    "provider_probe_status": "pass",
+    "generation_attempted": false,
+    "usage_recorded": false
+  }
+}
