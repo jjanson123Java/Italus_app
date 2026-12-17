@@ -1,0 +1,1185 @@
+{
+  "authority": {
+    "bounded_to_exact_content": true,
+    "local_non_billable_validation": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "billable": false,
+  "completed_at": "2026-11-30T18:12:16.212849Z",
+  "content_sha256": "68e40e42f8df9bd702c56feaf33f3f219d86a8cf388e374c8fd9980dd0c00610",
+  "content_version_id": "version_3b1854b814fd492a92fc69f58ef607ac",
+  "coverage": {
+    "complete": true,
+    "covered_rule_ids": [
+      "chapter.execution.pov_contract",
+      "chapter.provider_constraint.36f7092d93d66f0d",
+      "chapter.provider_constraint.43109118d8e3246a",
+      "chapter.provider_constraint.54f729b81a503442",
+      "chapter.provider_constraint.6e92e08a682176b5",
+      "chapter.provider_constraint.b5d523265f1417a4",
+      "chapter.provider_constraint.f39951497f3b6b8d",
+      "chapter.restriction.011b2db9e6ced33b",
+      "chapter.restriction.207dd0dc752cae3d",
+      "chapter.restriction.5897459ce5403817",
+      "chapter.restriction.6ef7ae1e29fa3631",
+      "chapter.restriction.9e6d2932c65120f9",
+      "chapter.restriction.a76d9acf97a832f5",
+      "chapter.restriction.f640d41376cb9053",
+      "prose.similes.hard_maximum",
+      "reveal.forbidden_future.1be440df3d0fce1c",
+      "reveal.forbidden_future.4242585dd085fee8",
+      "reveal.forbidden_future.4310c37952b70f08",
+      "reveal.forbidden_future.5720968dbb75143d"
+    ],
+    "unevaluated_rule_ids": []
+  },
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "qualified_partial_result": false
+  },
+  "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+  "local_execution": {
+    "batches": [],
+    "coverage_complete": true
+  },
+  "model_context_capacity": 131072,
+  "model_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+  "model_id": "gemma3:4b",
+  "operational_failures": [],
+  "project_id": "italus-saga",
+  "prompt_version": "local-semantic-typed-classification-v37",
+  "provider_id": "ollama_local",
+  "provider_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "provider_status": "local_completed",
+  "provider_stop_reason": "completed",
+  "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+  "provider_user_prompt_sha256": "fba71af0358a202f73b0b14a3d3d394921b604d79fde51c480742b7458a1b459",
+  "raw_provider_outputs": [],
+  "receipt_sha256": "22783a98f201a037a3a7064b75708c5ad2d99cc93e1df08839bb18b8b3e180d2",
+  "reconciliation_policy_version": "global-semantic-reconciliation-v37-pov-operational-retry",
+  "rule_set_sha256": "2055e2869c4ea7a1b0cc9e9115176639cdd5032942f6bed792e1b2c390bdc551",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_1264577fb75742c81bcc0aba221d61a6",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "billable": false,
+    "cost_usd": 0,
+    "model_id": "gemma3:4b",
+    "operation_kind": "local_semantic_validation",
+    "provider_id": "ollama_local"
+  },
+  "validator_contract_sha256": "dfec9d68b55fd2757b522e4d762af358af200afeda60d23ef88311b6c1de1806",
+  "verdicts": [
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_1",
+          "evidence_excerpts": [
+            "a narrow recess that might once have sheltered an altar"
+          ],
+          "kind": "simile_candidate",
+          "label": "But the eastern end still held something like its original shape, a narrow recess that might once have sheltered an altar, and it was there, in the thin grey light of early morning, that Luca stopped and made himself kneel.",
+          "rationale": "Descriptive narrative setting; no comparative figurative language present.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_2",
+          "evidence_excerpts": [
+            "felt at first like nothing so much as play-acting, a performance staged for an audience of broken stone and spiders"
+          ],
+          "kind": "simile_candidate",
+          "label": "He was not a boy given to private devotion beyond what the priest in the valley demanded of the whole village at the appointed times, and kneeling alone in a roofless ruin with no one to see him and no particular words forming themselves in his mind felt at first like nothing so much as play-acting, a performance staged for an audience of broken stone and spiders.",
+          "rationale": "'felt...like nothing so much as play-acting' is metaphorical self-description, not a comparison between two distinct things via 'like'/'as'.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_3",
+          "evidence_excerpts": [
+            "as though the old trees standing close together had agreed long ago to keep some shared quiet among themselves"
+          ],
+          "kind": "simile_candidate",
+          "label": "The grove received him the way it always did, with that peculiar hush that seemed to settle more deeply here than anywhere else on the mountain, as though the old trees standing close together had agreed long ago to keep some shared quiet among themselves that even the wind respected.",
+          "rationale": "Uses 'as though' to compare trees agreeing to keep quiet, a clear figurative simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_4",
+          "evidence_excerpts": [
+            "a knot of root broke the surface like a knuckle pushing up through skin"
+          ],
+          "kind": "simile_candidate",
+          "label": "He checked the second, further around the trunk where a knot of root broke the surface like a knuckle pushing up through skin, and found that one undisturbed as well.",
+          "rationale": "Explicit 'like' comparison of root knot to a knuckle.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_5",
+          "evidence_excerpts": [],
+          "kind": "simile_candidate",
+          "label": "Satisfied, he sat back on his heels and allowed himself, for the first time that morning, something like stillness.",
+          "rationale": "'something like stillness' is a hedged description of a feeling, not a figurative comparison between two unlike things.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_6",
+          "evidence_excerpts": [
+            "torn and resettled as though the great trunk itself had shifted its footing"
+          ],
+          "kind": "simile_candidate",
+          "label": "He knew only what his own eyes had told him and what his own hands had confirmed, that the ground beneath this tree had been disturbed in a manner no ordinary growth or storm-fall could account for, torn and resettled as though the great trunk itself had shifted its footing, however slightly, sometime in a season Luca could not pin down with any precision.",
+          "rationale": "'as though the great trunk itself had shifted its footing' is a figurative comparison using 'as though'.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "REVIEW",
+          "clause_id": "simile_candidate_7",
+          "evidence_excerpts": [
+            "Moved, as if of its own accord, in some manner and for some reason"
+          ],
+          "kind": "simile_candidate",
+          "label": "Moved, as if of its own accord, in some manner and for some reason that lay entirely beyond anything Luca had been taught about the natural world by his father, his mother, the priest in the valley, or his own fourteen years of watching sheep and weather and the slow unhurried business of things that grew.",
+          "rationale": "'as if of its own accord' is comparative phrasing but describes literal uncertain motion rather than a clear figurative device.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "UNKNOWN"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_8",
+          "evidence_excerpts": [
+            "unable to decide whether they amounted to a warning, a kindness, or something else"
+          ],
+          "kind": "simile_candidate",
+          "label": "The man had told him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or something else he did not yet have the experience to name.",
+          "rationale": "Narrative reflection on ambiguous meaning; no comparative figurative language.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_9",
+          "evidence_excerpts": [
+            "it was not an understanding that included voices, or messages"
+          ],
+          "kind": "simile_candidate",
+          "label": "Whatever understanding Luca had begun to build of what this tree might be, it was not an understanding that included voices, or messages, or any of the things a boy raised on his grandmother's stories of saints and spirits might once have hoped to find in a place like this.",
+          "rationale": "Straightforward narration about absence of supernatural elements; no simile structure.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_10",
+          "evidence_excerpts": [
+            "earth that moved when it should not have moved, and roots that lay wrong"
+          ],
+          "kind": "simile_candidate",
+          "label": "It included only earth that moved when it should not have moved, and roots that lay wrong, and an old pine standing exactly where it stood now, rooted and silent and entirely unmoved for as many weeks as Luca had been watching it.",
+          "rationale": "Descriptive listing of physical facts; no comparative figurative language.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_11",
+          "evidence_excerpts": [],
+          "kind": "simile_candidate",
+          "label": "He thought, sitting there, of the word the stranger had given him, and of how strange it was that a lie invented to deceive his mother had become, in these quiet mornings at the chapel ruin, something that felt less and less like a lie each time he performed it.",
+          "rationale": "Reflective narration on a lie's nature; no 'like/as' comparison present.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_12",
+          "evidence_excerpts": [
+            "a cover story, chosen carelessly, could curdle into something that constrained the teller"
+          ],
+          "kind": "simile_candidate",
+          "label": "Perhaps only that a cover story, chosen carelessly, could curdle into something that constrained the teller as surely as it constrained those being told.",
+          "rationale": "Metaphorical verb 'curdle' used alone, not a simile structure comparing two things with like/as.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_13",
+          "evidence_excerpts": [
+            "wore as smooth and unremarkable in him as any other habit of his days"
+          ],
+          "kind": "simile_candidate",
+          "label": "He would climb to the chapel ruin before every visit to the grove from now on, whatever the weather, whatever the hour, until the kneeling and the climbing and the whole shape of the thing wore as smooth and unremarkable in him as any other habit of his days, milking before dawn, counting sheep at dusk.",
+          "rationale": "Describes habituation process; no figurative comparison device used.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_14",
+          "evidence_excerpts": [
+            "as though the tree itself had shifted its own vast weight sometime in a season no living person could name"
+          ],
+          "kind": "simile_candidate",
+          "label": "He had not yet decided whether to use that hour pressing further into the question that gnawed at him most, the deeper matter of how the earth beneath an ancient tree could come to be disturbed as though the tree itself had shifted its own vast weight sometime in a season no living person could name, or whether to spend it instead in the kind of unhurried stillness that asked nothing further of the mystery and simply sat within it.",
+          "rationale": "'as though the tree itself had shifted its own vast weight' restates earlier idea descriptively but functions as embedded clause of reported thought, not standalone simile; still arguably figurative, marked REVIEW-adjacent but primarily repetition of fact-pattern.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_15",
+          "evidence_excerpts": [
+            "the ground looked, to any eye passing quickly, like nothing more than ordinary forest floor disturbed by nothing more remarkable than a boy resting a while in shade"
+          ],
+          "kind": "simile_candidate",
+          "label": "His hands moved with a speed and a steadiness that surprised even himself, scattering a double handful of loose needles and broken twigs across the bared earth in the same practiced motion he had used before, smoothing the betraying signs of his kneeling with the side of his boot until the ground looked, to any eye passing quickly, like nothing more than ordinary forest floor disturbed by nothing more remarkable than a boy resting a while in shade.",
+          "rationale": "Describes action and appearance literally; no figurative comparison marker present.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        }
+      ],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "as though the old trees standing close together had agreed long ago to keep some shared quiet among themselves",
+        "a knot of root broke the surface like a knuckle pushing up through skin",
+        "torn and resettled as though the great trunk itself had shifted its footing"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus verified 3 simile(s), found 1 ambiguous comparison(s), and applied the configured maximum of 12.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "prose.similes.hard_maximum",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not attach or repeat the Chapter 1 storm-fragment Story Control.",
+          "rationale": "No storm-fragment Story Control content is present anywhere in the text.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No storm-fragment content appears; narrative concerns Luca's morning routine, chapel ruin, and the grove.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.restriction.9e6d2932c65120f9",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not bring Farovald onstage or add new information about his identity, age, scars, physiology, knowledge, past, or intentions.",
+          "rationale": "No new information about identity, age, scars, physiology, knowledge, past, or intentions is given; he never appears onstage.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Farovald does not appear onstage; only brief references to 'the stranger' or 'the man from the chapel ruin' recur with no new identity details.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.restriction.6ef7ae1e29fa3631",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [
+            "Nothing came of it. There was only the bark, rough under his fingers, and the faint resinous scent that clung to the whole grove in warm weather"
+          ],
+          "kind": "forbidden_absence",
+          "label": "Do not show the palm or nerve reaction reserved for the later `farovald-nerve-reflex` control.",
+          "rationale": "The palm touch produces only ordinary bark sensation, no nerve reflex or reaction reserved for the later control.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Nothing came of it. There was only the bark, rough under his fingers, and the faint resinous scent that clung to the whole grove in warm weather"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No palm or nerve reaction tied to the farovald-nerve-reflex control is depicted; Luca's hand-on-bark moment yields no reaction.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.restriction.5897459ce5403817",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [
+        {
+          "clause_id": "compound_required_1",
+          "evidence_excerpts": [],
+          "kind": "required_content",
+          "label": "Show only a practical concealment habit.",
+          "rationale": "Luca's varied climbing route and needle-scattering are concrete practical concealment habits shown in detail.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "UNKNOWN"
+        },
+        {
+          "clause_id": "compound_forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not state that Luca has formally accepted guardianship or understands a guardian lineage.",
+          "rationale": "No statement anywhere asserts formal guardianship acceptance or understanding of a guardian lineage.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "prior_exact_pass_preserved": true,
+        "prior_provider_id": "ollama_local",
+        "prior_semantic_validation_id": "semval_281e3c4eea7e0ef975444ddb53fba2a1",
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": [
+            "contract_clause_unresolved"
+          ]
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "The paid audit supplied no completed violation verdict. Italus preserved the completed PASS already established for this exact saved text and validator contract.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.restriction.f640d41376cb9053",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "It had not shifted.",
+        "an old pine standing exactly where it stood now, rooted and silent and entirely unmoved for as many weeks as Luca had been watching it"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Markers found undisturbed; tree described as standing exactly where it always stood. No second movement event occurs.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.restriction.207dd0dc752cae3d",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [
+        {
+          "clause_id": "compound_required_1",
+          "evidence_excerpts": [
+            "rooted and patient and entirely without voice"
+          ],
+          "kind": "required_content",
+          "label": "Keep Italus's behavior biological and non-linguistic.",
+          "rationale": "Italus is portrayed via bark, roots, needles, and stillness—purely biological, non-linguistic traits.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "compound_forbidden_1",
+          "evidence_excerpts": [
+            "Nothing came of it. There was only the bark, rough under his fingers"
+          ],
+          "kind": "forbidden_absence",
+          "label": "No speech, telepathy, prophecy, or remote vision.",
+          "rationale": "Text explicitly denies voices, messages, or signs; no telepathy, prophecy, or remote vision appear.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "rooted and patient and entirely without voice",
+        "Nothing came of it. There was only the bark, rough under his fingers"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus is depicted only as a silent, rooted tree with no speech, telepathy, prophecy, or remote vision throughout the passage.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.restriction.a76d9acf97a832f5",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "that the old pine had moved",
+        "in some manner and for some reason that lay entirely beyond anything Luca had been taught"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Luca still only knows the pine moved and has the monk's explanation, with no reason for either revealed.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.restriction.011b2db9e6ced33b",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [
+            "a Bosnian pine such as grew nowhere else on this part of the mountain"
+          ],
+          "kind": "forbidden_absence",
+          "label": "Never portray Italus as a human being or attribute human anatomy to Italus.",
+          "rationale": "No human anatomy or human identity is given to Italus; it remains a Bosnian pine throughout.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "a Bosnian pine such as grew nowhere else on this part of the mountain"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus is consistently described as a tree with bark, roots, and crown; no human anatomy or humanity is attributed.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.provider_constraint.6e92e08a682176b5",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Nothing came of it. There was only the bark, rough under his fingers",
+        "rooted and patient and silent, giving up nothing further"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus remains silent and non-communicative throughout; no speech, telepathy, prophecy, or remote vision occurs.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.provider_constraint.54f729b81a503442",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "in the days since the man from the chapel ruin had given him his answer",
+        "that the old pine had moved"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Prior beats are referenced only as established memory, not replayed or re-explained in scene.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.provider_constraint.43109118d8e3246a",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [
+        {
+          "clause_id": "compound_required_1",
+          "evidence_excerpts": [
+            "He would climb to the chapel ruin before every visit to the grove from now on, whatever the weather, whatever the hour"
+          ],
+          "kind": "required_content",
+          "label": "Show Luca extending the prayer explanation into a repeatable practice.",
+          "rationale": "Luca explicitly commits to repeating the chapel-kneeling practice before every future grove visit as an ongoing habit.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "compound_forbidden_1",
+          "evidence_excerpts": [
+            "A habit nobody questioned was a habit nobody watched, and a habit nobody watched was the only kind of cover a boy in his position could trust to hold."
+          ],
+          "kind": "forbidden_absence",
+          "label": "stating that he has formally accepted guardianship or understands a guardian lineage.",
+          "rationale": "No mention of guardianship acceptance or lineage understanding appears; Luca only reasons about concealment and habit.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "He would climb to the chapel ruin before every visit to the grove from now on, whatever the weather, whatever the hour",
+        "A habit nobody questioned was a habit nobody watched, and a habit nobody watched was the only kind of cover a boy in his position could trust to hold."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Luca turns the prayer cover into a repeated ritual habit without any statement of accepted guardianship or lineage understanding.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.provider_constraint.36f7092d93d66f0d",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "It had not shifted.",
+        "and found that one undisturbed as well.",
+        "The third sat exactly as he had left it. The fourth, tucked beneath a tussock of grass on the grove's northern edge where the ground sloped gently away toward a dry streambed, likewise.",
+        "rooted and patient and silent, giving up nothing further"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 4,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Markers found unshifted; tree described as rooted, patient, unmoved throughout. No new movement event occurs.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.provider_constraint.b5d523265f1417a4",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "that the old pine had moved.",
+        "he had arrived nowhere closer to an answer than he had been on the first morning",
+        "the explanation he had been given was not a door he could walk through once and leave open behind him"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Text reaffirms Luca knows the pine moved and received the monk's explanation, but remains ignorant of why either is true.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.provider_constraint.f39951497f3b6b8d",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No Farovald cover identities or later-book interventions appear; text only references 'the stranger' or 'the man from the chapel ruin.'",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No lifespan, death, or final-series fate of Farovald is mentioned anywhere in the candidate text.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No statement identifies the stranger as Guardian Zero, succession authority, or lineage founder.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Whatever understanding Luca had begun to build of what this tree might be, it was not an understanding that included voices, or messages, or any of the things a boy raised on his grandmother's stories of saints and spirits might once have hoped to find in a place like this."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus is depicted as silent and non-linguistic; text explicitly denies voices, messages, or signs from the tree.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_4fa55816e9d3361224c0a4bb45761ec5",
+      "clause_results": [],
+      "deterministic_application_verdict": false,
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca had learned, in the days since the man from the chapel ruin had given him his answer, that a lie worth keeping was not a single thing said once and forgotten.",
+        "He did not know if a tree could be grateful for visits, or lonely without them, or aware in any fashion of the boy who came to sit near its roots"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Narration maintains restrained third-person omniscient perspective focused solely on Luca's interior throughout; no other character's private thoughts are accessed, and no head-hopping occurs.",
+      "raw_local_classification": "",
+      "reconciliation_source": "exact_content_completed_provider_audit",
+      "rule_id": "chapter.execution.pov_contract",
+      "status": "PASS",
+      "verdict": "PASS"
+    }
+  ]
+}

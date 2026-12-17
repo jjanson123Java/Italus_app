@@ -4,23 +4,23 @@
 
 ## Compiler Metadata
 
-- Schema Version: `chapter_knowledge_pack_v3_pov_rulebook`
-- Compiler: `project-chapter-knowledge-pack-v3-pov-rulebook-20260823`
+- Schema Version: `chapter_knowledge_pack_v7_canonical_provenance`
+- Compiler: `project-chapter-knowledge-pack-v7-canonical-provenance-20261202`
 - Project ID: `italus-saga`
 - Book Number: `1`
 - Chapter Number: `1`
-- Generated At: 2026-10-19T00:20:30.759708+00:00
-- Dependency Set SHA-256: `9573073d2c305c4eca99c6ec80bd7437e1c3546f684683ab60ada40141d46914`
+- Generated At: 2026-12-02T21:44:16.785199+00:00
+- Dependency Set SHA-256: `87ab6a88f848c3c3cc15cb2bea1207e46ff351a2d5b48894f7ca551bb75427af`
 - Book Runtime Context SHA-256: `e9f2f8b66ed75ba77adce9c89070f9fd344bdcb29da2c3ad1ae356c0bc6b5a61`
-- Chapter Plan Revision: `19`
-- Chapter Plan SHA-256: `d813529e72fcc801111fa6fab3a25f145ccac0c9bf6154394caf17d6b313fa31`
+- Chapter Plan Revision: `20`
+- Chapter Plan SHA-256: `da4b5d0c01f4b15489c5fe1412b7ff0a6fb604336aa3a30750d6574b37074a8a`
 - Story Control Revision: `9`
 - Story Control SHA-256: `7050177c644c8809bf204bf0e15fd117d6ea22904997362a48b1ad573f7e29e7`
-- Approved Continuity Revision: ``
-- Approved Continuity SHA-256: ``
+- Approved Continuity Revision: `5`
+- Approved Continuity SHA-256: `c309bc1bd097b28f7b688b073dfb11bf210fe3fd9988ea866b37ee1c4203dd69`
 - Progression Override Revision: `0`
 - Progression Override SHA-256: `f7bde2c42980713730ce6211d447037fe8632087a8255aeef92b788c2c91a0bd`
-- Estimated Tokens: `18913`
+- Estimated Tokens: `20479`
 - Book Runtime Context Estimated Tokens: `41975`
 - Full Project Runtime Context Estimated Tokens: `271580`
 
@@ -85,10 +85,10 @@
 - Pollino / Southern Italy
 
 ### Required Chapter Event Sequence
-1. 589 — The 589 Pollino shared lightning singularity alters mature Italus and Farovald. — Role: Reveal | Placement: Opening
+1. 589 — The 589 Pollino shared lightning singularity alters mature Italus and Farovald. — Role: Reveal | Placement: Opening | Relationship: Precedes 789 — Luca discovers fresh physical evidence that Italus has moved; Farovald observes the repeated visits and later a...
    - Objective: Use a brief external analepsis to 589 and reveal only the approved storm fragment before returning to 789.
-2. 789 — Luca discovers fresh physical evidence that Italus has moved; Farovald observes the repeated visits and later a... — Role: Opening | Placement: Early | Relationship: Same Anchor
-   - Objective: Open in 789 with Luca discovering fresh scored ground and changed tree position.
+2. 789 — Luca discovers fresh physical evidence that Italus has moved; Farovald observes the repeated visits and later a... — Role: Investigation | Placement: Early
+   - Objective: After the 589 external flashback, continue in the 789 mainline with Luca discovering fresh scored ground and changed tree position.
 
 ### Required Additional Chapter Canon
 - None
@@ -130,9 +130,7 @@
 ## Current Chapter Plan
 
 - Chapter Number: 1
-- Generation Kickoff: 1. The Flashback (589 AD): Trigger one brief external analepsis (flashback) to the 589 Pollino storm. The transition should be seamless because the flashback begins with the exact same feeling: The 589 Pollino shared lightning singularity alters mature Italus and Farovald.
-
-2. The Sensory Bridge: Transition from the flashback The Return (789 AD): Cut directly back to the 789 mainline narrative. The roar of the storm abruptly drops away, snapping Luca back to the quiet of the present as he stands over the disturbed ground, now certain of Italus’s trail to focusing on Luca's internal calculation. As he paces out the physical measurements of the missing or moved tree, the overwhelming mental effort of trying to read a altered, deceptive landscape triggers a wave of vertigo and spatial disorientation.  opening Hook (789 AD): Start immediately in media res with Luca investigating the landscape. He finds fresh physical evidence that Italus recently moved through the area: freshly disturbed ground and a deliberate discrepancy in the local terrain. According to Luca's meticulous mental surveying and reckoning, a specific pine tree that should be here has been modified, moved, or cleared away.
+- Generation Kickoff: Begin with one brief external analepsis to the 589 Pollino storm. Show only the authorized storm fragment, then use the storm's sensory collapse as the bridge back to the 789 mainline. Continue with Luca investigating freshly disturbed ground and the changed position of Italus, using his surveying and reckoning to recognize the discrepancy in the landscape.
 - Chapter Objective: Luca repeatedly investigates the changed position and ground disturbance around Italus, while his increasingly weak excuses for returning to the Pollino heights draw family and village suspicion. Farovald watches the pattern from concealment. Later, presenting himself only as a reclusive mountain monk, he intercepts Luca on the route, challenges the boy's poor excuses, and recommends prayer as a socially credible reason for repeated trips. Luca begins the first practical concealment habits of guardianship; Farovald does not become or appoint a guardian.
 
 ### Restrictions
@@ -142,15 +140,15 @@
 - Do not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision.
 
 ### Event Placements
-1. 589 — The 589 Pollino shared lightning singularity alters mature Italus and Farovald. — Opening | Role: Reveal
+1. 589 — The 589 Pollino shared lightning singularity alters mature Italus and Farovald. — Opening | Role: Reveal | Relationship: Precedes 789 — Luca discovers fresh physical evidence that Italus has moved; Farovald observes the repeated visits and later a...
    - Objective: Use a brief external analepsis to 589 and reveal only the approved storm fragment before returning to 789.
-2. 789 — Luca discovers fresh physical evidence that Italus has moved; Farovald observes the repeated visits and later a... — Early | Role: Opening | Relationship: Same Anchor
-   - Objective: Open in 789 with Luca discovering fresh scored ground and changed tree position.
+2. 789 — Luca discovers fresh physical evidence that Italus has moved; Farovald observes the repeated visits and later a... — Early | Role: Investigation
+   - Objective: After the 589 external flashback, continue in the 789 mainline with Luca discovering fresh scored ground and changed tree position.
 
 ## Prose Generation Rulebook
 
 # GENERIC PROSE GENERATION RULEBOOK
-## Version 1.1 — Prose Mechanics + Quantitative Pre-Return Validation
+## Version 1.2 — Prose Mechanics + Deterministic and Semantic Compliance
 
 ---
 
@@ -211,7 +209,7 @@ These metrics are generation constraints. They must be checked after the prose d
 
 | Metric | Target | Enforcement |
 |---|---|---|
-| Word Count | **Minimum 4,000 words** | **HARD PASS/FAIL** |
+| Word Count | **Configured project minimum; 4,000-word default** | **HARD PASS/FAIL** |
 | Em-dashes | 0–6 preferred, max 8 | Revise if above max |
 | Semicolons | 0–10 preferred, max 15 | Revise if above max |
 | Colons | Sparingly, max 3 | Revise if above max |
@@ -224,7 +222,7 @@ After generation, populate this table internally from the completed prose before
 
 | Metric | Target | Actual | Status |
 |---|---|---|---|
-| Word Count | Minimum 4,000 | Count completed prose | PASS if >= 4,000; otherwise FAIL and revise |
+| Word Count | Configured project minimum; otherwise 4,000 | Count completed prose | PASS if at or above the effective minimum; otherwise FAIL and revise |
 | Em-dashes | 0–6 preferred, max 8 | Count completed prose | PASS if <= 8 |
 | Semicolons | 0–10 preferred, max 15 | Count completed prose | PASS if <= 15 |
 | Colons | Sparingly, max 3 | Count completed prose | PASS if <= 3 |
@@ -235,16 +233,17 @@ This table is an internal validation structure. Do not include it in returned ch
 
 ### Word Count Rule
 
-- A generated chapter must contain **at least 4,000 words** before it is returned to the calling application.
-- A chapter below 4,000 words is **not complete** and must not be returned as final prose.
+- A generated chapter must contain at least the **effective project minimum** before it is returned as compliant prose.
+- The effective minimum is the project's positive configured chapter word target. If no positive project target is configured, the default is **4,000 words**.
+- A chapter below its effective minimum is **not complete** and must not be represented as final, compliant prose.
 - After drafting, determine the actual word count of the prose.
-- If the word count is below 4,000, revise and expand the existing chapter material before returning it.
+- If the word count is below the effective minimum, revise and expand the existing chapter material before returning it as compliant prose.
 - Expansion must deepen or fully execute material already required by Canon, Chapter Plan, events, objectives, POV, continuity, dialogue, action, setting, or character interaction.
 - Do not invent new Canon, new events, unauthorized knowledge, filler scenes, redundant exposition, or repetitive description merely to reach 4,000 words.
 - After any expansion or revision, determine the word count again.
-- Repeat the revise-and-recount cycle until the prose is at least 4,000 words.
+- Repeat the revise-and-recount cycle until the prose reaches the effective minimum or the application's bounded repair process ends.
 - Do not claim compliance based on an estimated target alone; perform the pre-return check on the completed prose.
-- If another authoritative project setting requires a higher minimum word count, the higher minimum governs.
+- A positive project-specific chapter target replaces the 4,000-word default, whether it is lower or higher.
 - No upper word-count limit is imposed by this generic rulebook unless another authoritative project setting supplies one.
 
 ### Quantitative Pre-Return Validation
@@ -253,12 +252,14 @@ Before returning prose to the application:
 
 1. Complete the prose draft.
 2. Determine the actual word count.
-3. If word count is below 4,000, mark the draft as failing internally and revise it.
+3. If word count is below the effective project minimum, mark the draft as failing internally and revise it.
 4. Recount after revision.
 5. Check punctuation and literary-device maxima.
 6. Revise any metric that exceeds a hard maximum without violating higher-priority story controls.
 7. Recheck all quantitative metrics after the final revision.
-8. Return prose only after the hard word-count minimum is satisfied.
+8. Return prose as compliant only after the hard word-count minimum is satisfied.
+
+If the bounded generation or repair workflow ends before compliance, the application may preserve the exact candidate for author review. It must label that candidate noncompliant and must not describe it as a passed or final chapter. Preservation for review is not compliance.
 
 The compliance check is internal. Do not include metric tables, counts, PASS/FAIL labels, or validation commentary in the returned chapter prose unless the calling workflow explicitly requests them.
 
@@ -520,7 +521,7 @@ Do not include:
 
 Before returning prose, verify:
 
-- Final prose contains at least 4,000 words, or a higher authoritative project minimum if one is configured.
+- Final prose reaches the effective project minimum, using 4,000 words only as the default when no positive project target is configured.
 - Grammar is sound.
 - Tense is consistent.
 - Grammatical person matches the POV Contract.
@@ -541,7 +542,104 @@ Before returning prose, verify:
 
 ---
 
-## 18. COMPLIANCE PRINCIPLE
+## 18. ENFORCEMENT CLASSES
+
+Every rule belongs to one of three enforcement classes. The class determines who can decide the result; it does not change the rule's authority.
+
+### Deterministic application checks
+
+The application is final authority for exact counts and structural facts that can be computed from the candidate text. These include word count, literal em-dash count, semicolon count, colon count, and ellipsis count. A model must not override an application measurement.
+
+### Semantic checks
+
+Meaning-dependent rules require evidence from the exact candidate. These include whether an ellipsis is narratively justified, whether a comparison is a simile, metaphor consistency, repetitive meaning, unnecessary exposition, dialogue naturalness, filtering language used for a narrative purpose, and whether prose invents content merely to satisfy length. A semantic verdict must cite an exact candidate passage or clearly identify the absence of required material. Unsupported certainty must be treated as unknown, not as a pass.
+
+### Author-judgment checks
+
+Taste-dependent choices may require author judgment when Canon, Story Controls, Chapter Plan, POV, Author Voice, and deterministic measurements do not decide them. Examples include whether a deliberate fragment has the desired rhythm or whether descriptive density matches the intended reading experience. Author judgment cannot waive Canon, reveal, POV, required-event, or hard quantitative controls.
+
+---
+
+## 19. EFFECTIVE WORD CONTRACT
+
+The calling application supplies the effective project word contract with the prompt. Treat that supplied contract as authoritative for the current chapter.
+
+- `minimum_words` is a hard minimum.
+- `preferred_maximum_words` is the preferred upper boundary.
+- `hard_maximum_words`, when supplied, is a hard maximum.
+- The generic 4,000-word value is only the fallback when no positive project target exists.
+- Never substitute a remembered, estimated, or model-selected length for the supplied contract.
+- Determine compliance from the completed candidate, not from requested output tokens.
+
+Examples:
+- A project configured for 6,000 words has a 6,000-word minimum; 4,500 words fails.
+- A project configured for 2,500 words has a 2,500-word minimum; the generic 4,000-word fallback does not override it.
+- A project with no positive configured target uses the 4,000-word default.
+
+---
+
+## 20. EXPANSION PRIORITY
+
+When prose is below the effective minimum, expand in this order while preserving the authority hierarchy:
+
+1. Fully execute missing or compressed required events, participants, objectives, transitions, causes, and consequences already authorized for the chapter.
+2. Deepen authorized character action, reaction, dialogue, and interaction within the POV and knowledge boundaries.
+3. Clarify spatial, temporal, and causal continuity using facts already authorized for the chapter.
+4. Add concrete setting or sensory detail that serves the active scene and does not imply new Canon.
+5. Improve pacing, sentence variety, and paragraph development without restating information.
+
+Stop rather than inventing Canon, future knowledge, unauthorized events, filler scenes, repetitive description, or decorative language without narrative function.
+
+---
+
+## 21. SEMANTIC EVIDENCE RUBRIC
+
+For every semantic prose-mechanics verdict:
+
+- Identify the exact rule being evaluated.
+- Evaluate only the exact current candidate, not a prior draft.
+- For a failure, cite at least one exact substring from the candidate and explain how that substring violates the rule.
+- For a missing-required-material failure, name the specific required item and the authoritative source that requires it.
+- For a pass, state the bounded basis for the pass; do not claim that no violation exists merely because none was noticed.
+- If exact supporting evidence cannot be produced, return UNKNOWN for that rule.
+- Do not allow one uncertain rule to erase supported verdicts for other rules.
+
+Examples:
+
+- Supported failure: `The valley remembered, the stones remembered, the sky remembered` repeats the same personification structure in close proximity; revise the repeated construction.
+- Unsupported failure: `The prose feels repetitive` without an exact passage is not sufficient evidence.
+- Supported unknown: the candidate contains a comparison, but whether it is a literal comparison or a simile cannot be decided confidently from the isolated sentence.
+
+---
+
+## 22. BOUNDED REPAIR INSTRUCTIONS
+
+When the application supplies findings from an earlier pass, treat each finding as a correction requirement, not as optional commentary.
+
+- Preserve passages and controls that already pass.
+- Correct each cited exact passage or missing required item.
+- Use the supplied actual measurement and threshold for deterministic failures.
+- Recount and re-evaluate the complete revised candidate after all changes.
+- Do not remove required events, authorized facts, POV constraints, reveal boundaries, or continuity merely to repair prose mechanics.
+- Do not claim that a finding was corrected unless the revised candidate itself demonstrates the correction.
+
+A repair instruction should name: the rule, the current result, the required threshold or semantic defect, the exact passage when applicable, and the required correction. Generic instructions such as “improve the prose” are insufficient.
+
+---
+
+## 23. COMPLIANCE STATES
+
+The application may expose a candidate in one of these states:
+
+- **COMPLIANT**: all hard deterministic controls pass, all required story controls pass, and no unresolved blocker remains.
+- **NONCOMPLIANT_REVIEWABLE**: the exact candidate is preserved for author review, but one or more hard requirements fail or remain unresolved.
+- **UNKNOWN**: the available evidence is insufficient to decide an individual semantic rule. UNKNOWN is not PASS.
+
+Returning a reviewable candidate after a bounded provider attempt is permitted. Labeling that candidate compliant, accepted, or final is not permitted until the hard requirements pass.
+
+---
+
+## 24. COMPLIANCE PRINCIPLE
 
 A mechanically perfect chapter that violates Canon, POV, continuity, required events, or reveal boundaries is a failed chapter.
 

@@ -24,7 +24,7 @@ from app.services import (
 
 AUTHOR_VOICE_PROVENANCE_GATE_MARKER = "primary37a-author-voice-provenance-gate-v1"
 AUTHOR_VOICE_GATE_SCHEMA_VERSION = "primary37_author_voice_provenance_gate_v1"
-AUTHOR_VOICE_GATE_POLICY_VERSION = "author_voice_provenance_policy_v1"
+AUTHOR_VOICE_GATE_POLICY_VERSION = "accepted_continuity_voice_policy_v2"
 
 ELIGIBLE_FINAL_SEGMENT_STATES = frozenset(
     {
@@ -71,14 +71,16 @@ def get_author_voice_provenance_gate_contract() -> dict[str, Any]:
             "requires_terminal_author_accept": True,
             "requires_approved_continuity_commit": True,
             "requires_primary35_classification": True,
-            "untouched_model_prose_eligible": False,
-            "light_model_prose_edit_eligible": False,
-            "moderate_model_prose_edit_eligible": False,
+            "untouched_model_prose_eligible_after_author_accept_and_continuity": True,
+            "light_model_prose_edit_eligible_after_author_accept_and_continuity": True,
+            "moderate_model_prose_edit_eligible_after_author_accept_and_continuity": True,
             "substantive_author_rewrite_eligible": True,
             "author_replacement_eligible": True,
             "external_author_revision_eligible_for_active_author_voice": False,
             "rejected_text_eligible": False,
             "model_rewrite_acceptance_alone_eligible": False,
+            "accepted_complete_chapter_is_voice_source": True,
+            "provenance_level_is_audit_only": True,
         },
         "authority": {
             "evaluates_author_voice_learning_eligibility": True,
@@ -237,20 +239,11 @@ def evaluate_author_voice_eligibility_evidence(
             reasons.append("approved_continuity_content_hash_mismatch")
 
     final_state = str(classification.get("final_segment_state") or "").strip()
-    if final_state not in ELIGIBLE_FINAL_SEGMENT_STATES:
-        reasons.append("segment_not_substantively_author_rewritten")
-
     awarded = classification.get("awarded_level") or {}
     try:
         awarded_level = int(awarded.get("level"))
     except (TypeError, ValueError):
         awarded_level = 0
-    if awarded_level not in ELIGIBLE_AWARDED_LEVELS:
-        reasons.append("awarded_provenance_level_below_voice_gate")
-
-    if final_state == "EXTERNAL_AUTHOR_REVISION":
-        reasons.append("external_author_revision_not_active_author_voice")
-
     eligible = not reasons
     return {
         "status": "ok",

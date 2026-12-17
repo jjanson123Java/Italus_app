@@ -9,7 +9,10 @@ import json
 import os
 from pathlib import Path
 import re
+import threading
+import time
 from typing import Any
+import uuid
 
 from app.projects import project_loader
 
@@ -46,6 +49,7 @@ def semantic_validation_id_for(
     prompt_version: str = "",
     model_id: str = "",
     model_digest: str = "",
+    entailment_model_digest: str = "",
     rule_set_sha256: str = "",
 ) -> str:
     project = project_loader.validate_project_id(project_id)
@@ -64,6 +68,7 @@ def semantic_validation_id_for(
         "prompt_version": str(prompt_version or ""),
         "model_id": str(model_id or ""),
         "model_digest": str(model_digest or ""),
+        "entailment_model_digest": str(entailment_model_digest or ""),
         "rule_set_sha256": str(rule_set_sha256 or "").lower(),
     }
     return "semval_" + _sha256(identity)[:32]
@@ -128,13 +133,41 @@ def _read_json(path: Path) -> dict[str, Any] | None:
     return value
 
 
+_WRITE_LOCKS_GUARD = threading.Lock()
+_WRITE_LOCKS: dict[str, threading.RLock] = {}
+
+
+def _write_lock(path: Path) -> threading.RLock:
+    key = str(path.resolve())
+    with _WRITE_LOCKS_GUARD:
+        return _WRITE_LOCKS.setdefault(key, threading.RLock())
+
+
 def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_name(path.name + ".tmp")
-    with temp.open("w", encoding="utf-8", newline="\n") as handle:
-        json.dump(payload, handle, ensure_ascii=False, indent=2, sort_keys=True)
-        handle.write("\n")
-    os.replace(temp, path)
+    temp = path.with_name(
+        f"{path.name}.{os.getpid()}.{threading.get_ident()}.{uuid.uuid4().hex}.tmp"
+    )
+    with _write_lock(path):
+        try:
+            with temp.open("w", encoding="utf-8", newline="\n") as handle:
+                json.dump(payload, handle, ensure_ascii=False, indent=2, sort_keys=True)
+                handle.write("\n")
+                handle.flush()
+                os.fsync(handle.fileno())
+            for attempt in range(5):
+                try:
+                    os.replace(temp, path)
+                    break
+                except PermissionError:
+                    if attempt == 4:
+                        raise
+                    time.sleep(0.025 * (2 ** attempt))
+        finally:
+            try:
+                temp.unlink()
+            except FileNotFoundError:
+                pass
 
 
 def get_receipt(project_id: str, semantic_validation_id: str) -> dict[str, Any] | None:
@@ -150,6 +183,16 @@ def get_receipt(project_id: str, semantic_validation_id: str) -> dict[str, Any] 
     if expected != actual:
         raise CandidateSemanticValidationStoreError("Semantic validation receipt SHA-256 mismatch")
     return payload
+
+
+def get_intent(project_id: str, semantic_validation_id: str) -> dict[str, Any] | None:
+    """Return one exact semantic intent without substituting a newer sibling attempt."""
+    payload = _read_json(intent_path(project_id, semantic_validation_id))
+    if payload is None:
+        return None
+    if payload.get("schema_version") != SEMANTIC_INTENT_SCHEMA_VERSION:
+        raise CandidateSemanticValidationStoreError("Semantic validation intent schema is not supported")
+    return deepcopy(payload)
 
 
 
@@ -189,6 +232,20 @@ def begin_intent(project_id: str, semantic_validation_id: str, identity: dict[st
         "identity_sha256": _sha256(identity),
         "created_at": _utc_iso(),
         "status": "provider_call_pending",
+        "progress": {
+            "phase": "preparing_validation",
+            "phase_index": 0,
+            "phase_total": 8,
+            "batch_current": 0,
+            "batch_total": 0,
+            "cards_completed": 0,
+            "cards_total": 0,
+            "current_card_titles": [],
+            "model_id": str(identity.get("model_id") or ""),
+            "context_tokens": 0,
+            "updated_at": _utc_iso(),
+            "author_message": "Italus is preparing the exact saved draft for local validation.",
+        },
     }
     encoded = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     try:
@@ -203,6 +260,68 @@ def begin_intent(project_id: str, semantic_validation_id: str, identity: dict[st
     finally:
         os.close(fd)
     return {"status": "started", "intent": payload}
+
+
+def update_intent_progress(
+    project_id: str,
+    semantic_validation_id: str,
+    *,
+    phase: str,
+    phase_index: int,
+    phase_total: int,
+    model_id: str = "",
+    batch_current: int = 0,
+    batch_total: int = 0,
+    cards_completed: int = 0,
+    cards_total: int = 0,
+    current_card_titles: list[str] | None = None,
+    context_tokens: int = 0,
+    author_message: str = "",
+) -> dict[str, Any]:
+    """Atomically publish monotonic progress from the actual local execution loop."""
+    path = intent_path(project_id, semantic_validation_id)
+    payload = _read_json(path)
+    if payload is None:
+        raise CandidateSemanticValidationStoreError("Semantic validation execution intent is missing")
+    if str(payload.get("status") or "") != "provider_call_pending":
+        raise CandidateSemanticValidationStoreError("Semantic validation execution intent is not active")
+    previous = payload.get("progress") if isinstance(payload.get("progress"), dict) else {}
+    prior_phase = int(previous.get("phase_index") or 0)
+    prior_batch = int(previous.get("batch_current") or 0)
+    prior_cards = int(previous.get("cards_completed") or 0)
+    if int(phase_index) < prior_phase or int(batch_current) < prior_batch or int(cards_completed) < prior_cards:
+        raise CandidateSemanticValidationStoreError("Semantic validation progress must be monotonic")
+    titles = [str(value).strip() for value in (current_card_titles or []) if str(value).strip()]
+    model = str(model_id or previous.get("model_id") or "").strip()
+    message = str(author_message or "").strip()
+    if not message:
+        if phase == "semantic_review":
+            card = titles[0] if titles else "the current validation cards"
+            message = (
+                f"The local validator is reviewing {card} in batch "
+                f"{int(batch_current)} of {int(batch_total)}. "
+                "Completed batches are preserved while validation continues."
+            )
+        else:
+            labels = {
+                "checking_engine": "Italus is checking the local validation engine.",
+                "loading_model": "Italus is loading the local validator.",
+                "preparing_validation": "Italus is preparing the exact saved draft for local validation.",
+                "exact_checks": "Italus is running exact writing and planner checks.",
+                "reconciling": "Italus is reconciling model classifications against exact evidence.",
+                "committing_receipt": "Italus is committing the exact-content validation receipt.",
+            }
+            message = labels.get(phase, "Local validation is still progressing.")
+    payload["progress"] = {
+        "phase": str(phase), "phase_index": int(phase_index), "phase_total": int(phase_total),
+        "batch_current": int(batch_current), "batch_total": int(batch_total),
+        "cards_completed": int(cards_completed), "cards_total": int(cards_total),
+        "current_card_titles": titles, "model_id": model,
+        "context_tokens": int(context_tokens or 0), "updated_at": _utc_iso(),
+        "author_message": message,
+    }
+    _write_json_atomic(path, payload)
+    return deepcopy(payload)
 
 
 def release_intent(project_id: str, semantic_validation_id: str) -> None:

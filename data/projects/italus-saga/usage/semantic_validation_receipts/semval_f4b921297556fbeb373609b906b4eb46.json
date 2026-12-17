@@ -1,0 +1,1455 @@
+{
+  "authority": {
+    "related_passages_are_semantic_verdicts": false,
+    "semantic_provider_verdicts_are_bounded_to_exact_content": true,
+    "unknown_requires_author_resolution_or_edit": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+  "completed_at": "2026-11-30T19:07:07.138877Z",
+  "content_sha256": "e0004625022469e222b376827cd98feb676b914fb15b0abd302b14f11de78c5f",
+  "content_version_id": "review_version_a801b2e882f4ad886f2b9d24f0ed7a24",
+  "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+  "estimated_maximum_cost": 0.765276,
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "downgraded_rule_count": 0,
+    "qualified_partial_result": true,
+    "rejected_non_exact_excerpt_count": 2
+  },
+  "execution_plan": {
+    "batch_ids": [
+      "batch_001",
+      "batch_002",
+      "batch_003",
+      "batch_004",
+      "batch_005",
+      "batch_006",
+      "batch_007"
+    ],
+    "completed_call_count": 7,
+    "estimated_maximum_cost": 0.765276,
+    "planned_call_count": 7,
+    "schema_version": "italus_semantic_validation_plan_v1"
+  },
+  "execution_plan_sha256": "f2307a2b6f55951ea00a24e6a5c631bd0435ee9efe34621a868c79654802aff3",
+  "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+  "model_id": "claude-sonnet-5",
+  "planned_call_count": 7,
+  "pricing_version_id": "pricing_e363f8078174eaf9a791",
+  "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+  "project_id": "italus-saga",
+  "provider_id": "anthropic",
+  "provider_output_sha256": "3fe085f17f3f1255392c44aeaf5cfbc3f9f0155361c646f8de260ed8171c04f9",
+  "provider_request_id": null,
+  "provider_status": "completed",
+  "provider_stop_reason": "end_turn",
+  "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+  "provider_user_prompt_sha256": "22605b556ce48e2a8ca91ae7d057e8a57508ab12b662ab8bcbcd08eb5fa13003",
+  "receipt_sha256": "283f735e21ff2b06f6f21a663c60b3a7fd8f99a9347998277626e435e473f64d",
+  "requested_output_token_ceiling": 56000,
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_f4b921297556fbeb373609b906b4eb46",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "actual_cost": "0.197794",
+    "actual_input_tokens": 72712,
+    "actual_output_tokens": 5237,
+    "schema_version": "semantic_validation_usage_summary_v1",
+    "segment_count": 7,
+    "usage_event_ids": [
+      "usage_semval_f4b921297556fbeb373609b906b4eb46_001",
+      "usage_semval_f4b921297556fbeb373609b906b4eb46_002",
+      "usage_semval_f4b921297556fbeb373609b906b4eb46_003",
+      "usage_semval_f4b921297556fbeb373609b906b4eb46_004",
+      "usage_semval_f4b921297556fbeb373609b906b4eb46_005",
+      "usage_semval_f4b921297556fbeb373609b906b4eb46_006",
+      "usage_semval_f4b921297556fbeb373609b906b4eb46_007"
+    ]
+  },
+  "usage_events": [
+    {
+      "actual_cost": "0.024722",
+      "actual_input_tokens": 4711,
+      "actual_output_tokens": 1530,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.09023,
+      "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZdph9BW5b3TcbBVXQYk",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "5d4f9c56d9f23b142bd214184ca003a3fe50be79232d024029cf2cb3973b145f",
+      "recorded_at": "2026-11-30T19:06:26.772996Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_001",
+      "semantic_validation_batch_index": 1,
+      "semantic_validation_id": "semval_f4b921297556fbeb373609b906b4eb46",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f4b921297556fbeb373609b906b4eb46_001"
+    },
+    {
+      "actual_cost": "0.033456",
+      "actual_input_tokens": 12108,
+      "actual_output_tokens": 924,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.113406,
+      "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZdqkFj8xNYaCWkE2ufF",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "9b11415af225989675ff0221402502026a14a2156c196db2978c92b2ba72b7bf",
+      "recorded_at": "2026-11-30T19:06:36.347133Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_002",
+      "semantic_validation_batch_index": 2,
+      "semantic_validation_id": "semval_f4b921297556fbeb373609b906b4eb46",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f4b921297556fbeb373609b906b4eb46_002"
+    },
+    {
+      "actual_cost": "0.035202",
+      "actual_input_tokens": 11856,
+      "actual_output_tokens": 1149,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.112932,
+      "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZdrTfcxNP3PjcjJATmj",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "5f8343f8ce2b1ab4b96d8433741829c2135caea2e0c989d84d96f35d76322bb4",
+      "recorded_at": "2026-11-30T19:06:47.347959Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_003",
+      "semantic_validation_batch_index": 3,
+      "semantic_validation_id": "semval_f4b921297556fbeb373609b906b4eb46",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f4b921297556fbeb373609b906b4eb46_003"
+    },
+    {
+      "actual_cost": "0.028004",
+      "actual_input_tokens": 10912,
+      "actual_output_tokens": 618,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.11169,
+      "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZdsGG3DJrTH3o41JZcC",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "33b606f9bc3a876b6d36fde7bcc57de37ffe12808913583a7b9f46d366824439",
+      "recorded_at": "2026-11-30T19:06:53.942347Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_004",
+      "semantic_validation_batch_index": 4,
+      "semantic_validation_id": "semval_f4b921297556fbeb373609b906b4eb46",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f4b921297556fbeb373609b906b4eb46_004"
+    },
+    {
+      "actual_cost": "0.02455",
+      "actual_input_tokens": 10575,
+      "actual_output_tokens": 340,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.111028,
+      "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZdskJGQ2tA5s5N3oEvA",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "0ee6ed9298568b8ac25d0f0889fbed160991b3117a1c070a8802ba2949b2e5f1",
+      "recorded_at": "2026-11-30T19:06:58.790814Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_005",
+      "semantic_validation_batch_index": 5,
+      "semantic_validation_id": "semval_f4b921297556fbeb373609b906b4eb46",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f4b921297556fbeb373609b906b4eb46_005"
+    },
+    {
+      "actual_cost": "0.026282",
+      "actual_input_tokens": 10866,
+      "actual_output_tokens": 455,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.111448,
+      "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZdt6uzZbd97S3WFMDsT",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "8c51fb7e70cfd13b8827c5bd347cebcd3efa3893da002c59ee4b7b11a2e6e031",
+      "recorded_at": "2026-11-30T19:07:03.783987Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_006",
+      "semantic_validation_batch_index": 6,
+      "semantic_validation_id": "semval_f4b921297556fbeb373609b906b4eb46",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f4b921297556fbeb373609b906b4eb46_006"
+    },
+    {
+      "actual_cost": "0.025578",
+      "actual_input_tokens": 11684,
+      "actual_output_tokens": 221,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.114542,
+      "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZdtUU35QLT1Z6JrcrrD",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "eba4989c935048798c257759ce587e4aebfcecc0bb7b0553440602d285483499",
+      "recorded_at": "2026-11-30T19:07:07.022710Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_007",
+      "semantic_validation_batch_index": 7,
+      "semantic_validation_id": "semval_f4b921297556fbeb373609b906b4eb46",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f4b921297556fbeb373609b906b4eb46_007"
+    }
+  ],
+  "validator_contract_sha256": "dfec9d68b55fd2757b522e4d762af358af200afeda60d23ef88311b6c1de1806",
+  "verdicts": [
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_1",
+          "evidence_excerpts": [
+            "his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation"
+          ],
+          "kind": "simile_candidate",
+          "label": "His mother had not asked again about the missing yearling ewe, and his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation.",
+          "rationale": "Describes literal physical demeanor change, not a figurative comparison using like/as.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_2",
+          "evidence_excerpts": [
+            "felt at first like hollow play-acting staged for an audience of broken stone and gray spiders"
+          ],
+          "kind": "simile_candidate",
+          "label": "He was not a boy given to private devotion beyond what the parish priest down in the valley demanded of the whole village at the appointed feast days, and kneeling alone in a roofless ruin with no one to witness him and no proper prayers forming themselves in his head felt at first like hollow play-acting staged for an audience of broken stone and gray spiders.",
+          "rationale": "Metaphorical phrase 'felt...like hollow play-acting' is borderline but functions as a direct emotional description, not comparing two unlike things via imagery.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_3",
+          "evidence_excerpts": [
+            "as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected"
+          ],
+          "kind": "simile_candidate",
+          "label": "The grove received him the way it always did, with that deep, sheltered hush that seemed to settle more heavily beneath these boughs than anywhere else on the Pollino heights, as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected.",
+          "rationale": "Personification of trees agreeing to keep quiet; no like/as comparison structure present.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_4",
+          "evidence_excerpts": [
+            "as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night"
+          ],
+          "kind": "simile_candidate",
+          "label": "He knew only what his own eyes had measured and what his own hands had confirmed in the cool, damp dirt, that the earth beneath this ancient tree had been torn open and resettled as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night.",
+          "rationale": "Uses 'as though' to compare the tree's movement to a deliberate shift, a figurative comparison.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_5",
+          "evidence_excerpts": [
+            "unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born"
+          ],
+          "kind": "simile_candidate",
+          "label": "The hermit had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born.",
+          "rationale": "Reflective narrative about interpreting words; no comparative simile structure present.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_6",
+          "evidence_excerpts": [
+            "the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb"
+          ],
+          "kind": "simile_candidate",
+          "label": "To anyone watching from the surrounding trees, the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb.",
+          "rationale": "Describes how the gesture would appear, not a figurative like/as comparison between two unlike things.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_7",
+          "evidence_excerpts": [
+            "a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out"
+          ],
+          "kind": "simile_candidate",
+          "label": "He thought again, sitting there in the cool shade with his knees drawn up, of the word the hermit had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out.",
+          "rationale": "Describes a feeling change over time directly, not a figurative simile construction.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_8",
+          "evidence_excerpts": [
+            "until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk"
+          ],
+          "kind": "simile_candidate",
+          "label": "He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on, regardless of weather or haste, until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk.",
+          "rationale": "Uses 'as smooth and unremarkable...as' comparing habitual actions; borderline but closer to idiomatic comparison than vivid figurative simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_9",
+          "evidence_excerpts": [
+            "his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer"
+          ],
+          "kind": "simile_candidate",
+          "label": "The dirt beside the uphill root was still freshly brushed aside from his fingers, and his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer.",
+          "rationale": "Direct negative statement about appearance, not a figurative like/as comparison.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_10",
+          "evidence_excerpts": [
+            "leaving him looking in every outward way like a boy who had spent his morning exactly where he had told his mother he would be"
+          ],
+          "kind": "simile_candidate",
+          "label": "By the time he reached the terraced fields above the village, his boots were gray with limestone dust and his knees still ached faintly from the cold flags of the chapel ruin, leaving him looking in every outward way like a boy who had spent his morning exactly where he had told his mother he would be.",
+          "rationale": "Uses 'like a boy who had spent his morning' to figuratively compare his appearance to an innocent narrative.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night",
+        "leaving him looking in every outward way like a boy who had spent his morning exactly where he had told his mother he would be"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus verified 2 simile(s), found 0 ambiguous comparison(s), and applied the configured maximum of 12.",
+      "raw_local_classification": "",
+      "rule_id": "prose.similes.hard_maximum",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not attach or repeat the Chapter 1 storm-fragment Story Control.",
+          "rationale": "No repeated storm-fragment Story Control found; the text focuses on Luca's concealment routine and the grove.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No storm-fragment Story Control is attached or repeated in the text; only a passing lightning scar reference exists as prior background.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.9e6d2932c65120f9",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not bring Farovald onstage or add new information about his identity, age, scars, physiology, knowledge, past, or intentions.",
+          "rationale": "Text mentions 'the man from the chapel ruin' and 'the hermit' without new identity, age, scar, physiology, or past details.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Farovald is not named or brought onstage; only 'the stranger' or 'the hermit' with no new identity details are referenced.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.6ef7ae1e29fa3631",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [
+            "Nothing answered his touch through the rough plates."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Do not show the palm or nerve reaction reserved for the later `farovald-nerve-reflex` control.",
+          "rationale": "Luca presses his palm to the bark but nothing answers; no nerve reflex or reaction is depicted.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Nothing answered his touch through the rough plates."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No palm or nerve reaction tied to Farovald appears; Luca's hand on the tree yields no response.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.5897459ce5403817",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "compound_required_1",
+          "evidence_excerpts": [],
+          "kind": "required_content",
+          "label": "Show only a practical concealment habit.",
+          "rationale": "Luca's rerouted climbs, chapel kneeling, and stone-marker checks depict a practical concealment habit, not belief or lineage.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "UNKNOWN"
+        },
+        {
+          "clause_id": "compound_forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not state that Luca has formally accepted guardianship or understands a guardian lineage.",
+          "rationale": "No statement that Luca accepted guardianship or understands a guardian lineage appears anywhere in the text.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": [
+            "contract_clause_unresolved"
+          ]
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Text shows only Luca's practical concealment routine (chapel detour, path variation) with no guardianship acceptance or lineage understanding stated.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.f640d41376cb9053",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "The first stone had not shifted at all from the dark, needle-strewn earth.",
+        "Satisfied that the great pine had held its footing without slipping an inch further down the grade"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Luca verifies all four stone markers and tree posture unchanged; no new movement event depicted.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.207dd0dc752cae3d",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "compound_required_1",
+          "evidence_excerpts": [
+            "the sharp, resinous scent that clung to the whole clearing in warm weather, and the faint, ordinary groan of heavy wood shifting infinitesimally"
+          ],
+          "kind": "required_content",
+          "label": "Keep Italus's behavior biological and non-linguistic.",
+          "rationale": "Tree behavior described only via bark, resin, roots, groaning wood—purely biological, no language.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "compound_forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "No speech, telepathy, prophecy, or remote vision.",
+          "rationale": "No instance of speech, telepathy, prophecy, or remote vision attributed to Italus anywhere in candidate text.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "the sharp, resinous scent that clung to the whole clearing in warm weather, and the faint, ordinary groan of heavy wood shifting infinitesimally"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus shows only physical stillness, roots, bark, resin; no speech, telepathy, prophecy, or remote vision occurs anywhere in the text.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.a76d9acf97a832f5",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca had turned the puzzle over more times than he could count and had arrived nowhere closer to an answer"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Luca still only knows the pine moved and has a cover story; no explanation of why is revealed.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.011b2db9e6ced33b",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Never portray Italus as a human being or attribute human anatomy to Italus.",
+          "rationale": "No human anatomy or human identity is given to Italus; it remains a tree with trunk, bark, roots, and crown throughout.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus is consistently depicted as an ancient pine tree with bark, roots, and a crown; no human anatomy or humanization is attributed.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.6e92e08a682176b5",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Nothing answered his touch through the rough plates.",
+        "Whatever mystery belonged to Italus, it did not speak in words or offer visions to boys who came looking for them"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus shows only biological, non-communicative behavior; no speech, telepathy, prophecy, or remote vision occurs.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.54f729b81a503442",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "since the man from the chapel ruin gave him his answer on the narrow rock shelf",
+        "He had told no one in the village about what he had measured with his own strides"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Chapter references prior beats briefly without replaying the storm fragment or re-explaining the monk's advice in new detail.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.43109118d8e3246a",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "compound_required_1",
+          "evidence_excerpts": [
+            "This was the morning he intended to prove to himself that he could hold that shape without stumbling.",
+            "He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on"
+          ],
+          "kind": "required_content",
+          "label": "Show Luca extending the prayer explanation into a repeatable practice.",
+          "rationale": "Luca turns the prayer cover story into a repeated, deliberate morning ritual he commits to sustaining indefinitely.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "compound_forbidden_1",
+          "evidence_excerpts": [
+            "He still did not fully understand what he had found here in the spring, nor did he understand it any better now after weeks of careful, secretive watching"
+          ],
+          "kind": "forbidden_absence",
+          "label": "stating that he has formally accepted guardianship or understands a guardian lineage.",
+          "rationale": "Text explicitly states Luca does not understand the mystery; no guardianship acceptance or lineage knowledge is claimed.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "This was the morning he intended to prove to himself that he could hold that shape without stumbling.",
+        "He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on",
+        "He still did not fully understand what he had found here in the spring, nor did he understand it any better now after weeks of careful, secretive watching"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Luca repeats the chapel-kneeling and route detour daily as deliberate practice, with no statement of guardianship acceptance or lineage understanding.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.36f7092d93d66f0d",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "The first stone had not shifted at all from the dark, needle-strewn earth.",
+        "Satisfied that the great pine had held its footing without slipping an inch further down the grade"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Text confirms all four markers undisturbed and tree unmoved since storm; only prior settling described, no new movement event.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.b5d523265f1417a4",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "He still did not fully understand what he had found here in the spring, nor did he understand it any better now",
+        "unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Luca still only knows the pine moved and the hermit gave an explanation; no reason for either is revealed or understood.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.f39951497f3b6b8d",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Text never mentions Farovald, cover identities, or later-book interventions; only an unnamed stranger/hermit appears.",
+      "raw_local_classification": "",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No lifespan or fate information given; Farovald is not named or referenced at all in the text.",
+      "raw_local_classification": "",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No claim of Guardian Zero status, succession authority, or founder lineage appears anywhere in the candidate text.",
+      "raw_local_classification": "",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Whatever mystery belonged to Italus, it did not speak in words or offer visions to boys who came looking for them on high limestone ridges."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus is explicitly non-linguistic and silent; no telepathic, prophetic, or remote-vision interpretation of any coupling is presented.",
+      "raw_local_classification": "",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca had learned, in the quiet days since the man from the chapel ruin gave him his answer",
+        "Luca knew better than to trust the stillness of the canopy",
+        "Luca's whole body went rigid with the instinctive alertness every shepherd learns early when listening for wolves at dusk"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Narration stays fixed on Luca's interior throughout; no other character's private thoughts are revealed, consistent with restrained omniscient single-focus contract.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.execution.pov_contract",
+      "verdict": "PASS"
+    }
+  ]
+}

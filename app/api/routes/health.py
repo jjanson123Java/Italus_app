@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.services import local_semantic_model_adapter
+from app.services import local_semantic_entailment_adapter, local_semantic_model_adapter
 
 router = APIRouter(tags=["Health"])
 
@@ -11,6 +11,7 @@ def health():
         "application": "Narrative Studio",
         "version": "0.1.0",
         "local_semantic_validation": local_semantic_model_adapter.get_status(),
+        "local_semantic_entailment": local_semantic_entailment_adapter.get_status(),
     }
 
 

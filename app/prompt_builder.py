@@ -136,6 +136,12 @@ def build_project_local_generation_prompt(
         "authorized POV/interior access, and obey hard prose limits. Treat "
         "Author Voice only as a soft style preference. Before returning prose, "
         "follow the hard quantitative limits. "
+        "Treat prior_ending_context as already established continuity, not as a "
+        "scene outline. Do not recap or replay resolved reasoning, observations, "
+        "decisions, dialogue, or actions merely because they appear in that context. "
+        "Advance to a new consequence, complication, decision, or state change required "
+        "by the current chapter objective. Every provider_safe_constraint is a hard "
+        "behavioral boundary for this chapter. "
         "Do not include a chapter title, section headings, or decorative scene separators. "
         "Avoid em dashes and colons in narrative prose; use ordinary punctuation. "
         "Return chapter prose only; do not return compliance commentary. If the "
@@ -149,6 +155,20 @@ def build_project_local_generation_prompt(
     provider_guardrails = dict(guardrails)
     provider_guardrails.pop("chapter_restrictions", None)
     provider_guardrails.pop("forbidden_future_knowledge", None)
+    safe_constraints = provider_guardrails.get("provider_safe_constraints") or []
+    if (
+        not isinstance(safe_constraints, list)
+        or any(
+            not isinstance(value, str)
+            or not value.strip()
+            or len(value) > 400
+            for value in safe_constraints
+        )
+    ):
+        raise ValueError("Provider-safe constraints must be bounded strings.")
+    provider_guardrails["provider_safe_constraints"] = [
+        value.strip() for value in safe_constraints
+    ]
     provider_controls = []
     for item in guardrails.get("story_controls") or []:
         if not isinstance(item, dict):
@@ -172,6 +192,8 @@ def build_project_local_generation_prompt(
         "Use only affirmatively chapter-authorized story facts and interpretations.",
         "Do not infer unprovided background, identities, motives, or future developments.",
         "Treat the chapter-specific knowledge ceiling as a hard narrative boundary.",
+        "Treat prior ending prose as established continuity and do not replay resolved beats.",
+        "Obey every provider-safe constraint exactly.",
     ]
     provider_correction = dict(correction)
     if correction:
@@ -217,10 +239,10 @@ def build_project_local_generation_prompt(
         "target_words": target,
         "word_count_contract": length_contract,
         "length_instruction": (
-            f"Write a complete chapter of at least {length_contract.get('minimum_words', target)} words, "
-            f"preferably no more than {length_contract.get('preferred_maximum_words', target)} words, "
-            f"and never more than {length_contract.get('hard_maximum_words', target)} words. "
-            "Compress remaining required material before the upper boundary and finish naturally."
+            f"Write a complete chapter of at least {length_contract.get('minimum_words', target)} words. "
+            f"Draft toward {length_contract.get('drafting_target_words', target)} words so editorial tightening does not push the chapter below the minimum. "
+            "There is no hard maximum unless one is explicitly supplied. The output-token ceiling is capacity, not a prose-length target. "
+            "Italus measures the completed prose; do not return a count or compliance commentary."
         ),
         "output_content_type": "text/plain",
     }
@@ -239,6 +261,9 @@ def build_project_local_generation_prompt(
     # Typed facts are repeated under system authority and the generation task.
     # Remove the third reference-context copy to keep the user payload bounded.
     provider_reference.pop("typed_authorized_facts", None)
+    # Provider-safe constraints are hard system instructions. Do not duplicate
+    # them in the lower-authority user reference.
+    provider_reference.pop("provider_safe_constraints", None)
     hidden_names = provider_reference.pop("hidden_character_names", [])
     hidden_presentations = provider_reference.pop("hidden_character_presentations", [])
     if not isinstance(hidden_presentations, list):
@@ -471,20 +496,48 @@ def build_project_local_generation_prompt(
             raise ValueError("Provider projection has invalid chapter execution authority.")
         events = execution.get("required_event_sequence")
         pov = execution.get("pov_contract")
-        if not isinstance(events, list) or not events or not isinstance(pov, dict):
+        if not isinstance(events, list) or not isinstance(pov, dict) or not pov:
             raise ValueError("Provider projection lacks event and POV authority.")
         generation_task["required_event_sequence"] = events
         generation_task["pov_contract"] = pov
         generation_task["required_participants"] = execution.get("required_participants") or []
         generation_task["required_locations"] = execution.get("required_locations") or []
-        generation_task["event_placement_instruction"] = (
-            "Follow each event's documented chapter position, role, anchor and "
-            "relationship to the mainline. An external historical flashback is "
-            "not a mainline character's personal memory unless the chapter "
-            "authority explicitly permits that knowledge. Do not change character "
-            "ages, identities, species, relationships, dates, or event witnesses "
-            "to join separate historical periods. Do not invent any missing facts."
+        if events:
+            generation_task["event_placement_instruction"] = (
+                "Follow each event's documented chapter position, role, anchor and "
+                "relationship to the mainline. An external historical flashback is "
+                "not a mainline character's personal memory unless the chapter "
+                "authority explicitly permits that knowledge. Do not change character "
+                "ages, identities, species, relationships, dates, or event witnesses "
+                "to join separate historical periods. Do not invent any missing facts."
+            )
+
+    expansion_surfaces = []
+    for value in (
+        generation_task.get("chapter_objective"),
+        generation_task.get("generation_kickoff"),
+    ):
+        if isinstance(value, str) and value.strip():
+            expansion_surfaces.append(value.strip())
+    for event in generation_task.get("required_event_sequence") or []:
+        if isinstance(event, dict):
+            for key in ("objective", "chapter_role", "position"):
+                value = event.get(key)
+                if isinstance(value, str) and value.strip():
+                    expansion_surfaces.append(value.strip())
+    for control in provider_controls:
+        expansion_surfaces.extend(
+            value.strip() for value in control.get("required_authorized_beats") or []
+            if isinstance(value, str) and value.strip()
         )
+    for key in ("required_participants", "required_locations"):
+        singular = "participant" if key == "required_participants" else "location"
+        for item in generation_task.get(key) or []:
+            if isinstance(item, dict) and str(item.get("label") or "").strip():
+                expansion_surfaces.append(
+                    f"Use {str(item['label']).strip()} as an authorized {singular}."
+                )
+    generation_task["authorized_expansion_surfaces"] = list(dict.fromkeys(expansion_surfaces))
 
     if correction:
         generation_task["generation_mode"] = "replacement"

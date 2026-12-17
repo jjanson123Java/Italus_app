@@ -18,7 +18,12 @@ from typing import Any
 
 PROSE_RULEBOOK_SERVICE_MARKER = "system-prose-generation-rulebook-20261121"
 PROSE_RULEBOOK_VERSION = "1.2"
+PROVIDER_GENERATION_RULEBOOK_VERSION = "1.2-writer-v1"
 PROSE_RULEBOOK_FILENAME = "generic_prose_generation_rulebook_v1_2.md"
+HUMANIZATION_ADDENDUM_VERSION = "human-variation-v1-20261209"
+HUMANIZATION_ADDENDUM_MARKER = (
+    f"ITALUS_HUMANIZATION_ADDENDUM: {HUMANIZATION_ADDENDUM_VERSION}"
+)
 PROSE_RULEBOOK_PATH = (
     Path(__file__).resolve().parents[1] / "rules" / PROSE_RULEBOOK_FILENAME
 )
@@ -86,7 +91,19 @@ def get_prose_rulebook_contract() -> dict[str, Any]:
         "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
         "quantitative_metrics": QUANTITATIVE_METRICS,
         "prompt_text": text,
+        "humanization_addendum_version": (
+            HUMANIZATION_ADDENDUM_VERSION
+            if HUMANIZATION_ADDENDUM_MARKER in text
+            else ""
+        ),
+        "humanization_observations_blocking": False,
     }
+
+
+def humanization_addendum_enabled() -> bool:
+    """Return whether the active rulebook enables optional prose observations."""
+
+    return bool(get_prose_rulebook_contract()["humanization_addendum_version"])
 
 
 def get_effective_prose_rulebook_contract(
@@ -107,6 +124,90 @@ def get_effective_prose_rulebook_contract(
         metrics["word_count"]["minimum_source"] = "rulebook_default"
     contract["quantitative_metrics"] = metrics
     return contract
+
+
+def _remove_markdown_section(text: str, section_number: int) -> str:
+    pattern = re.compile(
+        rf"(?ms)^## {section_number}\. .*?(?=^## \d+[A-Z]?\. |\Z)"
+    )
+    return pattern.sub("", text)
+
+
+def get_provider_generation_rulebook_contract(
+    *,
+    minimum_words: int,
+    drafting_target_words: int,
+) -> dict[str, Any]:
+    """Return the writer-facing subset of the prose rulebook.
+
+    The complete rulebook remains the application and validator authority.
+    Provider authoring calls receive only instructions that help write prose;
+    validator classifications, evidence policy, and repair-state definitions
+    are deliberately excluded from the composition system prompt.
+    """
+
+    minimum = int(minimum_words)
+    drafting_target = int(drafting_target_words)
+    if minimum < 1 or drafting_target < minimum:
+        raise ProseRulebookError("Provider word contract is invalid.")
+
+    source = get_prose_rulebook_contract()
+    text = str(source["prompt_text"])
+    concise_metrics = f"""## 3. QUANTITATIVE WRITING CONTRACT
+
+This is the single provider-facing word-count contract for the current authoring call.
+
+- Provider completion floor: {drafting_target:,} words. A shorter provider response is incomplete.
+- Drafting target: {drafting_target:,} words. Draft toward this target; do not stop at a lower internally measured acceptance floor.
+- No hard maximum is imposed unless the project explicitly supplies one.
+- The provider output-token ceiling is capacity, not a requested prose length.
+- Return prose only. Do not report counts or a compliance table; Italus measures the completed text.
+
+| Metric | Writing limit |
+|---|---|
+| Word Count | At least {drafting_target:,} provider-returned words |
+| Em-dashes | 0–6 preferred, hard maximum 8 |
+| Semicolons | 0–10 preferred, hard maximum 15 |
+| Colons | Sparingly, hard maximum 3 |
+| Ellipses | Narratively justified only, hard maximum 4 |
+| Similes | Hard maximum 12 |
+
+If the draft is short, expand authorized action, dialogue, setting interaction,
+or consequence already required by the Chapter Plan. Do not invent Canon,
+events, knowledge, or filler merely to reach the target.
+"""
+    text = re.sub(
+        r"(?ms)^## 3\. QUANTITATIVE METRICS.*?(?=^## 4\. GRAMMAR)",
+        concise_metrics + "\n",
+        text,
+    )
+    text = re.sub(
+        r"(?ms)^### Nonblocking Editorial Observations.*?(?=^## 11\. DIALOGUE MECHANICS)",
+        "",
+        text,
+    )
+    text = text.replace(
+        "Final prose reaches the effective project minimum, using 4,000 words only as the default when no positive project target is configured.",
+        f"Final prose reaches the provider completion floor of {drafting_target:,} words.",
+    )
+    for number in (18, 19, 21, 22, 23):
+        text = _remove_markdown_section(text, number)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return {
+        "service": PROSE_RULEBOOK_SERVICE_MARKER,
+        "version": PROVIDER_GENERATION_RULEBOOK_VERSION,
+        "audience": "provider_generation",
+        "source_rulebook_version": source["version"],
+        "source_rulebook_sha256": source["sha256"],
+        "sha256": digest,
+        "quantitative_metrics": deepcopy(source["quantitative_metrics"]),
+        "minimum_words": minimum,
+        "drafting_target_words": drafting_target,
+        "prompt_text": text,
+        "humanization_addendum_version": source["humanization_addendum_version"],
+        "humanization_observations_blocking": False,
+    }
 
 
 def measure_prose(text: str) -> dict[str, int]:

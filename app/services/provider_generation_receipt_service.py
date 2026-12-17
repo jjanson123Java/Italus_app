@@ -234,6 +234,54 @@ def get_receipt(project_id: str, generation_id: str) -> dict[str, Any] | None:
     return payload
 
 
+def get_execution_intent(project_id: str, generation_id: str) -> dict[str, Any] | None:
+    """Return the active generation intent for read-only progress reporting."""
+    payload = _read_json(execution_intent_path(project_id, generation_id))
+    if payload is None:
+        return None
+    if payload.get("schema_version") != EXECUTION_INTENT_SCHEMA_VERSION:
+        raise ProviderGenerationReceiptError("Provider execution intent schema is not supported.")
+    if str(payload.get("project_id") or "") != project_loader.validate_project_id(project_id):
+        raise ProviderGenerationReceiptError("Provider execution intent project identity mismatch.")
+    if str(payload.get("generation_id") or "") != _generation_id(generation_id):
+        raise ProviderGenerationReceiptError("Provider execution intent generation identity mismatch.")
+    return payload
+
+
+def update_execution_progress(
+    project_id: str,
+    generation_id: str,
+    *,
+    phase: str,
+    phase_index: int,
+    phase_total: int,
+    author_message: str,
+    pass_current: int = 0,
+    pass_total: int = 2,
+) -> dict[str, Any]:
+    """Publish monotonic progress from the real two-pass generation workflow."""
+    with project_execution_state_lock(project_id):
+        path = execution_intent_path(project_id, generation_id)
+        payload = _read_json(path)
+        if payload is None or str(payload.get("status") or "") != "provider_call_pending":
+            raise ProviderGenerationReceiptError("Active provider execution intent is missing.")
+        previous = payload.get("progress") if isinstance(payload.get("progress"), dict) else {}
+        if int(phase_index) < int(previous.get("phase_index") or 0):
+            raise ProviderGenerationReceiptError("Provider generation progress must be monotonic.")
+        payload["progress"] = {
+            "phase": str(phase or "provider_workflow"),
+            "phase_index": int(phase_index),
+            "phase_total": max(int(phase_total), 1),
+            "pass_current": max(int(pass_current), 0),
+            "pass_total": max(int(pass_total), 1),
+            "author_message": str(author_message or "Provider generation is progressing."),
+            "updated_at": _utc_iso(),
+        }
+        payload["updated_at"] = _utc_iso()
+        _write_json_atomic(path, payload)
+        return dict(payload)
+
+
 def find_usage_event_for_generation(
     project_id: str,
     generation_id: str,
@@ -312,6 +360,15 @@ def begin_execution(
             "created_at": now,
             "updated_at": now,
             "identity": dict(identity),
+            "progress": {
+                "phase": "preparing_provider_request",
+                "phase_index": 1,
+                "phase_total": 6,
+                "pass_current": 0,
+                "pass_total": 2,
+                "author_message": "Italus is preparing the provider request and immutable execution identity.",
+                "updated_at": now,
+            },
         }
         _write_json_atomic(path, payload)
         return {

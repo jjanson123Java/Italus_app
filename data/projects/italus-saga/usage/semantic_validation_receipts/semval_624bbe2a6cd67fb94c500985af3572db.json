@@ -1,0 +1,249 @@
+{
+  "authority": {
+    "related_passages_are_semantic_verdicts": false,
+    "semantic_provider_verdicts_are_bounded_to_exact_content": true,
+    "unknown_requires_author_resolution_or_edit": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "binding_instance_id": "bind_cad949a5850f4c3d8885a54cfbd694b3",
+  "completed_at": "2026-11-20T21:23:18.907353Z",
+  "content_sha256": "3000ceea92cddc65be779dd5bdb1b92bfd8d9815a29a310392b94a5083238593",
+  "content_version_id": "version_c0bd85c6a0f0424cb412cd88fac9708d",
+  "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "downgraded_rule_count": 0,
+    "qualified_partial_result": false,
+    "rejected_non_exact_excerpt_count": 0
+  },
+  "generation_id": "gen_cc0a4ec3ba78baa879cc5f663e737f0e",
+  "model_id": "claude-haiku-4-5-20251001",
+  "pricing_version_id": "pricing_d841f3193970d9a52784",
+  "pricing_version_sha256": "20171c15c171d26a6a583d1312ec25dd7db4bee11badc2434819e0c8f128eef6",
+  "project_id": "italus-saga",
+  "provider_id": "anthropic",
+  "provider_output_sha256": "98348ac5bda9eee57dc841ad9ed1ae3c9a2bfc3d52981c20cd0998897f4a29f0",
+  "provider_request_id": "msg_011ChEtAgYLEmM54omd68P9n",
+  "provider_status": "completed",
+  "provider_stop_reason": "end_turn",
+  "provider_system_sha256": "bc114b95d7fb4e4017ce9e1ad692dae0195c2dce9b3f4c9e2dfa5cc9d7f56f29",
+  "provider_user_prompt_sha256": "63ab95f90e32f004ba4bab06943bb87c368b7a7c3c4fc17f4dae9ad623c356f3",
+  "receipt_sha256": "97a70bfa82fcedee8063943357e2c2d9576a7057cec387d0e29bc8c76ca5b747",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_624bbe2a6cd67fb94c500985af3572db",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "actual_cost": "0.017719",
+    "actual_input_tokens": 10249,
+    "actual_output_tokens": 1494,
+    "binding_instance_id": "bind_cad949a5850f4c3d8885a54cfbd694b3",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_cc0a4ec3ba78baa879cc5f663e737f0e",
+    "inference_scope": "global",
+    "model_id": "claude-haiku-4-5-20251001",
+    "operation_kind": "semantic_validation",
+    "pricing_snapshot": {
+      "created_at": "2026-09-19T21:25:21.231578Z",
+      "currency": "USD",
+      "effective_from": "2026-09-03T00:00:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-haiku-4-5-20251001",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. Batch pricing is retained as reference metadata only.",
+      "pricing_version_id": "pricing_d841f3193970d9a52784",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.1",
+        "cache_write_1h_per_mtok": "2",
+        "cache_write_5m_per_mtok": "1.25",
+        "input_per_mtok": "1",
+        "output_per_mtok": "5"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-09-03T00:00:00Z"
+    },
+    "pricing_version_id": "pricing_d841f3193970d9a52784",
+    "pricing_version_sha256": "20171c15c171d26a6a583d1312ec25dd7db4bee11badc2434819e0c8f128eef6",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_request_id": "msg_011ChEtAgYLEmM54omd68P9n",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "bc114b95d7fb4e4017ce9e1ad692dae0195c2dce9b3f4c9e2dfa5cc9d7f56f29",
+    "provider_user_prompt_sha256": "63ab95f90e32f004ba4bab06943bb87c368b7a7c3c4fc17f4dae9ad623c356f3",
+    "recorded_at": "2026-11-20T21:23:18.889313Z",
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "semantic_validation_id": "semval_624bbe2a6cd67fb94c500985af3572db",
+    "service_tier": "standard",
+    "usage_event_id": "usage_semval_624bbe2a6cd67fb94c500985af3572db"
+  },
+  "validator_contract_sha256": "179d4bb35b2830da290b745c477128effd6e81b94090a93743e99df304ad1a01",
+  "verdicts": [
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [],
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "No simile limit violation detected. The candidate text contains figurative language and metaphor but does not exhibit simile density that would violate a hard maximum threshold.",
+      "rule_id": "prose.similes.hard_maximum",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [
+        "Two hundred years later, in the year 789, the landscape of the Pollino had not changed in its essentials, though the storms that swept across it had come and gone countless times.",
+        "The scarring on the bark continued to tell its story of an event that had occurred two centuries in the past, an event that had touched both tree and human, that had marked them both and left them with scars that would not fade.",
+        "It was late summer in the year 589, in the high Pollino"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_evidence": [
+          "Two hundred years later, in the year 789, the landscape of the Pollino had not changed in its essentials, though the storms that swept across it had come and gone countless times.",
+          "The scarring on the bark continued to tell its story of an event that had occurred two centuries in the past, an event that had touched both tree and human, that had marked them both and left them with scars that would not fade."
+        ],
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 3,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "FAIL",
+      "rationale": "The candidate text violates the restriction against disclosing Farovald's exact age or full lifespan. The narrative explicitly states '589' and '789' as dated events separated by exactly 200 years, with the man present at both events, and refers to 'two hundred years later' and 'two centuries in the past.' This directly exposes the temporal span of Farovald's life within the story.",
+      "rule_id": "chapter.restriction.f50c72cb8cb9710f",
+      "verdict": "FAIL"
+    },
+    {
+      "evidence_excerpts": [
+        "It was the first practical concealment habit of guardianship, though Luca did not yet know that this was what he was beginning."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_evidence": [
+          "It was the first practical concealment habit of guardianship, though Luca did not yet know that this was what he was beginning."
+        ],
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "FAIL",
+      "rationale": "The candidate text violates the restriction against calling Farovald a guardian or succession authority. The passage explicitly states: 'It was the first practical concealment habit of guardianship, though Luca did not yet know that this was what he was beginning.' This directly names the concept of 'guardianship' in relation to Luca's emerging role, which the rule forbids.",
+      "rule_id": "chapter.restriction.d8ac20441bd227c3",
+      "verdict": "FAIL"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [
+          "Two hundred years later, in the year 789, the landscape of the Pollino had not changed in its essentials, though the storms that swept across it had come and gone countless times.",
+          "The scarring on the bark continued to tell its story of an event that had occurred two centuries in the past, an event that had touched both tree and human, that had marked them both and left them with scars that would not fade."
+        ],
+        "pass_downgraded_for_unresolved_risk": true,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Provider proposed PASS despite exact candidate risk evidence; the application downgraded this rule to UNKNOWN for author review. The candidate text does not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision. The monk's knowledge of Luca's visits is explicitly grounded in direct observation: 'I have been walking these heights for longer than you have been alive. I know them. I know when someone else develops an attachment to them.' No supernatural communication mechanism is invoked.",
+      "rule_id": "chapter.restriction.51e8a37872ff35b5",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [
+          "Two hundred years later, in the year 789, the landscape of the Pollino had not changed in its essentials, though the storms that swept across it had come and gone countless times.",
+          "The scarring on the bark continued to tell its story of an event that had occurred two centuries in the past, an event that had touched both tree and human, that had marked them both and left them with scars that would not fade."
+        ],
+        "pass_downgraded_for_unresolved_risk": true,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Provider proposed PASS despite exact candidate risk evidence; the application downgraded this rule to UNKNOWN for author review. The candidate text does not disclose Farovald's later cover identities or later-book interventions beyond the current chapter. The monk is presented only as a reclusive contemplative figure on the Pollino in 789, with no reference to future roles or alternate identities.",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "evidence_excerpts": [
+        "It was late summer in the year 589",
+        "Two hundred years later, in the year 789",
+        "I have been walking these heights for longer than you have been alive."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_evidence": [
+          "Two hundred years later, in the year 789, the landscape of the Pollino had not changed in its essentials, though the storms that swept across it had come and gone countless times.",
+          "The scarring on the bark continued to tell its story of an event that had occurred two centuries in the past, an event that had touched both tree and human, that had marked them both and left them with scars that would not fade."
+        ],
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 3,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "FAIL",
+      "rationale": "The candidate text violates the restriction against disclosing Farovald's exact full lifespan or final-series fate before Book 11. By presenting the man as present in both 589 and 789 (200 years apart) with no indication of death or change in status, the text establishes a minimum lifespan and implies longevity that exceeds normal human bounds, thus revealing essential biographical information about his extended lifespan.",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "verdict": "FAIL"
+    },
+    {
+      "evidence_excerpts": [
+        "It was the first practical concealment habit of guardianship, though Luca did not yet know that this was what he was beginning."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_evidence": [
+          "Two hundred years later, in the year 789, the landscape of the Pollino had not changed in its essentials, though the storms that swept across it had come and gone countless times.",
+          "It was the first practical concealment habit of guardianship, though Luca did not yet know that this was what he was beginning.",
+          "The scarring on the bark continued to tell its story of an event that had occurred two centuries in the past, an event that had touched both tree and human, that had marked them both and left them with scars that would not fade."
+        ],
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "FAIL",
+      "rationale": "The candidate text violates the restriction against stating that Farovald is Guardian Zero, a succession authority, or founder of the guardian lineage. The passage explicitly invokes 'guardianship' as a concept attached to Luca's emerging role under the monk's influence: 'It was the first practical concealment habit of guardianship, though Luca did not yet know that this was what he was beginning.' This introduces guardianship as an institutional or inherited practice, suggesting succession authority structure.",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "verdict": "FAIL"
+    },
+    {
+      "evidence_excerpts": [
+        "Two hundred years later, in the year 789",
+        "It was the first practical concealment habit of guardianship, though Luca did not yet know that this was what he was beginning.",
+        "The scarring on the bark continued to tell its story of an event that had occurred two centuries in the past"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_evidence": [
+          "Two hundred years later, in the year 789, the landscape of the Pollino had not changed in its essentials, though the storms that swept across it had come and gone countless times.",
+          "The scarring on the bark continued to tell its story of an event that had occurred two centuries in the past, an event that had touched both tree and human, that had marked them both and left them with scars that would not fade."
+        ],
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 3,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "FAIL",
+      "rationale": "The candidate text violates the Story Control compliance requirement. While it correctly presents the 589 storm fragment with approved elements (mature Italus in storm, human figure in direct contact, lightning injury, scorched palms, resin/cambium damage, sensory aftermath), it then returns to 789 and explicitly names the concept of 'guardianship' in relation to Luca's role and reveals Farovald's exact 200-year lifespan between events. The Control requires the narrative to 'Return to Luca's 789 discovery before explaining the man's age, longevity, full biological connection, later identities, or future role' and forbids assertions about guardianship. The text violates both constraints.",
+      "rule_id": "story_control.story-control-43694f1e3338401d.compliance",
+      "verdict": "FAIL"
+    }
+  ]
+}

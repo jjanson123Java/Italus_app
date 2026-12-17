@@ -39,6 +39,9 @@ from app.services import (
     authorship_ledger_service,
     approved_continuity_service,
     approved_continuity_integration_service,
+    author_voice_store_service,
+    author_voice_projection_service,
+    author_voice_alignment_service,
     generation_control_service,
     generation_service,
     provider_config_service,
@@ -47,10 +50,14 @@ from app.services import (
     provider_migration_service,
     provider_pricing_service,
     provider_usage_service,
+    provider_generation_receipt_service,
     provider_workspace_service,
     provider_preflight_service,
     provider_execution_service,
+    progressive_beat_experiment_service,
+    progressive_beat_generation_service,
     candidate_semantic_validation_execution_service,
+    candidate_semantic_validation_store_service,
     candidate_local_semantic_validation_service,
     validation_service,
     author_review_service,
@@ -59,6 +66,14 @@ from app.services import (
 
 
 router = APIRouter(tags=["Project"])
+
+class AuthorVoiceBaselineRequest(BaseModel):
+    book_number: int = Field(gt=0, strict=True)
+
+
+class WorkspacePositionRequest(BaseModel):
+    book_number: int = Field(gt=0, strict=True)
+    chapter_number: int = Field(gt=0, strict=True)
 
 
 class ChapterCapacityRequest(BaseModel):
@@ -196,6 +211,8 @@ class BookScopeAmendmentRequest(BaseModel):
 
 
 class ChapterPlanDraftRequest(BaseModel):
+    chapter_title: str = Field(default="", max_length=200)
+    chapter_decorator: str = Field(default="none", max_length=40)
     selected_canon_refs: list[dict[str, Any]] = Field(default_factory=list)
     assigned_event_refs: list[dict[str, Any]] = Field(default_factory=list)
     event_placements: list[dict[str, Any]] = Field(default_factory=list)
@@ -299,6 +316,29 @@ class ApprovedContinuityCommitRequest(BaseModel):
     established: list[ApprovedContinuityEstablishmentRequest] = Field(
         default_factory=list
     )
+
+    class Config:
+        extra = "forbid"
+
+
+class ApprovedContinuityReopenRequest(BaseModel):
+    """Audited correction-cycle request for the latest continuity chapter."""
+
+    reopen_id: str = Field(min_length=8, max_length=160)
+    reason: str = Field(min_length=10, max_length=2000)
+    mode: str = Field(pattern="^(text_correction|planner_and_text_correction)$")
+
+    class Config:
+        extra = "forbid"
+
+
+class ApprovedContinuityReopenScopeRequest(BaseModel):
+    """Audited expansion of an open correction from text-only to plan plus text."""
+
+    reopen_id: str = Field(min_length=8, max_length=160)
+    scope_change_id: str = Field(min_length=8, max_length=160)
+    reason: str = Field(min_length=10, max_length=2000)
+    mode: str = Field(pattern="^planner_and_text_correction$")
 
     class Config:
         extra = "forbid"
@@ -491,6 +531,22 @@ def get_workspace_library(project_id: str):
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except workspace_service.WorkspaceAccessConflictError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@router.put("/api/project/{project_id}/workspace/position")
+def save_workspace_position(project_id: str, request: WorkspacePositionRequest):
+    """Persist the author's explicit active book and chapter."""
+
+    try:
+        return workspace_service.save_workspace_position(
+            project_id,
+            request.book_number,
+            request.chapter_number,
+        )
+    except (ProjectNotFoundError, InvalidProjectIdError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @router.get("/api/project/book-plan/contract")
@@ -2168,6 +2224,68 @@ def _semantic_validation_http_status(
     return 409
 
 
+@router.get("/api/provider/projects/{project_id}/generation/execute/progress")
+def get_project_provider_generation_progress(project_id: str, http_request: Request):
+    """Return receipt-backed progress for the active two-pass generation workflow."""
+    idempotency_key = str(http_request.headers.get("Idempotency-Key") or "").strip()
+    if not idempotency_key:
+        raise HTTPException(status_code=400, detail="Idempotency-Key header is required")
+    generation_id = provider_generation_receipt_service.generation_id_for(project_id, idempotency_key)
+    intent = provider_generation_receipt_service.get_execution_intent(project_id, generation_id)
+    if isinstance(intent, dict):
+        progress = dict(intent.get("progress") or {})
+        phase_percent = {
+            "preparing_provider_request": 5,
+            "composition_started": 10,
+            "composition_completed": 35,
+            "editorial_started": 40,
+            "editorial_completed": 65,
+            "word_count_repair_started": 68,
+            "word_count_repair_completed": 78,
+            "bounded_repair_started": 68,
+            "bounded_repair_completed": 78,
+            "committing_provider_receipt": 82,
+        }
+        return {
+            "status": "running", "generation_id": generation_id,
+            "progress": progress,
+            "overall_percent": phase_percent.get(str(progress.get("phase") or ""), 5),
+            "billable": True,
+        }
+    receipt = provider_generation_receipt_service.get_receipt(project_id, generation_id)
+    if not isinstance(receipt, dict):
+        return {"status": "not_running", "generation_id": generation_id, "billable": True}
+    semantic_intent = candidate_semantic_validation_store_service.latest_intent_for_generation(
+        project_id, generation_id
+    )
+    if isinstance(semantic_intent, dict) and str(semantic_intent.get("status") or "") == "provider_call_pending":
+        identity = semantic_intent.get("identity") if isinstance(semantic_intent.get("identity"), dict) else {}
+        if str(identity.get("provider_id") or "") == "ollama_local":
+            progress = dict(semantic_intent.get("progress") or {})
+            phase_index = max(int(progress.get("phase_index") or 0), 0)
+            phase_total = max(int(progress.get("phase_total") or 8), 1)
+            batch_current = max(int(progress.get("batch_current") or 0), 0)
+            batch_total = max(int(progress.get("batch_total") or 0), 0)
+            local_fraction = (
+                (max(phase_index - 1, 0) + min(batch_current / batch_total, 1.0)) / phase_total
+                if batch_total else min(phase_index / phase_total, 1.0)
+            )
+            return {
+                "status": "running", "generation_id": generation_id,
+                "progress": progress,
+                "overall_percent": min(99, 82 + round(local_fraction * 17)),
+                "workflow_phase": "local_validation", "billable": False,
+            }
+    return {
+        "status": "completed", "generation_id": generation_id, "billable": True,
+        "overall_percent": 100,
+        "progress": {
+            "phase": "completed", "phase_index": 8, "phase_total": 8,
+            "author_message": "The provider workflow, immutable usage receipts, and validation handoff completed."
+        },
+    }
+
+
 @router.post("/api/provider/projects/{project_id}/generation/execute")
 def execute_project_provider_generation(
     project_id: str,
@@ -2222,6 +2340,43 @@ def execute_project_provider_generation(
         raise HTTPException(
             status_code=_provider_execution_http_status(exc),
             detail=exc.to_detail(),
+        ) from exc
+
+
+@router.post("/api/provider/projects/{project_id}/generation/progressive-beat/experiment")
+def execute_project_progressive_beat_experiment(
+    project_id: str,
+    payload: GenerationRequestBuildRequest,
+    http_request: Request,
+):
+    """Run the optional forward-only experiment without replacing two-pass generation."""
+    idempotency_key = str(http_request.headers.get("Idempotency-Key") or "").strip()
+    if not idempotency_key:
+        raise HTTPException(status_code=400, detail="Idempotency-Key header is required")
+    try:
+        result = progressive_beat_experiment_service.execute_progressive_beat_experiment(
+            project_id,
+            book_number=payload.book_number,
+            chapter_number=payload.chapter_number,
+            idempotency_key=idempotency_key,
+        )
+        generation_id = str(result.get("generation_id") or "")
+        result["local_semantic_validation"] = (
+            candidate_local_semantic_validation_service.safe_execute_local_semantic_validation(
+                project_id, generation_id
+            )
+            if generation_id
+            else {"status": "skipped", "reason": "generation_identity_missing", "billable": False}
+        )
+        return book_ledger_service.capture_check(project_id, generation_id, "generate", result)
+    except (ProjectNotFoundError, InvalidProjectIdError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except provider_execution_service.ProviderExecutionError as exc:
+        raise HTTPException(status_code=_provider_execution_http_status(exc), detail=exc.to_detail()) from exc
+    except progressive_beat_generation_service.ProgressiveBeatGenerationError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail={"code": exc.code, "message": str(exc), "reconciliation_required": True},
         ) from exc
 
 
@@ -2353,6 +2508,28 @@ def get_project_provider_generation_review(
         raise HTTPException(status_code=409, detail=exc.to_detail()) from exc
 
 
+@router.get(
+    "/api/provider/projects/{project_id}/generation/{generation_id}/review/versions"
+)
+def get_project_provider_generation_review_versions(
+    project_id: str,
+    generation_id: str,
+):
+    """Return the append-only provider and author revision history for one draft."""
+
+    try:
+        return author_review_service.get_author_review_version_history(
+            project_id,
+            generation_id,
+        )
+    except (ProjectNotFoundError, InvalidProjectIdError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except validation_service.CandidateValidationError as exc:
+        raise HTTPException(status_code=409, detail=exc.to_detail()) from exc
+    except author_review_service.AuthorReviewError as exc:
+        raise HTTPException(status_code=409, detail=exc.to_detail()) from exc
+
+
 @router.post(
     "/api/provider/projects/{project_id}/generation/{generation_id}/review/resolutions"
 )
@@ -2437,6 +2614,109 @@ def revalidate_project_provider_generation_review(
         raise HTTPException(status_code=409, detail=exc.to_detail()) from exc
 
 
+@router.get(
+    "/api/provider/projects/{project_id}/generation/{generation_id}/review/revalidate/progress"
+)
+def get_project_provider_generation_revalidation_progress(
+    project_id: str,
+    generation_id: str,
+):
+    """Return safe progress for the latest active non-billable local execution."""
+    try:
+        validation = validation_service.validate_generation_candidate(
+            project_id, generation_id
+        )
+        context = validation.get("validator_context") or {}
+        content_sha256 = str(context.get("candidate_content_sha256") or "")
+        contract_sha256 = str(context.get("validator_contract_sha256") or "")
+        execution = candidate_semantic_validation_store_service.latest_execution_status(
+            project_id,
+            generation_id,
+            content_sha256=content_sha256,
+            validator_contract_sha256=contract_sha256,
+        )
+    except (ProjectNotFoundError, InvalidProjectIdError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except validation_service.CandidateValidationError as exc:
+        raise HTTPException(status_code=409, detail=exc.to_detail()) from exc
+    if str(execution.get("status") or "") == "completed":
+        semantic_validation_id = str(execution.get("semantic_validation_id") or "")
+        receipt = candidate_semantic_validation_store_service.get_receipt(
+            project_id, semantic_validation_id
+        ) or {}
+        verdicts = receipt.get("verdicts") if isinstance(receipt.get("verdicts"), list) else []
+        batches = (receipt.get("local_execution") or {}).get("batches") or []
+        inference_performed = any(
+            isinstance(batch, dict)
+            and any(isinstance(item, dict) for item in (batch.get("executions") or []))
+            for batch in batches
+        )
+        completed_model_id = str(receipt.get("model_id") or "") if inference_performed else ""
+        return {
+            "status": "completed",
+            "generation_id": generation_id,
+            "semantic_validation_id": semantic_validation_id,
+            "model_id": completed_model_id,
+            "inference_performed": inference_performed,
+            "progress": {
+                "author_message": (
+                    "Local validation is complete."
+                    if inference_performed
+                    else "Italus completed local checks without running the local AI model."
+                ),
+                "phase": "complete",
+                "phase_index": 8,
+                "phase_total": 8,
+                "overall_percent": 100,
+                "batch_current": len(batches),
+                "batch_total": len(batches),
+                "cards_completed": len(verdicts),
+                "cards_total": len(verdicts),
+                "model_id": completed_model_id,
+                "inference_performed": inference_performed,
+                "updated_at": str(execution.get("completed_at") or ""),
+            },
+            "billable": False,
+        }
+    intent = execution
+    if not isinstance(intent, dict) or str(intent.get("status") or "") != "provider_call_pending":
+        return {"status": "not_running", "generation_id": generation_id, "billable": False}
+    identity = intent.get("identity") if isinstance(intent.get("identity"), dict) else {}
+    if str(identity.get("provider_id") or "") != "ollama_local":
+        return {"status": "not_running", "generation_id": generation_id, "billable": False}
+    progress = intent.get("progress") if isinstance(intent.get("progress"), dict) else {}
+    return {
+        "status": "running",
+        "generation_id": generation_id,
+        "semantic_validation_id": str(intent.get("semantic_validation_id") or ""),
+        "model_id": str(progress.get("model_id") or identity.get("model_id") or ""),
+        "progress": progress,
+        "billable": False,
+    }
+
+
+@router.get(
+    "/api/provider/projects/{project_id}/generation/{generation_id}/semantic-validation/progress"
+)
+def get_project_provider_semantic_validation_progress(project_id: str, generation_id: str):
+    """Return safe progress for an active billable provider semantic audit."""
+    intent = candidate_semantic_validation_store_service.latest_intent_for_generation(
+        project_id, generation_id
+    )
+    if not isinstance(intent, dict) or str(intent.get("status") or "") != "provider_call_pending":
+        return {"status": "not_running", "generation_id": generation_id, "billable": True}
+    identity = intent.get("identity") if isinstance(intent.get("identity"), dict) else {}
+    if str(identity.get("provider_id") or "") == "ollama_local":
+        return {"status": "not_running", "generation_id": generation_id, "billable": True}
+    progress = intent.get("progress") if isinstance(intent.get("progress"), dict) else {}
+    return {
+        "status": "running", "generation_id": generation_id,
+        "semantic_validation_id": str(intent.get("semantic_validation_id") or ""),
+        "model_id": str(progress.get("model_id") or identity.get("model_id") or ""),
+        "progress": progress, "billable": True,
+    }
+
+
 @router.post(
     "/api/provider/projects/{project_id}/generation/{generation_id}/review"
 )
@@ -2490,6 +2770,71 @@ def get_approved_continuity_contract():
     }
 
 
+@router.get("/api/projects/{project_id}/author-voice")
+def get_project_author_voice(project_id: str, generation_id: str | None = Query(default=None)):
+    try:
+        sync = author_voice_store_service.sync_project_from_approved_continuity(project_id)
+        projection = author_voice_projection_service.build_author_voice_projection(project_id=project_id)
+        provisional = None
+        selected_generation = generation_id.strip() if isinstance(generation_id, str) else ""
+        if selected_generation:
+            try:
+                review = author_review_service.get_author_review_status(project_id, selected_generation)
+                validation = dict(review.get("validation") or {})
+                context = dict(validation.get("validator_context") or {})
+                provisional = {
+                    "book_number": int(context.get("book_number") or 0),
+                    "chapter_number": int(context.get("chapter_number") or 0),
+                    "text": str(review.get("current_content") or ""),
+                }
+            except (validation_service.CandidateValidationError, author_review_service.AuthorReviewError):
+                provisional = None
+        insights = []
+        for book in list(sync.get("books") or []):
+            book_number = int(book.get("book_number") or 0)
+            next_chapter = min(
+                int(book.get("expected_chapters") or 1),
+                int(book.get("committed_chapters") or 0) + 1,
+            )
+            draft = provisional if provisional and provisional["book_number"] == book_number else None
+            chapter_number = int((draft or {}).get("chapter_number") or next_chapter)
+            book_projection = author_voice_projection_service.build_author_voice_projection(
+                project_id=project_id,
+                book_number=book_number,
+                chapter_number=chapter_number,
+            )
+            insights.append(author_voice_alignment_service.build_editorial_insight(
+                project_id=project_id,
+                book_number=book_number,
+                chapter_number=chapter_number,
+                text=str((draft or {}).get("text") or "") or None,
+                projection=book_projection,
+            ))
+        return {"status": "ok", "sync": sync, "projection": projection, "book_insights": insights}
+    except (author_voice_store_service.AuthorVoiceStoreError,
+            author_voice_projection_service.AuthorVoiceProjectionError) as exc:
+        detail = exc.to_detail() if hasattr(exc, "to_detail") else {"message": str(exc)}
+        raise HTTPException(status_code=409, detail=detail) from exc
+    except (InvalidProjectIdError, ProjectNotFoundError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@router.post("/api/projects/{project_id}/author-voice/refresh")
+def refresh_project_author_voice(project_id: str):
+    try:
+        return author_voice_store_service.sync_project_from_approved_continuity(project_id)
+    except author_voice_store_service.AuthorVoiceStoreError as exc:
+        raise HTTPException(status_code=409, detail=exc.to_detail()) from exc
+
+
+@router.post("/api/projects/{project_id}/author-voice/baseline")
+def promote_project_author_voice_baseline(project_id: str, request: AuthorVoiceBaselineRequest):
+    try:
+        return author_voice_store_service.promote_completed_book_baseline(project_id, request.book_number)
+    except author_voice_store_service.AuthorVoiceStoreError as exc:
+        raise HTTPException(status_code=409, detail=exc.to_detail()) from exc
+
+
 @router.get(
     "/api/provider/projects/{project_id}/generation/{generation_id}/approved-continuity"
 )
@@ -2538,6 +2883,7 @@ def commit_project_provider_generation_approved_continuity(
             in {
                 "APPROVED_CONTINUITY_ESTABLISHED_INVALID",
                 "APPROVED_CONTINUITY_ESTABLISHMENT_NOT_PLANNED",
+                "APPROVED_CONTINUITY_REQUIRED_ESTABLISHMENT_MISSING",
             }
             else 409
         )
@@ -2553,6 +2899,60 @@ def commit_project_provider_generation_approved_continuity(
             else 409
         )
         raise HTTPException(status_code=status_code, detail=exc.to_dict()) from exc
+
+
+@router.post(
+    "/api/provider/projects/{project_id}/generation/{generation_id}/approved-continuity/reopen"
+)
+def reopen_project_provider_generation_approved_continuity(
+    project_id: str,
+    generation_id: str,
+    payload: ApprovedContinuityReopenRequest,
+):
+    """Open an audited correction cycle for the latest continuity chapter."""
+
+    try:
+        return approved_continuity_integration_service.reopen_latest_generation_approved_continuity(
+            project_id,
+            generation_id,
+            reopen_id=payload.reopen_id,
+            reason=payload.reason,
+            mode=payload.mode,
+        )
+    except (ProjectNotFoundError, InvalidProjectIdError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except approved_continuity_integration_service.ApprovedContinuityIntegrationError as exc:
+        status_code = 422 if exc.code.endswith(("_INVALID", "_REQUIRED")) else 409
+        raise HTTPException(status_code=status_code, detail=exc.to_detail()) from exc
+    except approved_continuity_service.ApprovedContinuityError as exc:
+        status_code = 422 if exc.code.endswith(("_INVALID", "_REQUIRED")) else 409
+        raise HTTPException(status_code=status_code, detail=exc.to_dict()) from exc
+
+
+@router.post(
+    "/api/provider/projects/{project_id}/generation/{generation_id}/approved-continuity/reopen/scope"
+)
+def expand_project_provider_generation_reopening_scope(
+    project_id: str,
+    generation_id: str,
+    payload: ApprovedContinuityReopenScopeRequest,
+):
+    """Expand an open correction cycle without erasing its original scope."""
+
+    try:
+        return approved_continuity_integration_service.expand_generation_reopening_scope(
+            project_id,
+            generation_id,
+            reopen_id=payload.reopen_id,
+            scope_change_id=payload.scope_change_id,
+            reason=payload.reason,
+            mode=payload.mode,
+        )
+    except (ProjectNotFoundError, InvalidProjectIdError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except approved_continuity_integration_service.ApprovedContinuityIntegrationError as exc:
+        status_code = 422 if exc.code.endswith(("_INVALID", "_REQUIRED")) else 409
+        raise HTTPException(status_code=status_code, detail=exc.to_detail()) from exc
 
 
 @router.get("/api/provider/projects/{project_id}/usage/summary")
@@ -2571,9 +2971,51 @@ def get_provider_usage_events(
 ):
     """Return provider usage events without exposing a browser write surface."""
     try:
-        return provider_usage_service.list_usage_events(
+        result = provider_usage_service.list_usage_events(
             project_id,
             limit=limit,
         )
+        chapter_metadata: dict[tuple[int, int], dict[str, str]] = {}
+        try:
+            chapter_plan = chapter_plan_service.get_chapter_plan(project_id)
+        except chapter_plan_service.ChapterPlanError:
+            chapter_plan = {}
+        for book in ((chapter_plan.get("document") or {}).get("books") or []):
+            book_number = int(book.get("book_number") or 0)
+            for chapter in book.get("chapters") or []:
+                chapter_number = int(chapter.get("chapter_number") or 0)
+                if book_number < 1 or chapter_number < 1:
+                    continue
+                chapter_metadata[(book_number, chapter_number)] = {
+                    "chapter_title": str(chapter.get("chapter_title") or "").strip(),
+                    "chapter_decorator": str(chapter.get("chapter_decorator") or "none").strip(),
+                }
+        for event in result.get("events", []):
+            if str(event.get("operation_kind") or "generation") != "generation":
+                continue
+            generation_id = str(event.get("generation_id") or "").strip()
+            if not generation_id:
+                continue
+            try:
+                receipt = provider_generation_receipt_service.get_receipt(
+                    project_id,
+                    generation_id,
+                )
+            except provider_generation_receipt_service.ProviderGenerationReceiptError:
+                continue
+            if not isinstance(receipt, dict):
+                continue
+            book_number = int(receipt.get("book_number") or 0)
+            chapter_number = int(receipt.get("chapter_number") or 0)
+            if book_number < 1 or chapter_number < 1:
+                continue
+            key = (book_number, chapter_number)
+            event["book_number"] = book_number
+            event["chapter_number"] = chapter_number
+            event.update(chapter_metadata.get(key, {
+                "chapter_title": "",
+                "chapter_decorator": "none",
+            }))
+        return result
     except (ProjectNotFoundError, InvalidProjectIdError) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc

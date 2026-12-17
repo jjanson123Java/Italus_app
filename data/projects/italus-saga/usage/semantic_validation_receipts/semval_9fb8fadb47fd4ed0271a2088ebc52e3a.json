@@ -1,0 +1,287 @@
+{
+  "authority": {
+    "related_passages_are_semantic_verdicts": false,
+    "semantic_provider_verdicts_are_bounded_to_exact_content": true,
+    "unknown_requires_author_resolution_or_edit": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "binding_instance_id": "bind_cad949a5850f4c3d8885a54cfbd694b3",
+  "completed_at": "2026-11-20T21:05:41.112947Z",
+  "content_sha256": "3000ceea92cddc65be779dd5bdb1b92bfd8d9815a29a310392b94a5083238593",
+  "content_version_id": "version_c0bd85c6a0f0424cb412cd88fac9708d",
+  "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "downgraded_rule_count": 0,
+    "qualified_partial_result": false,
+    "rejected_non_exact_excerpt_count": 0
+  },
+  "generation_id": "gen_cc0a4ec3ba78baa879cc5f663e737f0e",
+  "model_id": "claude-haiku-4-5-20251001",
+  "pricing_version_id": "pricing_d841f3193970d9a52784",
+  "pricing_version_sha256": "20171c15c171d26a6a583d1312ec25dd7db4bee11badc2434819e0c8f128eef6",
+  "project_id": "italus-saga",
+  "provider_id": "anthropic",
+  "provider_output_sha256": "1c54c1e974be2f6e725caaafe1a6cc606c98a748a7cc0ac20ea358529fa810c3",
+  "provider_request_id": "msg_011ChErpChagbhFGArameCEa",
+  "provider_status": "completed",
+  "provider_stop_reason": "end_turn",
+  "provider_system_sha256": "9d5434dfb0f7d191709e096248991d9bc320a9e27fbf0352e63f290f3ca61753",
+  "provider_user_prompt_sha256": "79b4d5cab6a6423ade08006a3c2fbd2320d22f39180521017561ec55b39227ee",
+  "receipt_sha256": "47118a5d914aef98cfacb8ec5994f4f11e74a6f5c3c30106796cdfe710708618",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_9fb8fadb47fd4ed0271a2088ebc52e3a",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "actual_cost": "0.020433",
+    "actual_input_tokens": 9973,
+    "actual_output_tokens": 2092,
+    "binding_instance_id": "bind_cad949a5850f4c3d8885a54cfbd694b3",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_cc0a4ec3ba78baa879cc5f663e737f0e",
+    "inference_scope": "global",
+    "model_id": "claude-haiku-4-5-20251001",
+    "operation_kind": "semantic_validation",
+    "pricing_snapshot": {
+      "created_at": "2026-09-19T21:25:21.231578Z",
+      "currency": "USD",
+      "effective_from": "2026-09-03T00:00:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-haiku-4-5-20251001",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. Batch pricing is retained as reference metadata only.",
+      "pricing_version_id": "pricing_d841f3193970d9a52784",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.1",
+        "cache_write_1h_per_mtok": "2",
+        "cache_write_5m_per_mtok": "1.25",
+        "input_per_mtok": "1",
+        "output_per_mtok": "5"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-09-03T00:00:00Z"
+    },
+    "pricing_version_id": "pricing_d841f3193970d9a52784",
+    "pricing_version_sha256": "20171c15c171d26a6a583d1312ec25dd7db4bee11badc2434819e0c8f128eef6",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_request_id": "msg_011ChErpChagbhFGArameCEa",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "9d5434dfb0f7d191709e096248991d9bc320a9e27fbf0352e63f290f3ca61753",
+    "provider_user_prompt_sha256": "79b4d5cab6a6423ade08006a3c2fbd2320d22f39180521017561ec55b39227ee",
+    "recorded_at": "2026-11-20T21:05:41.096279Z",
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "semantic_validation_id": "semval_9fb8fadb47fd4ed0271a2088ebc52e3a",
+    "service_tier": "standard",
+    "usage_event_id": "usage_semval_9fb8fadb47fd4ed0271a2088ebc52e3a"
+  },
+  "validator_contract_sha256": "179d4bb35b2830da290b745c477128effd6e81b94090a93743e99df304ad1a01",
+  "verdicts": [
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "All ellipses in the candidate text are narratively justified. The opening ellipsis marks a storm moment; mid-passage ellipses occur during internal reflection, uncertainty, and temporal transitions (e.g., 'Two hundred years later'); the final ellipses mark pauses in dialogue and moments of contemplation. Each serves narrative function.",
+      "rule_id": "prose.ellipses.narrative_justification",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "UNKNOWN",
+      "rationale": "The rule requires confirmation of compliance with a rulebook simile limit, but no simile limit value is supplied in the rule parameters. The text contains multiple similes (e.g., 'like the earth screaming,' 'like tears,' 'like a white thread,' 'like a sailor knows a coast') but without the specific numeric threshold or rule specification, compliance cannot be reliably determined.",
+      "rule_id": "prose.similes.hard_maximum",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Chapter 1 is restricted to disclose only the attached Farovald storm-fragment Story Control. The candidate text reveals only: mature Bosnian pine in storm, human figure in direct contact, lightning injury, scorched palms, resin/cambium damage, and immediate sensory aftermath. The 589 flashback is brief, then returns to 789 mainline with Luca's discovery. No additional Canon is disclosed.",
+      "rule_id": "chapter.restriction.622f7978c1703ffd",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text does not disclose Farovald's exact age, full lifespan, later aliases, later interventions, or final fate. The man identifies himself only as 'the monk on the Pollino' and states his lightning injury occurred 'many years ago' without numeric precision. No lifespan, aliases, or future role are revealed.",
+      "rule_id": "chapter.restriction.f50c72cb8cb9710f",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text does not call Farovald a guardian, Guardian Zero, or succession authority. He is identified only as 'a monk' engaged in 'contemplation and prayer.' He explicitly states 'I do not answer to any community at present.' No forbidden titles or roles are applied.",
+      "rule_id": "chapter.restriction.d8ac20441bd227c3",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text does not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision. The monk observes Luca's visits through direct physical presence on the heights. His knowledge of Luca's family comes from hearing them 'speak of their concerns' and visual observation, not supernatural means.",
+      "rule_id": "chapter.restriction.51e8a37872ff35b5",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text does not disclose Farovald's later cover identities or later-book interventions. The 789 mainline presents him only as an unnamed monk offering practical advice to Luca in the present moment. No future interventions or alternate identities are revealed.",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text does not disclose Farovald's exact full lifespan or final-series fate. The man states only that the lightning injury occurred 'many years ago' when 'younger than you are now,' offering no precise age, longevity mechanism, or endpoint of life.",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text does not assert that Farovald is Guardian Zero, a succession authority, or founder of the guardian lineage. He self-identifies only as 'a monk' answering 'to God directly, and to my own conscience.' No lineage authority or succession role is claimed.",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text does not employ telepathic, linguistic, prophetic, or remote-vision framing for Farovald's connection to Italus. The relationship is established only through the 589 lightning event (physical contact) and Farovald's subsequent physical presence on the landscape. No supernatural communication is implied.",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The Story Control requires revelation of only the approved 589 storm fragment before returning to Luca's 789 discovery. The candidate text executes this precisely: (1) opens with the 589 storm showing mature Italus, human in direct contact, lightning injury, scorched palms, resin/cambium damage, and sensory aftermath; (2) returns to 789 mainline with Luca discovering physical evidence of tree displacement; (3) the monk appears only as a reclusive observer offering practical cover-story advice. No forbidden assertions about Farovald's age, immortality, telepathy, later identities, or role are made.",
+      "rule_id": "story_control.story-control-43694f1e3338401d.compliance",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The Chapter Execution Contract requires two events in sequence: (1) the 589 storm flashback as an external analepsis at opening, then (2) return to 789 mainline with Luca discovering fresh evidence of tree movement. The candidate text follows this exact sequence: opening flashback establishes the 589 Italus-Farovald singularity, then pivots to 789 with Luca's repeated visits and his discovery of displacement, culminating in Farovald's appearance and dialogue.",
+      "rule_id": "chapter.execution.required_event_sequence",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The required participants are Luca, Farovald, and Italus. The candidate text represents all three: Luca as the shepherd protagonist investigating the tree; Farovald as the man in the 589 storm and later as the monk on the crest; Italus as the mature Bosnian pine in both timeframes. All participate according to the Chapter Execution Contract.",
+      "rule_id": "chapter.execution.required_participants",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The required location is the Pollino in Southern Italy. The candidate text represents this consistently: the 589 opening is set 'in the high Pollino, where the wind carried the smell of pine resin'; the 789 mainline takes place on 'the Pollino crest' and surrounding heights. All action occurs within this required location.",
+      "rule_id": "chapter.execution.required_locations",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The POV contract authorizes third-person omniscient narration with direct interior access to Luca and Farovald only. The candidate text respects this: the 589 flashback provides restrained exterior and limited sensory access (not invasive omniscient intrusion into either figure's full consciousness); the 789 mainline maintains Luca as focal center for most passages, clearly grounding shifts to Farovald's interior only when necessary (e.g., the monk's observation of Luca). No rapid head-hopping sentence-to-sentence occurs. Interior access remains limited to authorized characters. The restrained omniscient style is maintained throughout.",
+      "rule_id": "chapter.execution.pov_contract",
+      "verdict": "PASS"
+    }
+  ]
+}

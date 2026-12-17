@@ -1,0 +1,97 @@
+{
+  "accepted": true,
+  "created_at": "2026-11-21T13:17:54.629877Z",
+  "execution": {
+    "credential_required_for_migration": false,
+    "future_provider_execution_uses_new_binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+    "provider_called": false
+  },
+  "from_binding": {
+    "binding_instance_id": "bind_cad949a5850f4c3d8885a54cfbd694b3",
+    "created_at": "2026-09-19T22:03:53.375558Z",
+    "inference_scope": "global",
+    "lock_policy": "provider_and_model_lock_after_provider_execution_start_or_first_usage_event",
+    "model_id": "claude-haiku-4-5-20251001",
+    "model_selection_source": "provider_profile_default",
+    "previous_binding_instance_id": null,
+    "project_id": "italus-saga",
+    "project_name": "Italus",
+    "provider_id": "anthropic",
+    "provider_profile_model_id_at_binding": "claude-haiku-4-5-20251001",
+    "provider_profile_updated_at": "2026-09-19T22:03:25.978921Z",
+    "schema_version": "primary33.2.1a2-project-model-binding-v3",
+    "service_tier": "standard",
+    "updated_at": "2026-09-19T22:03:53.375558Z"
+  },
+  "from_binding_sha256": "4ab40c30ffd3dedb43c50e830dfb7dd83cb739796233aacca6142be04789f440",
+  "gate": "38A",
+  "historical_evidence": {
+    "hash_algorithm": "sha256:bytes_v1",
+    "provenance_tree": {
+      "exists": true,
+      "file_count": 57,
+      "sha256": "c740ee26cadcd23cca20011e97834257f1ebd3bfbe8d20ea9a4f42861008c253"
+    },
+    "provider_execution_intents": {
+      "exists": true,
+      "file_count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "provider_generation_receipts": {
+      "exists": true,
+      "file_count": 29,
+      "sha256": "214c04197158841edb9677642d8eacd96ad9bc69b5247cf623353abc3c0ebc2c"
+    },
+    "referenced_pricing_versions": [
+      {
+        "pricing_version_id": "pricing_d841f3193970d9a52784",
+        "pricing_version_sha256": "20171c15c171d26a6a583d1312ec25dd7db4bee11badc2434819e0c8f128eef6"
+      }
+    ],
+    "usage_events": {
+      "exists": true,
+      "sha256": "a478742f67e4d909f10eb8f0effcfc338962f408699f7c8f69d8c79cc5295993",
+      "size": 98171
+    },
+    "usage_summary": {
+      "exists": true,
+      "sha256": "85e39cfd8130710450d066592a733a68fab97c0b90d80db2245e72d040ac0b1d",
+      "size": 6579
+    }
+  },
+  "idempotency_key_sha256": "ed4966244210c6f4b9b3e9137338941af97f6bb92d82999e352a5bbbf4939c96",
+  "migration_id": "migration_9f479f2873a6593e5ed7863001e192de",
+  "preservation_checks": {
+    "authorship_ledger_unchanged": true,
+    "execution_intent_history_unchanged": true,
+    "model_origin_provenance_unchanged": true,
+    "receipt_history_unchanged": true,
+    "referenced_pricing_snapshots_resolved": true,
+    "usage_history_unchanged": true
+  },
+  "project_id": "italus-saga",
+  "record_sha256": "5953ba206fde9cd2f536f5525bc5bd0fe22b25d00b1452cc44d73b312a7c391e",
+  "request_fingerprint": "ddaf06b06e6e61c8d6c7f93dd12594137b1c5f8c4948c3716106d96c2101d23f",
+  "schema_version": "gate38a_provider_model_migration_v1",
+  "service": "gate38a-controlled-provider-model-migration-v1",
+  "to_binding": {
+    "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+    "created_at": "2026-11-21T13:17:54.493758Z",
+    "inference_scope": "global",
+    "lock_policy": "provider_and_model_lock_after_provider_execution_start_or_first_usage_event",
+    "migrated_from_binding_instance_id": "bind_cad949a5850f4c3d8885a54cfbd694b3",
+    "migration_id": "migration_9f479f2873a6593e5ed7863001e192de",
+    "model_id": "claude-sonnet-5",
+    "model_selection_source": "gate38a_controlled_migration",
+    "previous_binding_instance_id": "bind_cad949a5850f4c3d8885a54cfbd694b3",
+    "project_id": "italus-saga",
+    "project_name": "Italus",
+    "provider_id": "anthropic",
+    "provider_profile_model_id_at_binding": "claude-sonnet-5",
+    "provider_profile_updated_at": "2026-11-21T06:36:22.527064Z",
+    "schema_version": "primary33.2.1a2-project-model-binding-v3",
+    "service_tier": "standard",
+    "updated_at": "2026-11-21T13:17:54.493758Z"
+  },
+  "to_binding_sha256": "07b9e2caea2c95f0ff9e3df7dd9f3291fb35fcc66ffdc4d23b63aa2587ae0a97"
+}

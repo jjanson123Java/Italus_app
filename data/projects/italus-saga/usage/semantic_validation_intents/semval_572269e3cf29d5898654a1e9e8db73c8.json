@@ -1,0 +1,50 @@
+{
+  "created_at": "2026-12-06T12:45:58.996384Z",
+  "failed_at": "2026-12-06T13:03:36.173337Z",
+  "failure": {
+    "code": "DIAGNOSTIC_STOPPED_FOR_DISK_PRESSURE",
+    "message": "The diagnostic replay was stopped after batch 21 to protect the workstation when free disk space fell below the safe operating margin.",
+    "reconciliation_required": false
+  },
+  "identity": {
+    "billable": false,
+    "content_sha256": "6220e98e88731131e1951ffdae33779baf52a604e0d4044d93da405fcbdbcd65",
+    "content_version_id": "review_version_295a37fbe3f9336f03a91172545eb5f4",
+    "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+    "model_context_capacity": null,
+    "model_digest": null,
+    "model_id": "gemma3:4b",
+    "project_id": "italus-saga",
+    "prompt_version": "local-semantic-positive-assertion-routing-v55-4",
+    "provider_id": "ollama_local",
+    "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+    "provider_user_prompt_sha256": "c1f70bbf1b4b32201662b0e0f77fdf6b880220a691b62387031d86e48ad07089",
+    "reconciliation_policy_version": "global-semantic-reconciliation-v55-4-exact-evidence-rebinding",
+    "rule_set_sha256": "8b93b0176266d86ae0dbea916ec9740491dda9ed1d9e869fcdd89e4b2fb151cb",
+    "schema_version": "candidate_local_semantic_validation_v1",
+    "semantic_validation_id": "semval_572269e3cf29d5898654a1e9e8db73c8",
+    "validator_contract_sha256": "dfec9d68b55fd2757b522e4d762af358af200afeda60d23ef88311b6c1de1806"
+  },
+  "identity_sha256": "765b4008ffbd8101d82cfb95f5cd698bfa6e2daa737b2d5cad3c77ea0be8e370",
+  "progress": {
+    "author_message": "The local validator is reviewing Preserve the exact knowledge boundary at Chapter 1's ending. Luca knows that the pine moved and that the monk offered a useful explanation. He does not know why either fact is true. in batch 21 of 27. Completed batches are preserved while validation continues.",
+    "batch_current": 21,
+    "batch_total": 27,
+    "cards_completed": 16,
+    "cards_total": 16,
+    "context_tokens": 0,
+    "current_card_titles": [
+      "Preserve the exact knowledge boundary at Chapter 1's ending. Luca knows that the pine moved and that the monk offered a useful explanation. He does not know why either fact is true."
+    ],
+    "model_id": "gemma3:4b",
+    "phase": "semantic_review",
+    "phase_index": 5,
+    "phase_total": 8,
+    "updated_at": "2026-12-06T12:55:41.204343Z"
+  },
+  "project_id": "italus-saga",
+  "schema_version": "candidate_semantic_validation_intent_v1",
+  "semantic_validation_id": "semval_572269e3cf29d5898654a1e9e8db73c8",
+  "service": "primary45-semantic-validation-store-v1",
+  "status": "failed"
+}

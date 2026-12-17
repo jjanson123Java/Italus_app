@@ -1,6 +1,56 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "authority": "explicit-positive-chapter-permissions",
+  "record_permissions": [
+    {
+      "record_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+      "record_type": "character",
+      "entity_type": "tree",
+      "approved_facts": [
+        "Italus is a mature Bosnian pine tree (Pinus heldreichii), never a human being.",
+        "Italus has trunk, bark, roots, cambium, resin and needles rather than human anatomy.",
+        "Italus perceives and responds only through bounded non-human biological processes."
+      ],
+      "provider_safe_constraints": [
+        "Never portray Italus as a human being or attribute human anatomy to Italus.",
+        "Italus cannot speak, transmit words, use telepathy, prophesy, or exercise remote vision."
+      ]
+    }
+  ],
+  "chapter_constraints": [
+    {
+      "book_number": 1,
+      "chapter_number": 2,
+      "constraints": [
+        "Treat the Chapter 1 storm fragment, Luca's discovery that the pine moved, the monk's prayer advice, and Luca's first concealment of tracks as already established; do not replay or re-explain those beats.",
+        "Do not bring Farovald onstage or add new information about his identity, age, scars, physiology, knowledge, past, or intentions.",
+        "Show Luca extending the prayer explanation into a repeatable practice without stating that he has formally accepted guardianship or understands a guardian lineage.",
+        "Italus and the concealed stone markers remain physically stable during this chapter; do not create another movement event.",
+        "Preserve Luca's Chapter 1 knowledge boundary: he knows that the pine moved and that the monk offered a useful explanation, but he does not know why either fact is true."
+      ]
+    }
+  ],
+  "typed_chapter_contracts": [
+    {
+      "book_number": 1,
+      "chapter_number": 1,
+      "contract": {
+        "schema_version": "typed_authorized_facts_v1",
+        "claims": [
+          {"claim_id":"italus_entity_type","subject":{"kind":"record_ref","record_id":"char_b1ffca3231de404caa92e3366cf30cc3","record_type":"character","role":"italus","entity_type":"tree"},"predicate":"entity_type","object":{"kind":"literal","value_type":"text","value":"tree"},"scope":{"book_number":1,"chapter_number":1},"required":true},
+          {"claim_id":"italus_species","subject":{"kind":"record_ref","record_id":"char_b1ffca3231de404caa92e3366cf30cc3","record_type":"character","role":"italus","entity_type":"tree"},"predicate":"species","object":{"kind":"literal","value_type":"text","value":"Bosnian pine (Pinus heldreichii)"},"scope":{"book_number":1,"chapter_number":1},"required":true},
+          {"claim_id":"italus_human_anatomy","subject":{"kind":"record_ref","record_id":"char_b1ffca3231de404caa92e3366cf30cc3","record_type":"character","role":"italus","entity_type":"tree"},"predicate":"human_anatomy_allowed","object":{"kind":"literal","value_type":"boolean","value":false},"scope":{"book_number":1,"chapter_number":1},"required":true},
+          {"claim_id":"storm_human_entity_type","subject":{"kind":"record_ref","record_id":"char_719cd0333a9840efa32e1870e223b939","record_type":"character","role":"storm_human","entity_type":"human"},"predicate":"entity_type","object":{"kind":"literal","value_type":"text","value":"human"},"scope":{"book_number":1,"chapter_number":1,"event_id":"evt_5d3a9168c11e49f9aad230d5834868a9"},"required":true},
+          {"claim_id":"storm_human_anatomy","subject":{"kind":"record_ref","record_id":"char_719cd0333a9840efa32e1870e223b939","record_type":"character","role":"storm_human","entity_type":"human"},"predicate":"has_anatomy","object":{"kind":"literal","value_type":"text","value":"palms"},"scope":{"book_number":1,"chapter_number":1,"event_id":"evt_5d3a9168c11e49f9aad230d5834868a9"},"required":true},
+          {"claim_id":"storm_direct_contact","subject":{"kind":"record_ref","record_id":"char_719cd0333a9840efa32e1870e223b939","record_type":"character","role":"storm_human","entity_type":"human"},"predicate":"direct_physical_contact","object":{"kind":"record_ref","record_id":"char_b1ffca3231de404caa92e3366cf30cc3","record_type":"character","role":"italus","entity_type":"tree"},"scope":{"book_number":1,"chapter_number":1,"event_id":"evt_5d3a9168c11e49f9aad230d5834868a9"},"required":true},
+          {"claim_id":"storm_human_injury","subject":{"kind":"record_ref","record_id":"char_719cd0333a9840efa32e1870e223b939","record_type":"character","role":"storm_human","entity_type":"human"},"predicate":"injury","object":{"kind":"literal","value_type":"text","value":"scorched palms"},"scope":{"book_number":1,"chapter_number":1,"event_id":"evt_5d3a9168c11e49f9aad230d5834868a9"},"required":true},
+          {"claim_id":"italus_storm_injury","subject":{"kind":"record_ref","record_id":"char_b1ffca3231de404caa92e3366cf30cc3","record_type":"character","role":"italus","entity_type":"tree"},"predicate":"injury","object":{"kind":"literal","value_type":"text","value":"resin and cambium damage"},"scope":{"book_number":1,"chapter_number":1,"event_id":"evt_5d3a9168c11e49f9aad230d5834868a9"},"required":true},
+          {"claim_id":"storm_precedes_mainline","subject":{"kind":"record_ref","record_id":"evt_5d3a9168c11e49f9aad230d5834868a9","record_type":"event","role":"storm_flashback","entity_type":"event"},"predicate":"precedes","object":{"kind":"record_ref","record_id":"evt_7f5813ffa94e4620accdc52b7850e735","record_type":"event","role":"mainline_discovery","entity_type":"event"},"scope":{"book_number":1,"chapter_number":1},"required":true}
+        ],
+        "forbidden_reveal_categories":["exact_age","longevity_explanation","complete_biological_connection","later_identities","future_role"]
+      }
+    }
+  ],
   "chapter_permissions": [
     {
       "book_number": 1,

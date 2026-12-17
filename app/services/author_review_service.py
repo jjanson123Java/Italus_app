@@ -183,9 +183,19 @@ def _head(records: dict[str, Any]) -> tuple[dict[str, Any], str]:
 
 
 def _terminal_event(records: dict[str, Any]) -> dict[str, Any] | None:
+    events = list(records.get("events") or [])
+    latest_reopen_index = max(
+        (
+            index
+            for index, event in enumerate(events)
+            if str(event.get("operation") or "") == "AUTHOR_REOPEN"
+        ),
+        default=-1,
+    )
     terminals = [
         deepcopy(event)
-        for event in (records.get("events") or [])
+        for index, event in enumerate(events)
+        if index > latest_reopen_index
         if str(event.get("operation") or "") in _TERMINAL_OPERATIONS
     ]
     if len(terminals) > 1:
@@ -206,6 +216,7 @@ def _record_event(
     operation: str,
     content_after: str,
     review_action: str,
+    metadata_extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     generation_id = str(validation.get("generation_id") or "")
     ctx = validation.get("validator_context") or {}
@@ -226,6 +237,7 @@ def _record_event(
         "review_action": review_action,
         "approved_continuity_committed": False,
     }
+    metadata.update(deepcopy(metadata_extra or {}))
     if operation == "AUTHOR_REJECT":
         deterministic_failures = []
         for item in list(validation.get("content_rules") or []):
@@ -373,6 +385,219 @@ def get_author_review_status(
     }
 
 
+def record_author_review_reopen(
+    project_id: str,
+    generation_id: str,
+    *,
+    reopen_id: str,
+    reason: str,
+    mode: str,
+) -> dict[str, Any]:
+    """Begin a new author-review cycle without erasing the prior acceptance."""
+
+    reopen = str(reopen_id or "").strip()
+    explanation = str(reason or "").strip()
+    reopen_mode = str(mode or "").strip().lower()
+    if not reopen or len(reopen) > 200:
+        raise AuthorReviewError(
+            "AUTHOR_REOPEN_ID_INVALID",
+            "reopen_id is required and must not exceed 200 characters.",
+        )
+    if len(explanation) < 10 or len(explanation) > 2000:
+        raise AuthorReviewError(
+            "AUTHOR_REOPEN_REASON_INVALID",
+            "Reopening requires a reason between 10 and 2,000 characters.",
+        )
+    if reopen_mode not in {"text_correction", "planner_and_text_correction"}:
+        raise AuthorReviewError(
+            "AUTHOR_REOPEN_MODE_INVALID",
+            "mode must be text_correction or planner_and_text_correction.",
+        )
+
+    validation = validation_service.validate_generation_candidate(project_id, generation_id)
+    records = _records(project_id, validation)
+    for event in records.get("events") or []:
+        metadata = event.get("metadata") or {}
+        if (
+            str(event.get("operation") or "") == "AUTHOR_REOPEN"
+            and str(metadata.get("reopen_id") or "") == reopen
+        ):
+            status = get_author_review_status(project_id, generation_id)
+            status["idempotent_replay"] = True
+            status["reopening"] = deepcopy(metadata)
+            return status
+
+    terminal = _terminal_event(records)
+    if terminal is None or str(terminal.get("operation") or "") != "AUTHOR_ACCEPT":
+        raise AuthorReviewError(
+            "AUTHOR_REOPEN_ACCEPTED_CHAPTER_REQUIRED",
+            "Only an accepted author-review cycle can be reopened.",
+        )
+    head, current_text = _head(records)
+    result = _record_event(
+        project_id,
+        validation=validation,
+        parent_version_id=str(head.get("version_id") or ""),
+        actor=authorship_provenance_service.ACTOR_AUTHOR,
+        operation="AUTHOR_REOPEN",
+        content_after=current_text,
+        review_action="reopen",
+        metadata_extra={
+            "reopen_id": reopen,
+            "reopen_reason": explanation,
+            "reopen_mode": reopen_mode,
+            "supersedes_author_accept_event_id": str(terminal.get("event_id") or ""),
+        },
+    )
+    status = get_author_review_status(project_id, generation_id)
+    status["review_write"] = result.get("status")
+    status["idempotent_replay"] = False
+    status["reopening"] = deepcopy((result.get("event") or {}).get("metadata") or {})
+    return status
+
+
+def record_author_review_reopen_scope_change(
+    project_id: str,
+    generation_id: str,
+    *,
+    reopen_id: str,
+    scope_change_id: str,
+    reason: str,
+    mode: str,
+) -> dict[str, Any]:
+    """Append a same-content audit event when an open correction scope expands."""
+
+    reopen = str(reopen_id or "").strip()
+    change = str(scope_change_id or "").strip()
+    explanation = str(reason or "").strip()
+    target_mode = str(mode or "").strip().lower()
+    if not reopen or not change:
+        raise AuthorReviewError(
+            "AUTHOR_REOPEN_SCOPE_ID_INVALID",
+            "reopen_id and scope_change_id are required.",
+        )
+    if len(explanation) < 10 or len(explanation) > 2000:
+        raise AuthorReviewError(
+            "AUTHOR_REOPEN_SCOPE_REASON_INVALID",
+            "Scope change requires a reason between 10 and 2,000 characters.",
+        )
+    if target_mode != "planner_and_text_correction":
+        raise AuthorReviewError(
+            "AUTHOR_REOPEN_SCOPE_MODE_INVALID",
+            "Correction scope may only expand to planner_and_text_correction.",
+        )
+    validation = validation_service.validate_generation_candidate(project_id, generation_id)
+    records = _records(project_id, validation)
+    reopen_event = next(
+        (
+            event for event in records.get("events") or []
+            if str(event.get("operation") or "") == "AUTHOR_REOPEN"
+            and str((event.get("metadata") or {}).get("reopen_id") or "") == reopen
+        ),
+        None,
+    )
+    if reopen_event is None:
+        raise AuthorReviewError(
+            "AUTHOR_REOPEN_SCOPE_REOPEN_REQUIRED",
+            "The matching author-review reopening event was not found.",
+        )
+    for event in records.get("events") or []:
+        metadata = event.get("metadata") or {}
+        if (
+            str(event.get("operation") or "") == "AUTHOR_REOPEN_SCOPE_CHANGE"
+            and str(metadata.get("scope_change_id") or "") == change
+        ):
+            status = get_author_review_status(project_id, generation_id)
+            status["idempotent_replay"] = True
+            status["scope_change"] = deepcopy(metadata)
+            return status
+    head, current_text = _head(records)
+    result = _record_event(
+        project_id,
+        validation=validation,
+        parent_version_id=str(head.get("version_id") or ""),
+        actor=authorship_provenance_service.ACTOR_AUTHOR,
+        operation="AUTHOR_REOPEN_SCOPE_CHANGE",
+        content_after=current_text,
+        review_action="reopen_scope_change",
+        metadata_extra={
+            "reopen_id": reopen,
+            "scope_change_id": change,
+            "from_mode": "text_correction",
+            "to_mode": target_mode,
+            "scope_change_reason": explanation,
+        },
+    )
+    status = get_author_review_status(project_id, generation_id)
+    status["review_write"] = result.get("status")
+    status["idempotent_replay"] = False
+    status["scope_change"] = deepcopy((result.get("event") or {}).get("metadata") or {})
+    return status
+
+
+def get_author_review_version_history(
+    project_id: str,
+    generation_id: str,
+) -> dict[str, Any]:
+    """Return recoverable provider and author revisions for one generation branch."""
+
+    validation = validation_service.validate_generation_candidate(project_id, generation_id)
+    records = _records(project_id, validation)
+    head, _current_text = _head(records)
+    current_version_id = str(head.get("version_id") or "")
+    origins = {
+        str(item.get("version_id") or ""): item
+        for item in records.get("origins") or []
+        if str(item.get("version_id") or "")
+    }
+    events = {
+        str(item.get("version_id") or ""): item
+        for item in records.get("events") or []
+        if str(item.get("version_id") or "")
+    }
+    revisions: list[dict[str, Any]] = []
+    for version_id, version in (records.get("versions") or {}).items():
+        origin = origins.get(str(version_id))
+        event = events.get(str(version_id))
+        if origin is not None:
+            content = _content(origin.get("content"), "origin content")
+            actor = str(origin.get("origin_actor") or origin.get("actor") or "MODEL")
+            operation = "PROVIDER_ORIGINAL"
+            recorded_at = str(origin.get("created_at") or origin.get("recorded_at") or "")
+            origin_type = "provider"
+            review_action = "provider_original"
+        elif event is not None and "content_after" in event:
+            content = _content(event.get("content_after"), "review content")
+            actor = str(event.get("actor") or "AUTHOR")
+            operation = str(event.get("operation") or "AUTHOR_EDIT")
+            recorded_at = str(event.get("timestamp") or event.get("created_at") or "")
+            origin_type = "author" if actor == authorship_provenance_service.ACTOR_AUTHOR else "system"
+            review_action = str((event.get("metadata") or {}).get("review_action") or "")
+        else:
+            continue
+        revisions.append({
+            "version_id": str(version_id),
+            "parent_version_ids": list(version.get("parent_version_ids") or []),
+            "content": content,
+            "content_sha256": _digest(content),
+            "actor": actor,
+            "operation": operation,
+            "review_action": review_action,
+            "origin_type": origin_type,
+            "recorded_at": recorded_at,
+            "is_current": str(version_id) == current_version_id,
+        })
+    revisions.sort(key=lambda item: (str(item.get("recorded_at") or ""), str(item.get("version_id") or "")))
+    return {
+        "status": "ok",
+        "project_id": project_id,
+        "generation_id": generation_id,
+        "current_version_id": current_version_id,
+        "revisions": revisions,
+        "authority": {"calls_provider": False, "writes_lineage": False},
+    }
+
+
 def record_author_review(
     project_id: str,
     generation_id: str,
@@ -396,6 +621,28 @@ def record_author_review(
             "AUTHOR_REVIEW_VALIDATION_BLOCKED",
             "Candidate integrity is blocked and cannot enter author review.",
             details={"blockers": deepcopy(validation.get("blockers") or [])},
+        )
+
+    validator_context = validation.get("validator_context") or {}
+    from app.services import approved_continuity_service
+
+    upstream_correction = approved_continuity_service.get_upstream_correction_boundary(
+        project_id,
+        book_number=int(validator_context.get("book_number") or 0),
+        chapter_number=int(validator_context.get("chapter_number") or 0),
+    )
+    if upstream_correction is not None:
+        raise AuthorReviewError(
+            "AUTHOR_REVIEW_UPSTREAM_CORRECTION_OPEN",
+            (
+                f"Chapter {int(upstream_correction.get('chapter_number') or 0)} "
+                "is open for correction. Finish and recommit it before editing, "
+                "revalidating, accepting, or rejecting this later chapter."
+            ),
+            details={
+                "correction": deepcopy(upstream_correction),
+                "provider_call_attempted": False,
+            },
         )
 
     records = _records(project_id, validation)
@@ -569,6 +816,28 @@ def record_author_validation_resolutions(
             details={"blockers": deepcopy(validation.get("blockers") or [])},
         )
 
+    ctx = validation.get("validator_context") or {}
+    from app.services import approved_continuity_service
+
+    upstream_correction = approved_continuity_service.get_upstream_correction_boundary(
+        project_id,
+        book_number=int(ctx.get("book_number") or 0),
+        chapter_number=int(ctx.get("chapter_number") or 0),
+    )
+    if upstream_correction is not None:
+        raise AuthorReviewError(
+            "AUTHOR_REVIEW_UPSTREAM_CORRECTION_OPEN",
+            (
+                f"Chapter {int(upstream_correction.get('chapter_number') or 0)} "
+                "is open for correction. Finish and recommit it before recording "
+                "an author planner exception for this later chapter."
+            ),
+            details={
+                "correction": deepcopy(upstream_correction),
+                "provider_call_attempted": False,
+            },
+        )
+
     records = _records(project_id, validation)
     if _terminal_event(records) is not None:
         raise AuthorReviewError(
@@ -579,7 +848,6 @@ def record_author_validation_resolutions(
     head, current_text = _head(records)
     current_version_id = str(head.get("version_id") or "")
     current_content_sha256 = _digest(current_text)
-    ctx = validation.get("validator_context") or {}
     if (
         str(ctx.get("current_content_version_id") or "") != current_version_id
         or str(ctx.get("candidate_content_sha256") or "") != current_content_sha256

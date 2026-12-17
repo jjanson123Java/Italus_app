@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "project_id": "italus-saga",
+  "baseline_date": "2026-11-25",
+  "captured_at_utc": "2026-11-25T22:27:30.371802+00:00",
+  "scope": "Fixed production test cohort at capture; future completed two-pass generations are eligible independently. Archive classification applies only to the listed developmental generation IDs. All provider usage remains in lifetime billing.",
+  "archived_development_generation_ids": [
+    "gen_178d0a7872dc3dda6dc9c2663297e410",
+    "gen_2dbec7cdcd1bd69caf8b754d8c8086a4",
+    "gen_3dd28da7bc0f921b3a4f6809b7a986fc",
+    "gen_4017bd99fd46e4155220aa6c0ae1d2cd",
+    "gen_481b806c76a1c8f8e86dcc70d95b47b2",
+    "gen_5611e9b00d6b50d46125e8cae93035a9",
+    "gen_58be971d980a3da33561cc4d1201563a",
+    "gen_5a5a90558afda4ee87da1b030c0d4111",
+    "gen_5b7e490101016e97e5d40d3af961baf3",
+    "gen_61496be2bc5b92468338ad360e337c66",
+    "gen_6a9b6adaff552d7f4e4b69be8e2aae08",
+    "gen_79dee24fb95fba593c2c38b110a9845e",
+    "gen_7dec2fc85abc4953b3817f040cfd4634",
+    "gen_8a2d111225ca140fa82390ba8404806b",
+    "gen_9d9355b6fa08bff0085366f7877995a6",
+    "gen_a28c52705f41b9e936cf34b04aa34a0d",
+    "gen_a7dc243cb29d1e552930a74124ddc854",
+    "gen_ae78fde1086dacc5f7f24efdda352775",
+    "gen_c2e62a37fd3514e0a1fdb826c4857797",
+    "gen_cc0a4ec3ba78baa879cc5f663e737f0e",
+    "gen_ce9731492c64d7c8f844eed5a2113279",
+    "gen_d41eaed60d8bdc902b278fb9acff313e",
+    "gen_dac30883b12ba002abaf285a5c28b9dc",
+    "gen_dbd2d9f60081b39a8202f9d4835d1676",
+    "gen_eccb74e1b195bff6cb2eac2710ff59e0",
+    "gen_f5aff72cbf92425c1561d1661beca8d7",
+    "gen_f66b53921d88e90df6860046b49dcc7e"
+  ],
+  "two_pass_test_generation_ids": [
+    "gen_20342cb12abcdea161b96b6382cd6e8c",
+    "gen_2151379343ccf1c6640e5f1e22d303f3",
+    "gen_c305f3c6c8e1fd3245049e216b95b8fc",
+    "gen_fcdc1ccfafcacfb9a99d07c4acb2882d"
+  ],
+  "cross_boundary_replacements": [
+    {
+      "generation_id": "gen_fcdc1ccfafcacfb9a99d07c4acb2882d",
+      "archived_parent": "gen_dbd2d9f60081b39a8202f9d4835d1676"
+    }
+  ],
+  "usage_at_capture": {
+    "currency": "USD",
+    "lifetime_event_count": 56,
+    "lifetime_recorded_cost": "2.561670",
+    "categories": {
+      "developmental": {
+        "event_count": 37,
+        "recorded_cost": "1.212582"
+      },
+      "other_usage": {
+        "event_count": 1,
+        "recorded_cost": "0.120796"
+      },
+      "two_pass_checks": {
+        "event_count": 10,
+        "recorded_cost": "0.584502"
+      },
+      "two_pass_generation": {
+        "event_count": 8,
+        "recorded_cost": "0.643790"
+      }
+    }
+  },
+  "archive_project_relative_to_application": ".morpheus_backups/ledger-baselines/italus-saga/2026-11-25/development-baseline.zip",
+  "archive_sha256": "a458dfe4b1786c9b40735e9edb6f39ebb30b08312ffc963c33545808ce36f537"
+}

@@ -1,0 +1,1397 @@
+{
+  "authority": {
+    "related_passages_are_semantic_verdicts": false,
+    "semantic_provider_verdicts_are_bounded_to_exact_content": true,
+    "unknown_requires_author_resolution_or_edit": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+  "completed_at": "2026-11-30T13:33:00.292186Z",
+  "content_sha256": "4950aafda633b7ea4caeecb6a5517c98102aecc45e0ad43c4e03289ae383a5f9",
+  "content_version_id": "version_b799e81334f64c90ba98dd7cb3fd98c2",
+  "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+  "estimated_maximum_cost": 0.736954,
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "downgraded_rule_count": 0,
+    "qualified_partial_result": true,
+    "rejected_non_exact_excerpt_count": 3
+  },
+  "execution_plan": {
+    "batch_ids": [
+      "batch_001",
+      "batch_002",
+      "batch_003",
+      "batch_004",
+      "batch_005",
+      "batch_006",
+      "batch_007"
+    ],
+    "completed_call_count": 7,
+    "estimated_maximum_cost": 0.736954,
+    "planned_call_count": 7,
+    "schema_version": "italus_semantic_validation_plan_v1"
+  },
+  "execution_plan_sha256": "b5201463c67612c8511298acfcd3bac902b077ff6fcc57b1b56c6b557a9196a4",
+  "generation_id": "gen_985619058a326a9f622184b2ce9020a7",
+  "model_id": "claude-sonnet-5",
+  "planned_call_count": 7,
+  "pricing_version_id": "pricing_e363f8078174eaf9a791",
+  "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+  "project_id": "italus-saga",
+  "provider_id": "anthropic",
+  "provider_output_sha256": "7718f3f79907aaeb0cf6c4b79d74fbbb720e946c7a797652238b4f6efc1b92ce",
+  "provider_request_id": null,
+  "provider_status": "completed",
+  "provider_stop_reason": "end_turn",
+  "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+  "provider_user_prompt_sha256": "ee47e07ed5933c23e2c1509fabdb2116842fd4a51f1919eaafeae8b16ea14baf",
+  "receipt_sha256": "32391db8746b6edb87234a13a69a87f1b28967b35b4285507c0e133f36d6b18c",
+  "requested_output_token_ceiling": 56000,
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_f36a87137832f969b8d9a1550a950314",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "actual_cost": "0.167156",
+    "actual_input_tokens": 62163,
+    "actual_output_tokens": 4283,
+    "schema_version": "semantic_validation_usage_summary_v1",
+    "segment_count": 7,
+    "usage_event_ids": [
+      "usage_semval_f36a87137832f969b8d9a1550a950314_001",
+      "usage_semval_f36a87137832f969b8d9a1550a950314_002",
+      "usage_semval_f36a87137832f969b8d9a1550a950314_003",
+      "usage_semval_f36a87137832f969b8d9a1550a950314_004",
+      "usage_semval_f36a87137832f969b8d9a1550a950314_005",
+      "usage_semval_f36a87137832f969b8d9a1550a950314_006",
+      "usage_semval_f36a87137832f969b8d9a1550a950314_007"
+    ]
+  },
+  "usage_events": [
+    {
+      "actual_cost": "0.02163",
+      "actual_input_tokens": 4260,
+      "actual_output_tokens": 1311,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.088994,
+      "generation_id": "gen_985619058a326a9f622184b2ce9020a7",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZCMMvrgoQaqduxP14ea",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "d226fe02df2fb24cbdda1dd49f0309f402fd7584beb1ab6dfd466d778d923de3",
+      "recorded_at": "2026-11-30T13:32:24.019184Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_001",
+      "semantic_validation_batch_index": 1,
+      "semantic_validation_id": "semval_f36a87137832f969b8d9a1550a950314",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f36a87137832f969b8d9a1550a950314_001"
+    },
+    {
+      "actual_cost": "0.027984",
+      "actual_input_tokens": 10092,
+      "actual_output_tokens": 780,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.108236,
+      "generation_id": "gen_985619058a326a9f622184b2ce9020a7",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZCNHKpmsJDVrZJY6y3B",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "0a6f8a48515407dc3b4c99c8d16cfadac1dd7c86ea44729c459ea837ac5608bc",
+      "recorded_at": "2026-11-30T13:32:33.252543Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_002",
+      "semantic_validation_batch_index": 2,
+      "semantic_validation_id": "semval_f36a87137832f969b8d9a1550a950314",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f36a87137832f969b8d9a1550a950314_002"
+    },
+    {
+      "actual_cost": "0.023338",
+      "actual_input_tokens": 9359,
+      "actual_output_tokens": 462,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.10723,
+      "generation_id": "gen_985619058a326a9f622184b2ce9020a7",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZCNxxJP9KDtdjoJ5JBy",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "b35f85c94b0199c89c154d08b277e02354a00c50932c816739e78c0ccd6ed155",
+      "recorded_at": "2026-11-30T13:32:39.055495Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_003",
+      "semantic_validation_batch_index": 3,
+      "semantic_validation_id": "semval_f36a87137832f969b8d9a1550a950314",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f36a87137832f969b8d9a1550a950314_003"
+    },
+    {
+      "actual_cost": "0.024782",
+      "actual_input_tokens": 9436,
+      "actual_output_tokens": 591,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.10742,
+      "generation_id": "gen_985619058a326a9f622184b2ce9020a7",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZCPPmYQ7CFjkqqq25UJ",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "0c0d2f09bbba26022609259d2e022b90983104649d8da49a98351987932489f1",
+      "recorded_at": "2026-11-30T13:32:45.811804Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_004",
+      "semantic_validation_batch_index": 4,
+      "semantic_validation_id": "semval_f36a87137832f969b8d9a1550a950314",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f36a87137832f969b8d9a1550a950314_004"
+    },
+    {
+      "actual_cost": "0.0235",
+      "actual_input_tokens": 9350,
+      "actual_output_tokens": 480,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.107352,
+      "generation_id": "gen_985619058a326a9f622184b2ce9020a7",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZCPtzwmeDtfdh9XcrGD",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "825fdf93d745b197ef80ed58ef200d18398a13395dab9a825f2a62eb59bef33a",
+      "recorded_at": "2026-11-30T13:32:51.697398Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_005",
+      "semantic_validation_batch_index": 5,
+      "semantic_validation_id": "semval_f36a87137832f969b8d9a1550a950314",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f36a87137832f969b8d9a1550a950314_005"
+    },
+    {
+      "actual_cost": "0.023208",
+      "actual_input_tokens": 9424,
+      "actual_output_tokens": 436,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.107314,
+      "generation_id": "gen_985619058a326a9f622184b2ce9020a7",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZCQKhkDsk6KDxnWEKAE",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "90276a245b2d18d22fa9d073bf5e0c1cc535920cc994f58976adb142fc5e67c5",
+      "recorded_at": "2026-11-30T13:32:56.612261Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_006",
+      "semantic_validation_batch_index": 6,
+      "semantic_validation_id": "semval_f36a87137832f969b8d9a1550a950314",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f36a87137832f969b8d9a1550a950314_006"
+    },
+    {
+      "actual_cost": "0.022714",
+      "actual_input_tokens": 10242,
+      "actual_output_tokens": 223,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.110408,
+      "generation_id": "gen_985619058a326a9f622184b2ce9020a7",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChZCQgi3rZF5gysGCQtwM",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+      "provider_user_prompt_sha256": "9305e8d6aabb6f6a61ecfcd750b81bf034c3428bb103e7582be25ab7d95f156f",
+      "recorded_at": "2026-11-30T13:33:00.273296Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 7,
+      "semantic_validation_batch_id": "batch_007",
+      "semantic_validation_batch_index": 7,
+      "semantic_validation_id": "semval_f36a87137832f969b8d9a1550a950314",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_f36a87137832f969b8d9a1550a950314_007"
+    }
+  ],
+  "validator_contract_sha256": "dfec9d68b55fd2757b522e4d762af358af200afeda60d23ef88311b6c1de1806",
+  "verdicts": [
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_1",
+          "evidence_excerpts": [
+            "His mother had given him leave to go without the hesitation she had worn the first few times, and that absence of hesitation was itself a small triumph"
+          ],
+          "kind": "simile_candidate",
+          "label": "His mother had given him leave to go without the hesitation she had worn the first few times, and that absence of hesitation was itself a small triumph he did not let himself enjoy too openly, because enjoying it felt like the kind of thing that might show on his face and undo the quiet work of the past weeks.",
+          "rationale": "No comparative 'like/as' figurative construction present; describes absence of hesitation as a triumph literally, not via simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_2",
+          "evidence_excerpts": [
+            "the difference between a boy performing piety and a boy practicing it was mostly a matter of patience"
+          ],
+          "kind": "simile_candidate",
+          "label": "He asked, as he always asked, for the health of his mother and the safety of the flock, and he let the asking take as long as an honest asking might reasonably take, because he had learned already that the difference between a boy performing piety and a boy practicing it was mostly a matter of patience.",
+          "rationale": "Statement contrasts performing piety versus practicing it; no figurative comparison using like/as present.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_3",
+          "evidence_excerpts": [
+            "A hurried prayer looked like what it was."
+          ],
+          "kind": "simile_candidate",
+          "label": "A hurried prayer looked like what it was.",
+          "rationale": "Tautological statement 'looked like what it was' is not a figurative simile comparing unlike things; it's a literal equivalence.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_4",
+          "evidence_excerpts": [
+            "the discomfort itself felt like a kind of proof, as if suffering a little was the toll that made the lie honest"
+          ],
+          "kind": "simile_candidate",
+          "label": "He made himself stay kneeling past the point where impatience first rose in him, past the itch in his knees from the cold stone, until the discomfort itself felt like a kind of proof, as if suffering a little was the toll that made the lie honest.",
+          "rationale": "Uses explicit figurative comparison 'felt like a kind of proof' and 'as if suffering ... was the toll' to liken discomfort to validation.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_5",
+          "evidence_excerpts": [
+            "so that the habit would not look stitched onto his visits like a patch sewn only where the cloth had worn through"
+          ],
+          "kind": "simile_candidate",
+          "label": "He had started doing this every time now, not only when he meant to climb toward the grove afterward but on ordinary mornings too, so that the habit would not look stitched onto his visits like a patch sewn only where the cloth had worn through.",
+          "rationale": "Compares the habit to a patch sewn onto worn cloth, an explicit figurative 'like' comparison.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_6",
+          "evidence_excerpts": [
+            "only a excuse wearing a practice's clothes"
+          ],
+          "kind": "simile_candidate",
+          "label": "A practice done only when it was useful was not a practice at all, only a excuse wearing a practice's clothes, and he did not want his excuse to look like what it was to anyone who watched him closely enough to notice a pattern.",
+          "rationale": "Figuratively compares an excuse to a practice's clothes, using 'wearing' as simile-like personification/comparison.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_7",
+          "evidence_excerpts": [
+            "a reason unsupported by behavior was no better than no reason at all"
+          ],
+          "kind": "simile_candidate",
+          "label": "The man had said nothing about the route he should take, only about the reason he should give, but Luca had understood, almost as soon as he had turned the advice over a second time, that a reason unsupported by behavior was no better than no reason at all.",
+          "rationale": "Comparative claim 'no better than no reason' is an equivalence/comparison, not a figurative simile invoking unlike imagery.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "NOT_SIMILE",
+          "clause_id": "simile_candidate_8",
+          "evidence_excerpts": [
+            "Together they had begun to feel like the actual shape of what he had taken on"
+          ],
+          "kind": "simile_candidate",
+          "label": "Together they had begun to feel like the actual shape of what he had taken on, more than the secret itself, which mostly just sat there being quietly, maddeningly ordinary.",
+          "rationale": "Describes abstract feeling about the secret's shape without a figurative like/as comparison construction.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_9",
+          "evidence_excerpts": [
+            "It felt more like checking on something that could not check on itself"
+          ],
+          "kind": "simile_candidate",
+          "label": "It felt more like checking on something that could not check on itself, though he had no evidence that was true and plenty of evidence, in the tree's perfect and unbroken silence, that it very likely was not.",
+          "rationale": "Uses 'felt more like' to figuratively compare the act of checking to tending something that cannot check on itself.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "the discomfort itself felt like a kind of proof, as if suffering a little was the toll that made the lie honest",
+        "so that the habit would not look stitched onto his visits like a patch sewn only where the cloth had worn through",
+        "only a excuse wearing a practice's clothes",
+        "It felt more like checking on something that could not check on itself"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 4,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus verified 4 simile(s), found 0 ambiguous comparison(s), and applied the configured maximum of 12.",
+      "raw_local_classification": "",
+      "rule_id": "prose.similes.hard_maximum",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No storm fragment or Story Control content appears; text concerns Luca's morning routine and the grove.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.9e6d2932c65120f9",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": {
+        "author_action": "Review this requirement and the exact passages shown. Save and revalidate after correcting the prose if needed.",
+        "billable_authoring_model_called": false,
+        "entity": "",
+        "governing_rule": "Do not bring Farovald onstage or add new information about his identity, age, scars, physiology, knowledge, past, or intentions.",
+        "local_reconciliation": true,
+        "risk_passages": [],
+        "status": "author_review",
+        "summary": "Italus could not verify this requirement from exact passages in the current draft. Review the requirement and highlighted evidence before acceptance."
+      },
+      "author_resolution_eligible": true,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": false,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": [
+            "rationale_topic_mismatch"
+          ]
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "REVIEW",
+      "provider_verdict": "PASS",
+      "rationale": "Italus could not verify this requirement from exact passages in the current draft. Review the requirement and highlighted evidence before acceptance.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.6ef7ae1e29fa3631",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Nothing stirred under his hand. No warmth answered his own beyond what the morning sun had already put into the bark."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No palm or nerve reaction tied to Farovald appears; Luca's own hand on the bark finds nothing, no reflex shown.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.5897459ce5403817",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "compound_required_1",
+          "evidence_excerpts": [
+            "He went first, as he had decided before he left the house, to the chapel ruin."
+          ],
+          "kind": "required_content",
+          "label": "Show only a practical concealment habit.",
+          "rationale": "Candidate depicts chapel visits, rerouted paths, and marker checks as practical concealment habits.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "compound_forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not state that Luca has formally accepted guardianship or understands a guardian lineage.",
+          "rationale": "No statement anywhere in the text about formal guardianship acceptance or understanding of a guardian lineage.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "He went first, as he had decided before he left the house, to the chapel ruin."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Text shows only practical concealment habits (chapel visits, roundabout routes, marker checks); no mention of guardianship acceptance or lineage.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.f640d41376cb9053",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "It had not moved.",
+        "That one too sat exactly as he had left it on his last visit"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Markers and tree are confirmed unmoved; no second movement event is depicted in this chapter.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.207dd0dc752cae3d",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": {
+        "author_action": "Review this requirement and the exact passages shown. Save and revalidate after correcting the prose if needed.",
+        "billable_authoring_model_called": false,
+        "entity": "",
+        "governing_rule": "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+        "local_reconciliation": true,
+        "risk_passages": [],
+        "status": "author_review",
+        "summary": "Italus could not verify this requirement from exact passages in the current draft. Review the requirement and highlighted evidence before acceptance."
+      },
+      "author_resolution_eligible": true,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Nothing stirred under his hand. No warmth answered his own beyond what the morning sun had already put into the bark. It was wood and resin and nothing more that he could find"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": false,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": [
+            "rationale_topic_mismatch"
+          ]
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "REVIEW",
+      "provider_verdict": "PASS",
+      "rationale": "Italus could not verify this requirement from exact passages in the current draft. Review the requirement and highlighted evidence before acceptance.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.a76d9acf97a832f5",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "no explanation he had been given or could invent for himself closed that gap between the plain growing thing in front of him and the evidence beneath his own knees."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Text confirms Luca knows the ground moved and the monk's explanation is useful, but explicitly states he cannot explain why either is true.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.011b2db9e6ced33b",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "bark deeply fissured and gray brown, the needles dark and short and held in their bundles against the branches"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus is consistently described with tree anatomy—bark, resin, roots, needles—never human anatomy or human traits.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.6e92e08a682176b5",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Nothing stirred under his hand. No warmth answered his own beyond what the morning sun had already put into the bark."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No speech, telepathy, prophecy, or remote vision attributed to Italus; it remains silent and unresponsive throughout.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.54f729b81a503442",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Text references prior discovery and monk's advice as established background without replaying storm fragment or re-explaining the discovery scene itself.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.43109118d8e3246a",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "compound_required_1",
+          "evidence_excerpts": [],
+          "kind": "required_content",
+          "label": "Show Luca extending the prayer explanation into a repeatable practice.",
+          "rationale": "Text shows Luca deciding to repeat the prayer/route/marker sequence as a sustained, ongoing practice.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "UNKNOWN"
+        },
+        {
+          "clause_id": "compound_forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "stating that he has formally accepted guardianship or understands a guardian lineage.",
+          "rationale": "No guardianship acceptance or guardian-lineage understanding is stated anywhere in the candidate text.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": [
+            "contract_clause_unresolved"
+          ]
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Luca explicitly commits to repeating the prayer explanation as an ongoing practice, with no guardianship/lineage claims present.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.36f7092d93d66f0d",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "It had not moved.",
+        "That one too sat exactly as he had left it on his last visit",
+        "Nothing here had shifted."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Markers and tree are confirmed undisturbed/stable throughout; no new movement event occurs in this chapter's text.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.b5d523265f1417a4",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "no explanation he had been given or could invent for himself closed that gap between the plain growing thing in front of him and the evidence beneath his own knees."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Luca explicitly cannot explain why the tree moved or why the monk's advice works, preserving the knowledge boundary.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.provider_constraint.f39951497f3b6b8d",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No mention of Farovald, cover identities, or later-book interventions appears anywhere in the candidate text.",
+      "raw_local_classification": "",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text contains no reference to Farovald's lifespan or final-series fate.",
+      "raw_local_classification": "",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No statement about Farovald as Guardian Zero, succession authority, or lineage founder appears in the text.",
+      "raw_local_classification": "",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Nothing stirred under his hand. No warmth answered his own beyond what the morning sun had already put into the bark."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Italus is depicted as silent, non-responsive wood with no telepathic, linguistic, prophetic, or remote-vision interpretation given.",
+      "raw_local_classification": "",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca's heart gave one hard, unhelpful lurch",
+        "He thought, crouched there with his hand against the trunk, of the monk's words again",
+        "He felt the breath go out of him slowly, more at ease than he had let himself notice he wasn't"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Prose maintains single stable focal center on Luca throughout; all interior access (thoughts, fears, reasoning) belongs solely to Luca, consistent with restrained omniscient third-person contract.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.execution.pov_contract",
+      "verdict": "PASS"
+    }
+  ]
+}

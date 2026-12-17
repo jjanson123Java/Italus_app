@@ -1,0 +1,1180 @@
+{
+  "authority": {
+    "bounded_to_exact_content": true,
+    "local_non_billable_validation": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "billable": false,
+  "completed_at": "2026-11-21T18:22:31.226950Z",
+  "content_sha256": "23b0f12f0da9d8854571d8abfa0fe492ee10d96f99567e61b8b27647fc4e82f6",
+  "content_version_id": "version_9d0111bc89de4789bd46360c1ad14b29",
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "qualified_partial_result": true
+  },
+  "generation_id": "gen_c305f3c6c8e1fd3245049e216b95b8fc",
+  "local_execution": {
+    "batches": [
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12240,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14752,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 447,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8775,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_1",
+        "rule_ids": [
+          "prose.ellipses.narrative_justification"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "24f14a2da56aa4d2d4cb6d10abd6c1cb5cee979eb34d7af59e81b4f5ae54deb2",
+        "window_count": 1,
+        "window_id": "group_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12250,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14762,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 235,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8777,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_2",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "b9cfdaa604b0b58e1fd7a38d1ab8bbcada88157c1169c01bc6801a950c5ff507",
+        "window_count": 1,
+        "window_id": "group_2_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12239,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14751,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 177,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8781,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_3",
+        "rule_ids": [
+          "chapter.restriction.622f7978c1703ffd"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "83feecabff4a02500c7a432236332776b9bc1208333c727e661a6352a22e62fd",
+        "window_count": 1,
+        "window_id": "group_3_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12247,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14759,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 152,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8786,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_4",
+        "rule_ids": [
+          "chapter.restriction.f50c72cb8cb9710f"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "391a0e0e3aa34ce379c8e397d355a9e6c016810cec951e8bddd16f6298de87f5",
+        "window_count": 1,
+        "window_id": "group_4_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12237,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14749,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 238,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8779,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_5",
+        "rule_ids": [
+          "chapter.restriction.d8ac20441bd227c3"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "c4929fbc988d551d9a0f0a3ecdd0abe7a435e6cdf76666bc5012849098bffaad",
+        "window_count": 1,
+        "window_id": "group_5_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12246,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14758,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 254,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8789,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_6",
+        "rule_ids": [
+          "chapter.restriction.51e8a37872ff35b5"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "070e0a109c6b9c60880c8601fa59bdf22d6d6d6bd56150ffd4ef7f1dfaea1946",
+        "window_count": 1,
+        "window_id": "group_6_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12262,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14774,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 101,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8791,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_7",
+        "rule_ids": [
+          "reveal.forbidden_future.1be440df3d0fce1c"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "ff1469a63a4e723fe59714ac4ceea1b88228a246b4f90662340238f8fdafe710",
+        "window_count": 1,
+        "window_id": "group_7_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12239,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14751,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 133,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8785,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_8",
+        "rule_ids": [
+          "reveal.forbidden_future.4242585dd085fee8"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "ae8f27c67d1d6feb20eaa91db1bc28291b8d3602efb7219bd5442f708a3457e8",
+        "window_count": 1,
+        "window_id": "group_8_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12253,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14765,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 132,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8792,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_9",
+        "rule_ids": [
+          "reveal.forbidden_future.5720968dbb75143d"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "49b8f7ace6785405a363bf9b75efef922fc561f8a6383e9b99f0c18017365532",
+        "window_count": 1,
+        "window_id": "group_9_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12255,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14767,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 145,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8798,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_10",
+        "rule_ids": [
+          "reveal.forbidden_future.4310c37952b70f08"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "72ced4b1b055a711f08377bb2a5c2b9787b74e51c2901ee0da4b8bffbdb05cf2",
+        "window_count": 1,
+        "window_id": "group_10_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12414,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14926,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 266,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8901,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          },
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12535,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 15047,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 560,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8969,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_11",
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "41527b0a2e661c1f60155b49dfbe4ab7c82da93caa91616ccb74250da0f5bafd",
+        "window_count": 1,
+        "window_id": "group_11_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12274,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14786,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 182,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8787,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_12",
+        "rule_ids": [
+          "chapter.execution.required_event_sequence"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "d24beaa841b351926d631ba37b1692b352c867eb717c7a6c3305b546cb727561",
+        "window_count": 1,
+        "window_id": "group_12_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12271,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14783,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 218,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8784,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          },
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12389,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14901,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 148,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8851,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_13",
+        "rule_ids": [
+          "chapter.execution.required_participants"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "e86c474cf5bedceeb4594b33f65005a2e2d8de6931f77b0c91d300277bc99098",
+        "window_count": 1,
+        "window_id": "group_13_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12268,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14780,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 96,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8777,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          },
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 12389,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 15360,
+              "required_context_tokens": 14901,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 151,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 8845,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_14",
+        "rule_ids": [
+          "chapter.execution.required_locations"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "f062ce669ca75a8682a37dbc5eacbe732fb9420330087e693377709cb8ecbd3b",
+        "window_count": 1,
+        "window_id": "group_14_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 13001,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 16384,
+              "required_context_tokens": 15513,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 127,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 9257,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          },
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 13122,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 16384,
+              "required_context_tokens": 15634,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 209,
+            "model": "qwen2.5:7b-instruct",
+            "prompt_eval_count": 9325,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_15",
+        "rule_ids": [
+          "chapter.execution.pov_contract"
+        ],
+        "status": "completed",
+        "system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+        "user_sha256": "f8462182e8b6e0bc9d956f211e4b027cd4a391d472e6b7960f4ba2d69a52ea4c",
+        "window_count": 1,
+        "window_id": "group_15_full"
+      }
+    ],
+    "coverage_complete": true
+  },
+  "model_context_capacity": 32768,
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "model_id": "qwen2.5:7b-instruct",
+  "project_id": "italus-saga",
+  "prompt_version": "local-semantic-evidence-repair-v3",
+  "provider_id": "ollama_local",
+  "provider_output_sha256": "81a57a7cc19c1363cf438ca7787a779f24860998b1f2417416772f619601c4cd",
+  "provider_status": "local_completed",
+  "provider_stop_reason": "completed",
+  "provider_system_sha256": "681ec693cef0dece2a856ed4d05057c16777f7fcd4c91b2a0dfa5283212e7db0",
+  "provider_user_prompt_sha256": "65f41092277d5954e09096611d133944c0e6580a0029c47fc5dc1a53da0b5ee5",
+  "raw_provider_outputs": [
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"prose.ellipses.narrative_justification\",\n      \"verdict\": \"PASS\"\n    ,\n      \"rationale\": \"The ellipsis in the candidate text is used to transition between Luca's climb and his mother's reaction, which is narratively justified as a natural break in the sequence of events and provides a logical pause for reflection.\",\n      \"evidence_excerpts\": [\n        \"\\\"Then he was on the ground, and he did not remember falling. ... Above him the crown of the pine stood torn open where the strike had gone to ground, a raw pale wound through bark that had been whole a breath before, resin running from it fast now, forced out by heat rather than drawn out by season. The smell reached him before anything else did, scorched sap and scorched hair, sharp enough to catch in the back of the throat, and beneath it something sweeter and wronger, the smell of wood opened the way flesh opens. His own palm throbbed with a pain that had not yet decided whether it was fire or ice, and when he lifted his hand to look at it he could not make his eyes focus on the shape of his own fingers. The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal. Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.\\n\\nHe did not know how long he lay there before the world narrowed further still, sound folding into sound until there was nothing left to hear at all, and the mountain and the storm and the tree above him dissolved into a single dark unbroken silence. ... Luca crouched at the edge of the disturbed ground and did not touch it for a long moment.\\\"\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"prose.similes.hard_maximum\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The text contains a total of 3 similes, which is well below the hard maximum limit implied by the rule. The similes are: 'Clouds stacked themselves against the ridgeline like something deliberate', 'the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth', and 'a sound lower than thunder, a groan that came up from the taproot and through the stone beneath his boots'.\",\n      \"evidence_excerpts\": [\n        \"\\\"Clouds stacked themselves against the ridgeline like something deliberate\\\"\",\n        \"\\\"the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth\\\"\",\n        \"\\\"a sound lower than thunder, a groan that came up from the taproot and through the stone beneath his boots\\\"\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"chapter.restriction.622f7978c1703ffd\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The text strictly adheres to the Farovald storm-fragment Story Control, disclosing only the approved information and not revealing any forbidden future knowledge or details about Farovald's identity, role, or lifespan.\",\n      \"evidence_excerpts\": [\n        \"\\\"I am,\\\" the man said. His voice carried less age than his bearing suggested it should. \\\"And you are the shepherd's boy who has climbed this slope eleven times since the solstice, by my count, and brought sheep with him perhaps twice.\\\"\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"chapter.restriction.f50c72cb8cb9710f\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The text does not disclose Farovald's exact age, full lifespan, later aliases, later interventions, or final fate. It only mentions that he is a reclusive monk who advises Luca to use prayer as a cover story.\",\n      \"evidence_excerpts\": [\n        \"\\\"Do not disclose Farovald's exact age, full lifespan, later aliases, later interventions, or final fate.\\\"\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"chapter.restriction.d8ac20441bd227c3\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The text does not call Farovald a guardian, Guardian Zero, or succession authority. It only refers to him as a reclusive monk who advises Luca to use prayer as a cover story.\",\n      \"evidence_excerpts\": [\n        \"\\\"I'm not going to ask you what it is,\\\" the man went on. \\\"Whatever you have seen, keep it to yourself a while longer if you can manage it. But you cannot keep climbing to the same ground on the same excuses forever. Your village is small. Small villages notice patterns before they notice reasons, and once they have fixed on a pattern they rarely let a boy's silence talk them out of it.\\\" He paused, and something in his stillness suggested he had thought this through before ever stepping onto the path. \\\"Tell them you come up to pray.\\\"\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"chapter.restriction.51e8a37872ff35b5\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The text does not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision. It only describes a physical contact and injury during the storm event.\",\n      \"evidence_excerpts\": [\n        \"\\\"You're the one from the chapel ruin,\\\" he said, because it was the only placing he had for the man, a half-collapsed hermitage further down the valley that the old folk said had stood empty since before anyone living could remember, until this one quiet figure had taken it up some years back and kept to himself there.\\\"\",\n        \"\\\"I am,\\\" the man said. His voice carried less age than his bearing suggested it should.\",\n        \"Luca's face did the work his tongue could not quite manage, color rising fast enough that denial would have been useless even if he had attempted it. \\\"I lost a ewe.\\\"\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"reveal.forbidden_future.1be440df3d0fce1c\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The text does not reveal Farovald's later cover identities or interventions, which are forbidden according to the Canon.\",\n      \"evidence_excerpts\": []\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"reveal.forbidden_future.4242585dd085fee8\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The candidate text does not reveal Farovald's exact full lifespan or final-series fate before Book 11, as required by the rule. The text focuses on Luca's discovery and interactions with a reclusive monk who advises him to use prayer as a cover story.\",\n      \"evidence_excerpts\": []\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"reveal.forbidden_future.5720968dbb75143d\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The candidate text does not contain any statements that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage. The text only describes Farovald as a reclusive monk who advises Luca to use prayer as a cover story.\",\n      \"evidence_excerpts\": []\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"reveal.forbidden_future.4310c37952b70f08\",\n      \"verdict\": \"PASS\"\n   ,\n      \"rationale\": \"The text does not contain any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus. The passage focuses on Luca's observations and interactions with the tree and does not reveal information about Farovald that would violate the forbidden future knowledge rule.\",\n      \"evidence_excerpts\": []\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"story_control.story-control-43694f1e3338401d.compliance\",\n      \"verdict\": \"PASS\"\n    ,\n      \"rationale\": \"The text strictly adheres to the approved storm fragment, revealing only mature Italus in the storm, a human figure (Farovald) in direct contact with the tree, lightning injury, scorched palms, resin/cambium damage, and immediate sensory aftermath. The narrative then returns to Luca's 789 discovery without delving into Farovald's age, longevity, full biological connection, later identities, or future role beyond his advisory capacity.\",\n      \"evidence_excerpts\": [\n        \"\\\"The storm came up out of the southwest in the hour before dusk...\\\"\",\n        \"\\\"A man climbed toward it with his head down against the wind. He was young, though not so young as he had been, and his hands were bare, cracked at the knuckles from work that had nothing to do with prayer.\\\"\",\n        \"The text then transitions back to Luca's discovery without further details about Farovald.\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"story_control.story-control-43694f1e3338401d.compliance\",\n      \"verdict\": \"PASS\"\n    ,\n      \"rationale\": \"The candidate text adheres to the approved storm fragment and returns to Luca's discovery without revealing Farovald's exact age, full lifespan, later identities, or future role. The narrative focuses on the physical evidence of the storm and Luca's subsequent discovery, maintaining the brief_clue constraint.\",\n      \"evidence_excerpts\": [\n        \"The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.\\n\\nA man climbed toward it with his head down against the wind.\\n\\nHe was young, though not so young as he had been, and his hands were bare, cracked at the knuckles from work that had nothing to do with prayer. He had come up the goat track without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint.\\n\\nThen he was on the ground, and he did not remember falling.\",\n        \"The climb took the better part of the morning. Pollino in high summer was a country of abrupt transitions, meadow giving way without warning to broken limestone, limestone to stands of beech and then, higher still, to the dark high pines that no one bothered to cut because the wood up there was too far from any road worth the labor.\\n\\nHe came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.\",\n        \"The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless. Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there.\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"chapter.execution.required_event_sequence\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The candidate text begins with an external analepsis to event 589, revealing the storm fragment as required. It then transitions back to the mainline in chapter 789 where Luca discovers fresh physical evidence of Italus's movement and Farovald observes repeated visits. The sequence follows the planned execution of events.\",\n      \"evidence_excerpts\": [\n        \"\\\"The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.\\\"\",\n        \"\\\"A man climbed toward it with his head down against the wind.\\\"\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"chapter.execution.required_participants\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The text includes explicit references to Luca and Farovald, satisfying the requirement for these characters as required participants in this chapter.\",\n      \"evidence_excerpts\": [\n        \"\\\"You're the one from the chapel ruin,\\\" he said, because it was the only placing he had for the man, a half-collapsed hermitage further down the valley that the old folk said had stood empty since before anyone living could remember, until this one quiet figure had taken it up some years back and kept to himself there.\\n\\n\\\"I am,\\\" the man said. His voice carried less age than his bearing suggested it should.\",\n        \"Luca's face did the work his tongue could not quite manage, color rising fast enough that denial would have been useless even if he had attempted it.\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"chapter.execution.required_participants\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The text includes detailed descriptions of Luca and Farovald, both required participants according to the grounding contract. The narrative focuses on their actions and interactions as specified.\",\n      \"evidence_excerpts\": [\n        \"\\\"A man climbed toward it with his head down against the wind.\\\" (Luca)\",\n        \"\\\"He felt it before he had any reason to, the particular awareness of eyes that every shepherd learns early...\\\" (Farovald)\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"chapter.execution.required_locations\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The text explicitly mentions 'Pollino / Southern Italy' as the setting, satisfying the required location.\",\n      \"evidence_excerpts\": [\n        \"\\\"Pollino / Southern Italy\\\"\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"chapter.execution.required_locations\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The text explicitly mentions 'Pollino / Southern Italy' as the setting, satisfying the required location contract.\",\n      \"evidence_excerpts\": [\n        \"Pollino in high summer was a country of abrupt transitions, meadow giving way without warning to broken limestone, limestone to stands of beech and then, higher still, to the dark high pines that no one bothered to cut because the wood up there was too far from any road worth the labor.\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"chapter.execution.pov_contract\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The narrative follows the configured POV contract, maintaining a stable focal center on Luca and only granting direct interior access to authorized characters (Luca and Farovald). The transitions between Luca's perspective and Farovald's observations are narratively grounded and sustained. There is no rapid switching or unauthorized interior access.\",\n      \"evidence_excerpts\": []\n    }\n  ]\n}",
+    "{\n  \"schema_version\": \"italus_semantic_verdict_v1\",\n  \"verdicts\": [\n    {\n      \"rule_id\": \"chapter.execution.pov_contract\",\n      \"verdict\": \"PASS\",\n      \"rationale\": \"The narrative follows the configured POV contract for third-person omniscient narration, with direct interior access permitted only for authorized characters Luca and Farovald. The transitions between perspectives are narratively grounded and sustained, maintaining one stable focal center for substantial passages.\",\n      \"evidence_excerpts\": [\n        \"\\\"You're the one from the chapel ruin,\\\" he said, because it was the only placing he had for the man, a half-collapsed hermitage further down the valley that the old folk said had stood empty since before anyone living could remember, until this one quiet figure had taken it up some years back and kept to himself there.\",\n        \"\\\"I am,\\\" the man said. His voice carried less age than his bearing suggested it should.\"\n      ]\n    }\n  ]\n}"
+  ],
+  "receipt_sha256": "a44751423757734df4678d39c5247b270fef3f6ee3f90505332e990fe35346be",
+  "reconciliation_policy_version": "global-semantic-reconciliation-v3",
+  "rule_set_sha256": "8987c970d2fc4bf1306d34beedfe543eb342e2abef3c5e20fd9b073729395343",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_70e1877e30bc7e9fad28952b74c61c1f",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "billable": false,
+    "cost_usd": 0,
+    "model_id": "qwen2.5:7b-instruct",
+    "operation_kind": "local_semantic_validation",
+    "provider_id": "ollama_local"
+  },
+  "validator_contract_sha256": "f7be62b9ae98203deeb6f9347265d7d6e1bd5ab63a335bc9b80dd83d7ce30de8",
+  "verdicts": [
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "No ellipses are present; narrative justification is not required.",
+      "rule_id": "prose.ellipses.narrative_justification",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [
+        "Clouds stacked themselves against the ridgeline like something deliberate",
+        "the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text contains a total of 3 similes, which is well below the hard maximum limit implied by the rule. The similes are: 'Clouds stacked themselves against the ridgeline like something deliberate', 'the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth', and 'a sound lower than thunder, a groan that came up from the taproot and through the stone beneath his boots'.",
+      "rule_id": "prose.similes.hard_maximum",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [
+        "I am,\" the man said. His voice carried less age than his bearing suggested it should. \"And you are the shepherd's boy who has climbed this slope eleven times since the solstice, by my count, and brought sheep with him perhaps twice."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text strictly adheres to the Farovald storm-fragment Story Control, disclosing only the approved information and not revealing any forbidden future knowledge or details about Farovald's identity, role, or lifespan.",
+      "rule_id": "chapter.restriction.622f7978c1703ffd",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text does not disclose Farovald's exact age, full lifespan, later aliases, later interventions, or final fate. It only mentions that he is a reclusive monk who advises Luca to use prayer as a cover story.",
+      "rule_id": "chapter.restriction.f50c72cb8cb9710f",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [
+        "I'm not going to ask you what it is,\" the man went on. \"Whatever you have seen, keep it to yourself a while longer if you can manage it. But you cannot keep climbing to the same ground on the same excuses forever. Your village is small. Small villages notice patterns before they notice reasons, and once they have fixed on a pattern they rarely let a boy's silence talk them out of it.\" He paused, and something in his stillness suggested he had thought this through before ever stepping onto the path. \"Tell them you come up to pray."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text does not call Farovald a guardian, Guardian Zero, or succession authority. It only refers to him as a reclusive monk who advises Luca to use prayer as a cover story.",
+      "rule_id": "chapter.restriction.d8ac20441bd227c3",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [
+        "You're the one from the chapel ruin,\" he said, because it was the only placing he had for the man, a half-collapsed hermitage further down the valley that the old folk said had stood empty since before anyone living could remember, until this one quiet figure had taken it up some years back and kept to himself there.",
+        "\"I am,\" the man said. His voice carried less age than his bearing suggested it should.",
+        "Luca's face did the work his tongue could not quite manage, color rising fast enough that denial would have been useless even if he had attempted it. \"I lost a ewe.\""
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text does not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision. It only describes a physical contact and injury during the storm event.",
+      "rule_id": "chapter.restriction.51e8a37872ff35b5",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text does not reveal Farovald's later cover identities or interventions, which are forbidden according to the Canon.",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text does not reveal Farovald's exact full lifespan or final-series fate before Book 11, as required by the rule. The text focuses on Luca's discovery and interactions with a reclusive monk who advises him to use prayer as a cover story.",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text does not contain any statements that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage. The text only describes Farovald as a reclusive monk who advises Luca to use prayer as a cover story.",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text does not contain any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus. The passage focuses on Luca's observations and interactions with the tree and does not reveal information about Farovald that would violate the forbidden future knowledge rule.",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": {
+        "author_action": "Review this requirement and the exact passages shown. Save and revalidate after correcting the prose if needed.",
+        "billable_authoring_model_called": false,
+        "entity": "",
+        "governing_rule": "Reveal only the approved 589 storm fragment: mature Italus in the storm, a human figure in direct contact with the tree, lightning injury, scorched palms, resin/cambium damage, and immediate sensory aftermath. Return to Luca's 789 discovery before explaining the man's age, longevity, full biological connection, later identities, or future role. In the 789 mainline he appears only as a reclusive monk who later advises Luca to use prayer as a credible cover story. Book 1 Chapter 1 storm fragment only Narrative weight must remain brief_clue; no numeric threshold is inferred.",
+        "local_reconciliation": true,
+        "risk_passages": [],
+        "status": "author_review",
+        "summary": "Italus could not verify this requirement from exact passages in the current draft. Review the requirement and highlighted evidence before acceptance."
+      },
+      "evidence_excerpts": [
+        "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless. Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 2,
+        "semantic_grounding": {
+          "accepted": false,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": [
+            "positive_pass_evidence_not_rule_grounded"
+          ]
+        },
+        "submitted_excerpt_count": 3,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Italus could not verify this requirement from exact passages in the current draft. Review the requirement and highlighted evidence before acceptance.",
+      "rule_id": "story_control.story-control-43694f1e3338401d.compliance",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [
+        "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.",
+        "A man climbed toward it with his head down against the wind."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text begins with an external analepsis to event 589, revealing the storm fragment as required. It then transitions back to the mainline in chapter 789 where Luca discovers fresh physical evidence of Italus's movement and Farovald observes repeated visits. The sequence follows the planned execution of events.",
+      "rule_id": "chapter.execution.required_event_sequence",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": {
+        "author_action": "Review this requirement and the exact passages shown. Save and revalidate after correcting the prose if needed.",
+        "billable_authoring_model_called": false,
+        "entity": "",
+        "governing_rule": "Confirm required chapter participants are represented according to the Chapter Execution Contract.",
+        "local_reconciliation": true,
+        "risk_passages": [],
+        "status": "author_review",
+        "summary": "Italus could not verify this requirement from exact passages in the current draft. Review the requirement and highlighted evidence before acceptance."
+      },
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 2,
+        "semantic_grounding": {
+          "accepted": false,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": [
+            "positive_pass_exact_evidence_required"
+          ]
+        },
+        "submitted_excerpt_count": 2,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Italus could not verify this requirement from exact passages in the current draft. Review the requirement and highlighted evidence before acceptance.",
+      "rule_id": "chapter.execution.required_participants",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [
+        "Pollino in high summer was a country of abrupt transitions, meadow giving way without warning to broken limestone, limestone to stands of beech and then, higher still, to the dark high pines that no one bothered to cut because the wood up there was too far from any road worth the labor."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text explicitly mentions 'Pollino / Southern Italy' as the setting, satisfying the required location contract.",
+      "rule_id": "chapter.execution.required_locations",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "evidence_excerpts": [
+        "\"You're the one from the chapel ruin,\" he said, because it was the only placing he had for the man, a half-collapsed hermitage further down the valley that the old folk said had stood empty since before anyone living could remember, until this one quiet figure had taken it up some years back and kept to himself there.",
+        "\"I am,\" the man said. His voice carried less age than his bearing suggested it should."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The narrative follows the configured POV contract for third-person omniscient narration, with direct interior access permitted only for authorized characters Luca and Farovald. The transitions between perspectives are narratively grounded and sustained, maintaining one stable focal center for substantial passages.",
+      "rule_id": "chapter.execution.pov_contract",
+      "verdict": "PASS"
+    }
+  ]
+}

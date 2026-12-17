@@ -27,6 +27,12 @@ POLICIES = {
     "IngramSpark": "https://www.ingramspark.com/blog/ingramsparks-catalog-integrity-announcement",
     "Draft2Digital": "https://draft2digital.com/content-guidelines/",
 }
+CHAPTER_DECORATOR_GLYPHS = {
+    "classic_flourish": "───── ✦ ─────",
+    "botanical": "───── ❦ ─────",
+    "celestial": "─── ✧ ✦ ✧ ───",
+    "ornamental_diamond": "─── ◇ ◆ ◇ ───",
+}
 
 
 def book(project_id, number, chapter):
@@ -140,8 +146,10 @@ def report_rows(data, request, highlights=None):
         raise HTTPException(422, "Enter a chapter title of up to 200 characters for a selected chapter.")
     kind = "Private development history" if request.private_history else "Manuscript development disclosure"
     name = data["book_title"] or f"{data['name']} — Book {data['number']}"
+    scope_chapter_title = data.get("chapter_titles", {}).get(request.chapter, "") if request.chapter else ""
     scope = f"Book {data['number']}  ·  " + (
-        f"Chapter {request.chapter}" if request.chapter else f"{len(chosen)} of {data['chapters']} chapters")
+        (f"Chapter {request.chapter}" + (f"  ·  {scope_chapter_title}" if scope_chapter_title else ""))
+        if request.chapter else f"{len(chosen)} of {data['chapters']} chapters")
     rows = [("label", kind), ("title", name),
             ("meta", scope + "  ·  " + ("Approved manuscript" if complete else "Working manuscript"))]
     if request.reviewer.strip():
@@ -155,7 +163,11 @@ def report_rows(data, request, highlights=None):
         total = sum(origin.values())
         ch = d["chapter"]
         title = data.get("chapter_titles", {}).get(ch) or request.chapter_titles.get(ch, "").strip()
-        rows.append(("heading", f"Chapter {ch}" + (" — " + title if title else "")))
+        decorator = CHAPTER_DECORATOR_GLYPHS.get(data.get("chapter_decorators", {}).get(ch, ""), "")
+        heading = f"CHAPTER {ch}"
+        if title:
+            heading += (f"\n{decorator}" if decorator else "") + f"\n{title}"
+        rows.append(("chapter_heading", heading))
         history = []
         for other in data["drafts"]:
             if other["chapter"] == ch:
@@ -201,12 +213,12 @@ def report_rows(data, request, highlights=None):
             rows.append(("text", "The external AI provider also reviewed saved prose for compliance. This review contributed zero manuscript words."))
         rows.extend([("label", "Wording in this version"), ("metric", f"{total:,} words")])
         names = {"provider": "AI-generated wording", "author": "Author-declared original wording",
-                 "external": "Externally sourced wording", "unattributed": "Wording with unconfirmed source"}
+                 "external": "Externally sourced wording", "unattributed": "Author Edited Text"}
         for origin_type, count in origin.items():
             if count:
                 rows.append(("text", f"{names.get(origin_type, origin_type)}   ·   {count:,} words ({100 * count / total:.2f}%)"))
         if origin.get("unattributed"):
-            rows.append(("meta", "The revision record does not establish who originally wrote the words with unconfirmed source. A saved edit can include wording written by the author or pasted from elsewhere."))
+            rows.append(("meta", "Author Edited Text entered this manuscript version through saved author revisions. It may include wording written by the author or wording the author pasted from another source."))
         rows.append(("heading", "Author edits to the selected draft"))
         if edits and highlights is not None:
             rows.append(("meta", "Before marks removed wording. After marks added wording. A replacement appears in both passages."))
@@ -368,6 +380,7 @@ def docx(rows, highlights=None):
         "metric": ("LedgerMetric", "Georgia", 34, "163E42", 0, 70),
         "text": ("Normal", "Calibri", 23, "212A30", 0, 85),
         "excerpt": ("Quote", "Georgia", 22, "253B40", 0, 105),
+        "chapter_heading": ("ChapterHeading", "Georgia", 34, "163E42", 240, 100),
     }
     ns = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
     definitions = []
@@ -395,7 +408,8 @@ def docx(rows, highlights=None):
                                  f'<w:t>{html.escape(cell)}</w:t></w:r></w:p></w:tc>')
                 table.append("</w:tr>")
             return "".join(table) + "</w:tbl>"
-        start = f'<w:p><w:pPr><w:pStyle w:val="{styles[style][0]}"/></w:pPr>'
+        align = '<w:jc w:val="center"/>' if style == "chapter_heading" else ""
+        start = f'<w:p><w:pPr><w:pStyle w:val="{styles[style][0]}"/>{align}</w:pPr>'
         parts = [start]
         props = {"": "", "del": '<w:rPr><w:strike/><w:shd w:val="clear" w:fill="FADCDD"/></w:rPr>',
                  "ins": '<w:rPr><w:u w:val="single"/><w:shd w:val="clear" w:fill="D9EFDF"/></w:rPr>'}
@@ -426,10 +440,11 @@ def pdf(rows, highlights=None):
     with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         work = Path(tmp)
         document = work / "report.html"
-        tags = {"title": "h1", "heading": "h2", "text": "p", "meta": "p", "metric": "p", "label": "p", "excerpt": "blockquote"}
+        tags = {"title": "h1", "heading": "h2", "chapter_heading": "h2", "text": "p", "meta": "p", "metric": "p", "label": "p", "excerpt": "blockquote"}
         css = """@page{size:letter;margin:0.75in 0.9in}body{font:11.5pt/1.36 Calibri,Arial,sans-serif;color:#212a30}
         h1,h2,.metric{font-family:Georgia,serif;font-weight:normal}h1{font-size:29pt;margin:4pt 0 9pt}
         h2{font-size:17pt;color:#163e42;margin:16pt 0 6pt}p{margin:0 0 6pt}
+        .chapter_heading{text-align:center;white-space:pre-line;letter-spacing:.02em;margin:20pt 0 10pt}
         .label{font-size:9pt;text-transform:uppercase;letter-spacing:1pt;font-weight:bold;color:#67512a;margin:12pt 0 4pt}
         .meta{font-size:10.5pt;color:#4e5b61}.metric{font-size:20pt;color:#163e42}.excerpt{margin:0 0 10pt 12pt;font-family:Georgia,serif}
         h1,h2,.label{break-after:avoid}body>*{white-space:pre-wrap;overflow-wrap:anywhere}p,blockquote{orphans:2;widows:2}"""
@@ -500,7 +515,7 @@ def render_download(record, fmt, filename):
             literal = re.sub(r"([\\\x60*_\[\]#!|>~+-])", r"\\\1", html.escape(value, quote=False))
             if kind == "excerpt":
                 return "\n".join("> " + line for line in literal.splitlines())
-            return {"text": "", "title": "# ", "heading": "## ", "meta": "", "metric": "", "label": "### "}[kind] + literal
+            return {"text": "", "title": "# ", "heading": "## ", "chapter_heading": "## ", "meta": "", "metric": "", "label": "### "}[kind] + literal
         body = "\n\n".join(line(k,v,i) for i,(k,v) in enumerate(rows)) + "\n"
         mime = "text/markdown" if fmt == "md" else "text/plain"
     else:

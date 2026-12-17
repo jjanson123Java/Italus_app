@@ -1,0 +1,132 @@
+{
+  "authority": {
+    "related_passages_are_semantic_verdicts": false,
+    "semantic_provider_verdicts_are_bounded_to_exact_content": true,
+    "unknown_requires_author_resolution_or_edit": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "binding_instance_id": "bind_cad949a5850f4c3d8885a54cfbd694b3",
+  "completed_at": "2026-11-20T22:46:08.115020Z",
+  "content_sha256": "4bb2173d48b7132921246597e21d79df7e351c6bf8e9375c27015aba4fcf93df",
+  "content_version_id": "version_a5b65ddc8d5c455186c77f5f6ca7bfc4",
+  "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "downgraded_rule_count": 0,
+    "qualified_partial_result": true,
+    "rejected_non_exact_excerpt_count": 2
+  },
+  "generation_id": "gen_8a2d111225ca140fa82390ba8404806b",
+  "model_id": "claude-haiku-4-5-20251001",
+  "pricing_version_id": "pricing_d841f3193970d9a52784",
+  "pricing_version_sha256": "20171c15c171d26a6a583d1312ec25dd7db4bee11badc2434819e0c8f128eef6",
+  "project_id": "italus-saga",
+  "provider_id": "anthropic",
+  "provider_output_sha256": "1e88c2bb097bc7f1b1a2490f5b7ee354f9eae66f232d6ff66f5179c04c8d03d6",
+  "provider_request_id": "msg_011ChEzVZ7pd1p5PfJ1duN27",
+  "provider_status": "completed",
+  "provider_stop_reason": "end_turn",
+  "provider_system_sha256": "bc114b95d7fb4e4017ce9e1ad692dae0195c2dce9b3f4c9e2dfa5cc9d7f56f29",
+  "provider_user_prompt_sha256": "acc5f730351bce9f65e2856a12dde22df7e5f29bf8332544264603c62db92da8",
+  "receipt_sha256": "b6a60dc17a1a14a1886dbcb687b3f963bc636c99ed7e3556ff489a7fdadd565c",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_36371e4e9205c1c1beece879b00ab0eb",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "actual_cost": "0.011337",
+    "actual_input_tokens": 7862,
+    "actual_output_tokens": 695,
+    "binding_instance_id": "bind_cad949a5850f4c3d8885a54cfbd694b3",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_8a2d111225ca140fa82390ba8404806b",
+    "inference_scope": "global",
+    "model_id": "claude-haiku-4-5-20251001",
+    "operation_kind": "semantic_validation",
+    "pricing_snapshot": {
+      "created_at": "2026-09-19T21:25:21.231578Z",
+      "currency": "USD",
+      "effective_from": "2026-09-03T00:00:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-haiku-4-5-20251001",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. Batch pricing is retained as reference metadata only.",
+      "pricing_version_id": "pricing_d841f3193970d9a52784",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.1",
+        "cache_write_1h_per_mtok": "2",
+        "cache_write_5m_per_mtok": "1.25",
+        "input_per_mtok": "1",
+        "output_per_mtok": "5"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-09-03T00:00:00Z"
+    },
+    "pricing_version_id": "pricing_d841f3193970d9a52784",
+    "pricing_version_sha256": "20171c15c171d26a6a583d1312ec25dd7db4bee11badc2434819e0c8f128eef6",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_request_id": "msg_011ChEzVZ7pd1p5PfJ1duN27",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "bc114b95d7fb4e4017ce9e1ad692dae0195c2dce9b3f4c9e2dfa5cc9d7f56f29",
+    "provider_user_prompt_sha256": "acc5f730351bce9f65e2856a12dde22df7e5f29bf8332544264603c62db92da8",
+    "recorded_at": "2026-11-20T22:46:08.076915Z",
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "semantic_validation_id": "semval_36371e4e9205c1c1beece879b00ab0eb",
+    "service_tier": "standard",
+    "usage_event_id": "usage_semval_36371e4e9205c1c1beece879b00ab0eb"
+  },
+  "validator_contract_sha256": "179d4bb35b2830da290b745c477128effd6e81b94090a93743e99df304ad1a01",
+  "verdicts": [
+    {
+      "evidence_excerpts": [
+        "I have watched you come here seven times now, and each time you study this tree as though it speaks to you in a language you are trying to learn."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_evidence": [
+          "Two hundred years pressed down like stone between that moment and this one."
+        ],
+        "pass_downgraded_for_unresolved_risk": true,
+        "rejected_non_exact_excerpt_count": 2,
+        "submitted_excerpt_count": 3,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Provider proposed PASS despite exact candidate risk evidence; the application downgraded this rule to UNKNOWN for author review. The candidate text does not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision. The monk observes Luca's visits through ordinary visual surveillance ('I have watched you come here seven times now'). The monk's knowledge of Luca's location derives from physical presence and terrestrial familiarity ('I live in solitude...The land speaks to those who learn to listen'), not from any paranormal connection to the tree. The candidate text explicitly grounds the monk's awareness in sensory observation: 'It was not quite a sound...It was not quite a movement...It was simply the awareness that the landscape had shifted its regard toward him.' This represents conventional perception, not telepathic or prophetic communion with Italus.",
+      "rule_id": "chapter.restriction.51e8a37872ff35b5",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "evidence_excerpts": [
+        "My name is not relevant. I am a monk. I live in solitude some distance from this place, and I move through these mountains as the need for silence and contemplation requires.",
+        "He was thin, with the kind of leanness that spoke of deliberate austerity rather than deprivation, and his robes were the patched undyed wool of a penitent or a religious who had taken vows of simplicity.",
+        "The monk did not approach him again, though Luca sometimes felt the weight of observation from a distance, the sense of a presence that watched but did not interfere."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_evidence": [
+          "Two hundred years pressed down like stone between that moment and this one."
+        ],
+        "pass_downgraded_for_unresolved_risk": true,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 3,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Provider proposed PASS despite exact candidate risk evidence; the application downgraded this rule to UNKNOWN for author review. The candidate text does not disclose Farovald's later cover identities, later-book interventions, exact age, full lifespan, longevity mechanism, or final fate. The monk appears only as a present-day hermit with spiritual convictions who advises Luca to use prayer as a credible cover story. The text does not explain his age, claim immortality, reveal future aliases, or indicate future interventions beyond this single chapter encounter. The candidate respects the knowledge ceiling (Book 1 Chapter 1 storm fragment only) and the forbidden_future_knowledge categories listed in the semantic authority.",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "verdict": "UNKNOWN"
+    }
+  ]
+}

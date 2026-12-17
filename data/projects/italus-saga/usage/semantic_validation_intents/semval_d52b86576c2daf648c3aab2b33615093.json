@@ -1,0 +1,49 @@
+{
+  "created_at": "2026-12-10T20:23:56.657371Z",
+  "failed_at": "2026-12-10T20:23:58.727741Z",
+  "failure": {
+    "code": "LOCAL_MODEL_PREFLIGHT_FAILED",
+    "message": "Local Ollama semantic validator preflight failed: ollama_service_unreachable: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+    "reconciliation_required": false
+  },
+  "identity": {
+    "billable": false,
+    "content_sha256": "7393c274d976a62c1f19337559cedca741135612d6c8c859cd366fcf5e059363",
+    "content_version_id": "version_38911b4bf8b34d6a88cb052a70ced8eb",
+    "entailment_model_digest": "59852373fd5860af411a786cb7bbd779bd2f83db221a4f6871e6c6ce6e423617",
+    "generation_id": "gen_09e134bfcf8fc7487d255a95d47e6b19",
+    "model_context_capacity": null,
+    "model_digest": null,
+    "model_id": "gemma3:4b",
+    "project_id": "italus-saga",
+    "prompt_version": "local-semantic-scene-presence-subject-binding-v113",
+    "provider_id": "ollama_local",
+    "provider_system_sha256": "931a86789375bed269091ac87d6ea4c27467ef9f6c5ef8200ed3d5fa9e08cb13",
+    "provider_user_prompt_sha256": "7e761b5e8079a7e3d2f7cbfbfeeeda86609c6810a5d6237f0f07aacb9f17b543",
+    "reconciliation_policy_version": "global-semantic-reconciliation-v123-subject-pov-event-precision",
+    "rule_set_sha256": "a1c1dc65977742de271ef3cfbf474a9c906de694b300349b41a180b89902ad9f",
+    "schema_version": "candidate_local_semantic_validation_v1",
+    "semantic_validation_id": "semval_d52b86576c2daf648c3aab2b33615093",
+    "validator_contract_sha256": "e6867463f7211e491dfdbf3c37ec60eed1b6f7f7838a7ca882253c15067579ed"
+  },
+  "identity_sha256": "b151d85582561b662f405802078cecbfde81df73b76fcdb3e8c353708d962755",
+  "progress": {
+    "author_message": "Italus is checking the local validation engine.",
+    "batch_current": 0,
+    "batch_total": 0,
+    "cards_completed": 0,
+    "cards_total": 0,
+    "context_tokens": 0,
+    "current_card_titles": [],
+    "model_id": "gemma3:4b",
+    "phase": "checking_engine",
+    "phase_index": 1,
+    "phase_total": 8,
+    "updated_at": "2026-12-10T20:23:56.667844Z"
+  },
+  "project_id": "italus-saga",
+  "schema_version": "candidate_semantic_validation_intent_v1",
+  "semantic_validation_id": "semval_d52b86576c2daf648c3aab2b33615093",
+  "service": "primary45-semantic-validation-store-v1",
+  "status": "failed"
+}

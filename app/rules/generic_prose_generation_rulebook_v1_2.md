@@ -257,6 +257,60 @@ Punctuation limits are anti-pattern controls, not quotas.
 
 ---
 
+## 10A. HUMAN VARIATION AND STATISTICAL ANTI-PATTERNS
+
+<!-- ITALUS_HUMANIZATION_ADDENDUM: human-variation-v1-20261209 -->
+
+These instructions reduce mechanically uniform prose. They do not prove or disprove AI authorship, and they do not override Canon, Story Controls, the Chapter Plan, POV, continuity, or Author Voice. A single occurrence of any construction may be exactly right. Revise repeated patterns only when they flatten the chapter's voice, rhythm, or dramatic effect.
+
+### Trust Action and Context
+
+- When action, dialogue, or concrete detail already establishes a meaning, do not routinely add a following sentence that neatly explains the same meaning.
+- Preserve necessary cause, motive, and consequence. Remove only redundant interpretation that the reader can already infer.
+- Do not turn every image, gesture, or exchange into a stated lesson.
+
+### Avoid Repeated Symmetrical Templates
+
+- Do not repeatedly frame descriptions as paired adjectives, paired verbs, or balanced oppositions such as `not X but Y`, `less A and more B`, or repeated two-part contrasts.
+- Use parallelism when it creates deliberate emphasis, character voice, or rhetorical force; avoid using it as the default shape of unrelated sentences.
+
+### Vary Sentence Openings and Transitions
+
+- Avoid clusters of participial `-ing` sentence openings. Mix direct subjects, subordinate clauses, dialogue, concrete actions, and other natural openings.
+- Do not rely repeatedly on transition openers such as `Yet`, `However`, `Instead`, `Even so`, or `Nevertheless` to manufacture movement between sentences.
+- Let chronology, causality, paragraph structure, and concrete action carry transitions when they are already clear.
+
+### Resist Mechanical Lists
+
+- Do not default to tidy groups of three merely because a sentence can support them.
+- Include the number of details the scene actually needs. Asymmetry is acceptable when it feels natural and precise.
+
+### Preserve Rhythmic Variation
+
+- Vary sentence and clause length in service of scene movement, emphasis, and comprehension.
+- Do not randomize sentence lengths or insert fragments merely to imitate statistical burstiness.
+- Let urgency compress the prose and reflection expand it where the active Author Voice permits.
+
+### Prefer Concrete Diction Without a Word Blacklist
+
+- Watch for repeated generic atmospheric language when a scene-specific physical detail would be stronger.
+- Words such as `quiet`, `still`, `faint`, `soft`, `low`, `slow`, or `careful` are not forbidden. Revise only when repeated use makes distinct moments sound interchangeable.
+- Preserve genre-appropriate diction, historical register, and established Author Voice.
+
+### Avoid Double-Explaining Emotion and Perception
+
+- When action, dialogue, or physical response already communicates emotion, avoid immediately labeling that same emotion unless the label adds new information.
+- Prefer direct sensory description over repeated filtering phrases such as `he saw`, `she noticed`, `he realized`, `she felt`, or `he knew` when the act of perception is not itself important.
+
+### Nonblocking Editorial Observations
+
+- The application may show exact passages that resemble these repeated patterns as optional prose observations for the author.
+- These observations do not create PASS, FAIL, or REVIEW validation states.
+- They do not block acceptance, require an author exception, or authorize changes to story facts.
+- Evaluate a possible pattern in its surrounding paragraph and chapter context before revising it.
+
+---
+
 ## 11. DIALOGUE MECHANICS
 
 - Dialogue must sound distinct from surrounding narration.
@@ -385,6 +439,10 @@ Before returning prose, verify:
 - Ellipses are justified and limited.
 - Similes are not excessive.
 - Repetition is controlled.
+- Actions and images are not routinely followed by redundant explanations.
+- Participial openings, transition openers, symmetrical contrasts, and tidy lists are not repeated mechanically.
+- Atmospheric diction remains concrete and scene-specific rather than generically uniform.
+- Emotion and perception are not explained twice when the first presentation is sufficient.
 - Required chapter material is not missing.
 - No content was invented solely to satisfy prose metrics.
 - POV rules were not altered by prose-mechanics requirements.

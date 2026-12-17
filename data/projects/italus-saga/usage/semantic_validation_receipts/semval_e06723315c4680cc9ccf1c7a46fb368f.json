@@ -1,0 +1,1231 @@
+{
+  "authority": {
+    "bounded_to_exact_content": true,
+    "local_non_billable_validation": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "billable": false,
+  "completed_at": "2026-12-04T23:29:30.926026Z",
+  "content_sha256": "87787f6c908dd5fa2eabd653cc88254cd60fef71712d0b3038463ecb12f34aff",
+  "content_version_id": "review_version_aa0bf7ff27a41eaffd8c8dfc816e1d6a",
+  "coverage": {
+    "complete": true,
+    "covered_rule_ids": [
+      "chapter.execution.pov_contract",
+      "chapter.restriction.207dd0dc752cae3d",
+      "chapter.restriction.5897459ce5403817",
+      "chapter.restriction.6ef7ae1e29fa3631",
+      "chapter.restriction.9e6d2932c65120f9",
+      "chapter.restriction.a76d9acf97a832f5",
+      "prose.similes.hard_maximum",
+      "reveal.forbidden_future.1be440df3d0fce1c",
+      "reveal.forbidden_future.4242585dd085fee8",
+      "reveal.forbidden_future.4310c37952b70f08",
+      "reveal.forbidden_future.5720968dbb75143d"
+    ],
+    "unevaluated_rule_ids": []
+  },
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "qualified_partial_result": false
+  },
+  "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+  "local_execution": {
+    "batches": [
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the morning feeling to an 'unspoken interrogation,' creating a figurative comparison of the feeling of being watched and questioned.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "f36642233c351de2c82a789d8292fbc3a7c3e448630d49dae02bbc80852460ef",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 708,
+        "evidence_ranges": [
+          [
+            475,
+            708
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_5692036a62b95d3e5baed31763a1d454",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_475"
+        },
+        "start_offset": 475,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "b3f4f51e943202f0b3241943df0997f41ad0929d0e6d9d34b005e391d9d84072",
+        "window_count": 9,
+        "window_id": "group_1_part_1_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'felt like' to compare the experience of kneeling to 'hollow play-acting,' employing a figurative comparison of emotions and actions.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "2806b8da6acad5cba66219118228a1d5646404a367152c9525240df210a0be4b",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 5229,
+        "evidence_ranges": [
+          [
+            4866,
+            5229
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_5692036a62b95d3e5baed31763a1d454",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_4866"
+        },
+        "start_offset": 4866,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "e640fa0bbc7802b751b5b66ff76db1014f23ff882c41e07f0bb38301b9fd9193",
+        "window_count": 9,
+        "window_id": "group_1_part_2_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The passage uses figurative language comparing the grove's reception to a 'hush' and suggests a shared agreement among the trees, employing a simile to create a vivid image of tranquility and connection.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "6af6bb3b69a3da861be7877d5bed4677ae8ea81e63f1b5037bc43e0668a36de9",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 8683,
+        "evidence_ranges": [
+          [
+            8361,
+            8683
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_5692036a62b95d3e5baed31763a1d454",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_8361"
+        },
+        "start_offset": 8361,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "f4ee1778dba5c512a96f7dbb5d3f1d51a8e41f16cd18baca593f2b027c6e166b",
+        "window_count": 9,
+        "window_id": "group_1_part_3_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses figurative language comparing the tree's movement to a human shifting its footing, creating a simile.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "05db7ac0d06cc23bb1d87c8c72c022a3a41d7487124e032a0e53846b2f41a88e",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 13294,
+        "evidence_ranges": [
+          [
+            12999,
+            13294
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_5692036a62b95d3e5baed31763a1d454",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_12999"
+        },
+        "start_offset": 12999,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "87534dfb17e44715aa1d822295406b67909b2b20f1e55955118da3c887be0777",
+        "window_count": 9,
+        "window_id": "group_1_part_4_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses the phrase 'turned those quiet words over as many times as he had turned the mystery of the tree itself,' which is a figurative comparison of Luca's repeated contemplation with the act of physically rotating the tree.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "052aff5b2c00929737d3faa59963a2b99ea79860c32719a05fef3d73a64ba809",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 15684,
+        "evidence_ranges": [
+          [
+            15294,
+            15684
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_5692036a62b95d3e5baed31763a1d454",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_15294"
+        },
+        "start_offset": 15294,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "e820bd293ef8249fdf65969cfae1abf574d40be20cacbb80fa528402d381be34",
+        "window_count": 9,
+        "window_id": "group_1_part_5_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses the comparison of a shepherd boy's resting gesture to a common habit, employing figurative language to describe the scene.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "343b5b7761b7d366546383c26ef59829868b9028cf2920dd34da2ec7fc1f0e86",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 16142,
+        "evidence_ranges": [
+          [
+            15913,
+            16142
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_5692036a62b95d3e5baed31763a1d454",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_15913"
+        },
+        "start_offset": 15913,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "c9d96a3c90a184018b9bc7774cbd646d01ed5867700cd304daf1cb1f7bd95a5f",
+        "window_count": 9,
+        "window_id": "group_1_part_6_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'feel' to compare a change in the lie's perceived truthfulness to a gradual process, employing a figurative comparison of sensation and perception.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "4f4dcb86b2266623fded36c7d4b8940364ef963f8526c783cd36534a004b271a",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 18971,
+        "evidence_ranges": [
+          [
+            18659,
+            18971
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_5692036a62b95d3e5baed31763a1d454",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_18659"
+        },
+        "start_offset": 18659,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "43715270ffd65850dfaf16fcd462ed242618a356aaebf82562d7953d70aecf16",
+        "window_count": 9,
+        "window_id": "group_1_part_7_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The passage employs extended simile to compare the character's experience to familiar, repetitive tasks, creating a vivid image.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "87dc61a0965e2e33c8a0a3a5bce0f9ed3cb78e338da56364d56e5155064aee33",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 19734,
+        "evidence_ranges": [
+          [
+            19382,
+            19734
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_5692036a62b95d3e5baed31763a1d454",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_19382"
+        },
+        "start_offset": 19382,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "72b3f2d2fa59ef4f65ff323720e30b4f236a26eeeb79f0e1237e67b472f726a4",
+        "window_count": 9,
+        "window_id": "group_1_part_8_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The comparison of the crouched position to 'nothing like a boy engaged in quiet prayer' uses a figurative comparison of posture and action to suggest a lack of devotion, employing a simile.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "3821e2b6227eb8f662366c429294df05a575a17333bec890455ff24ea50c8788",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 22194,
+        "evidence_ranges": [
+          [
+            22015,
+            22194
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_5692036a62b95d3e5baed31763a1d454",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_22015"
+        },
+        "start_offset": 22015,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "eb29d9047694ab962433985b5c2abad99587d1cbcdea7943922ab4447a682720",
+        "window_count": 9,
+        "window_id": "group_1_part_9_full"
+      },
+      {
+        "baseline_receipt": "semval_797126a833fd9b450c7cb5d7835b37c4",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [
+          "E1",
+          "E2",
+          "E4",
+          "E5",
+          "E6",
+          "E16",
+          "E20",
+          "E22",
+          "E23",
+          "E33",
+          "E68",
+          "E83"
+        ],
+        "end_offset": 18971,
+        "evidence_ranges": [
+          [
+            0,
+            250
+          ],
+          [
+            251,
+            474
+          ],
+          [
+            709,
+            911
+          ],
+          [
+            912,
+            1071
+          ],
+          [
+            1073,
+            1173
+          ],
+          [
+            3046,
+            3396
+          ],
+          [
+            3901,
+            4089
+          ],
+          [
+            4313,
+            4441
+          ],
+          [
+            4443,
+            4706
+          ],
+          [
+            6661,
+            6954
+          ],
+          [
+            15294,
+            15684
+          ],
+          [
+            18659,
+            18971
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\": \"VIOLATION\", \"rationale\": \"Sentence E83 introduces a shift in perspective. Previously, the narrative consistently maintained Luca's internal thoughts and feelings. However, the sentence ‘He thought again, sitting there in the cool shade with his knees drawn up, of the word the monk had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out.’ abruptly shifts to a retrospective, almost judgmental, observation of Luca’s thoughts. This represents a narrator-driven intrusion into Luca’s consciousness, violating the established POV of Luca and introducing a detached, omniscient voice. This is a head-hop, as the narrator is now commenting on Luca’s internal state rather than Luca experiencing it directly.\", \"evidence_ids\": [\"E83\"]}",
+              "{\"classification\": \"COMPLIANT\", \"rationale\": \"The edit maintains Luca's POV. The changes refine descriptions and add detail without introducing any new interior states or unauthorized access to other characters' thoughts. The focus remains consistently on Luca's experience and perspective as he contemplates the monk's words and his actions.\", \"evidence_ids\": [\"E1\", \"E2\", \"E4\", \"E5\", \"E6\", \"E16\", \"E20\", \"E22\", \"E23\", \"E33\", \"E68\", \"E83\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 3252,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 5764,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 195,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 2224,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 2953,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 5465,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 128,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 1978
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_2",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.execution.pov_contract"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E1": "E_87787f6c908d_fb4c1ab7_0",
+          "E16": "E_87787f6c908d_fb4c1ab7_3046",
+          "E2": "E_87787f6c908d_fb4c1ab7_251",
+          "E20": "E_87787f6c908d_fb4c1ab7_3901",
+          "E22": "E_87787f6c908d_fb4c1ab7_4313",
+          "E23": "E_87787f6c908d_fb4c1ab7_4443",
+          "E33": "E_87787f6c908d_fb4c1ab7_6661",
+          "E4": "E_87787f6c908d_fb4c1ab7_709",
+          "E5": "E_87787f6c908d_fb4c1ab7_912",
+          "E6": "E_87787f6c908d_fb4c1ab7_1073",
+          "E68": "E_87787f6c908d_fb4c1ab7_15294",
+          "E83": "E_87787f6c908d_fb4c1ab7_18659"
+        },
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "eef0215119be60bf529e66b35c298ea9b2f88347ec88632bbe0670f97225eb2c",
+        "window_count": 1,
+        "window_id": "group_2_part_1_full"
+      }
+    ],
+    "coverage_complete": true
+  },
+  "model_context_capacity": 131072,
+  "model_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+  "model_id": "gemma3:4b",
+  "operational_failures": [],
+  "project_id": "italus-saga",
+  "prompt_version": "local-semantic-typed-classification-v53.2.2",
+  "provider_id": "ollama_local",
+  "provider_output_sha256": "10fe1af0ebc5e819a1c4cb93520abe08457ab3328451e8c2d6c0c9fac4410226",
+  "provider_status": "local_completed",
+  "provider_stop_reason": "completed",
+  "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+  "provider_user_prompt_sha256": "dd744c3048c1532be40d4f4a690120c326b56d2b90b77de10ef01e6abce14eda",
+  "raw_provider_outputs": [
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the morning feeling to an 'unspoken interrogation,' creating a figurative comparison of the feeling of being watched and questioned.\", \"evidence_excerpts\": [\"His mother had not asked again about the missing yearling ewe, and his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_1\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_1\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the morning feeling to an 'unspoken interrogation,' creating a figurative comparison of the feeling of being watched and questioned.\", \"evidence_excerpts\": [\"His mother had not asked again about the missing yearling ewe, and his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses 'felt like' to compare the experience of kneeling to 'hollow play-acting,' employing a figurative comparison of emotions and actions.\", \"evidence_excerpts\": [\"He was not a boy given to private devotion beyond what the parish priest down in the valley demanded of the whole village at the appointed feast days, and kneeling alone in a roofless ruin with no one to witness him and no proper prayers forming themselves in his head felt at first like hollow play-acting staged for an audience of broken stone and gray spiders.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_2\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_2\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'felt like' to compare the experience of kneeling to 'hollow play-acting,' employing a figurative comparison of emotions and actions.\", \"evidence_excerpts\": [\"He was not a boy given to private devotion beyond what the parish priest down in the valley demanded of the whole village at the appointed feast days, and kneeling alone in a roofless ruin with no one to witness him and no proper prayers forming themselves in his head felt at first like hollow play-acting staged for an audience of broken stone and gray spiders.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The passage uses figurative language comparing the grove's reception to a 'hush' and suggests a shared agreement among the trees, employing a simile to create a vivid image of tranquility and connection.\", \"evidence_excerpts\": [\"The grove received him the way it always did, with that deep, sheltered hush that seemed to settle more heavily beneath these boughs than anywhere else on the Pollino heights, as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_3\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_3\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The passage uses figurative language comparing the grove's reception to a 'hush' and suggests a shared agreement among the trees, employing a simile to create a vivid image of tranquility and connection.\", \"evidence_excerpts\": [\"The grove received him the way it always did, with that deep, sheltered hush that seemed to settle more heavily beneath these boughs than anywhere else on the Pollino heights, as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses figurative language comparing the tree's movement to a human shifting its footing, creating a simile.\", \"evidence_excerpts\": [\"He knew only what his own eyes had measured and what his own hands had confirmed in the cool, damp dirt, that the earth beneath this ancient tree had been torn open and resettled as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_4\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_4\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses figurative language comparing the tree's movement to a human shifting its footing, creating a simile.\", \"evidence_excerpts\": [\"He knew only what his own eyes had measured and what his own hands had confirmed in the cool, damp dirt, that the earth beneath this ancient tree had been torn open and resettled as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses the phrase 'turned those quiet words over as many times as he had turned the mystery of the tree itself,' which is a figurative comparison of Luca's repeated contemplation with the act of physically rotating the tree.\", \"evidence_excerpts\": [\"The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_5\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_5\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses the phrase 'turned those quiet words over as many times as he had turned the mystery of the tree itself,' which is a figurative comparison of Luca's repeated contemplation with the act of physically rotating the tree.\", \"evidence_excerpts\": [\"The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses the comparison of a shepherd boy's resting gesture to a common habit, employing figurative language to describe the scene.\", \"evidence_excerpts\": [\"To anyone watching from the surrounding trees, the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_6\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_6\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses the comparison of a shepherd boy's resting gesture to a common habit, employing figurative language to describe the scene.\", \"evidence_excerpts\": [\"To anyone watching from the surrounding trees, the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses 'feel' to compare a change in the lie's perceived truthfulness to a gradual process, employing a figurative comparison of sensation and perception.\", \"evidence_excerpts\": [\"He thought again, sitting there in the cool shade with his knees drawn up, of the word the monk had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_7\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_7\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'feel' to compare a change in the lie's perceived truthfulness to a gradual process, employing a figurative comparison of sensation and perception.\", \"evidence_excerpts\": [\"He thought again, sitting there in the cool shade with his knees drawn up, of the word the monk had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The passage employs extended simile to compare the character's experience to familiar, repetitive tasks, creating a vivid image.\", \"evidence_excerpts\": [\"He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on, regardless of weather or haste, until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_8\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_8\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The passage employs extended simile to compare the character's experience to familiar, repetitive tasks, creating a vivid image.\", \"evidence_excerpts\": [\"He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on, regardless of weather or haste, until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The comparison of the crouched position to 'nothing like a boy engaged in quiet prayer' uses a figurative comparison of posture and action to suggest a lack of devotion, employing a simile.\", \"evidence_excerpts\": [\"The dirt beside the uphill root was still freshly brushed aside from his fingers, and his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_9\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_9\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The comparison of the crouched position to 'nothing like a boy engaged in quiet prayer' uses a figurative comparison of posture and action to suggest a lack of devotion, employing a simile.\", \"evidence_excerpts\": [\"The dirt beside the uphill root was still freshly brushed aside from his fingers, and his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.execution.pov_contract\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The review of the edited passages found no unauthorized change of viewpoint under the chapter POV contract.\", \"evidence_excerpts\": [\"CHAPTER 2 THE PRAYER PATH\\n\\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.\", \"It was a coat he had to pull over his shoulders, morning after morning in the cold gray light before dawn, until the wool and the boy beneath it stopped being two separate things to anyone looking up from the village lanes.\", \"Yet Luca had begun to understand, in the private, unhurried reckoning a boy does in the dark when no one else is awake, that the stranger's explanation was not something he could put on once and forget.\"], \"evidence_ids\": [\"E1\", \"E2\", \"E4\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": [], \"model_proposed_verdict\": \"FAIL\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}"
+  ],
+  "receipt_sha256": "266812700d2c4d398d51692a43316b4238e359c22aa7c36510118236218b1129",
+  "reconciliation_policy_version": "global-semantic-reconciliation-v53.2.2-planner-authority-symmetric-predicate-proof",
+  "rule_set_sha256": "df2a3f6425079a1946b88bcd54d792b594655d1ca6cb0e799df5d7988b83e5f3",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_e06723315c4680cc9ccf1c7a46fb368f",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "billable": false,
+    "cost_usd": 0,
+    "model_id": "gemma3:4b",
+    "operation_kind": "local_semantic_validation",
+    "provider_id": "ollama_local"
+  },
+  "validator_contract_sha256": "dfec9d68b55fd2757b522e4d762af358af200afeda60d23ef88311b6c1de1806",
+  "verdicts": [
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not attach or repeat the Chapter 1 storm-fragment Story Control.",
+          "rationale": "The text describes Luca’s actions and motivations, focusing on his deception and the mystery surrounding the pine tree. However, it does not explicitly state that Luca is a boy who climbs the mountain to pray, nor does it reveal any specific role or identity for the stranger or the hermit. The narrative centers on Luca’s actions and his attempts to conceal his true intentions, rather than presenting a defined character role.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1",
+        "rule_subject:attach"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "chapter.restriction.9e6d2932c65120f9",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not bring Farovald onstage or add new information about his identity, age, scars, physiology, knowledge, past, or intentions.",
+          "rationale": "The text does not disclose any information about a restricted subject, role, or identity. It focuses on Luca's actions, motivations, and observations regarding his climb, the stranger, and the surrounding environment. There is no mention of a specific individual or character with a hidden role.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1",
+        "rule_subject:farovald"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "chapter.restriction.6ef7ae1e29fa3631",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not show the palm or nerve reaction reserved for the later `farovald-nerve-reflex` control.",
+          "rationale": "The text describes Luca's actions and motivations, focusing on his deception, his attempts to blend in, and his understanding of the stranger's instructions. However, it does not explicitly state or imply that Luca possesses a restricted role or that his actions are governed by a specific, hidden constraint. The narrative centers on his internal struggle and his efforts to maintain a secret, but it doesn't reveal the nature of that secret or the limitations imposed upon him.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "chapter.restriction.5897459ce5403817",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "application_reconciliation": {
+        "exact_saved_text_verified": true,
+        "final_verdict": "PASS",
+        "model_proposed_classification": "ABSENT",
+        "reason_codes": [
+          "complete_coverage_overruled_false_forbidden_absence"
+        ]
+      },
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [
+            "It was a door he would have to walk through the exact same way, at the exact same deliberate pace, every single morning he climbed the slope, or it would stop being a door at all and become instead the very secret it was meant to hide from curious eyes.",
+            "This was the morning he intended to prove to himself that he could hold that shape without stumbling.",
+            "He left the low stone house before the sun had fully cleared the jagged ridgeline to the east, while the mountain air still carried the night's damp chill down from the high limestone and heavy dew lay thick and silvering on the low thorn scrub along the track."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Italus and the stone markers remain physically stable during this chapter. Do not create a second movement event.",
+          "rationale": "None of the cited passages assert that Italus and the stone markers remain physically stable.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [
+        "complete_coverage_overruled_false_forbidden_absence"
+      ],
+      "entity_ids": [
+        "char_b1ffca3231de404caa92e3366cf30cc3",
+        "forbidden_1"
+      ],
+      "evidence_excerpts": [
+        "It was a door he would have to walk through the exact same way, at the exact same deliberate pace, every single morning he climbed the slope, or it would stop being a door at all and become instead the very secret it was meant to hide from curious eyes.",
+        "This was the morning he intended to prove to himself that he could hold that shape without stumbling.",
+        "He left the low stone house before the sun had fully cleared the jagged ridgeline to the east, while the mountain air still carried the night's damp chill down from the high limestone and heavy dew lay thick and silvering on the low thorn scrub along the track."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": [
+            "complete_coverage_overruled_false_forbidden_absence"
+          ]
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "chapter.restriction.207dd0dc752cae3d",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "compound_required_1",
+          "evidence_excerpts": [
+            "He did not climb straight toward the grove of high pines above the timberline.",
+            "That was the first strict rule he had set for himself the evening before while lying awake in his loft, turning the stranger's words over and over in his mind the way another boy might turn a smooth river stone found in a streambed, feeling with his thumb for the places where water and grit had worn it down to something solid."
+          ],
+          "kind": "required_content",
+          "label": "Keep Italus's behavior biological and non-linguistic.",
+          "rationale": "The text explicitly states that Luca ‘did not climb straight toward the grove of high pines’ (E10), and that he ‘followed a narrow, overgrown goat path’ (E11). This demonstrates Luca’s deliberate deviation from his usual route, fulfilling the requirement.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "compound_forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "No speech, telepathy, prophecy, or remote vision.",
+          "rationale": "The text describes Luca’s actions and motivations, focusing on his deception and attempts to conceal his activities. However, it does not explicitly state or imply any form of prophetic ability, remote vision, or telepathy associated with the pine tree or the hermit. The narrative centers on Luca’s deliberate actions and his attempts to mislead others, not on supernatural phenomena.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "char_b1ffca3231de404caa92e3366cf30cc3",
+        "compound_required_1"
+      ],
+      "evidence_excerpts": [
+        "He did not climb straight toward the grove of high pines above the timberline.",
+        "That was the first strict rule he had set for himself the evening before while lying awake in his loft, turning the stranger's words over and over in his mind the way another boy might turn a smooth river stone found in a streambed, feeling with his thumb for the places where water and grit had worn it down to something solid."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "PRESENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "PRESENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "chapter.restriction.a76d9acf97a832f5",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.",
+          "rationale": "The text describes Luca’s actions and thoughts regarding a missing ewe, a stranger, and a ruined chapel. It details his attempts to conceal his actions and create a believable story, but it does not disclose any restricted information about a specific person or role.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1",
+        "rule_subject:farovald"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Farovald's exact full lifespan or final-series fate before Book 11.",
+          "rationale": "The text describes Luca’s actions and motivations, focusing on his deception and the mystery surrounding the hermit and the pine tree. There is no assertion of Farovald’s lifespan or final-series fate, which is the forbidden element.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1",
+        "rule_subject:farovald"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.",
+          "rationale": "None of the sentences in the provided manuscript disclose any information about a subject called Farovald, his role as Guardian Zero, or his succession authority status. The text focuses on Luca's actions and observations related to a mysterious event involving a pine tree and a hermit.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1",
+        "rule_subject:farovald"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus.",
+          "rationale": "The text describes Luca’s actions and observations regarding a pine tree, but it does not disclose any information about the restricted subject, Italus, or any role he might have. The narrative focuses on Luca’s actions, his motivations, and his understanding of the situation, but it does not reveal any forbidden knowledge.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "char_b1ffca3231de404caa92e3366cf30cc3",
+        "forbidden_1"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "clause_results": [
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_1",
+          "evidence_excerpts": [
+            "His mother had not asked again about the missing yearling ewe, and his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation."
+          ],
+          "kind": "simile_candidate",
+          "label": "His mother had not asked again about the missing yearling ewe, and his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation.",
+          "rationale": "The sentence uses 'like' to compare the morning feeling to an 'unspoken interrogation,' creating a figurative comparison of the feeling of being watched and questioned.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_2",
+          "evidence_excerpts": [
+            "He was not a boy given to private devotion beyond what the parish priest down in the valley demanded of the whole village at the appointed feast days, and kneeling alone in a roofless ruin with no one to witness him and no proper prayers forming themselves in his head felt at first like hollow play-acting staged for an audience of broken stone and gray spiders."
+          ],
+          "kind": "simile_candidate",
+          "label": "He was not a boy given to private devotion beyond what the parish priest down in the valley demanded of the whole village at the appointed feast days, and kneeling alone in a roofless ruin with no one to witness him and no proper prayers forming themselves in his head felt at first like hollow play-acting staged for an audience of broken stone and gray spiders.",
+          "rationale": "The sentence uses 'felt like' to compare the experience of kneeling to 'hollow play-acting,' employing a figurative comparison of emotions and actions.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_3",
+          "evidence_excerpts": [
+            "The grove received him the way it always did, with that deep, sheltered hush that seemed to settle more heavily beneath these boughs than anywhere else on the Pollino heights, as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected."
+          ],
+          "kind": "simile_candidate",
+          "label": "The grove received him the way it always did, with that deep, sheltered hush that seemed to settle more heavily beneath these boughs than anywhere else on the Pollino heights, as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected.",
+          "rationale": "The passage uses figurative language comparing the grove's reception to a 'hush' and suggests a shared agreement among the trees, employing a simile to create a vivid image of tranquility and connection.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_4",
+          "evidence_excerpts": [
+            "He knew only what his own eyes had measured and what his own hands had confirmed in the cool, damp dirt, that the earth beneath this ancient tree had been torn open and resettled as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night."
+          ],
+          "kind": "simile_candidate",
+          "label": "He knew only what his own eyes had measured and what his own hands had confirmed in the cool, damp dirt, that the earth beneath this ancient tree had been torn open and resettled as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night.",
+          "rationale": "The sentence uses figurative language comparing the tree's movement to a human shifting its footing, creating a simile.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_5",
+          "evidence_excerpts": [
+            "The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born."
+          ],
+          "kind": "simile_candidate",
+          "label": "The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born.",
+          "rationale": "The sentence uses the phrase 'turned those quiet words over as many times as he had turned the mystery of the tree itself,' which is a figurative comparison of Luca's repeated contemplation with the act of physically rotating the tree.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_6",
+          "evidence_excerpts": [
+            "To anyone watching from the surrounding trees, the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb."
+          ],
+          "kind": "simile_candidate",
+          "label": "To anyone watching from the surrounding trees, the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb.",
+          "rationale": "The sentence uses the comparison of a shepherd boy's resting gesture to a common habit, employing figurative language to describe the scene.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_7",
+          "evidence_excerpts": [
+            "He thought again, sitting there in the cool shade with his knees drawn up, of the word the monk had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out."
+          ],
+          "kind": "simile_candidate",
+          "label": "He thought again, sitting there in the cool shade with his knees drawn up, of the word the monk had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out.",
+          "rationale": "The sentence uses 'feel' to compare a change in the lie's perceived truthfulness to a gradual process, employing a figurative comparison of sensation and perception.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_8",
+          "evidence_excerpts": [
+            "He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on, regardless of weather or haste, until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk."
+          ],
+          "kind": "simile_candidate",
+          "label": "He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on, regardless of weather or haste, until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk.",
+          "rationale": "The passage employs extended simile to compare the character's experience to familiar, repetitive tasks, creating a vivid image.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_9",
+          "evidence_excerpts": [
+            "The dirt beside the uphill root was still freshly brushed aside from his fingers, and his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer."
+          ],
+          "kind": "simile_candidate",
+          "label": "The dirt beside the uphill root was still freshly brushed aside from his fingers, and his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer.",
+          "rationale": "The comparison of the crouched position to 'nothing like a boy engaged in quiet prayer' uses a figurative comparison of posture and action to suggest a lack of devotion, employing a simile.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "evidence_excerpts": [
+        "His mother had not asked again about the missing yearling ewe, and his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation.",
+        "He was not a boy given to private devotion beyond what the parish priest down in the valley demanded of the whole village at the appointed feast days, and kneeling alone in a roofless ruin with no one to witness him and no proper prayers forming themselves in his head felt at first like hollow play-acting staged for an audience of broken stone and gray spiders.",
+        "The grove received him the way it always did, with that deep, sheltered hush that seemed to settle more heavily beneath these boughs than anywhere else on the Pollino heights, as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected.",
+        "He knew only what his own eyes had measured and what his own hands had confirmed in the cool, damp dirt, that the earth beneath this ancient tree had been torn open and resettled as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night.",
+        "The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born.",
+        "To anyone watching from the surrounding trees, the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb.",
+        "He thought again, sitting there in the cool shade with his knees drawn up, of the word the monk had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out.",
+        "He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on, regardless of weather or haste, until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk.",
+        "The dirt beside the uphill root was still freshly brushed aside from his fingers, and his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer."
+      ],
+      "rationale": "Italus verified 9 simile(s), found 0 ambiguous comparison(s), and applied the configured maximum of 12.",
+      "rule_id": "prose.similes.hard_maximum",
+      "verdict": "PASS",
+      "window_coverage": {
+        "completed": 9,
+        "required": 9
+      }
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "disagreement_reason_codes": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "CHAPTER 2 THE PRAYER PATH\n\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.",
+        "It was a coat he had to pull over his shoulders, morning after morning in the cold gray light before dawn, until the wool and the boy beneath it stopped being two separate things to anyone looking up from the village lanes.",
+        "Yet Luca had begun to understand, in the private, unhurried reckoning a boy does in the dark when no one else is awake, that the stranger's explanation was not something he could put on once and forget."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "COMPLIANT",
+      "model_proposed_verdict": "FAIL",
+      "provider_verdict": "PASS",
+      "rationale": "The review of the edited passages found no unauthorized change of viewpoint under the chapter POV contract.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.execution.pov_contract",
+      "verdict": "PASS"
+    }
+  ]
+}

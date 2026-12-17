@@ -8,6 +8,10 @@ provider runners, validators, or LLM services.
 
 from __future__ import annotations
 
+import json
+import os
+import uuid
+from copy import deepcopy
 from typing import Any
 
 from app.projects import project_loader
@@ -281,8 +285,76 @@ def get_workspace_bootstrap(project_id: str) -> dict[str, Any]:
                 "gates before attempting generation."
             )
         ),
+        "active_position": get_workspace_position(project_id),
     }
     return bootstrap
+
+
+def get_workspace_position(project_id: str) -> dict[str, int]:
+    """Return the project-local writing position without inferring from empty drafts."""
+
+    manifest = project_loader.load_manifest(project_id)
+    context = build_project_context(manifest)
+    session = _read_project_json(context.runtime_data_dir / "session_state.json", {})
+    try:
+        book_number = int(session.get("active_book_number") or 0) if isinstance(session, dict) else 0
+        chapter_number = int(session.get("active_chapter_number") or 0) if isinstance(session, dict) else 0
+    except (TypeError, ValueError):
+        book_number = 0
+        chapter_number = 0
+    if 1 <= book_number <= int(manifest.book_count) and 1 <= chapter_number <= int(manifest.chapters_per_book):
+        return {"book_number": book_number, "chapter_number": chapter_number}
+
+    chapter_plan = _read_project_json(context.project_dir / "chapter_plan.json", {})
+    candidates: list[dict[str, Any]] = []
+    for book in chapter_plan.get("books") or []:
+        if not isinstance(book, dict):
+            continue
+        for chapter in book.get("chapters") or []:
+            if isinstance(chapter, dict) and _chapter_has_planning_content(chapter):
+                candidates.append(chapter)
+    if candidates:
+        selected = max(
+            candidates,
+            key=lambda item: (
+                str(item.get("updated_at") or item.get("created_at") or ""),
+                int(item.get("book_number") or 0),
+                int(item.get("chapter_number") or 0),
+            ),
+        )
+        return {
+            "book_number": int(selected.get("book_number") or 1),
+            "chapter_number": int(selected.get("chapter_number") or 1),
+        }
+    return {"book_number": 1, "chapter_number": 1}
+
+
+def save_workspace_position(project_id: str, book_number: int, chapter_number: int) -> dict[str, int]:
+    """Persist the author's explicit active book/chapter in project-local session state."""
+
+    manifest = project_loader.load_manifest(project_id)
+    book_number = int(book_number)
+    chapter_number = int(chapter_number)
+    if not 1 <= book_number <= int(manifest.book_count):
+        raise ValueError(f"Book must be between 1 and {int(manifest.book_count)}.")
+    if not 1 <= chapter_number <= int(manifest.chapters_per_book):
+        raise ValueError(f"Chapter must be between 1 and {int(manifest.chapters_per_book)}.")
+
+    context = build_project_context(manifest)
+    path = context.runtime_data_dir / "session_state.json"
+    session = _read_project_json(path, {})
+    session = dict(session) if isinstance(session, dict) else {}
+    session["active_book_number"] = book_number
+    session["active_chapter_number"] = chapter_number
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp")
+    try:
+        temporary.write_text(json.dumps(session, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(temporary, path)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
+    return {"book_number": book_number, "chapter_number": chapter_number}
 
 
 
@@ -318,6 +390,28 @@ def _author_library_payload(
     runtime_books = _read_project_json(runtime_dir / "books.json", [])
     runtime_chapters = _read_project_json(runtime_dir / "chapters.json", [])
     runtime_scenes = _read_project_json(runtime_dir / "scenes.json", [])
+    active_position = get_workspace_position(str(manifest.get("project_id") or context.project_id))
+    approved_continuity = _read_project_json(runtime_dir / "approved_continuity.json", {})
+    continuity_commits = [
+        item
+        for item in ((approved_continuity.get("commits") if isinstance(approved_continuity, dict) else []) or [])
+        if isinstance(item, dict)
+    ]
+    continuity_by_position = {
+        (int(item.get("book_number") or 0), int(item.get("chapter_number") or 0)): item
+        for item in continuity_commits
+        if int(item.get("book_number") or 0) > 0 and int(item.get("chapter_number") or 0) > 0
+    }
+    from app.services import approved_continuity_service
+
+    continuity_reopenings = approved_continuity_service.effective_open_reopenings(
+        approved_continuity if isinstance(approved_continuity, dict) else {}
+    )
+    reopening_by_position = {
+        (int(item.get("book_number") or 0), int(item.get("chapter_number") or 0)): item
+        for item in continuity_reopenings
+        if int(item.get("book_number") or 0) > 0 and int(item.get("chapter_number") or 0) > 0
+    }
 
     questionnaire = template_snapshot.get("questionnaire") if isinstance(template_snapshot, dict) else {}
     questionnaire = questionnaire if isinstance(questionnaire, dict) else {}
@@ -419,6 +513,36 @@ def _author_library_payload(
                 }
             )
 
+    reference_labels: dict[str, str] = {}
+    for collection in canon_collections:
+        for record in collection.get("records") or []:
+            if not isinstance(record, dict):
+                continue
+            internal_id = str(record.get("internal_id") or record.get("record_id") or record.get("item_id") or "").strip()
+            if not internal_id:
+                continue
+            label = str(
+                record.get("name") or record.get("title") or record.get("label")
+                or record.get("event_summary") or record.get("story_code") or ""
+            ).strip()
+            if label:
+                reference_labels[internal_id] = label
+    for collection in canon_collections:
+        for record in collection.get("records") or []:
+            if not isinstance(record, dict):
+                continue
+            internal_id = str(record.get("internal_id") or "").strip()
+            fictional = record.get("fictional_character")
+            historical = str(record.get("historical_figure") or "").strip()
+            if not internal_id or not historical or not isinstance(fictional, list):
+                continue
+            character_names = [reference_labels.get(str(value), str(value)) for value in fictional if str(value).strip()]
+            participants = " and ".join([*character_names, historical])
+            period = str(record.get("date_or_period") or "").strip()
+            interaction = str(record.get("interaction_type") or "").strip().replace("_", " ").title()
+            suffix = " · ".join(value for value in (period, interaction) if value)
+            reference_labels[internal_id] = f"{participants}{f' — {suffix}' if suffix else ''}"
+
     book_plan_books = book_plan.get("books") if isinstance(book_plan, dict) else []
     book_plan_books = book_plan_books if isinstance(book_plan_books, list) else []
     book_workflow = book_plan.get("book_workflow") if isinstance(book_plan, dict) else []
@@ -442,7 +566,10 @@ def _author_library_payload(
             continue
         chapters = book_entry.get("chapters")
         chapters = chapters if isinstance(chapters, list) else []
-        clean_chapters = [item for item in chapters if isinstance(item, dict)]
+        clean_chapters = [
+            item for item in chapters
+            if isinstance(item, dict) and _chapter_has_planning_content(item)
+        ]
         chapters_by_book[book_number] = clean_chapters
         flat_chapters.extend(clean_chapters)
 
@@ -484,7 +611,7 @@ def _author_library_payload(
         book_items.append(
             {
                 "book_number": book_number,
-                "title": str(plan.get("title") or runtime_book.get("title") or f"Book {book_number}"),
+                "title": str(plan.get("title") or runtime_book.get("title") or ""),
                 "time_span": str(plan.get("time_span") or ""),
                 "planning_status": str(plan.get("status") or workflow.get("approval_status") or "not_planned"),
                 "approval_status": str(workflow.get("approval_status") or "not_ready"),
@@ -507,16 +634,57 @@ def _author_library_payload(
             continue
         assigned_events = item.get("assigned_event_refs")
         selected_canon = item.get("selected_canon_refs")
+        chapter_title = str(item.get("chapter_title") or item.get("title") or "").strip()
+        chapter_decorator = str(item.get("chapter_decorator") or "none").strip() or "none"
+        continuity_commit = continuity_by_position.get((book_number, chapter_number)) or {}
+        continuity_reopening = reopening_by_position.get((book_number, chapter_number)) or {}
+        upstream_correction = next(
+            (
+                reopening
+                for reopening in continuity_reopenings
+                if (
+                    int(reopening.get("book_number") or 0),
+                    int(reopening.get("chapter_number") or 0),
+                ) < (book_number, chapter_number)
+            ),
+            {},
+        )
+        reopening_mode = str(continuity_reopening.get("mode") or "")
         chapter_items.append(
             {
                 "book_number": book_number,
                 "chapter_number": chapter_number,
-                "title": str(item.get("title") or f"Chapter {chapter_number}"),
+                "title": chapter_title or f"Chapter {chapter_number}",
+                "chapter_title": chapter_title,
+                "chapter_decorator": chapter_decorator,
                 "status": str(item.get("status") or "planned"),
                 "revision": int(item.get("revision") or 0),
                 "event_count": len(assigned_events) if isinstance(assigned_events, list) else 0,
                 "canon_count": len(selected_canon) if isinstance(selected_canon, list) else 0,
+                "selected_canon_labels": [
+                    str(ref.get("label") or reference_labels.get(str(ref.get("record_id") or "")) or ref.get("record_id") or "").strip()
+                    for ref in (selected_canon if isinstance(selected_canon, list) else [])
+                    if isinstance(ref, dict) and str(ref.get("label") or ref.get("record_id") or "").strip()
+                ],
+                "assigned_event_labels": [
+                    str(ref.get("label") or ref.get("event_summary") or reference_labels.get(str(ref.get("record_id") or ref.get("event_id") or "")) or ref.get("record_id") or ref.get("event_id") or "").strip()
+                    for ref in (assigned_events if isinstance(assigned_events, list) else [])
+                    if isinstance(ref, dict) and str(ref.get("label") or ref.get("event_summary") or ref.get("record_id") or ref.get("event_id") or "").strip()
+                ],
                 "kickoff": str(item.get("generation_kickoff") or ""),
+                "continuity_locked": bool(continuity_commit),
+                "planner_locked": bool(continuity_commit) or reopening_mode == "text_correction" or bool(upstream_correction),
+                "generation_locked": bool(continuity_commit) or bool(continuity_reopening) or bool(upstream_correction),
+                "approved_continuity_commit_id": str(continuity_commit.get("commit_id") or ""),
+                "approved_continuity_generation_id": str(continuity_commit.get("generation_id") or ""),
+                "approved_continuity_committed_at": str(continuity_commit.get("committed_at") or ""),
+                "continuity_reopening": bool(continuity_reopening),
+                "continuity_reopen_id": str(continuity_reopening.get("reopen_id") or ""),
+                "continuity_reopen_mode": reopening_mode,
+                "continuity_reopen_reason": str(continuity_reopening.get("reason") or ""),
+                "continuity_reopened_at": str(continuity_reopening.get("reopened_at") or ""),
+                "upstream_correction_locked": bool(upstream_correction),
+                "upstream_correction": deepcopy(upstream_correction),
             }
         )
 
@@ -561,6 +729,9 @@ def _author_library_payload(
         "template_id": str(manifest.get("template_id") or author_canon.get("template_id") or ""),
         "genre": str(manifest.get("genre") or author_canon.get("genre") or ""),
         "read_only": True,
+        "active_position": active_position,
+        "approved_continuity_count": len(continuity_by_position),
+        "reference_labels": reference_labels,
         "navigation": navigation,
         "universal": {
             "books": {
@@ -595,6 +766,24 @@ def _author_library_payload(
             "remaining_tokens": None,
         },
     }
+
+
+def _chapter_has_planning_content(chapter: dict[str, Any]) -> bool:
+    """Distinguish a real Chapter Plan from an untouched selector placeholder."""
+
+    if str(chapter.get("status") or "").strip().lower() == "complete":
+        return True
+    scalar_fields = (
+        "chapter_title", "title", "generation_kickoff", "pov_type",
+        "pov_omniscient_style", "chapter_objective",
+    )
+    if any(str(chapter.get(field) or "").strip() for field in scalar_fields):
+        return True
+    list_fields = (
+        "selected_canon_refs", "assigned_event_refs", "event_placements", "pov",
+        "restrictions", "story_control_refs", "advanced_sequence",
+    )
+    return any(bool(chapter.get(field)) for field in list_fields)
 
 
 
@@ -1027,8 +1216,7 @@ def _workspace_menu(lifecycle_state: str, read_only: bool) -> list[dict[str, Any
             "group_id": "runtime",
             "label": "Runtime",
             "items": [
-                _enabled_item("runtime_storage_preview", "Project Writing Memory"),
-                _disabled_item("memory_continuity", "Memory / Continuity", "Continuity memory is not yet project-scoped."),
+                _enabled_item("author_voice", "Author's Voice"),
                 (
                     _disabled_item(
                         "validation",

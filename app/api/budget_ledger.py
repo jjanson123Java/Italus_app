@@ -19,7 +19,8 @@ from app.services.ledger_outcome_service import OUTPUT_LIMITS, attempt_outcome, 
 router = APIRouter(prefix="/api/project/{project_id}/budget-ledger", tags=["Budget Ledger"])
 BASIS = ("Recorded costs use the provider's final token usage and the prices in effect for each call. "
          "Totals include archived drafts and calls with recorded usage even when the draft or validation failed. "
-         "Calls awaiting usage are excluded. Provider invoice adjustments may differ.")
+         "Calls awaiting usage are excluded. These calculated costs have not yet been compared with a provider invoice; "
+         "invoice discounts, credits, taxes, and rounding may differ.")
 
 CSV_CALL_FIELDS = {
     "Recorded at": "recorded_at", "Chapter": "location", "Provider": "provider_id", "Model": "model_id",
@@ -48,6 +49,13 @@ def get_ledger(project_id: str, book: int = 0, chapter: int = 0):
     if not (0 <= book <= manifest.book_count and 0 <= chapter <= manifest.chapters_per_book) or (chapter and not book):
         raise HTTPException(422, "Choose a book before selecting a chapter within this project.")
     try:
+        chapter_plan = project_loader.read_json(project_loader.project_dir(project_id) / "chapter_plan.json", {})
+        chapter_titles = {
+            (int(book_row.get("book_number", 0)), int(chapter_row.get("chapter_number", 0))):
+                str(chapter_row.get("chapter_title") or chapter_row.get("title") or "").strip()
+            for book_row in chapter_plan.get("books", [])
+            for chapter_row in book_row.get("chapters", [])
+        }
         data = usage.read_budget_ledger(project_id)
         pending = []
         by_operation = defaultdict(list)
@@ -101,7 +109,10 @@ def get_ledger(project_id: str, book: int = 0, chapter: int = 0):
             if not in_scope(gid):
                 continue
             number, ch = locations.get(gid, (None, None))
-            row["location"] = f"Book {number}, Chapter {ch}" if number and ch else "Chapter unassigned"
+            row["book_number"] = number
+            row["chapter_number"] = ch
+            row["chapter_title"] = chapter_titles.get((number, ch), "") if number and ch else ""
+            row["location"] = (f"Book {number}, Chapter {ch}" + (f" — {row['chapter_title']}" if row["chapter_title"] else "")) if number and ch else "Chapter unassigned"
             row["explanation"], row["references"] = explain_call(row, explanations.get(row["usage_event_id"]))
             calls.append(row)
             code = row["currency"]
@@ -111,9 +122,12 @@ def get_ledger(project_id: str, book: int = 0, chapter: int = 0):
             groups = models.setdefault(code, {})
             count, cost = groups.get(key, (0, Decimal(0)))
             groups[key] = count + 1, cost + amount
-        scope = f"Book {book}, Chapter {chapter}" if chapter else f"Book {book}" if book else "Entire project"
+        scope_title = chapter_titles.get((book, chapter), "") if chapter else ""
+        scope = (f"Book {book}, Chapter {chapter}" + (f" — {scope_title}" if scope_title else "")) if chapter else f"Book {book}" if book else "Entire project"
         return {"project": manifest.project_name, "basis": BASIS, "scope": scope, "books": manifest.book_count,
                 "chapters": manifest.chapters_per_book, "calls": calls, "breakdown": model_tables(models),
+                "chapter_titles": {str(ch): title for (book_number, ch), title in chapter_titles.items()
+                                   if book and book_number == book},
                 "totals": {k: format(v, "f") for k, v in totals.items()},
                 "pending": [item for item in pending if in_scope(item["generation_id"])],
                 "unassigned": sum(row["generation_id"] not in locations for row in data["calls"])}
@@ -185,7 +199,7 @@ def explain_call(call, recorded_outcome=None):
     elif call["provider_status"] == "completed":
         explanation.append("The provider marked this request complete.")
     explanation.append("The charge has been matched to a provider invoice." if call["provider_invoice_reconciled"]
-                       else "Italus calculated this charge from recorded usage and the saved rates. An invoice match has not been recorded.")
+                       else "Italus calculated this charge from provider-reported usage and the saved rates. It has not yet been compared with a provider invoice.")
     references = [(label, call[key]) for label, key in (
         ("Chapter draft this call belongs to", "generation_id"), ("Validation review these requests belong to", "semantic_validation_id"),
         ("Italus entry for this individual charge", "usage_event_id"), ("Provider reference for tracing this request", "provider_request_id"),

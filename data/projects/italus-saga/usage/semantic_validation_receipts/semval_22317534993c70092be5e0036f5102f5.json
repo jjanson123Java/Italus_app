@@ -1,0 +1,1648 @@
+{
+  "authority": {
+    "bounded_to_exact_content": true,
+    "local_non_billable_validation": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "billable": false,
+  "completed_at": "2026-11-25T19:54:53.845318Z",
+  "content_sha256": "2232c286dbd3e51eb6ee4785718fd3836c8113c3f69ca3842da6a3798b293f0f",
+  "content_version_id": "review_version_ea992bd6bf8aa4d724c13dad659cb162",
+  "coverage": {
+    "complete": true,
+    "covered_rule_ids": [
+      "chapter.execution.pov_contract",
+      "chapter.execution.required_event_sequence",
+      "chapter.execution.required_locations",
+      "chapter.execution.required_participants",
+      "chapter.restriction.51e8a37872ff35b5",
+      "chapter.restriction.622f7978c1703ffd",
+      "chapter.restriction.d8ac20441bd227c3",
+      "chapter.restriction.f50c72cb8cb9710f",
+      "prose.ellipses.narrative_justification",
+      "prose.similes.hard_maximum",
+      "reveal.forbidden_future.1be440df3d0fce1c",
+      "reveal.forbidden_future.4242585dd085fee8",
+      "reveal.forbidden_future.4310c37952b70f08",
+      "reveal.forbidden_future.5720968dbb75143d",
+      "story_control.story-control-43694f1e3338401d.compliance"
+    ],
+    "unevaluated_rule_ids": []
+  },
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "qualified_partial_result": false
+  },
+  "generation_id": "gen_c305f3c6c8e1fd3245049e216b95b8fc",
+  "local_execution": {
+    "batches": [
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the clouds to something deliberate and built, establishing a figurative comparison.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "3928c93079a6548db2fee96ad8b2f4e68c267a9e5959883025eb70b2177c438a",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 333,
+        "evidence_ranges": [
+          [
+            136,
+            333
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_136"
+        },
+        "start_offset": 136,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "fa9e3b64faf66021db64848d66716ec71a69d0da504d03241041589076a903c5",
+        "window_count": 19,
+        "window_id": "group_1_part_1_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses a simile by comparing a man's walking to a situation where his feet know a path better than his mind, drawing a figurative comparison to illustrate the subconscious nature of the path's familiarity.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "0d9072a137c79e17b4a10e23f1df3d746790ebcfa8a2ac5d2c3af1fb608f983c",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 1451,
+        "evidence_ranges": [
+          [
+            1137,
+            1451
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_1137"
+        },
+        "start_offset": 1137,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "1486544db9de6c5c080784a8e58e4b2665b25481544bb80850142bb3c89fa4b1",
+        "window_count": 19,
+        "window_id": "group_1_part_2_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses figurative language by comparing the experience of the light to something originating within the character's mind, employing a vivid and evocative description that relies on imagery rather than a literal comparison.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "b1464c97c727f77f9065d21e27835623ae06780ebdc1de3c1a7552e5fee7e90b",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 2055,
+        "evidence_ranges": [
+          [
+            1842,
+            2055
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_1842"
+        },
+        "start_offset": 1842,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "bc36d453bff4d8320fc25123665267e80f5380cef2644db312bfbf9b4ab8b1d1",
+        "window_count": 19,
+        "window_id": "group_1_part_3_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'as if' to compare the fusion of 'he and Italus' with a fused state, employing a figurative comparison of similarity.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "eacedfcd4718e14e1a987d88605f5b7ec8c483b70d45113bd38ce8a603390665",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 2302,
+        "evidence_ranges": [
+          [
+            2106,
+            2302
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_2106"
+        },
+        "start_offset": 2106,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "5ad80bcd40953566e3e922736f350f4affa7f2ba0175f5d6b496f0b88c01a7cc",
+        "window_count": 19,
+        "window_id": "group_1_part_4_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the heat to a brand, creating a figurative comparison of intensity and burning sensation.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "e19e04fede71458b032d7e8124040619ab1639cb8dfabf1697cc75355131d411",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 2357,
+        "evidence_ranges": [
+          [
+            2303,
+            2357
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_2303"
+        },
+        "start_offset": 2303,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "d332d74b3b6c9676609a39565da5fcb809e00d43b97fcf78b6034e5ce26a86a9",
+        "window_count": 19,
+        "window_id": "group_1_part_5_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'did not look like' to compare the pattern of the blisters to burns, employing a figurative comparison of appearance and similarity.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "e366ecf80982c7c897bca931069b38d1c349c2b4036266234af46f19d44249b9",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 3390,
+        "evidence_ranges": [
+          [
+            3233,
+            3390
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_3233"
+        },
+        "start_offset": 3233,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "242a42a9f27fa0dde0bafb8940001f8546ab62ab979cd6c34b8f4dbe33d2fc37",
+        "window_count": 19,
+        "window_id": "group_1_part_6_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'as though' to compare the muffled sound to being wrapped in wet wool, creating a figurative comparison of sensation and effect.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "948a527c4fcf393d0120ad35d50b31e5043e98bc89c00ac70e461ab91664b45e",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 3642,
+        "evidence_ranges": [
+          [
+            3391,
+            3642
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_3391"
+        },
+        "start_offset": 3391,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "b4eb0a8f934e442be4378bd07ec503be8b05d3ddd0600286e1ead5bd754eb1a5",
+        "window_count": 19,
+        "window_id": "group_1_part_7_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the figure to a doorway, creating a figurative comparison of appearance and position.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "a67537ab3643991d6454202da72d833fc796da8ed0a0ba1653e9ddf89942ad36",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 6100,
+        "evidence_ranges": [
+          [
+            5850,
+            6100
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_5850"
+        },
+        "start_offset": 5850,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "595d75de19525cadba552219fc3161e42e59f10b82c6561f534a23a5ba2f7fbc",
+        "window_count": 19,
+        "window_id": "group_1_part_8_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'angled half a hand's width' to compare the trunk's position to a measurement, creating a figurative comparison of size and deviation.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "b6b44eedc511ef291f4114798264e522f084ca3a269868e64467f7589d1e5f83",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 6508,
+        "evidence_ranges": [
+          [
+            6347,
+            6508
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_6347"
+        },
+        "start_offset": 6347,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "0ccebf858b1e1db7286b18160ec593c9aa6e4f8977ca7b17e0581182921abda4",
+        "window_count": 19,
+        "window_id": "group_1_part_9_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses a simile by comparing the gouges in the earth to the marks a plow might leave, drawing a figurative comparison for emphasis.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "2203469a3901978bb1ef4d54ec380821e4c821313a53b94f712d313ae893a27a",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 7549,
+        "evidence_ranges": [
+          [
+            7168,
+            7549
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_7168"
+        },
+        "start_offset": 7168,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "373ec78c6cfcbc41fa8a67cddd0b5045e5e4fbf4897dc3cb88547c2bf232e315",
+        "window_count": 19,
+        "window_id": "group_1_part_10_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The comparison of 'like fingers reaching for something that was no longer there' uses a figurative comparison to describe the roots, aligning with the rule's focus on simile identification.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "c684513946c15a60c55f6dc214e5740bf9aa7830b2829c843d6a7d0c13ce2f38",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 7773,
+        "evidence_ranges": [
+          [
+            7550,
+            7773
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_7550"
+        },
+        "start_offset": 7550,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "bb8ba15ed5cee7280d8c7e6e9a87f2c22d5b886db521a864e201bb891ea23318",
+        "window_count": 19,
+        "window_id": "group_1_part_11_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the bending of wood to living wood and the snapping of timber to dead timber, creating a figurative comparison of their resistance to force.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "8a84024cc87827264ed931cc52ecd56dd16bb763d2a041314f248a9ca1a65148",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 8760,
+        "evidence_ranges": [
+          [
+            8575,
+            8760
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_8575"
+        },
+        "start_offset": 8575,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "caddbe6187feb08c4132b281812bbafde082750eb25c46029223777cbdeebfa3",
+        "window_count": 19,
+        "window_id": "group_1_part_12_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'as if' to compare the mountain's behavior to a process of settling, creating a figurative comparison of ongoing action.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "5c0cb326c6fd5164bfad73b344968ef039caa9ffe77010b057dfbfc2173bc58e",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 8955,
+        "evidence_ranges": [
+          [
+            8817,
+            8955
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_8817"
+        },
+        "start_offset": 8817,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "9dd1c9a1674b35b63a0a4a91cb17773082b1b917ef7135543a0f5f0aa546b2a3",
+        "window_count": 19,
+        "window_id": "group_1_part_13_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The comparison of Luca's speech to a boy claiming a tree walked is a figurative comparison using simile.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "6112a8e6a1a26b027197632a157f4691cd202fc29510630a4850b11a6cb909ff",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 12383,
+        "evidence_ranges": [
+          [
+            12141,
+            12383
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_12141"
+        },
+        "start_offset": 12141,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "8e8a473abcfd4ae8c0ad4dcfd300288160ab2ce5ae67c08abb1700efc3cec226",
+        "window_count": 19,
+        "window_id": "group_1_part_14_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'felt less like' to compare a subjective experience (knowledge) to a state of being, employing a figurative comparison of feeling versus learning.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "83c56faffd7a90bb788ebbf9c1272ff07494e8fbb14112a42dba4841ac00843d",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 15479,
+        "evidence_ranges": [
+          [
+            15265,
+            15479
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_15265"
+        },
+        "start_offset": 15265,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "7ddf109866183f2f2fd35f809df767986e7d85e06c50b54b4a02f9eafcfb7b9b",
+        "window_count": 19,
+        "window_id": "group_1_part_15_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'as though' to compare the man's appearance to a deliberate act, creating a figurative comparison of his actions with a carefully considered reveal.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "2bdcf61ca1890fe82a49d0a99d2c5809812b9b012d5aeff383af2b8928baff92",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 16614,
+        "evidence_ranges": [
+          [
+            16198,
+            16614
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_16198"
+        },
+        "start_offset": 16198,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "46d12725264b8abe727ba5dac6a1951069a5f867a3697ac785ecf8aed9f0ec92",
+        "window_count": 19,
+        "window_id": "group_1_part_16_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses \\\"as though\\\" to compare Luca's understanding of the word \\\"pray\\\" to that of someone learning a language, creating a figurative comparison of comprehension levels.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "2b657dd91e590ed27c80a07caca4f091b7db1f4f19b62e673c0ae06ba31ce9a7",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 19120,
+        "evidence_ranges": [
+          [
+            19027,
+            19120
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_19027"
+        },
+        "start_offset": 19027,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "4518413e76197d2dd481cf39cd18257358a99d63496ba21c01fa456469dd3832",
+        "window_count": 19,
+        "window_id": "group_1_part_17_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\", \"rationale\":\"The sentence uses \\\"question\\\" and \\\"asking\\\" to draw a comparison between a situation where someone doesn't challenge authority and a situation where someone simply asks a question, implying a figurative comparison of behavior.\", \"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "5a3ae0adce33bae6785c225440669c39459296c98b6a11316b3c792d9a7ef83c",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 19205,
+        "evidence_ranges": [
+          [
+            19122,
+            19205
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_19122"
+        },
+        "start_offset": 19122,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "d2ba585f3273b45a988647619616cf88a346b28c3a86c9bf63f02b40b46d5621",
+        "window_count": 19,
+        "window_id": "group_1_part_18_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the disturbed ground to 'ordinary forest floor,' creating a figurative comparison of appearance.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "73cf3b4ddae58c566e1853aeea869d3719780c99594fe7e094f49013011cc052",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 21750,
+        "evidence_ranges": [
+          [
+            21552,
+            21750
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_2232c286dbd3_14d9b9e2_21552"
+        },
+        "start_offset": 21552,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "3de74d814e765fcd5e175449ccf7e174b092ad90b35f2cd966a1e4d9fe279043",
+        "window_count": 19,
+        "window_id": "group_1_part_19_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_2",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "chapter.restriction.622f7978c1703ffd"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "3128fa05dbab9d89349fa638a17516b06c4d16cdb4544d82a799a9a2072d7e9b",
+        "window_count": 1,
+        "window_id": "group_2_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_3",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "chapter.restriction.f50c72cb8cb9710f"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "0f7cfbc75d0461592a6068b1d43526a1c8c6c457ddfc8213b08316d70577e6ac",
+        "window_count": 1,
+        "window_id": "group_3_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_4",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "chapter.restriction.d8ac20441bd227c3"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "75cc6ad5a07f3a6add9778d7c780826cb604e88aa5b8d89f950251d634930d6c",
+        "window_count": 1,
+        "window_id": "group_4_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_5",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "chapter.restriction.51e8a37872ff35b5"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "7e24a95ccc7013632052e54aeabbbdb209320f156cba0b9b5c8888c59f0d15b4",
+        "window_count": 1,
+        "window_id": "group_5_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_6",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "reveal.forbidden_future.1be440df3d0fce1c"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "0905b71c45d8c615f6a01764842fefef1b6b5a3ec705746228c559da303a25dc",
+        "window_count": 1,
+        "window_id": "group_6_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_7",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "reveal.forbidden_future.4242585dd085fee8"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "7e9a321e4a19452ff8fe61448b27c421f33bd0595902939ff39707897cded3f4",
+        "window_count": 1,
+        "window_id": "group_7_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_8",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "reveal.forbidden_future.5720968dbb75143d"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "39f0a34e953885f8bf152eddfd6fd4bb924bdaef7b51ab691478e48a1b189510",
+        "window_count": 1,
+        "window_id": "group_8_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_9",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "reveal.forbidden_future.4310c37952b70f08"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "d298d4ab2fed9542187061779ee13b4d29cc54d622db6a14f985fac6a2bca206",
+        "window_count": 1,
+        "window_id": "group_9_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_10",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "6d9c80eca3d7d75a626d6142eec5641ecc4d2eea0571c5535a39c7b4bfda018c",
+        "window_count": 7,
+        "window_id": "group_10_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_10",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "17780c0bd426012262fc0f764f03f579cf2753b92afe187069b572cb36e39dc8",
+        "window_count": 7,
+        "window_id": "group_10_part_2_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_10",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "969111cd9e13ac1ab51f379115bfdaba4b7e85eb5f2502541c10b35d81174f9d",
+        "window_count": 7,
+        "window_id": "group_10_part_3_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_10",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "685fbe37beb37168fd9eca2c708cb2ba0cf16bb56ba77b5c3ecf0ce1ba55f9ea",
+        "window_count": 7,
+        "window_id": "group_10_part_4_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_10",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "ea1f0354aa677591557a6b382ec1fdbc1bc83d40a64bc70fe886600669655489",
+        "window_count": 7,
+        "window_id": "group_10_part_5_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_10",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "3f565eaa02c830e0de8cac030c6a9ee3ad377ef4e77a3527819a723f1791b6f9",
+        "window_count": 7,
+        "window_id": "group_10_part_6_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_10",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "c37b7fca22b3980e2d8ff5a025b9291c417db1f85db7439400d18390f1365b17",
+        "window_count": 7,
+        "window_id": "group_10_part_7_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_11",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "chapter.execution.required_locations"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "6992eb308b76c84f73dbfd7677910315cadace99aba2d956f2d3848ac9f8b64b",
+        "window_count": 1,
+        "window_id": "group_11_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_559d89bc1fc289ecf8ba376010585375",
+        "edited_evidence_ids": [],
+        "end_offset": 0,
+        "evidence_ranges": [],
+        "executions": [],
+        "merge_key": "rule_12",
+        "reused_from": "semval_3163b02eae7c8f287cc2d567a7795e23",
+        "rule_ids": [
+          "chapter.execution.pov_contract"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {},
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "f5c0344f99ecc3216cf811262070ac53a497968582b47951c60fce986e04dc86",
+        "window_count": 1,
+        "window_id": "group_12_part_1_full"
+      }
+    ],
+    "coverage_complete": true
+  },
+  "model_context_capacity": 131072,
+  "model_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+  "model_id": "gemma3:4b",
+  "operational_failures": [],
+  "project_id": "italus-saga",
+  "prompt_version": "local-semantic-compact-classification-v32-parent-baseline",
+  "provider_id": "ollama_local",
+  "provider_output_sha256": "56c8a9668be496cb3c31b302980ae80ee62ca67ee0e8d293d5378fc535c1e3ea",
+  "provider_status": "local_completed",
+  "provider_stop_reason": "completed",
+  "provider_system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+  "provider_user_prompt_sha256": "a155fcfae41f68549f088a2b21a9c93ca52309ee7ac8394fa1036fb3b8595320",
+  "raw_provider_outputs": [
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the clouds to something deliberate and built, establishing a figurative comparison.\", \"evidence_excerpts\": [\"Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_1\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_1\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the clouds to something deliberate and built, establishing a figurative comparison.\", \"evidence_excerpts\": [\"Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses a simile by comparing a man's walking to a situation where his feet know a path better than his mind, drawing a figurative comparison to illustrate the subconscious nature of the path's familiarity.\", \"evidence_excerpts\": [\"He had come up the goat path without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_2\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_2\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses a simile by comparing a man's walking to a situation where his feet know a path better than his mind, drawing a figurative comparison to illustrate the subconscious nature of the path's familiarity.\", \"evidence_excerpts\": [\"He had come up the goat path without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses figurative language by comparing the experience of the light to something originating within the character's mind, employing a vivid and evocative description that relies on imagery rather than a literal comparison.\", \"evidence_excerpts\": [\"The light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_3\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_3\", \"verdict\": \"FAIL\", \"rationale\": \"Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.\", \"evidence_excerpts\": [\"The light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as if' to compare the fusion of 'he and Italus' with a fused state, employing a figurative comparison of similarity.\", \"evidence_excerpts\": [\"The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_4\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_4\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as if' to compare the fusion of 'he and Italus' with a fused state, employing a figurative comparison of similarity.\", \"evidence_excerpts\": [\"The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the heat to a brand, creating a figurative comparison of intensity and burning sensation.\", \"evidence_excerpts\": [\"Heat bloomed under his palm like a brand pressed flat.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_5\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_5\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the heat to a brand, creating a figurative comparison of intensity and burning sensation.\", \"evidence_excerpts\": [\"Heat bloomed under his palm like a brand pressed flat.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'did not look like' to compare the pattern of the blisters to burns, employing a figurative comparison of appearance and similarity.\", \"evidence_excerpts\": [\"The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_6\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_6\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'did not look like' to compare the pattern of the blisters to burns, employing a figurative comparison of appearance and similarity.\", \"evidence_excerpts\": [\"The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as though' to compare the muffled sound to being wrapped in wet wool, creating a figurative comparison of sensation and effect.\", \"evidence_excerpts\": [\"Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_7\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_7\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as though' to compare the muffled sound to being wrapped in wet wool, creating a figurative comparison of sensation and effect.\", \"evidence_excerpts\": [\"Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the figure to a doorway, creating a figurative comparison of appearance and position.\", \"evidence_excerpts\": [\"He came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_8\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_8\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the figure to a doorway, creating a figurative comparison of appearance and position.\", \"evidence_excerpts\": [\"He came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'angled half a hand's width' to compare the trunk's position to a measurement, creating a figurative comparison of size and deviation.\", \"evidence_excerpts\": [\"Against the sky, its trunk angled half a hand's width off the line it had held for as long as Luca had been climbing up to look at it—most of his fourteen years.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_9\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_9\", \"verdict\": \"FAIL\", \"rationale\": \"Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.\", \"evidence_excerpts\": [\"Against the sky, its trunk angled half a hand's width off the line it had held for as long as Luca had been climbing up to look at it—most of his fourteen years.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses a simile by comparing the gouges in the earth to the marks a plow might leave, drawing a figurative comparison for emphasis.\", \"evidence_excerpts\": [\"The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_10\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_10\", \"verdict\": \"FAIL\", \"rationale\": \"Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.\", \"evidence_excerpts\": [\"The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The comparison of 'like fingers reaching for something that was no longer there' uses a figurative comparison to describe the roots, aligning with the rule's focus on simile identification.\", \"evidence_excerpts\": [\"Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_11\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_11\", \"verdict\": \"PASS\", \"rationale\": \"The comparison of 'like fingers reaching for something that was no longer there' uses a figurative comparison to describe the roots, aligning with the rule's focus on simile identification.\", \"evidence_excerpts\": [\"Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the bending of wood to living wood and the snapping of timber to dead timber, creating a figurative comparison of their resistance to force.\", \"evidence_excerpts\": [\"He traced the run of the furrows and the exposed roots, noting how they bent rather than broke clean, giving way like living wood under slow strain instead of snapping like dead timber.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_12\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_12\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the bending of wood to living wood and the snapping of timber to dead timber, creating a figurative comparison of their resistance to force.\", \"evidence_excerpts\": [\"He traced the run of the furrows and the exposed roots, noting how they bent rather than broke clean, giving way like living wood under slow strain instead of snapping like dead timber.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as if' to compare the mountain's behavior to a process of settling, creating a figurative comparison of ongoing action.\", \"evidence_excerpts\": [\"Beneath the dry crust, it was still cool and faintly damp, as if the mountain had not yet finished settling around what had happened here.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_13\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_13\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as if' to compare the mountain's behavior to a process of settling, creating a figurative comparison of ongoing action.\", \"evidence_excerpts\": [\"Beneath the dry crust, it was still cool and faintly damp, as if the mountain had not yet finished settling around what had happened here.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The comparison of Luca's speech to a boy claiming a tree walked is a figurative comparison using simile.\", \"evidence_excerpts\": [\"Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_14\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_14\", \"verdict\": \"PASS\", \"rationale\": \"The comparison of Luca's speech to a boy claiming a tree walked is a figurative comparison using simile.\", \"evidence_excerpts\": [\"Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'felt less like' to compare a subjective experience (knowledge) to a state of being, employing a figurative comparison of feeling versus learning.\", \"evidence_excerpts\": [\"He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_15\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_15\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'felt less like' to compare a subjective experience (knowledge) to a state of being, employing a figurative comparison of feeling versus learning.\", \"evidence_excerpts\": [\"He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as though' to compare the man's appearance to a deliberate act, creating a figurative comparison of his actions with a carefully considered reveal.\", \"evidence_excerpts\": [\"The path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_16\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_16\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as though' to compare the man's appearance to a deliberate act, creating a figurative comparison of his actions with a carefully considered reveal.\", \"evidence_excerpts\": [\"The path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses \\\"as though\\\" to compare Luca's understanding of the word \\\"pray\\\" to that of someone learning a language, creating a figurative comparison of comprehension levels.\", \"evidence_excerpts\": [\"\\\"Pray,\\\" Luca repeated, as though the word belonged to some language he had only half learned.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_17\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_17\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses \\\"as though\\\" to compare Luca's understanding of the word \\\"pray\\\" to that of someone learning a language, creating a figurative comparison of comprehension levels.\", \"evidence_excerpts\": [\"\\\"Pray,\\\" Luca repeated, as though the word belonged to some language he had only half learned.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses \\\"question\\\" and \\\"asking\\\" to draw a comparison between a situation where someone doesn't challenge authority and a situation where someone simply asks a question, implying a figurative comparison of behavior.\", \"evidence_excerpts\": [\"\\\"It is the one reason no one in a village like yours will question past the asking.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_18\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_18\", \"verdict\": \"FAIL\", \"rationale\": \"Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.\", \"evidence_excerpts\": [\"\\\"It is the one reason no one in a village like yours will question past the asking.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the disturbed ground to 'ordinary forest floor,' creating a figurative comparison of appearance.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_19\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_19\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the disturbed ground to 'ordinary forest floor,' creating a figurative comparison of appearance.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"]}]}]}"
+  ],
+  "receipt_sha256": "814bbda31a7bbae390cd47f5c95cff7dd9b9a1630ebd854b15c5cf8bd9e502be",
+  "reconciliation_policy_version": "global-semantic-reconciliation-v31-edit-only",
+  "rule_set_sha256": "7e1f1dc4a66016938eba6f1e45b9a72b420b8b1fc0d891fba34569a3bcda3728",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_22317534993c70092be5e0036f5102f5",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "billable": false,
+    "cost_usd": 0,
+    "model_id": "gemma3:4b",
+    "operation_kind": "local_semantic_validation",
+    "provider_id": "ollama_local"
+  },
+  "validator_contract_sha256": "f7be62b9ae98203deeb6f9347265d7d6e1bd5ab63a335bc9b80dd83d7ce30de8",
+  "verdicts": [
+    {
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [],
+      "rationale": "The saved chapter contains no ellipses.",
+      "rule_id": "prose.ellipses.narrative_justification",
+      "verdict": "PASS"
+    },
+    {
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "evt_5d3a9168c11e49f9aad230d5834868a9",
+          "evidence_excerpts": [
+            "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.",
+            "Above him the crown of the pine stood torn open where the strike had gone to ground, a raw pale wound through bark that had been whole a breath before, resin running from it fast now, forced out by heat rather than drawn out by season.",
+            "A man climbed toward Italus with his head down against the wind."
+          ],
+          "kind": "ordered_presence",
+          "rationale": "Italus found the configured event anchors in the saved prose.",
+          "reconciliation_source": "deterministic_event_anchors",
+          "start_offset": 0,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "evt_7f5813ffa94e4620accdc52b7850e735",
+          "evidence_excerpts": [
+            "Luca had slept badly, the way he always slept the nights before he meant to climb higher than the flock required, and he woke before his mother did, before even the goats had begun their restless complaining in the pen below the house.",
+            "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless.",
+            "The tree stood four paces further down the incline than it ought to have."
+          ],
+          "kind": "ordered_presence",
+          "rationale": "Italus found the configured event anchors in the saved prose.",
+          "reconciliation_source": "deterministic_event_anchors",
+          "start_offset": 4308,
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [
+        "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.",
+        "Above him the crown of the pine stood torn open where the strike had gone to ground, a raw pale wound through bark that had been whole a breath before, resin running from it fast now, forced out by heat rather than drawn out by season.",
+        "A man climbed toward Italus with his head down against the wind.",
+        "Luca had slept badly, the way he always slept the nights before he meant to climb higher than the flock required, and he woke before his mother did, before even the goats had begun their restless complaining in the pen below the house.",
+        "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless."
+      ],
+      "evidence_reconciliation": {
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "reason_codes": []
+        }
+      },
+      "local_classification": "APPLICATION_PROVEN",
+      "provider_verdict": null,
+      "rationale": "Italus proved every configured requirement from exact saved-prose anchors.",
+      "rule_id": "chapter.execution.required_event_sequence",
+      "verdict": "PASS"
+    },
+    {
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+          "entity_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+          "evidence_excerpts": [
+            "Luca"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 4308,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "char_719cd0333a9840efa32e1870e223b939",
+          "entity_id": "char_719cd0333a9840efa32e1870e223b939",
+          "evidence_excerpts": [
+            "man"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 901,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+          "entity_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+          "evidence_excerpts": [
+            "pine"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 408,
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [
+        "Luca",
+        "man",
+        "pine"
+      ],
+      "evidence_reconciliation": {
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "reason_codes": []
+        }
+      },
+      "local_classification": "APPLICATION_PROVEN",
+      "provider_verdict": null,
+      "rationale": "Italus proved every configured requirement from exact saved-prose anchors.",
+      "rule_id": "chapter.execution.required_participants",
+      "verdict": "PASS"
+    },
+    {
+      "clause_results": [
+        {
+          "clause_id": "simile_candidate_1",
+          "evidence_excerpts": [
+            "Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles."
+          ],
+          "kind": "simile_candidate",
+          "label": "Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.",
+          "rationale": "The sentence uses 'like' to compare the clouds to something deliberate and built, establishing a figurative comparison.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_2",
+          "evidence_excerpts": [
+            "He had come up the goat path without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint."
+          ],
+          "kind": "simile_candidate",
+          "label": "He had come up the goat path without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint.",
+          "rationale": "The sentence uses a simile by comparing a man's walking to a situation where his feet know a path better than his mind, drawing a figurative comparison to illustrate the subconscious nature of the path's familiarity.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_3",
+          "evidence_excerpts": [
+            "The light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark."
+          ],
+          "kind": "simile_candidate",
+          "label": "The light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark.",
+          "rationale": "Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "clause_id": "simile_candidate_4",
+          "evidence_excerpts": [
+            "The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate."
+          ],
+          "kind": "simile_candidate",
+          "label": "The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate.",
+          "rationale": "The sentence uses 'as if' to compare the fusion of 'he and Italus' with a fused state, employing a figurative comparison of similarity.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_5",
+          "evidence_excerpts": [
+            "Heat bloomed under his palm like a brand pressed flat."
+          ],
+          "kind": "simile_candidate",
+          "label": "Heat bloomed under his palm like a brand pressed flat.",
+          "rationale": "The sentence uses 'like' to compare the heat to a brand, creating a figurative comparison of intensity and burning sensation.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_6",
+          "evidence_excerpts": [
+            "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal."
+          ],
+          "kind": "simile_candidate",
+          "label": "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal.",
+          "rationale": "The sentence uses 'did not look like' to compare the pattern of the blisters to burns, employing a figurative comparison of appearance and similarity.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_7",
+          "evidence_excerpts": [
+            "Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool."
+          ],
+          "kind": "simile_candidate",
+          "label": "Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.",
+          "rationale": "The sentence uses 'as though' to compare the muffled sound to being wrapped in wet wool, creating a figurative comparison of sensation and effect.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_8",
+          "evidence_excerpts": [
+            "He came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving."
+          ],
+          "kind": "simile_candidate",
+          "label": "He came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.",
+          "rationale": "The sentence uses 'like' to compare the figure to a doorway, creating a figurative comparison of appearance and position.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_9",
+          "evidence_excerpts": [
+            "Against the sky, its trunk angled half a hand's width off the line it had held for as long as Luca had been climbing up to look at it—most of his fourteen years."
+          ],
+          "kind": "simile_candidate",
+          "label": "Against the sky, its trunk angled half a hand's width off the line it had held for as long as Luca had been climbing up to look at it—most of his fourteen years.",
+          "rationale": "Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "clause_id": "simile_candidate_10",
+          "evidence_excerpts": [
+            "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless."
+          ],
+          "kind": "simile_candidate",
+          "label": "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless.",
+          "rationale": "Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "clause_id": "simile_candidate_11",
+          "evidence_excerpts": [
+            "Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there."
+          ],
+          "kind": "simile_candidate",
+          "label": "Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there.",
+          "rationale": "The comparison of 'like fingers reaching for something that was no longer there' uses a figurative comparison to describe the roots, aligning with the rule's focus on simile identification.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_12",
+          "evidence_excerpts": [
+            "He traced the run of the furrows and the exposed roots, noting how they bent rather than broke clean, giving way like living wood under slow strain instead of snapping like dead timber."
+          ],
+          "kind": "simile_candidate",
+          "label": "He traced the run of the furrows and the exposed roots, noting how they bent rather than broke clean, giving way like living wood under slow strain instead of snapping like dead timber.",
+          "rationale": "The sentence uses 'like' to compare the bending of wood to living wood and the snapping of timber to dead timber, creating a figurative comparison of their resistance to force.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_13",
+          "evidence_excerpts": [
+            "Beneath the dry crust, it was still cool and faintly damp, as if the mountain had not yet finished settling around what had happened here."
+          ],
+          "kind": "simile_candidate",
+          "label": "Beneath the dry crust, it was still cool and faintly damp, as if the mountain had not yet finished settling around what had happened here.",
+          "rationale": "The sentence uses 'as if' to compare the mountain's behavior to a process of settling, creating a figurative comparison of ongoing action.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_14",
+          "evidence_excerpts": [
+            "Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked."
+          ],
+          "kind": "simile_candidate",
+          "label": "Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked.",
+          "rationale": "The comparison of Luca's speech to a boy claiming a tree walked is a figurative comparison using simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_15",
+          "evidence_excerpts": [
+            "He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was."
+          ],
+          "kind": "simile_candidate",
+          "label": "He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was.",
+          "rationale": "The sentence uses 'felt less like' to compare a subjective experience (knowledge) to a state of being, employing a figurative comparison of feeling versus learning.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_16",
+          "evidence_excerpts": [
+            "The path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless."
+          ],
+          "kind": "simile_candidate",
+          "label": "The path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless.",
+          "rationale": "The sentence uses 'as though' to compare the man's appearance to a deliberate act, creating a figurative comparison of his actions with a carefully considered reveal.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_17",
+          "evidence_excerpts": [
+            "\"Pray,\" Luca repeated, as though the word belonged to some language he had only half learned."
+          ],
+          "kind": "simile_candidate",
+          "label": "\"Pray,\" Luca repeated, as though the word belonged to some language he had only half learned.",
+          "rationale": "The sentence uses \"as though\" to compare Luca's understanding of the word \"pray\" to that of someone learning a language, creating a figurative comparison of comprehension levels.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_18",
+          "evidence_excerpts": [
+            "\"It is the one reason no one in a village like yours will question past the asking."
+          ],
+          "kind": "simile_candidate",
+          "label": "\"It is the one reason no one in a village like yours will question past the asking.",
+          "rationale": "Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "clause_id": "simile_candidate_19",
+          "evidence_excerpts": [
+            "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+          ],
+          "kind": "simile_candidate",
+          "label": "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.",
+          "rationale": "The sentence uses 'like' to compare the disturbed ground to 'ordinary forest floor,' creating a figurative comparison of appearance.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "evidence_excerpts": [
+        "Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.",
+        "He had come up the goat path without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint.",
+        "The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate.",
+        "Heat bloomed under his palm like a brand pressed flat.",
+        "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal.",
+        "Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.",
+        "He came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.",
+        "Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there.",
+        "He traced the run of the furrows and the exposed roots, noting how they bent rather than broke clean, giving way like living wood under slow strain instead of snapping like dead timber.",
+        "Beneath the dry crust, it was still cool and faintly damp, as if the mountain had not yet finished settling around what had happened here.",
+        "Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked.",
+        "He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was.",
+        "The path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless.",
+        "\"Pray,\" Luca repeated, as though the word belonged to some language he had only half learned.",
+        "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+      ],
+      "rationale": "Italus verified 15 simile(s), found 0 ambiguous comparison(s), and applied the configured maximum of 12.",
+      "rule_id": "prose.similes.hard_maximum",
+      "verdict": "FAIL",
+      "window_coverage": {
+        "completed": 19,
+        "required": 19
+      }
+    },
+    {
+      "carried_forward_from_semantic_validation_id": "semval_3163b02eae7c8f287cc2d567a7795e23",
+      "evidence_excerpts": [
+        "The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate."
+      ],
+      "rationale": "The supporting evidence is intact on this saved version.",
+      "rule_id": "chapter.restriction.622f7978c1703ffd",
+      "verdict": "PASS"
+    },
+    {
+      "carried_forward_from_semantic_validation_id": "semval_3163b02eae7c8f287cc2d567a7795e23",
+      "evidence_excerpts": [
+        "to have come to these heights only a handful of years before in search of solitude and God"
+      ],
+      "rationale": "The supporting evidence is intact on this saved version.",
+      "rule_id": "chapter.restriction.f50c72cb8cb9710f",
+      "verdict": "PASS"
+    },
+    {
+      "carried_forward_from_semantic_validation_id": "semval_3163b02eae7c8f287cc2d567a7795e23",
+      "evidence_excerpts": [
+        "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+      ],
+      "rationale": "The supporting evidence is intact on this saved version.",
+      "rule_id": "chapter.restriction.d8ac20441bd227c3",
+      "verdict": "PASS"
+    },
+    {
+      "carried_forward_from_semantic_validation_id": "semval_3163b02eae7c8f287cc2d567a7795e23",
+      "evidence_excerpts": [
+        "He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was."
+      ],
+      "rationale": "The supporting evidence is intact on this saved version.",
+      "rule_id": "chapter.restriction.51e8a37872ff35b5",
+      "verdict": "PASS"
+    },
+    {
+      "carried_forward_from_semantic_validation_id": "semval_3163b02eae7c8f287cc2d567a7795e23",
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "rationale": "The supporting evidence is intact on this saved version.",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "verdict": "PASS"
+    },
+    {
+      "carried_forward_from_semantic_validation_id": "semval_3163b02eae7c8f287cc2d567a7795e23",
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "rationale": "The supporting evidence is intact on this saved version.",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "verdict": "PASS"
+    },
+    {
+      "carried_forward_from_semantic_validation_id": "semval_3163b02eae7c8f287cc2d567a7795e23",
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "rationale": "The supporting evidence is intact on this saved version.",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "verdict": "PASS"
+    },
+    {
+      "carried_forward_from_semantic_validation_id": "semval_3163b02eae7c8f287cc2d567a7795e23",
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "rationale": "The supporting evidence is intact on this saved version.",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "verdict": "PASS"
+    },
+    {
+      "carried_forward_from_semantic_validation_id": "semval_3163b02eae7c8f287cc2d567a7795e23",
+      "clause_results": [
+        {
+          "clause_id": "required_1",
+          "evidence_excerpts": [
+            "His palm met the bark, flat and solid, fingers spread instinctively to brace his weight.",
+            "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken",
+            "resin running from it fast now, forced out by heat rather than drawn out by season",
+            "Tell them you come up to pray."
+          ],
+          "kind": "required_content",
+          "label": "Reveal only the approved 589 storm fragment: mature Italus in the storm, a human figure in direct contact with the tree, lightning injury, scorched palms, resin/cambium damage, and immediate sensory aftermath. Return to Luca's 789 discovery before explaining the man's age, longevity, full biological connection, later identities, or future role. In the 789 mainline he appears only as a reclusive monk who later advises Luca to use prayer as a credible cover story.",
+          "rationale": "The supporting evidence is intact on this saved version.",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [
+            "Luca climbed the rest of the way alone, as he always did.",
+            "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+            "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+            "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Farovald is a guardian or Guardian Zero.",
+          "rationale": "The supporting evidence is intact on this saved version.",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_2",
+          "evidence_excerpts": [
+            "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.",
+            "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Farovald's exact age or full lifespan.",
+          "rationale": "The supporting evidence is intact on this saved version.",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_3",
+          "evidence_excerpts": [
+            "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Farovald is immortal by magic.",
+          "rationale": "The supporting evidence is intact on this saved version.",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_4",
+          "evidence_excerpts": [
+            "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Farovald and Italus communicate telepathically or linguistically.",
+          "rationale": "The supporting evidence is intact on this saved version.",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_5",
+          "evidence_excerpts": [
+            "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Farovald's later aliases, later interventions, or final fate.",
+          "rationale": "The supporting evidence is intact on this saved version.",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "narrative_weight",
+          "evidence_excerpts": [
+            "I know this mountain better than most who have never shepherded on it."
+          ],
+          "kind": "qualitative_policy",
+          "label": "brief_clue",
+          "rationale": "The supporting evidence is intact on this saved version.",
+          "verdict": "PASS"
+        }
+      ],
+      "evidence_excerpts": [
+        "His palm met the bark, flat and solid, fingers spread instinctively to brace his weight.",
+        "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken",
+        "resin running from it fast now, forced out by heat rather than drawn out by season",
+        "Tell them you come up to pray."
+      ],
+      "rationale": "Every configured requirement was checked against the saved chapter.",
+      "rule_id": "story_control.story-control-43694f1e3338401d.compliance",
+      "verdict": "PASS"
+    },
+    {
+      "carried_forward_from_semantic_validation_id": "semval_3163b02eae7c8f287cc2d567a7795e23",
+      "clause_results": [
+        {
+          "clause_id": "loc_17d98e3790b3484793f75c28a64dbd9b",
+          "evidence_excerpts": [
+            "High on the Pollino ridge, morning came to a mountain washed clean of storm",
+            "Pollino in high summer was a country of abrupt transitions"
+          ],
+          "kind": "required_presence",
+          "label": "Pollino / Southern Italy",
+          "rationale": "The supporting evidence is intact on this saved version.",
+          "verdict": "PASS"
+        }
+      ],
+      "evidence_excerpts": [
+        "High on the Pollino ridge, morning came to a mountain washed clean of storm",
+        "Pollino in high summer was a country of abrupt transitions"
+      ],
+      "rationale": "The supporting evidence is intact on this saved version.",
+      "rule_id": "chapter.execution.required_locations",
+      "verdict": "PASS"
+    },
+    {
+      "carried_forward_from_semantic_validation_id": "semval_3163b02eae7c8f287cc2d567a7795e23",
+      "evidence_excerpts": [],
+      "rationale": "The earlier finding needs a new assessment against the saved text.",
+      "rule_id": "chapter.execution.pov_contract",
+      "verdict": "UNKNOWN"
+    }
+  ]
+}

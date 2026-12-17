@@ -15,7 +15,7 @@
   </script>
 
   <link rel="stylesheet" href="styles.css?v=20260825-responsive-display-v1-1-full-viewport" />
-  <link rel="stylesheet" href="workspace.css?v=settings-menu-1" />
+  <link rel="stylesheet" href="workspace.css?v=editorial-observation-disclosure-v2" />
   <link rel="stylesheet" href="/assets/themes/themes.css?v=20260903-primary33-2-1a2-project-model-theme-alignment-v1" />
 </head>
 
@@ -47,6 +47,8 @@
           <div class="workspace-view-menu-panel" id="settings-options" hidden>
             <button type="button" class="workspace-view-submenu-trigger" data-top-menu="engine"
                     title="Inspect and recover the local semantic engine.">Engine</button>
+            <button type="button" class="workspace-view-submenu-trigger" data-workspace-section="runtime_storage_preview"
+                    title="Inspect project-local runtime files and storage readiness.">Project Storage Status</button>
             <div class="workspace-view-menu">
               <button type="button" class="workspace-view-submenu-trigger" data-top-menu="view" id="workspace-view-trigger"
                       aria-expanded="false" aria-controls="workspace-view-menu-panel">View <span aria-hidden="true">›</span></button>
@@ -110,7 +112,6 @@
           <h3>Project</h3>
           <button type="button" data-workspace-section="dashboard">Dashboard</button>
           <button type="button" data-workspace-section="project_runtime_context">Project Context</button>
-          <button type="button" data-workspace-section="runtime_storage_preview">Writing Memory</button>
           <button type="button" data-workspace-section="budget_plan">Budget Plan</button>
         </section>
 
@@ -137,7 +138,7 @@
 
         <section>
           <h3>Advanced</h3>
-          <button type="button" data-workspace-section="memory_continuity" disabled>Continuity</button>
+          <button type="button" data-workspace-section="author_voice">Author's Voice</button>
           <button type="button" data-workspace-section="validation" disabled>Validation &amp; Review</button>
           <button type="button" data-workspace-section="output" disabled>Export</button>
         </section>
@@ -177,8 +178,13 @@
   </div>
 
   <script src="/js/theme_manager.js?v=20260825-fantasy-theme-v1-1-layout-art"></script>
-  <script src="/js/book_ledger.js?v=provider-outcomes-1"></script>
-  <script src="/js/budget_ledger.js?v=provider-outcomes-1"></script>
-  <script src="workspace.js?v=settings-menu-1"></script>
+  <script src="/js/book_ledger.js?v=chapter-title-decorators-1"></script>
+  <script src="/js/budget_ledger.js?v=chapter-title-decorators-1"></script>
+  <script src="/js/validation-card-details.js?v=editorial-observation-disclosure-v3"></script>
+  <script src="/js/validation-version-state.js?v=accepted-child-lineage-v1"></script>
+  <script src="/js/approved-continuity-state.js?v=required-events-v1"></script>
+  <script src="/js/generation-progress.js?v=bounded-simile-repair-v1"></script>
+  <script src="/js/generation-candidate-view.js?v=generation-candidate-layout-v1"></script>
+  <script src="workspace.js?v=generation-candidate-layout-v1"></script>
 </body>
 </html>

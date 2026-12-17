@@ -33,8 +33,10 @@ app = FastAPI(title="Narrative Studio API", version="0.1.0")
 
 @app.on_event("startup")
 def check_local_semantic_readiness() -> None:
-    # Optional local validation never blocks the application from starting.
-    local_semantic_model_adapter.initialize_readiness()
+    # Local validation never blocks the application from starting, but the
+    # author should not have to start Ollama separately after launching Italus.
+    # The adapter remains loopback-only and verifies the configured model.
+    local_semantic_model_adapter.initialize_readiness(force_start=True)
 
 app.include_router(health_router)
 app.include_router(project_router)

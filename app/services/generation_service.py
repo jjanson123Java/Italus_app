@@ -32,29 +32,38 @@ GENERATION_REQUEST_SERVICE_MARKER = (
 )
 GENERATION_REQUEST_SCHEMA_VERSION = "generation_request_envelope_v2"
 LOCAL_INPUT_ESTIMATOR_VERSION = "utf8_bytes_div_4_v1"
-OUTPUT_POLICY_VERSION = "project_word_contract_x1_30_with_x2_10_two_pass_safety_v3"
+OUTPUT_POLICY_VERSION = "separated_writer_validator_drafting_target_v5"
 
 
 def derive_output_length_contract(
     project_target_words: int,
     rulebook_minimum_words: int,
 ) -> dict[str, int | str]:
-    """Derive one project-specific prose range and provider safety ceiling."""
+    """Derive a project minimum, soft guidance, and provider safety ceiling."""
     configured = int(project_target_words)
     fallback = int(rulebook_minimum_words)
     minimum = configured if configured > 0 else fallback
-    preferred_maximum = (minimum * 105 + 99) // 100
-    hard_maximum = (minimum * 110 + 99) // 100
-    estimated_tokens_at_hard_maximum = (hard_maximum * 130 + 99) // 100
+    # The provider drafts above the acceptance floor so the editorial pass can
+    # tighten prose without turning a passing composition into a short chapter.
+    drafting_target = (minimum * 120 + 99) // 100
+    output_capacity_words = (drafting_target * 110 + 99) // 100
+    estimated_tokens_at_hard_maximum = (output_capacity_words * 130 + 99) // 100
     # Composition and editorial passes each receive this ceiling.  The former
     # x1.40 reserve was consumed by Sonnet while producing a 4,000-word draft,
     # preventing the editorial pass and every downstream validation stage.
     requested_ceiling = (estimated_tokens_at_hard_maximum * 210 + 99) // 100
     return {
-        "target_words": minimum,
+        "target_words": drafting_target,
+        "drafting_target_words": drafting_target,
+        "provider_completion_floor_words": drafting_target,
         "minimum_words": minimum,
-        "preferred_maximum_words": preferred_maximum,
-        "hard_maximum_words": hard_maximum,
+        # Retained for schema compatibility. It is drafting guidance, not a
+        # maximum and therefore equals the provider drafting target.
+        "preferred_maximum_words": drafting_target,
+        # Zero is the established contract representation for no hard maximum.
+        # The separate output capacity exists only to size the provider request.
+        "hard_maximum_words": 0,
+        "output_capacity_words": output_capacity_words,
         "estimated_tokens_at_hard_maximum": estimated_tokens_at_hard_maximum,
         "requested_output_token_ceiling": requested_ceiling,
         "policy_version": OUTPUT_POLICY_VERSION,
@@ -236,8 +245,10 @@ def build_generation_request_envelope(
     prose_goal_words = int(output_length_contract["target_words"])
 
     try:
-        author_voice_projection = (
-            author_voice_projection_service.build_author_voice_projection()
+        author_voice_projection = author_voice_projection_service.build_author_voice_projection(
+            project_id=context.project_id,
+            book_number=book_number,
+            chapter_number=chapter_number,
         )
     except author_voice_projection_service.AuthorVoiceProjectionError as exc:
         raise GenerationRequestBuildError(
@@ -264,25 +275,34 @@ def build_generation_request_envelope(
         )
 
     generation_guardrails = _build_generation_guardrails(sidecar)
+    validation_hard_prose_metrics = json.loads(json.dumps(
+        generation_guardrails.get("hard_prose_metrics") or {}
+    ))
+    provider_rulebook = prose_rulebook_service.get_provider_generation_rulebook_contract(
+        minimum_words=int(output_length_contract["minimum_words"]),
+        drafting_target_words=int(output_length_contract["drafting_target_words"]),
+    )
     word_contract = dict(
         (generation_guardrails.get("hard_prose_metrics") or {}).get("word_count")
         or {}
     )
     word_contract.update({
-        "minimum": int(output_length_contract["minimum_words"]),
+        "minimum": int(output_length_contract["provider_completion_floor_words"]),
         "preferred_maximum": int(output_length_contract["preferred_maximum_words"]),
-        "hard_maximum": int(output_length_contract["hard_maximum_words"]),
         "hard_fail_below_minimum": True,
-        "hard_fail_above_maximum": True,
+        "hard_fail_above_maximum": False,
     })
+    word_contract.pop("hard_maximum", None)
     generation_guardrails["hard_prose_metrics"] = dict(
         generation_guardrails.get("hard_prose_metrics") or {}
     )
     generation_guardrails["hard_prose_metrics"]["word_count"] = word_contract
     generation_guardrails["full_prose_rulebook"] = {
-        "version": current_rulebook["version"],
-        "sha256": current_rulebook["sha256"],
-        "prompt_text": current_rulebook["prompt_text"],
+        "version": provider_rulebook["version"],
+        "sha256": provider_rulebook["sha256"],
+        "source_rulebook_sha256": current_rulebook["sha256"],
+        "audience": provider_rulebook["audience"],
+        "prompt_text": provider_rulebook["prompt_text"],
     }
     try:
         projection_result = generation_knowledge_projection_service.build_projection(
@@ -459,14 +479,28 @@ def build_generation_request_envelope(
             "Provider reference and hard POV authority disagree; provider call blocked.",
         )
 
-    prompt = prompt_builder.build_project_local_generation_prompt(
-        chapter_knowledge_text=str(projection_result["projection_text"]),
-        generation_guardrails=generation_guardrails,
-        target_words=prose_goal_words,
-        word_count_contract=output_length_contract,
-        author_voice_projection=author_voice_projection,
-        replacement_correction_context=replacement_correction_context,
-    )
+    try:
+        prompt = prompt_builder.build_project_local_generation_prompt(
+            chapter_knowledge_text=str(projection_result["projection_text"]),
+            generation_guardrails=generation_guardrails,
+            target_words=prose_goal_words,
+            word_count_contract={
+                "target_words": int(output_length_contract["target_words"]),
+                "drafting_target_words": int(output_length_contract["drafting_target_words"]),
+                "provider_completion_floor_words": int(output_length_contract["provider_completion_floor_words"]),
+                "minimum_words": int(output_length_contract["provider_completion_floor_words"]),
+                "hard_maximum_words": 0,
+                "requested_output_token_ceiling": int(output_length_contract["requested_output_token_ceiling"]),
+                "policy_version": str(output_length_contract["policy_version"]),
+            },
+            author_voice_projection=author_voice_projection,
+            replacement_correction_context=replacement_correction_context,
+        )
+    except ValueError as exc:
+        raise GenerationRequestBuildError(
+            "generation_prompt_invalid",
+            str(exc),
+        ) from exc
     canonical_prompt = prompt_builder.canonicalize_project_local_generation_prompt(
         prompt
     )
@@ -548,6 +582,9 @@ def build_generation_request_envelope(
                 author_voice_projection.get("projection_sha256") or ""
             ),
             "raw_prose_in_request_metadata": False,
+            "declared_genre": dict(author_voice_projection.get("declared_genre") or {}),
+            "project_book_baseline": dict(author_voice_projection.get("project_book_baseline") or {}),
+            "current_book_tendency": dict(author_voice_projection.get("current_book_tendency") or {}),
         },
     }
 
@@ -566,6 +603,7 @@ def build_generation_request_envelope(
             _canonical_json(generation_guardrails["pov_contract"]).encode("utf-8")
         ).hexdigest(),
         "writing_rulebook_sha256": str(current_rulebook["sha256"]),
+        "provider_writing_rulebook_sha256": str(provider_rulebook["sha256"]),
         "reveal_safe_projection_sha256": str(projection_result["projection_sha256"]),
         "author_voice_projection_sha256": str(author_voice_projection.get("projection_sha256") or ""),
         "approved_continuity_sha256": hashlib.sha256(
@@ -581,9 +619,18 @@ def build_generation_request_envelope(
         "project_target_words": project_target_words,
         "prose_rulebook_minimum_words": minimum_words,
         "prose_goal_words": prose_goal_words,
+        "provider_drafting_target_words": int(output_length_contract["drafting_target_words"]),
         "preferred_maximum_words": int(output_length_contract["preferred_maximum_words"]),
         "hard_maximum_words": int(output_length_contract["hard_maximum_words"]),
         "word_count_contract": dict(output_length_contract),
+        "provider_word_count_contract": {
+            "target_words": int(output_length_contract["target_words"]),
+            "drafting_target_words": int(output_length_contract["drafting_target_words"]),
+            "provider_completion_floor_words": int(output_length_contract["provider_completion_floor_words"]),
+            "minimum_words": int(output_length_contract["provider_completion_floor_words"]),
+            "hard_maximum_words": 0,
+        },
+        "validation_hard_prose_metrics": validation_hard_prose_metrics,
         "estimated_output_tokens": estimated_output_tokens,
         "requested_output_token_ceiling": requested_output_token_ceiling,
         "output_policy_version": OUTPUT_POLICY_VERSION,
@@ -786,6 +833,11 @@ def _build_generation_guardrails(sidecar: dict[str, Any]) -> dict[str, Any]:
         "chapter_restrictions": [
             str(item)
             for item in list(validator.get("chapter_restrictions") or [])
+            if str(item).strip()
+        ],
+        "provider_safe_constraints": [
+            str(item)
+            for item in list(sidecar.get("provider_safe_constraints") or [])
             if str(item).strip()
         ],
         "active_story_control_ids": [

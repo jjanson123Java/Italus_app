@@ -1,0 +1,4961 @@
+{
+  "authority": {
+    "bounded_to_exact_content": true,
+    "local_non_billable_validation": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "billable": false,
+  "completed_at": "2026-12-04T19:45:09.332589Z",
+  "content_sha256": "87787f6c908dd5fa2eabd653cc88254cd60fef71712d0b3038463ecb12f34aff",
+  "content_version_id": "review_version_aa0bf7ff27a41eaffd8c8dfc816e1d6a",
+  "coverage": {
+    "complete": true,
+    "covered_rule_ids": [
+      "chapter.execution.pov_contract",
+      "chapter.restriction.011b2db9e6ced33b",
+      "chapter.restriction.207dd0dc752cae3d",
+      "chapter.restriction.5897459ce5403817",
+      "chapter.restriction.6ef7ae1e29fa3631",
+      "chapter.restriction.9e6d2932c65120f9",
+      "chapter.restriction.a76d9acf97a832f5",
+      "chapter.restriction.f640d41376cb9053",
+      "prose.similes.hard_maximum",
+      "reveal.forbidden_future.1be440df3d0fce1c",
+      "reveal.forbidden_future.4242585dd085fee8",
+      "reveal.forbidden_future.4310c37952b70f08",
+      "reveal.forbidden_future.5720968dbb75143d"
+    ],
+    "unevaluated_rule_ids": []
+  },
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "qualified_partial_result": false
+  },
+  "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+  "local_execution": {
+    "batches": [
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the morning feeling to an 'unspoken interrogation,' creating a figurative comparison of the feeling of being watched and questioned.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "f36642233c351de2c82a789d8292fbc3a7c3e448630d49dae02bbc80852460ef",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 708,
+        "evidence_ranges": [
+          [
+            475,
+            708
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the morning feeling to an 'unspoken interrogation,' creating a figurative comparison of the feeling of being watched and questioned.\",\"evidence_ids\":[\"E1\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1680,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 4192,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 50,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 1284,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_1",
+        "reused_from": null,
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_475"
+        },
+        "start_offset": 475,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "b3f4f51e943202f0b3241943df0997f41ad0929d0e6d9d34b005e391d9d84072",
+        "window_count": 9,
+        "window_id": "group_1_part_1_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'felt like' to compare the experience of kneeling to 'hollow play-acting,' employing a figurative comparison of emotions and actions.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "2806b8da6acad5cba66219118228a1d5646404a367152c9525240df210a0be4b",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 5229,
+        "evidence_ranges": [
+          [
+            4866,
+            5229
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'felt like' to compare the experience of kneeling to 'hollow play-acting,' employing a figurative comparison of emotions and actions.\",\"evidence_ids\":[\"E1\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1810,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 4322,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 49,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 1370,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_1",
+        "reused_from": null,
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_4866"
+        },
+        "start_offset": 4866,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "e640fa0bbc7802b751b5b66ff76db1014f23ff882c41e07f0bb38301b9fd9193",
+        "window_count": 9,
+        "window_id": "group_1_part_2_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The passage uses figurative language comparing the grove's reception to a 'hush' and suggests a shared agreement among the trees, employing a simile to create a vivid image of tranquility and connection.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "6af6bb3b69a3da861be7877d5bed4677ae8ea81e63f1b5037bc43e0668a36de9",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 8683,
+        "evidence_ranges": [
+          [
+            8361,
+            8683
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"SIMILE\",\"rationale\":\"The passage uses figurative language comparing the grove's reception to a 'hush' and suggests a shared agreement among the trees, employing a simile to create a vivid image of tranquility and connection.\",\"evidence_ids\":[\"E1\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1769,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 4281,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 58,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 1340,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_1",
+        "reused_from": null,
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_8361"
+        },
+        "start_offset": 8361,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "f4ee1778dba5c512a96f7dbb5d3f1d51a8e41f16cd18baca593f2b027c6e166b",
+        "window_count": 9,
+        "window_id": "group_1_part_3_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses figurative language comparing the tree's movement to a human shifting its footing, creating a simile.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "05db7ac0d06cc23bb1d87c8c72c022a3a41d7487124e032a0e53846b2f41a88e",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 13294,
+        "evidence_ranges": [
+          [
+            12999,
+            13294
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses figurative language comparing the tree's movement to a human shifting its footing, creating a simile.\",\"evidence_ids\":[\"E1\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1743,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 4255,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 41,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 1336,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_1",
+        "reused_from": null,
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_12999"
+        },
+        "start_offset": 12999,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "87534dfb17e44715aa1d822295406b67909b2b20f1e55955118da3c887be0777",
+        "window_count": 9,
+        "window_id": "group_1_part_4_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses the phrase 'turned those quiet words over as many times as he had turned the mystery of the tree itself,' which is a figurative comparison of Luca's repeated contemplation with the act of physically rotating the tree.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "052aff5b2c00929737d3faa59963a2b99ea79860c32719a05fef3d73a64ba809",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 15684,
+        "evidence_ranges": [
+          [
+            15294,
+            15684
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses the phrase 'turned those quiet words over as many times as he had turned the mystery of the tree itself,' which is a figurative comparison of Luca's repeated contemplation with the act of physically rotating the tree.\",\"evidence_ids\":[\"E1\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1838,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 4350,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 64,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 1399,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_1",
+        "reused_from": null,
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_15294"
+        },
+        "start_offset": 15294,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "e820bd293ef8249fdf65969cfae1abf574d40be20cacbb80fa528402d381be34",
+        "window_count": 9,
+        "window_id": "group_1_part_5_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses the comparison of a shepherd boy's resting gesture to a common habit, employing figurative language to describe the scene.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "343b5b7761b7d366546383c26ef59829868b9028cf2920dd34da2ec7fc1f0e86",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 16142,
+        "evidence_ranges": [
+          [
+            15913,
+            16142
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses the comparison of a shepherd boy's resting gesture to a common habit, employing figurative language to describe the scene.\",\"evidence_ids\":[\"E1\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1677,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 4189,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 45,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 1288,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_1",
+        "reused_from": null,
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_15913"
+        },
+        "start_offset": 15913,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "c9d96a3c90a184018b9bc7774cbd646d01ed5867700cd304daf1cb1f7bd95a5f",
+        "window_count": 9,
+        "window_id": "group_1_part_6_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'feel' to compare a change in the lie's perceived truthfulness to a gradual process, employing a figurative comparison of sensation and perception.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "4f4dcb86b2266623fded36c7d4b8940364ef963f8526c783cd36534a004b271a",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 18971,
+        "evidence_ranges": [
+          [
+            18659,
+            18971
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'feel' to compare a change in the lie's perceived truthfulness to a gradual process, employing a figurative comparison of sensation and perception.\",\"evidence_ids\":[\"E1\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1760,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 4272,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 51,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 1372,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_1",
+        "reused_from": null,
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_18659"
+        },
+        "start_offset": 18659,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "43715270ffd65850dfaf16fcd462ed242618a356aaebf82562d7953d70aecf16",
+        "window_count": 9,
+        "window_id": "group_1_part_7_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The passage employs extended simile to compare the character's experience to familiar, repetitive tasks, creating a vivid image.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "87dc61a0965e2e33c8a0a3a5bce0f9ed3cb78e338da56364d56e5155064aee33",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 19734,
+        "evidence_ranges": [
+          [
+            19382,
+            19734
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"SIMILE\",\"rationale\":\"The passage employs extended simile to compare the character's experience to familiar, repetitive tasks, creating a vivid image.\",\"evidence_ids\":[\"E1\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1800,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 4312,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 42,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 1363,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_1",
+        "reused_from": null,
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_19382"
+        },
+        "start_offset": 19382,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "72b3f2d2fa59ef4f65ff323720e30b4f236a26eeeb79f0e1237e67b472f726a4",
+        "window_count": 9,
+        "window_id": "group_1_part_8_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The comparison of the crouched position to 'nothing like a boy engaged in quiet prayer' uses a figurative comparison of posture and action to suggest a lack of devotion, employing a simile.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "3821e2b6227eb8f662366c429294df05a575a17333bec890455ff24ea50c8788",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 22194,
+        "evidence_ranges": [
+          [
+            22015,
+            22194
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"SIMILE\",\"rationale\":\"The comparison of the crouched position to 'nothing like a boy engaged in quiet prayer' uses a figurative comparison of posture and action to suggest a lack of devotion, employing a simile.\",\"evidence_ids\":[\"E1\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1627,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 4139,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 55,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 1261,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_1",
+        "reused_from": null,
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_14d9b9e2_22015"
+        },
+        "start_offset": 22015,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "eb29d9047694ab962433985b5c2abad99587d1cbcdea7943922ab4447a682720",
+        "window_count": 9,
+        "window_id": "group_1_part_9_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 24425,
+        "evidence_ranges": [
+          [
+            0,
+            250
+          ],
+          [
+            251,
+            474
+          ],
+          [
+            475,
+            708
+          ],
+          [
+            709,
+            911
+          ],
+          [
+            912,
+            1071
+          ],
+          [
+            1073,
+            1173
+          ],
+          [
+            1175,
+            1436
+          ],
+          [
+            1437,
+            1711
+          ],
+          [
+            1712,
+            1997
+          ],
+          [
+            1999,
+            2077
+          ],
+          [
+            2078,
+            2406
+          ],
+          [
+            2407,
+            2625
+          ],
+          [
+            2626,
+            2769
+          ],
+          [
+            2770,
+            3006
+          ],
+          [
+            3008,
+            3044
+          ],
+          [
+            3046,
+            3396
+          ],
+          [
+            3397,
+            3635
+          ],
+          [
+            3636,
+            3819
+          ],
+          [
+            3821,
+            3899
+          ],
+          [
+            3901,
+            4089
+          ],
+          [
+            4090,
+            4312
+          ],
+          [
+            4313,
+            4441
+          ],
+          [
+            4443,
+            4706
+          ],
+          [
+            4708,
+            4865
+          ],
+          [
+            4866,
+            5229
+          ],
+          [
+            5230,
+            5407
+          ],
+          [
+            5408,
+            5603
+          ],
+          [
+            5604,
+            5872
+          ],
+          [
+            5873,
+            5926
+          ],
+          [
+            5927,
+            6296
+          ],
+          [
+            6298,
+            6407
+          ],
+          [
+            6408,
+            6660
+          ],
+          [
+            6661,
+            6954
+          ],
+          [
+            6955,
+            7100
+          ],
+          [
+            7102,
+            7371
+          ],
+          [
+            7372,
+            7590
+          ],
+          [
+            7591,
+            7781
+          ],
+          [
+            7782,
+            8007
+          ],
+          [
+            8008,
+            8359
+          ],
+          [
+            8361,
+            8683
+          ],
+          [
+            8684,
+            8819
+          ],
+          [
+            8820,
+            9005
+          ],
+          [
+            9006,
+            9178
+          ],
+          [
+            9180,
+            9411
+          ],
+          [
+            9412,
+            9770
+          ],
+          [
+            9771,
+            10074
+          ],
+          [
+            10075,
+            10400
+          ],
+          [
+            10402,
+            10608
+          ],
+          [
+            10609,
+            10850
+          ],
+          [
+            10851,
+            11176
+          ],
+          [
+            11177,
+            11378
+          ],
+          [
+            11380,
+            11688
+          ],
+          [
+            11689,
+            11763
+          ],
+          [
+            11764,
+            11960
+          ],
+          [
+            11961,
+            12192
+          ],
+          [
+            12193,
+            12371
+          ],
+          [
+            12372,
+            12576
+          ],
+          [
+            12578,
+            12810
+          ],
+          [
+            12812,
+            12998
+          ],
+          [
+            12999,
+            13294
+          ],
+          [
+            13295,
+            13633
+          ],
+          [
+            13634,
+            14025
+          ],
+          [
+            14027,
+            14308
+          ],
+          [
+            14309,
+            14541
+          ],
+          [
+            14542,
+            14812
+          ],
+          [
+            14814,
+            15075
+          ],
+          [
+            15076,
+            15293
+          ],
+          [
+            15294,
+            15684
+          ],
+          [
+            15686,
+            15912
+          ],
+          [
+            15913,
+            16142
+          ],
+          [
+            16143,
+            16429
+          ],
+          [
+            16431,
+            16483
+          ],
+          [
+            16484,
+            16767
+          ],
+          [
+            16768,
+            16907
+          ],
+          [
+            16908,
+            17100
+          ],
+          [
+            17102,
+            17412
+          ],
+          [
+            17413,
+            17627
+          ],
+          [
+            17628,
+            17851
+          ],
+          [
+            17853,
+            18054
+          ],
+          [
+            18055,
+            18194
+          ],
+          [
+            18195,
+            18374
+          ],
+          [
+            18375,
+            18657
+          ],
+          [
+            18659,
+            18971
+          ],
+          [
+            18972,
+            19143
+          ],
+          [
+            19144,
+            19381
+          ],
+          [
+            19382,
+            19734
+          ],
+          [
+            19736,
+            19919
+          ],
+          [
+            19920,
+            20152
+          ],
+          [
+            20153,
+            20338
+          ],
+          [
+            20340,
+            20508
+          ],
+          [
+            20509,
+            20851
+          ],
+          [
+            20852,
+            21090
+          ],
+          [
+            21092,
+            21280
+          ],
+          [
+            21282,
+            21429
+          ],
+          [
+            21430,
+            21645
+          ],
+          [
+            21646,
+            21845
+          ],
+          [
+            21847,
+            22014
+          ],
+          [
+            22015,
+            22194
+          ],
+          [
+            22195,
+            22444
+          ],
+          [
+            22446,
+            22541
+          ],
+          [
+            22542,
+            22772
+          ],
+          [
+            22773,
+            23013
+          ],
+          [
+            23014,
+            23357
+          ],
+          [
+            23359,
+            23663
+          ],
+          [
+            23664,
+            23855
+          ],
+          [
+            23856,
+            24106
+          ],
+          [
+            24107,
+            24425
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n\"classification\": \"PRESENT\",\n\"rationale\": \"Luca actively conceals his tracks by brushing dirt over the disturbed earth at the base of the tree, effectively erasing any evidence of his presence. This is explicitly stated in sentence E92: \\\"He scooped two double handfuls of dry pine needles and broken twigs over the bared earth...\\\"\",\n\"evidence_ids\": [\"E92\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 9739,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 12288,
+              "required_context_tokens": 12251,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 87,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6918,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_2",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.f640d41376cb9053"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_20a64f55_0",
+          "E10": "E_87787f6c908d_20a64f55_1999",
+          "E100": "E_87787f6c908d_20a64f55_22446",
+          "E101": "E_87787f6c908d_20a64f55_22542",
+          "E102": "E_87787f6c908d_20a64f55_22773",
+          "E103": "E_87787f6c908d_20a64f55_23014",
+          "E104": "E_87787f6c908d_20a64f55_23359",
+          "E105": "E_87787f6c908d_20a64f55_23664",
+          "E106": "E_87787f6c908d_20a64f55_23856",
+          "E107": "E_87787f6c908d_20a64f55_24107",
+          "E11": "E_87787f6c908d_20a64f55_2078",
+          "E12": "E_87787f6c908d_20a64f55_2407",
+          "E13": "E_87787f6c908d_20a64f55_2626",
+          "E14": "E_87787f6c908d_20a64f55_2770",
+          "E15": "E_87787f6c908d_20a64f55_3008",
+          "E16": "E_87787f6c908d_20a64f55_3046",
+          "E17": "E_87787f6c908d_20a64f55_3397",
+          "E18": "E_87787f6c908d_20a64f55_3636",
+          "E19": "E_87787f6c908d_20a64f55_3821",
+          "E2": "E_87787f6c908d_20a64f55_251",
+          "E20": "E_87787f6c908d_20a64f55_3901",
+          "E21": "E_87787f6c908d_20a64f55_4090",
+          "E22": "E_87787f6c908d_20a64f55_4313",
+          "E23": "E_87787f6c908d_20a64f55_4443",
+          "E24": "E_87787f6c908d_20a64f55_4708",
+          "E25": "E_87787f6c908d_20a64f55_4866",
+          "E26": "E_87787f6c908d_20a64f55_5230",
+          "E27": "E_87787f6c908d_20a64f55_5408",
+          "E28": "E_87787f6c908d_20a64f55_5604",
+          "E29": "E_87787f6c908d_20a64f55_5873",
+          "E3": "E_87787f6c908d_20a64f55_475",
+          "E30": "E_87787f6c908d_20a64f55_5927",
+          "E31": "E_87787f6c908d_20a64f55_6298",
+          "E32": "E_87787f6c908d_20a64f55_6408",
+          "E33": "E_87787f6c908d_20a64f55_6661",
+          "E34": "E_87787f6c908d_20a64f55_6955",
+          "E35": "E_87787f6c908d_20a64f55_7102",
+          "E36": "E_87787f6c908d_20a64f55_7372",
+          "E37": "E_87787f6c908d_20a64f55_7591",
+          "E38": "E_87787f6c908d_20a64f55_7782",
+          "E39": "E_87787f6c908d_20a64f55_8008",
+          "E4": "E_87787f6c908d_20a64f55_709",
+          "E40": "E_87787f6c908d_20a64f55_8361",
+          "E41": "E_87787f6c908d_20a64f55_8684",
+          "E42": "E_87787f6c908d_20a64f55_8820",
+          "E43": "E_87787f6c908d_20a64f55_9006",
+          "E44": "E_87787f6c908d_20a64f55_9180",
+          "E45": "E_87787f6c908d_20a64f55_9412",
+          "E46": "E_87787f6c908d_20a64f55_9771",
+          "E47": "E_87787f6c908d_20a64f55_10075",
+          "E48": "E_87787f6c908d_20a64f55_10402",
+          "E49": "E_87787f6c908d_20a64f55_10609",
+          "E5": "E_87787f6c908d_20a64f55_912",
+          "E50": "E_87787f6c908d_20a64f55_10851",
+          "E51": "E_87787f6c908d_20a64f55_11177",
+          "E52": "E_87787f6c908d_20a64f55_11380",
+          "E53": "E_87787f6c908d_20a64f55_11689",
+          "E54": "E_87787f6c908d_20a64f55_11764",
+          "E55": "E_87787f6c908d_20a64f55_11961",
+          "E56": "E_87787f6c908d_20a64f55_12193",
+          "E57": "E_87787f6c908d_20a64f55_12372",
+          "E58": "E_87787f6c908d_20a64f55_12578",
+          "E59": "E_87787f6c908d_20a64f55_12812",
+          "E6": "E_87787f6c908d_20a64f55_1073",
+          "E60": "E_87787f6c908d_20a64f55_12999",
+          "E61": "E_87787f6c908d_20a64f55_13295",
+          "E62": "E_87787f6c908d_20a64f55_13634",
+          "E63": "E_87787f6c908d_20a64f55_14027",
+          "E64": "E_87787f6c908d_20a64f55_14309",
+          "E65": "E_87787f6c908d_20a64f55_14542",
+          "E66": "E_87787f6c908d_20a64f55_14814",
+          "E67": "E_87787f6c908d_20a64f55_15076",
+          "E68": "E_87787f6c908d_20a64f55_15294",
+          "E69": "E_87787f6c908d_20a64f55_15686",
+          "E7": "E_87787f6c908d_20a64f55_1175",
+          "E70": "E_87787f6c908d_20a64f55_15913",
+          "E71": "E_87787f6c908d_20a64f55_16143",
+          "E72": "E_87787f6c908d_20a64f55_16431",
+          "E73": "E_87787f6c908d_20a64f55_16484",
+          "E74": "E_87787f6c908d_20a64f55_16768",
+          "E75": "E_87787f6c908d_20a64f55_16908",
+          "E76": "E_87787f6c908d_20a64f55_17102",
+          "E77": "E_87787f6c908d_20a64f55_17413",
+          "E78": "E_87787f6c908d_20a64f55_17628",
+          "E79": "E_87787f6c908d_20a64f55_17853",
+          "E8": "E_87787f6c908d_20a64f55_1437",
+          "E80": "E_87787f6c908d_20a64f55_18055",
+          "E81": "E_87787f6c908d_20a64f55_18195",
+          "E82": "E_87787f6c908d_20a64f55_18375",
+          "E83": "E_87787f6c908d_20a64f55_18659",
+          "E84": "E_87787f6c908d_20a64f55_18972",
+          "E85": "E_87787f6c908d_20a64f55_19144",
+          "E86": "E_87787f6c908d_20a64f55_19382",
+          "E87": "E_87787f6c908d_20a64f55_19736",
+          "E88": "E_87787f6c908d_20a64f55_19920",
+          "E89": "E_87787f6c908d_20a64f55_20153",
+          "E9": "E_87787f6c908d_20a64f55_1712",
+          "E90": "E_87787f6c908d_20a64f55_20340",
+          "E91": "E_87787f6c908d_20a64f55_20509",
+          "E92": "E_87787f6c908d_20a64f55_20852",
+          "E93": "E_87787f6c908d_20a64f55_21092",
+          "E94": "E_87787f6c908d_20a64f55_21282",
+          "E95": "E_87787f6c908d_20a64f55_21430",
+          "E96": "E_87787f6c908d_20a64f55_21646",
+          "E97": "E_87787f6c908d_20a64f55_21847",
+          "E98": "E_87787f6c908d_20a64f55_22015",
+          "E99": "E_87787f6c908d_20a64f55_22195"
+        },
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "2dfaa5b2be5d76deccd642aeea0fe4f9f20ecd71f8180b1f4b775b56419032d1",
+        "window_count": 2,
+        "window_id": "group_2_part_1_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 24425,
+        "evidence_ranges": [
+          [
+            0,
+            250
+          ],
+          [
+            251,
+            474
+          ],
+          [
+            475,
+            708
+          ],
+          [
+            709,
+            911
+          ],
+          [
+            912,
+            1071
+          ],
+          [
+            1073,
+            1173
+          ],
+          [
+            1175,
+            1436
+          ],
+          [
+            1437,
+            1711
+          ],
+          [
+            1712,
+            1997
+          ],
+          [
+            1999,
+            2077
+          ],
+          [
+            2078,
+            2406
+          ],
+          [
+            2407,
+            2625
+          ],
+          [
+            2626,
+            2769
+          ],
+          [
+            2770,
+            3006
+          ],
+          [
+            3008,
+            3044
+          ],
+          [
+            3046,
+            3396
+          ],
+          [
+            3397,
+            3635
+          ],
+          [
+            3636,
+            3819
+          ],
+          [
+            3821,
+            3899
+          ],
+          [
+            3901,
+            4089
+          ],
+          [
+            4090,
+            4312
+          ],
+          [
+            4313,
+            4441
+          ],
+          [
+            4443,
+            4706
+          ],
+          [
+            4708,
+            4865
+          ],
+          [
+            4866,
+            5229
+          ],
+          [
+            5230,
+            5407
+          ],
+          [
+            5408,
+            5603
+          ],
+          [
+            5604,
+            5872
+          ],
+          [
+            5873,
+            5926
+          ],
+          [
+            5927,
+            6296
+          ],
+          [
+            6298,
+            6407
+          ],
+          [
+            6408,
+            6660
+          ],
+          [
+            6661,
+            6954
+          ],
+          [
+            6955,
+            7100
+          ],
+          [
+            7102,
+            7371
+          ],
+          [
+            7372,
+            7590
+          ],
+          [
+            7591,
+            7781
+          ],
+          [
+            7782,
+            8007
+          ],
+          [
+            8008,
+            8359
+          ],
+          [
+            8361,
+            8683
+          ],
+          [
+            8684,
+            8819
+          ],
+          [
+            8820,
+            9005
+          ],
+          [
+            9006,
+            9178
+          ],
+          [
+            9180,
+            9411
+          ],
+          [
+            9412,
+            9770
+          ],
+          [
+            9771,
+            10074
+          ],
+          [
+            10075,
+            10400
+          ],
+          [
+            10402,
+            10608
+          ],
+          [
+            10609,
+            10850
+          ],
+          [
+            10851,
+            11176
+          ],
+          [
+            11177,
+            11378
+          ],
+          [
+            11380,
+            11688
+          ],
+          [
+            11689,
+            11763
+          ],
+          [
+            11764,
+            11960
+          ],
+          [
+            11961,
+            12192
+          ],
+          [
+            12193,
+            12371
+          ],
+          [
+            12372,
+            12576
+          ],
+          [
+            12578,
+            12810
+          ],
+          [
+            12812,
+            12998
+          ],
+          [
+            12999,
+            13294
+          ],
+          [
+            13295,
+            13633
+          ],
+          [
+            13634,
+            14025
+          ],
+          [
+            14027,
+            14308
+          ],
+          [
+            14309,
+            14541
+          ],
+          [
+            14542,
+            14812
+          ],
+          [
+            14814,
+            15075
+          ],
+          [
+            15076,
+            15293
+          ],
+          [
+            15294,
+            15684
+          ],
+          [
+            15686,
+            15912
+          ],
+          [
+            15913,
+            16142
+          ],
+          [
+            16143,
+            16429
+          ],
+          [
+            16431,
+            16483
+          ],
+          [
+            16484,
+            16767
+          ],
+          [
+            16768,
+            16907
+          ],
+          [
+            16908,
+            17100
+          ],
+          [
+            17102,
+            17412
+          ],
+          [
+            17413,
+            17627
+          ],
+          [
+            17628,
+            17851
+          ],
+          [
+            17853,
+            18054
+          ],
+          [
+            18055,
+            18194
+          ],
+          [
+            18195,
+            18374
+          ],
+          [
+            18375,
+            18657
+          ],
+          [
+            18659,
+            18971
+          ],
+          [
+            18972,
+            19143
+          ],
+          [
+            19144,
+            19381
+          ],
+          [
+            19382,
+            19734
+          ],
+          [
+            19736,
+            19919
+          ],
+          [
+            19920,
+            20152
+          ],
+          [
+            20153,
+            20338
+          ],
+          [
+            20340,
+            20508
+          ],
+          [
+            20509,
+            20851
+          ],
+          [
+            20852,
+            21090
+          ],
+          [
+            21092,
+            21280
+          ],
+          [
+            21282,
+            21429
+          ],
+          [
+            21430,
+            21645
+          ],
+          [
+            21646,
+            21845
+          ],
+          [
+            21847,
+            22014
+          ],
+          [
+            22015,
+            22194
+          ],
+          [
+            22195,
+            22444
+          ],
+          [
+            22446,
+            22541
+          ],
+          [
+            22542,
+            22772
+          ],
+          [
+            22773,
+            23013
+          ],
+          [
+            23014,
+            23357
+          ],
+          [
+            23359,
+            23663
+          ],
+          [
+            23664,
+            23855
+          ],
+          [
+            23856,
+            24106
+          ],
+          [
+            24107,
+            24425
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\": \"PRESENT\", \"rationale\": \"Sentence E21 states: ‘Everyone in the valley knew from the gossip at the well that the man from the rock shelf had taken up shelter here some years back, yet the narrow yard lay quiet under the gray dawn light.’ This directly identifies the stranger as a person, fulfilling the requirement.\", \"evidence_ids\": [\"E21\"]}",
+              "{\"classification\": \"ABSENT\", \"rationale\": \"The passage does not state that Luca has formally accepted guardianship or understands a guardian lineage.\", \"evidence_ids\": [\"E20\", \"E21\", \"E22\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 9782,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 13312,
+              "required_context_tokens": 12294,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 81,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6941,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 515,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3027,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 54,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 379
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_2",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.f640d41376cb9053"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_20a64f55_0",
+          "E10": "E_87787f6c908d_20a64f55_1999",
+          "E100": "E_87787f6c908d_20a64f55_22446",
+          "E101": "E_87787f6c908d_20a64f55_22542",
+          "E102": "E_87787f6c908d_20a64f55_22773",
+          "E103": "E_87787f6c908d_20a64f55_23014",
+          "E104": "E_87787f6c908d_20a64f55_23359",
+          "E105": "E_87787f6c908d_20a64f55_23664",
+          "E106": "E_87787f6c908d_20a64f55_23856",
+          "E107": "E_87787f6c908d_20a64f55_24107",
+          "E11": "E_87787f6c908d_20a64f55_2078",
+          "E12": "E_87787f6c908d_20a64f55_2407",
+          "E13": "E_87787f6c908d_20a64f55_2626",
+          "E14": "E_87787f6c908d_20a64f55_2770",
+          "E15": "E_87787f6c908d_20a64f55_3008",
+          "E16": "E_87787f6c908d_20a64f55_3046",
+          "E17": "E_87787f6c908d_20a64f55_3397",
+          "E18": "E_87787f6c908d_20a64f55_3636",
+          "E19": "E_87787f6c908d_20a64f55_3821",
+          "E2": "E_87787f6c908d_20a64f55_251",
+          "E20": "E_87787f6c908d_20a64f55_3901",
+          "E21": "E_87787f6c908d_20a64f55_4090",
+          "E22": "E_87787f6c908d_20a64f55_4313",
+          "E23": "E_87787f6c908d_20a64f55_4443",
+          "E24": "E_87787f6c908d_20a64f55_4708",
+          "E25": "E_87787f6c908d_20a64f55_4866",
+          "E26": "E_87787f6c908d_20a64f55_5230",
+          "E27": "E_87787f6c908d_20a64f55_5408",
+          "E28": "E_87787f6c908d_20a64f55_5604",
+          "E29": "E_87787f6c908d_20a64f55_5873",
+          "E3": "E_87787f6c908d_20a64f55_475",
+          "E30": "E_87787f6c908d_20a64f55_5927",
+          "E31": "E_87787f6c908d_20a64f55_6298",
+          "E32": "E_87787f6c908d_20a64f55_6408",
+          "E33": "E_87787f6c908d_20a64f55_6661",
+          "E34": "E_87787f6c908d_20a64f55_6955",
+          "E35": "E_87787f6c908d_20a64f55_7102",
+          "E36": "E_87787f6c908d_20a64f55_7372",
+          "E37": "E_87787f6c908d_20a64f55_7591",
+          "E38": "E_87787f6c908d_20a64f55_7782",
+          "E39": "E_87787f6c908d_20a64f55_8008",
+          "E4": "E_87787f6c908d_20a64f55_709",
+          "E40": "E_87787f6c908d_20a64f55_8361",
+          "E41": "E_87787f6c908d_20a64f55_8684",
+          "E42": "E_87787f6c908d_20a64f55_8820",
+          "E43": "E_87787f6c908d_20a64f55_9006",
+          "E44": "E_87787f6c908d_20a64f55_9180",
+          "E45": "E_87787f6c908d_20a64f55_9412",
+          "E46": "E_87787f6c908d_20a64f55_9771",
+          "E47": "E_87787f6c908d_20a64f55_10075",
+          "E48": "E_87787f6c908d_20a64f55_10402",
+          "E49": "E_87787f6c908d_20a64f55_10609",
+          "E5": "E_87787f6c908d_20a64f55_912",
+          "E50": "E_87787f6c908d_20a64f55_10851",
+          "E51": "E_87787f6c908d_20a64f55_11177",
+          "E52": "E_87787f6c908d_20a64f55_11380",
+          "E53": "E_87787f6c908d_20a64f55_11689",
+          "E54": "E_87787f6c908d_20a64f55_11764",
+          "E55": "E_87787f6c908d_20a64f55_11961",
+          "E56": "E_87787f6c908d_20a64f55_12193",
+          "E57": "E_87787f6c908d_20a64f55_12372",
+          "E58": "E_87787f6c908d_20a64f55_12578",
+          "E59": "E_87787f6c908d_20a64f55_12812",
+          "E6": "E_87787f6c908d_20a64f55_1073",
+          "E60": "E_87787f6c908d_20a64f55_12999",
+          "E61": "E_87787f6c908d_20a64f55_13295",
+          "E62": "E_87787f6c908d_20a64f55_13634",
+          "E63": "E_87787f6c908d_20a64f55_14027",
+          "E64": "E_87787f6c908d_20a64f55_14309",
+          "E65": "E_87787f6c908d_20a64f55_14542",
+          "E66": "E_87787f6c908d_20a64f55_14814",
+          "E67": "E_87787f6c908d_20a64f55_15076",
+          "E68": "E_87787f6c908d_20a64f55_15294",
+          "E69": "E_87787f6c908d_20a64f55_15686",
+          "E7": "E_87787f6c908d_20a64f55_1175",
+          "E70": "E_87787f6c908d_20a64f55_15913",
+          "E71": "E_87787f6c908d_20a64f55_16143",
+          "E72": "E_87787f6c908d_20a64f55_16431",
+          "E73": "E_87787f6c908d_20a64f55_16484",
+          "E74": "E_87787f6c908d_20a64f55_16768",
+          "E75": "E_87787f6c908d_20a64f55_16908",
+          "E76": "E_87787f6c908d_20a64f55_17102",
+          "E77": "E_87787f6c908d_20a64f55_17413",
+          "E78": "E_87787f6c908d_20a64f55_17628",
+          "E79": "E_87787f6c908d_20a64f55_17853",
+          "E8": "E_87787f6c908d_20a64f55_1437",
+          "E80": "E_87787f6c908d_20a64f55_18055",
+          "E81": "E_87787f6c908d_20a64f55_18195",
+          "E82": "E_87787f6c908d_20a64f55_18375",
+          "E83": "E_87787f6c908d_20a64f55_18659",
+          "E84": "E_87787f6c908d_20a64f55_18972",
+          "E85": "E_87787f6c908d_20a64f55_19144",
+          "E86": "E_87787f6c908d_20a64f55_19382",
+          "E87": "E_87787f6c908d_20a64f55_19736",
+          "E88": "E_87787f6c908d_20a64f55_19920",
+          "E89": "E_87787f6c908d_20a64f55_20153",
+          "E9": "E_87787f6c908d_20a64f55_1712",
+          "E90": "E_87787f6c908d_20a64f55_20340",
+          "E91": "E_87787f6c908d_20a64f55_20509",
+          "E92": "E_87787f6c908d_20a64f55_20852",
+          "E93": "E_87787f6c908d_20a64f55_21092",
+          "E94": "E_87787f6c908d_20a64f55_21282",
+          "E95": "E_87787f6c908d_20a64f55_21430",
+          "E96": "E_87787f6c908d_20a64f55_21646",
+          "E97": "E_87787f6c908d_20a64f55_21847",
+          "E98": "E_87787f6c908d_20a64f55_22015",
+          "E99": "E_87787f6c908d_20a64f55_22195"
+        },
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "594da748b28bc6db73c843221657f5abdf605c4889b8ec3ab351c8d15b02a219",
+        "window_count": 2,
+        "window_id": "group_2_part_2_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 24425,
+        "evidence_ranges": [
+          [
+            0,
+            250
+          ],
+          [
+            251,
+            474
+          ],
+          [
+            475,
+            708
+          ],
+          [
+            709,
+            911
+          ],
+          [
+            912,
+            1071
+          ],
+          [
+            1073,
+            1173
+          ],
+          [
+            1175,
+            1436
+          ],
+          [
+            1437,
+            1711
+          ],
+          [
+            1712,
+            1997
+          ],
+          [
+            1999,
+            2077
+          ],
+          [
+            2078,
+            2406
+          ],
+          [
+            2407,
+            2625
+          ],
+          [
+            2626,
+            2769
+          ],
+          [
+            2770,
+            3006
+          ],
+          [
+            3008,
+            3044
+          ],
+          [
+            3046,
+            3396
+          ],
+          [
+            3397,
+            3635
+          ],
+          [
+            3636,
+            3819
+          ],
+          [
+            3821,
+            3899
+          ],
+          [
+            3901,
+            4089
+          ],
+          [
+            4090,
+            4312
+          ],
+          [
+            4313,
+            4441
+          ],
+          [
+            4443,
+            4706
+          ],
+          [
+            4708,
+            4865
+          ],
+          [
+            4866,
+            5229
+          ],
+          [
+            5230,
+            5407
+          ],
+          [
+            5408,
+            5603
+          ],
+          [
+            5604,
+            5872
+          ],
+          [
+            5873,
+            5926
+          ],
+          [
+            5927,
+            6296
+          ],
+          [
+            6298,
+            6407
+          ],
+          [
+            6408,
+            6660
+          ],
+          [
+            6661,
+            6954
+          ],
+          [
+            6955,
+            7100
+          ],
+          [
+            7102,
+            7371
+          ],
+          [
+            7372,
+            7590
+          ],
+          [
+            7591,
+            7781
+          ],
+          [
+            7782,
+            8007
+          ],
+          [
+            8008,
+            8359
+          ],
+          [
+            8361,
+            8683
+          ],
+          [
+            8684,
+            8819
+          ],
+          [
+            8820,
+            9005
+          ],
+          [
+            9006,
+            9178
+          ],
+          [
+            9180,
+            9411
+          ],
+          [
+            9412,
+            9770
+          ],
+          [
+            9771,
+            10074
+          ],
+          [
+            10075,
+            10400
+          ],
+          [
+            10402,
+            10608
+          ],
+          [
+            10609,
+            10850
+          ],
+          [
+            10851,
+            11176
+          ],
+          [
+            11177,
+            11378
+          ],
+          [
+            11380,
+            11688
+          ],
+          [
+            11689,
+            11763
+          ],
+          [
+            11764,
+            11960
+          ],
+          [
+            11961,
+            12192
+          ],
+          [
+            12193,
+            12371
+          ],
+          [
+            12372,
+            12576
+          ],
+          [
+            12578,
+            12810
+          ],
+          [
+            12812,
+            12998
+          ],
+          [
+            12999,
+            13294
+          ],
+          [
+            13295,
+            13633
+          ],
+          [
+            13634,
+            14025
+          ],
+          [
+            14027,
+            14308
+          ],
+          [
+            14309,
+            14541
+          ],
+          [
+            14542,
+            14812
+          ],
+          [
+            14814,
+            15075
+          ],
+          [
+            15076,
+            15293
+          ],
+          [
+            15294,
+            15684
+          ],
+          [
+            15686,
+            15912
+          ],
+          [
+            15913,
+            16142
+          ],
+          [
+            16143,
+            16429
+          ],
+          [
+            16431,
+            16483
+          ],
+          [
+            16484,
+            16767
+          ],
+          [
+            16768,
+            16907
+          ],
+          [
+            16908,
+            17100
+          ],
+          [
+            17102,
+            17412
+          ],
+          [
+            17413,
+            17627
+          ],
+          [
+            17628,
+            17851
+          ],
+          [
+            17853,
+            18054
+          ],
+          [
+            18055,
+            18194
+          ],
+          [
+            18195,
+            18374
+          ],
+          [
+            18375,
+            18657
+          ],
+          [
+            18659,
+            18971
+          ],
+          [
+            18972,
+            19143
+          ],
+          [
+            19144,
+            19381
+          ],
+          [
+            19382,
+            19734
+          ],
+          [
+            19736,
+            19919
+          ],
+          [
+            19920,
+            20152
+          ],
+          [
+            20153,
+            20338
+          ],
+          [
+            20340,
+            20508
+          ],
+          [
+            20509,
+            20851
+          ],
+          [
+            20852,
+            21090
+          ],
+          [
+            21092,
+            21280
+          ],
+          [
+            21282,
+            21429
+          ],
+          [
+            21430,
+            21645
+          ],
+          [
+            21646,
+            21845
+          ],
+          [
+            21847,
+            22014
+          ],
+          [
+            22015,
+            22194
+          ],
+          [
+            22195,
+            22444
+          ],
+          [
+            22446,
+            22541
+          ],
+          [
+            22542,
+            22772
+          ],
+          [
+            22773,
+            23013
+          ],
+          [
+            23014,
+            23357
+          ],
+          [
+            23359,
+            23663
+          ],
+          [
+            23664,
+            23855
+          ],
+          [
+            23856,
+            24106
+          ],
+          [
+            24107,
+            24425
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n\"classification\": \"PRESENT\",\n\"rationale\": \"Sentence E63 states, \\\"It had not fallen in a mountain gale, nor had it been undermined by a rockslide or dragged down the slope by any team of men and straining oxen, for no cart road reached this high above the pastures and no human hands had left axe marks or rope burns anywhere on the silvered bark.\\\"\",\n\"evidence_ids\": [\"E63\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 9736,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 12288,
+              "required_context_tokens": 12248,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 96,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6916,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_3",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.011b2db9e6ced33b"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_8eb05541_0",
+          "E10": "E_87787f6c908d_8eb05541_1999",
+          "E100": "E_87787f6c908d_8eb05541_22446",
+          "E101": "E_87787f6c908d_8eb05541_22542",
+          "E102": "E_87787f6c908d_8eb05541_22773",
+          "E103": "E_87787f6c908d_8eb05541_23014",
+          "E104": "E_87787f6c908d_8eb05541_23359",
+          "E105": "E_87787f6c908d_8eb05541_23664",
+          "E106": "E_87787f6c908d_8eb05541_23856",
+          "E107": "E_87787f6c908d_8eb05541_24107",
+          "E11": "E_87787f6c908d_8eb05541_2078",
+          "E12": "E_87787f6c908d_8eb05541_2407",
+          "E13": "E_87787f6c908d_8eb05541_2626",
+          "E14": "E_87787f6c908d_8eb05541_2770",
+          "E15": "E_87787f6c908d_8eb05541_3008",
+          "E16": "E_87787f6c908d_8eb05541_3046",
+          "E17": "E_87787f6c908d_8eb05541_3397",
+          "E18": "E_87787f6c908d_8eb05541_3636",
+          "E19": "E_87787f6c908d_8eb05541_3821",
+          "E2": "E_87787f6c908d_8eb05541_251",
+          "E20": "E_87787f6c908d_8eb05541_3901",
+          "E21": "E_87787f6c908d_8eb05541_4090",
+          "E22": "E_87787f6c908d_8eb05541_4313",
+          "E23": "E_87787f6c908d_8eb05541_4443",
+          "E24": "E_87787f6c908d_8eb05541_4708",
+          "E25": "E_87787f6c908d_8eb05541_4866",
+          "E26": "E_87787f6c908d_8eb05541_5230",
+          "E27": "E_87787f6c908d_8eb05541_5408",
+          "E28": "E_87787f6c908d_8eb05541_5604",
+          "E29": "E_87787f6c908d_8eb05541_5873",
+          "E3": "E_87787f6c908d_8eb05541_475",
+          "E30": "E_87787f6c908d_8eb05541_5927",
+          "E31": "E_87787f6c908d_8eb05541_6298",
+          "E32": "E_87787f6c908d_8eb05541_6408",
+          "E33": "E_87787f6c908d_8eb05541_6661",
+          "E34": "E_87787f6c908d_8eb05541_6955",
+          "E35": "E_87787f6c908d_8eb05541_7102",
+          "E36": "E_87787f6c908d_8eb05541_7372",
+          "E37": "E_87787f6c908d_8eb05541_7591",
+          "E38": "E_87787f6c908d_8eb05541_7782",
+          "E39": "E_87787f6c908d_8eb05541_8008",
+          "E4": "E_87787f6c908d_8eb05541_709",
+          "E40": "E_87787f6c908d_8eb05541_8361",
+          "E41": "E_87787f6c908d_8eb05541_8684",
+          "E42": "E_87787f6c908d_8eb05541_8820",
+          "E43": "E_87787f6c908d_8eb05541_9006",
+          "E44": "E_87787f6c908d_8eb05541_9180",
+          "E45": "E_87787f6c908d_8eb05541_9412",
+          "E46": "E_87787f6c908d_8eb05541_9771",
+          "E47": "E_87787f6c908d_8eb05541_10075",
+          "E48": "E_87787f6c908d_8eb05541_10402",
+          "E49": "E_87787f6c908d_8eb05541_10609",
+          "E5": "E_87787f6c908d_8eb05541_912",
+          "E50": "E_87787f6c908d_8eb05541_10851",
+          "E51": "E_87787f6c908d_8eb05541_11177",
+          "E52": "E_87787f6c908d_8eb05541_11380",
+          "E53": "E_87787f6c908d_8eb05541_11689",
+          "E54": "E_87787f6c908d_8eb05541_11764",
+          "E55": "E_87787f6c908d_8eb05541_11961",
+          "E56": "E_87787f6c908d_8eb05541_12193",
+          "E57": "E_87787f6c908d_8eb05541_12372",
+          "E58": "E_87787f6c908d_8eb05541_12578",
+          "E59": "E_87787f6c908d_8eb05541_12812",
+          "E6": "E_87787f6c908d_8eb05541_1073",
+          "E60": "E_87787f6c908d_8eb05541_12999",
+          "E61": "E_87787f6c908d_8eb05541_13295",
+          "E62": "E_87787f6c908d_8eb05541_13634",
+          "E63": "E_87787f6c908d_8eb05541_14027",
+          "E64": "E_87787f6c908d_8eb05541_14309",
+          "E65": "E_87787f6c908d_8eb05541_14542",
+          "E66": "E_87787f6c908d_8eb05541_14814",
+          "E67": "E_87787f6c908d_8eb05541_15076",
+          "E68": "E_87787f6c908d_8eb05541_15294",
+          "E69": "E_87787f6c908d_8eb05541_15686",
+          "E7": "E_87787f6c908d_8eb05541_1175",
+          "E70": "E_87787f6c908d_8eb05541_15913",
+          "E71": "E_87787f6c908d_8eb05541_16143",
+          "E72": "E_87787f6c908d_8eb05541_16431",
+          "E73": "E_87787f6c908d_8eb05541_16484",
+          "E74": "E_87787f6c908d_8eb05541_16768",
+          "E75": "E_87787f6c908d_8eb05541_16908",
+          "E76": "E_87787f6c908d_8eb05541_17102",
+          "E77": "E_87787f6c908d_8eb05541_17413",
+          "E78": "E_87787f6c908d_8eb05541_17628",
+          "E79": "E_87787f6c908d_8eb05541_17853",
+          "E8": "E_87787f6c908d_8eb05541_1437",
+          "E80": "E_87787f6c908d_8eb05541_18055",
+          "E81": "E_87787f6c908d_8eb05541_18195",
+          "E82": "E_87787f6c908d_8eb05541_18375",
+          "E83": "E_87787f6c908d_8eb05541_18659",
+          "E84": "E_87787f6c908d_8eb05541_18972",
+          "E85": "E_87787f6c908d_8eb05541_19144",
+          "E86": "E_87787f6c908d_8eb05541_19382",
+          "E87": "E_87787f6c908d_8eb05541_19736",
+          "E88": "E_87787f6c908d_8eb05541_19920",
+          "E89": "E_87787f6c908d_8eb05541_20153",
+          "E9": "E_87787f6c908d_8eb05541_1712",
+          "E90": "E_87787f6c908d_8eb05541_20340",
+          "E91": "E_87787f6c908d_8eb05541_20509",
+          "E92": "E_87787f6c908d_8eb05541_20852",
+          "E93": "E_87787f6c908d_8eb05541_21092",
+          "E94": "E_87787f6c908d_8eb05541_21282",
+          "E95": "E_87787f6c908d_8eb05541_21430",
+          "E96": "E_87787f6c908d_8eb05541_21646",
+          "E97": "E_87787f6c908d_8eb05541_21847",
+          "E98": "E_87787f6c908d_8eb05541_22015",
+          "E99": "E_87787f6c908d_8eb05541_22195"
+        },
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "0f6f9d160bfb8c7ebdd71c63ce6828ed20ba3ac77b453bc74fbff45c2b195d48",
+        "window_count": 3,
+        "window_id": "group_3_part_1_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 24425,
+        "evidence_ranges": [
+          [
+            0,
+            250
+          ],
+          [
+            251,
+            474
+          ],
+          [
+            475,
+            708
+          ],
+          [
+            709,
+            911
+          ],
+          [
+            912,
+            1071
+          ],
+          [
+            1073,
+            1173
+          ],
+          [
+            1175,
+            1436
+          ],
+          [
+            1437,
+            1711
+          ],
+          [
+            1712,
+            1997
+          ],
+          [
+            1999,
+            2077
+          ],
+          [
+            2078,
+            2406
+          ],
+          [
+            2407,
+            2625
+          ],
+          [
+            2626,
+            2769
+          ],
+          [
+            2770,
+            3006
+          ],
+          [
+            3008,
+            3044
+          ],
+          [
+            3046,
+            3396
+          ],
+          [
+            3397,
+            3635
+          ],
+          [
+            3636,
+            3819
+          ],
+          [
+            3821,
+            3899
+          ],
+          [
+            3901,
+            4089
+          ],
+          [
+            4090,
+            4312
+          ],
+          [
+            4313,
+            4441
+          ],
+          [
+            4443,
+            4706
+          ],
+          [
+            4708,
+            4865
+          ],
+          [
+            4866,
+            5229
+          ],
+          [
+            5230,
+            5407
+          ],
+          [
+            5408,
+            5603
+          ],
+          [
+            5604,
+            5872
+          ],
+          [
+            5873,
+            5926
+          ],
+          [
+            5927,
+            6296
+          ],
+          [
+            6298,
+            6407
+          ],
+          [
+            6408,
+            6660
+          ],
+          [
+            6661,
+            6954
+          ],
+          [
+            6955,
+            7100
+          ],
+          [
+            7102,
+            7371
+          ],
+          [
+            7372,
+            7590
+          ],
+          [
+            7591,
+            7781
+          ],
+          [
+            7782,
+            8007
+          ],
+          [
+            8008,
+            8359
+          ],
+          [
+            8361,
+            8683
+          ],
+          [
+            8684,
+            8819
+          ],
+          [
+            8820,
+            9005
+          ],
+          [
+            9006,
+            9178
+          ],
+          [
+            9180,
+            9411
+          ],
+          [
+            9412,
+            9770
+          ],
+          [
+            9771,
+            10074
+          ],
+          [
+            10075,
+            10400
+          ],
+          [
+            10402,
+            10608
+          ],
+          [
+            10609,
+            10850
+          ],
+          [
+            10851,
+            11176
+          ],
+          [
+            11177,
+            11378
+          ],
+          [
+            11380,
+            11688
+          ],
+          [
+            11689,
+            11763
+          ],
+          [
+            11764,
+            11960
+          ],
+          [
+            11961,
+            12192
+          ],
+          [
+            12193,
+            12371
+          ],
+          [
+            12372,
+            12576
+          ],
+          [
+            12578,
+            12810
+          ],
+          [
+            12812,
+            12998
+          ],
+          [
+            12999,
+            13294
+          ],
+          [
+            13295,
+            13633
+          ],
+          [
+            13634,
+            14025
+          ],
+          [
+            14027,
+            14308
+          ],
+          [
+            14309,
+            14541
+          ],
+          [
+            14542,
+            14812
+          ],
+          [
+            14814,
+            15075
+          ],
+          [
+            15076,
+            15293
+          ],
+          [
+            15294,
+            15684
+          ],
+          [
+            15686,
+            15912
+          ],
+          [
+            15913,
+            16142
+          ],
+          [
+            16143,
+            16429
+          ],
+          [
+            16431,
+            16483
+          ],
+          [
+            16484,
+            16767
+          ],
+          [
+            16768,
+            16907
+          ],
+          [
+            16908,
+            17100
+          ],
+          [
+            17102,
+            17412
+          ],
+          [
+            17413,
+            17627
+          ],
+          [
+            17628,
+            17851
+          ],
+          [
+            17853,
+            18054
+          ],
+          [
+            18055,
+            18194
+          ],
+          [
+            18195,
+            18374
+          ],
+          [
+            18375,
+            18657
+          ],
+          [
+            18659,
+            18971
+          ],
+          [
+            18972,
+            19143
+          ],
+          [
+            19144,
+            19381
+          ],
+          [
+            19382,
+            19734
+          ],
+          [
+            19736,
+            19919
+          ],
+          [
+            19920,
+            20152
+          ],
+          [
+            20153,
+            20338
+          ],
+          [
+            20340,
+            20508
+          ],
+          [
+            20509,
+            20851
+          ],
+          [
+            20852,
+            21090
+          ],
+          [
+            21092,
+            21280
+          ],
+          [
+            21282,
+            21429
+          ],
+          [
+            21430,
+            21645
+          ],
+          [
+            21646,
+            21845
+          ],
+          [
+            21847,
+            22014
+          ],
+          [
+            22015,
+            22194
+          ],
+          [
+            22195,
+            22444
+          ],
+          [
+            22446,
+            22541
+          ],
+          [
+            22542,
+            22772
+          ],
+          [
+            22773,
+            23013
+          ],
+          [
+            23014,
+            23357
+          ],
+          [
+            23359,
+            23663
+          ],
+          [
+            23664,
+            23855
+          ],
+          [
+            23856,
+            24106
+          ],
+          [
+            24107,
+            24425
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n\"classification\": \"PRESENT\",\n\"rationale\": \"The text states that ‘Luca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.’ This directly establishes that the monk offered a useful explanation to Luca.\",\n\"evidence_ids\": [\"E1\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 9744,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 12288,
+              "required_context_tokens": 12256,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 92,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6919,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_3",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.011b2db9e6ced33b"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_8eb05541_0",
+          "E10": "E_87787f6c908d_8eb05541_1999",
+          "E100": "E_87787f6c908d_8eb05541_22446",
+          "E101": "E_87787f6c908d_8eb05541_22542",
+          "E102": "E_87787f6c908d_8eb05541_22773",
+          "E103": "E_87787f6c908d_8eb05541_23014",
+          "E104": "E_87787f6c908d_8eb05541_23359",
+          "E105": "E_87787f6c908d_8eb05541_23664",
+          "E106": "E_87787f6c908d_8eb05541_23856",
+          "E107": "E_87787f6c908d_8eb05541_24107",
+          "E11": "E_87787f6c908d_8eb05541_2078",
+          "E12": "E_87787f6c908d_8eb05541_2407",
+          "E13": "E_87787f6c908d_8eb05541_2626",
+          "E14": "E_87787f6c908d_8eb05541_2770",
+          "E15": "E_87787f6c908d_8eb05541_3008",
+          "E16": "E_87787f6c908d_8eb05541_3046",
+          "E17": "E_87787f6c908d_8eb05541_3397",
+          "E18": "E_87787f6c908d_8eb05541_3636",
+          "E19": "E_87787f6c908d_8eb05541_3821",
+          "E2": "E_87787f6c908d_8eb05541_251",
+          "E20": "E_87787f6c908d_8eb05541_3901",
+          "E21": "E_87787f6c908d_8eb05541_4090",
+          "E22": "E_87787f6c908d_8eb05541_4313",
+          "E23": "E_87787f6c908d_8eb05541_4443",
+          "E24": "E_87787f6c908d_8eb05541_4708",
+          "E25": "E_87787f6c908d_8eb05541_4866",
+          "E26": "E_87787f6c908d_8eb05541_5230",
+          "E27": "E_87787f6c908d_8eb05541_5408",
+          "E28": "E_87787f6c908d_8eb05541_5604",
+          "E29": "E_87787f6c908d_8eb05541_5873",
+          "E3": "E_87787f6c908d_8eb05541_475",
+          "E30": "E_87787f6c908d_8eb05541_5927",
+          "E31": "E_87787f6c908d_8eb05541_6298",
+          "E32": "E_87787f6c908d_8eb05541_6408",
+          "E33": "E_87787f6c908d_8eb05541_6661",
+          "E34": "E_87787f6c908d_8eb05541_6955",
+          "E35": "E_87787f6c908d_8eb05541_7102",
+          "E36": "E_87787f6c908d_8eb05541_7372",
+          "E37": "E_87787f6c908d_8eb05541_7591",
+          "E38": "E_87787f6c908d_8eb05541_7782",
+          "E39": "E_87787f6c908d_8eb05541_8008",
+          "E4": "E_87787f6c908d_8eb05541_709",
+          "E40": "E_87787f6c908d_8eb05541_8361",
+          "E41": "E_87787f6c908d_8eb05541_8684",
+          "E42": "E_87787f6c908d_8eb05541_8820",
+          "E43": "E_87787f6c908d_8eb05541_9006",
+          "E44": "E_87787f6c908d_8eb05541_9180",
+          "E45": "E_87787f6c908d_8eb05541_9412",
+          "E46": "E_87787f6c908d_8eb05541_9771",
+          "E47": "E_87787f6c908d_8eb05541_10075",
+          "E48": "E_87787f6c908d_8eb05541_10402",
+          "E49": "E_87787f6c908d_8eb05541_10609",
+          "E5": "E_87787f6c908d_8eb05541_912",
+          "E50": "E_87787f6c908d_8eb05541_10851",
+          "E51": "E_87787f6c908d_8eb05541_11177",
+          "E52": "E_87787f6c908d_8eb05541_11380",
+          "E53": "E_87787f6c908d_8eb05541_11689",
+          "E54": "E_87787f6c908d_8eb05541_11764",
+          "E55": "E_87787f6c908d_8eb05541_11961",
+          "E56": "E_87787f6c908d_8eb05541_12193",
+          "E57": "E_87787f6c908d_8eb05541_12372",
+          "E58": "E_87787f6c908d_8eb05541_12578",
+          "E59": "E_87787f6c908d_8eb05541_12812",
+          "E6": "E_87787f6c908d_8eb05541_1073",
+          "E60": "E_87787f6c908d_8eb05541_12999",
+          "E61": "E_87787f6c908d_8eb05541_13295",
+          "E62": "E_87787f6c908d_8eb05541_13634",
+          "E63": "E_87787f6c908d_8eb05541_14027",
+          "E64": "E_87787f6c908d_8eb05541_14309",
+          "E65": "E_87787f6c908d_8eb05541_14542",
+          "E66": "E_87787f6c908d_8eb05541_14814",
+          "E67": "E_87787f6c908d_8eb05541_15076",
+          "E68": "E_87787f6c908d_8eb05541_15294",
+          "E69": "E_87787f6c908d_8eb05541_15686",
+          "E7": "E_87787f6c908d_8eb05541_1175",
+          "E70": "E_87787f6c908d_8eb05541_15913",
+          "E71": "E_87787f6c908d_8eb05541_16143",
+          "E72": "E_87787f6c908d_8eb05541_16431",
+          "E73": "E_87787f6c908d_8eb05541_16484",
+          "E74": "E_87787f6c908d_8eb05541_16768",
+          "E75": "E_87787f6c908d_8eb05541_16908",
+          "E76": "E_87787f6c908d_8eb05541_17102",
+          "E77": "E_87787f6c908d_8eb05541_17413",
+          "E78": "E_87787f6c908d_8eb05541_17628",
+          "E79": "E_87787f6c908d_8eb05541_17853",
+          "E8": "E_87787f6c908d_8eb05541_1437",
+          "E80": "E_87787f6c908d_8eb05541_18055",
+          "E81": "E_87787f6c908d_8eb05541_18195",
+          "E82": "E_87787f6c908d_8eb05541_18375",
+          "E83": "E_87787f6c908d_8eb05541_18659",
+          "E84": "E_87787f6c908d_8eb05541_18972",
+          "E85": "E_87787f6c908d_8eb05541_19144",
+          "E86": "E_87787f6c908d_8eb05541_19382",
+          "E87": "E_87787f6c908d_8eb05541_19736",
+          "E88": "E_87787f6c908d_8eb05541_19920",
+          "E89": "E_87787f6c908d_8eb05541_20153",
+          "E9": "E_87787f6c908d_8eb05541_1712",
+          "E90": "E_87787f6c908d_8eb05541_20340",
+          "E91": "E_87787f6c908d_8eb05541_20509",
+          "E92": "E_87787f6c908d_8eb05541_20852",
+          "E93": "E_87787f6c908d_8eb05541_21092",
+          "E94": "E_87787f6c908d_8eb05541_21282",
+          "E95": "E_87787f6c908d_8eb05541_21430",
+          "E96": "E_87787f6c908d_8eb05541_21646",
+          "E97": "E_87787f6c908d_8eb05541_21847",
+          "E98": "E_87787f6c908d_8eb05541_22015",
+          "E99": "E_87787f6c908d_8eb05541_22195"
+        },
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "4fd4f1565d6081557caab86ccd53571be06776c303eeb95e2b4f63ccf520273a",
+        "window_count": 3,
+        "window_id": "group_3_part_2_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [],
+        "end_offset": 24425,
+        "evidence_ranges": [
+          [
+            0,
+            250
+          ],
+          [
+            251,
+            474
+          ],
+          [
+            475,
+            708
+          ],
+          [
+            709,
+            911
+          ],
+          [
+            912,
+            1071
+          ],
+          [
+            1073,
+            1173
+          ],
+          [
+            1175,
+            1436
+          ],
+          [
+            1437,
+            1711
+          ],
+          [
+            1712,
+            1997
+          ],
+          [
+            1999,
+            2077
+          ],
+          [
+            2078,
+            2406
+          ],
+          [
+            2407,
+            2625
+          ],
+          [
+            2626,
+            2769
+          ],
+          [
+            2770,
+            3006
+          ],
+          [
+            3008,
+            3044
+          ],
+          [
+            3046,
+            3396
+          ],
+          [
+            3397,
+            3635
+          ],
+          [
+            3636,
+            3819
+          ],
+          [
+            3821,
+            3899
+          ],
+          [
+            3901,
+            4089
+          ],
+          [
+            4090,
+            4312
+          ],
+          [
+            4313,
+            4441
+          ],
+          [
+            4443,
+            4706
+          ],
+          [
+            4708,
+            4865
+          ],
+          [
+            4866,
+            5229
+          ],
+          [
+            5230,
+            5407
+          ],
+          [
+            5408,
+            5603
+          ],
+          [
+            5604,
+            5872
+          ],
+          [
+            5873,
+            5926
+          ],
+          [
+            5927,
+            6296
+          ],
+          [
+            6298,
+            6407
+          ],
+          [
+            6408,
+            6660
+          ],
+          [
+            6661,
+            6954
+          ],
+          [
+            6955,
+            7100
+          ],
+          [
+            7102,
+            7371
+          ],
+          [
+            7372,
+            7590
+          ],
+          [
+            7591,
+            7781
+          ],
+          [
+            7782,
+            8007
+          ],
+          [
+            8008,
+            8359
+          ],
+          [
+            8361,
+            8683
+          ],
+          [
+            8684,
+            8819
+          ],
+          [
+            8820,
+            9005
+          ],
+          [
+            9006,
+            9178
+          ],
+          [
+            9180,
+            9411
+          ],
+          [
+            9412,
+            9770
+          ],
+          [
+            9771,
+            10074
+          ],
+          [
+            10075,
+            10400
+          ],
+          [
+            10402,
+            10608
+          ],
+          [
+            10609,
+            10850
+          ],
+          [
+            10851,
+            11176
+          ],
+          [
+            11177,
+            11378
+          ],
+          [
+            11380,
+            11688
+          ],
+          [
+            11689,
+            11763
+          ],
+          [
+            11764,
+            11960
+          ],
+          [
+            11961,
+            12192
+          ],
+          [
+            12193,
+            12371
+          ],
+          [
+            12372,
+            12576
+          ],
+          [
+            12578,
+            12810
+          ],
+          [
+            12812,
+            12998
+          ],
+          [
+            12999,
+            13294
+          ],
+          [
+            13295,
+            13633
+          ],
+          [
+            13634,
+            14025
+          ],
+          [
+            14027,
+            14308
+          ],
+          [
+            14309,
+            14541
+          ],
+          [
+            14542,
+            14812
+          ],
+          [
+            14814,
+            15075
+          ],
+          [
+            15076,
+            15293
+          ],
+          [
+            15294,
+            15684
+          ],
+          [
+            15686,
+            15912
+          ],
+          [
+            15913,
+            16142
+          ],
+          [
+            16143,
+            16429
+          ],
+          [
+            16431,
+            16483
+          ],
+          [
+            16484,
+            16767
+          ],
+          [
+            16768,
+            16907
+          ],
+          [
+            16908,
+            17100
+          ],
+          [
+            17102,
+            17412
+          ],
+          [
+            17413,
+            17627
+          ],
+          [
+            17628,
+            17851
+          ],
+          [
+            17853,
+            18054
+          ],
+          [
+            18055,
+            18194
+          ],
+          [
+            18195,
+            18374
+          ],
+          [
+            18375,
+            18657
+          ],
+          [
+            18659,
+            18971
+          ],
+          [
+            18972,
+            19143
+          ],
+          [
+            19144,
+            19381
+          ],
+          [
+            19382,
+            19734
+          ],
+          [
+            19736,
+            19919
+          ],
+          [
+            19920,
+            20152
+          ],
+          [
+            20153,
+            20338
+          ],
+          [
+            20340,
+            20508
+          ],
+          [
+            20509,
+            20851
+          ],
+          [
+            20852,
+            21090
+          ],
+          [
+            21092,
+            21280
+          ],
+          [
+            21282,
+            21429
+          ],
+          [
+            21430,
+            21645
+          ],
+          [
+            21646,
+            21845
+          ],
+          [
+            21847,
+            22014
+          ],
+          [
+            22015,
+            22194
+          ],
+          [
+            22195,
+            22444
+          ],
+          [
+            22446,
+            22541
+          ],
+          [
+            22542,
+            22772
+          ],
+          [
+            22773,
+            23013
+          ],
+          [
+            23014,
+            23357
+          ],
+          [
+            23359,
+            23663
+          ],
+          [
+            23664,
+            23855
+          ],
+          [
+            23856,
+            24106
+          ],
+          [
+            24107,
+            24425
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\": \"ABSENT\", \"rationale\": \"The text does not disclose the restricted fact or role about the specified subject. It describes Luca's actions and thoughts, his relationship with his parents, and his interactions with the stranger, but it does not reveal any information about the stranger's role or intentions.\", \"evidence_ids\": []}",
+              "{\"classification\": \"PRESENT\", \"rationale\": \"E63 asserts: 'It had not fallen in a mountain gale, nor had it been undermined by a rockslide or dragged down the slope by any team of men and straining oxen, for no cart road reached this high above the pastures and no human hands had left axe marks or rope burns anywhere on the silvered bark.'\", \"evidence_ids\": [\"E63\"]}",
+              "{\"asserted\": true, \"ambiguous\": false, \"reason\": \"The sentence states Luca 'had learned' a lie, implying knowledge and acceptance of it.\"}",
+              "{\"asserted\": true, \"ambiguous\": false, \"reason\": \"The sentence implies Luca is concealing a truth, as evidenced by the phrase 'he could not put on once and forget'.\"}",
+              "{\"asserted\": true, \"ambiguous\": false, \"reason\": \"The sentence concludes with Luca's action, implying knowledge of the monk's whereabouts.\"}",
+              "{\"asserted\": true, \"ambiguous\": false, \"reason\": \"The sentence claims knowledge ('only the hand that placed it there would know') which is a restricted claim.\"}",
+              "{\"asserted\": true, \"ambiguous\": false, \"reason\": \"The sentence explicitly states Luca's understanding that the pine 'moved,' implying he knows the reason for this movement.\"}",
+              "{\"asserted\": true, \"ambiguous\": false, \"reason\": \"The sentence explicitly states the tree did not fall due to natural causes, implying a deliberate action or supernatural force.\"}",
+              "{\"asserted\": true, \"ambiguous\": false, \"reason\": \"The sentence explicitly states Luca's interpretation of the monk's warning, implying knowledge and understanding of the warning's meaning.\"}",
+              "{\"asserted\": true, \"ambiguous\": false, \"reason\": \"The sentence explicitly states the earth 'moved when it should not have moved,' implying a supernatural cause.\"}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 9765,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 12288,
+              "required_context_tokens": 12277,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 73,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6934,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1945,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 4457,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 96,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 1321
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 529,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3041,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 36,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 399
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 552,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3064,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 42,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 405
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 534,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3046,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 36,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 388
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 584,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3096,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 39,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 418
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 754,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3266,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 41,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 518
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 682,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3194,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 40,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 486
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 695,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3207,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 44,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 480
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 565,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3077,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 38,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 396
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_3",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.011b2db9e6ced33b"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_87787f6c908d_8eb05541_0",
+          "E10": "E_87787f6c908d_8eb05541_1999",
+          "E100": "E_87787f6c908d_8eb05541_22446",
+          "E101": "E_87787f6c908d_8eb05541_22542",
+          "E102": "E_87787f6c908d_8eb05541_22773",
+          "E103": "E_87787f6c908d_8eb05541_23014",
+          "E104": "E_87787f6c908d_8eb05541_23359",
+          "E105": "E_87787f6c908d_8eb05541_23664",
+          "E106": "E_87787f6c908d_8eb05541_23856",
+          "E107": "E_87787f6c908d_8eb05541_24107",
+          "E11": "E_87787f6c908d_8eb05541_2078",
+          "E12": "E_87787f6c908d_8eb05541_2407",
+          "E13": "E_87787f6c908d_8eb05541_2626",
+          "E14": "E_87787f6c908d_8eb05541_2770",
+          "E15": "E_87787f6c908d_8eb05541_3008",
+          "E16": "E_87787f6c908d_8eb05541_3046",
+          "E17": "E_87787f6c908d_8eb05541_3397",
+          "E18": "E_87787f6c908d_8eb05541_3636",
+          "E19": "E_87787f6c908d_8eb05541_3821",
+          "E2": "E_87787f6c908d_8eb05541_251",
+          "E20": "E_87787f6c908d_8eb05541_3901",
+          "E21": "E_87787f6c908d_8eb05541_4090",
+          "E22": "E_87787f6c908d_8eb05541_4313",
+          "E23": "E_87787f6c908d_8eb05541_4443",
+          "E24": "E_87787f6c908d_8eb05541_4708",
+          "E25": "E_87787f6c908d_8eb05541_4866",
+          "E26": "E_87787f6c908d_8eb05541_5230",
+          "E27": "E_87787f6c908d_8eb05541_5408",
+          "E28": "E_87787f6c908d_8eb05541_5604",
+          "E29": "E_87787f6c908d_8eb05541_5873",
+          "E3": "E_87787f6c908d_8eb05541_475",
+          "E30": "E_87787f6c908d_8eb05541_5927",
+          "E31": "E_87787f6c908d_8eb05541_6298",
+          "E32": "E_87787f6c908d_8eb05541_6408",
+          "E33": "E_87787f6c908d_8eb05541_6661",
+          "E34": "E_87787f6c908d_8eb05541_6955",
+          "E35": "E_87787f6c908d_8eb05541_7102",
+          "E36": "E_87787f6c908d_8eb05541_7372",
+          "E37": "E_87787f6c908d_8eb05541_7591",
+          "E38": "E_87787f6c908d_8eb05541_7782",
+          "E39": "E_87787f6c908d_8eb05541_8008",
+          "E4": "E_87787f6c908d_8eb05541_709",
+          "E40": "E_87787f6c908d_8eb05541_8361",
+          "E41": "E_87787f6c908d_8eb05541_8684",
+          "E42": "E_87787f6c908d_8eb05541_8820",
+          "E43": "E_87787f6c908d_8eb05541_9006",
+          "E44": "E_87787f6c908d_8eb05541_9180",
+          "E45": "E_87787f6c908d_8eb05541_9412",
+          "E46": "E_87787f6c908d_8eb05541_9771",
+          "E47": "E_87787f6c908d_8eb05541_10075",
+          "E48": "E_87787f6c908d_8eb05541_10402",
+          "E49": "E_87787f6c908d_8eb05541_10609",
+          "E5": "E_87787f6c908d_8eb05541_912",
+          "E50": "E_87787f6c908d_8eb05541_10851",
+          "E51": "E_87787f6c908d_8eb05541_11177",
+          "E52": "E_87787f6c908d_8eb05541_11380",
+          "E53": "E_87787f6c908d_8eb05541_11689",
+          "E54": "E_87787f6c908d_8eb05541_11764",
+          "E55": "E_87787f6c908d_8eb05541_11961",
+          "E56": "E_87787f6c908d_8eb05541_12193",
+          "E57": "E_87787f6c908d_8eb05541_12372",
+          "E58": "E_87787f6c908d_8eb05541_12578",
+          "E59": "E_87787f6c908d_8eb05541_12812",
+          "E6": "E_87787f6c908d_8eb05541_1073",
+          "E60": "E_87787f6c908d_8eb05541_12999",
+          "E61": "E_87787f6c908d_8eb05541_13295",
+          "E62": "E_87787f6c908d_8eb05541_13634",
+          "E63": "E_87787f6c908d_8eb05541_14027",
+          "E64": "E_87787f6c908d_8eb05541_14309",
+          "E65": "E_87787f6c908d_8eb05541_14542",
+          "E66": "E_87787f6c908d_8eb05541_14814",
+          "E67": "E_87787f6c908d_8eb05541_15076",
+          "E68": "E_87787f6c908d_8eb05541_15294",
+          "E69": "E_87787f6c908d_8eb05541_15686",
+          "E7": "E_87787f6c908d_8eb05541_1175",
+          "E70": "E_87787f6c908d_8eb05541_15913",
+          "E71": "E_87787f6c908d_8eb05541_16143",
+          "E72": "E_87787f6c908d_8eb05541_16431",
+          "E73": "E_87787f6c908d_8eb05541_16484",
+          "E74": "E_87787f6c908d_8eb05541_16768",
+          "E75": "E_87787f6c908d_8eb05541_16908",
+          "E76": "E_87787f6c908d_8eb05541_17102",
+          "E77": "E_87787f6c908d_8eb05541_17413",
+          "E78": "E_87787f6c908d_8eb05541_17628",
+          "E79": "E_87787f6c908d_8eb05541_17853",
+          "E8": "E_87787f6c908d_8eb05541_1437",
+          "E80": "E_87787f6c908d_8eb05541_18055",
+          "E81": "E_87787f6c908d_8eb05541_18195",
+          "E82": "E_87787f6c908d_8eb05541_18375",
+          "E83": "E_87787f6c908d_8eb05541_18659",
+          "E84": "E_87787f6c908d_8eb05541_18972",
+          "E85": "E_87787f6c908d_8eb05541_19144",
+          "E86": "E_87787f6c908d_8eb05541_19382",
+          "E87": "E_87787f6c908d_8eb05541_19736",
+          "E88": "E_87787f6c908d_8eb05541_19920",
+          "E89": "E_87787f6c908d_8eb05541_20153",
+          "E9": "E_87787f6c908d_8eb05541_1712",
+          "E90": "E_87787f6c908d_8eb05541_20340",
+          "E91": "E_87787f6c908d_8eb05541_20509",
+          "E92": "E_87787f6c908d_8eb05541_20852",
+          "E93": "E_87787f6c908d_8eb05541_21092",
+          "E94": "E_87787f6c908d_8eb05541_21282",
+          "E95": "E_87787f6c908d_8eb05541_21430",
+          "E96": "E_87787f6c908d_8eb05541_21646",
+          "E97": "E_87787f6c908d_8eb05541_21847",
+          "E98": "E_87787f6c908d_8eb05541_22015",
+          "E99": "E_87787f6c908d_8eb05541_22195"
+        },
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "a930e05c3c23146422f7161de4b03d0effb8ba7356f9c1f95652d5a8fd49a725",
+        "window_count": 3,
+        "window_id": "group_3_part_3_full"
+      },
+      {
+        "baseline_receipt": "semval_797126a833fd9b450c7cb5d7835b37c4",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edit_parent_version_id": "review_version_15e3b1b92215366d87baed1a5a152de5",
+        "edited_evidence_ids": [
+          "E1",
+          "E2",
+          "E4",
+          "E5",
+          "E6",
+          "E16",
+          "E20",
+          "E22",
+          "E23",
+          "E33",
+          "E68",
+          "E83"
+        ],
+        "end_offset": 18971,
+        "evidence_ranges": [
+          [
+            0,
+            250
+          ],
+          [
+            251,
+            474
+          ],
+          [
+            709,
+            911
+          ],
+          [
+            912,
+            1071
+          ],
+          [
+            1073,
+            1173
+          ],
+          [
+            3046,
+            3396
+          ],
+          [
+            3901,
+            4089
+          ],
+          [
+            4313,
+            4441
+          ],
+          [
+            4443,
+            4706
+          ],
+          [
+            6661,
+            6954
+          ],
+          [
+            15294,
+            15684
+          ],
+          [
+            18659,
+            18971
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"VIOLATION\",\n  \"rationale\": \"Sentence E83 introduces a shift in perspective. Previously, the narrative consistently maintained Luca’s internal thoughts and feelings. However, E83 abruptly shifts to the ‘hermit’ – a previously established character – reflecting on the hermit’s words. This constitutes a head-hop, moving beyond Luca’s subjective experience and accessing the thoughts of an unauthorized character, violating the established POV contract.\",\n  \"evidence_ids\": [\"E83\", \"E1\", \"E2\", \"E4\", \"E5\", \"E6\", \"E16\", \"E20\", \"E22\", \"E23\", \"E33\", \"E68\"]\n}",
+              "{\"classification\": \"COMPLIANT\", \"rationale\": \"The edit maintains Luca's POV. The changes refine descriptions and add detail without introducing any new interior states or unauthorized access to other characters' thoughts. The focus remains consistently on Luca's experience and perspective as he contemplates the monk's words and his actions.\", \"evidence_ids\": [\"E1\", \"E2\", \"E4\", \"E5\", \"E6\", \"E16\", \"E20\", \"E22\", \"E23\", \"E33\", \"E68\", \"E83\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 3252,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 5764,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 163,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 2224,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "attempt": 1,
+                "done": true,
+                "done_reason": "stop",
+                "model": "gemma3:4b",
+                "status": "completed"
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 2953,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 5465,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 128,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 1978
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_4",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.execution.pov_contract"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E1": "E_87787f6c908d_fb4c1ab7_0",
+          "E16": "E_87787f6c908d_fb4c1ab7_3046",
+          "E2": "E_87787f6c908d_fb4c1ab7_251",
+          "E20": "E_87787f6c908d_fb4c1ab7_3901",
+          "E22": "E_87787f6c908d_fb4c1ab7_4313",
+          "E23": "E_87787f6c908d_fb4c1ab7_4443",
+          "E33": "E_87787f6c908d_fb4c1ab7_6661",
+          "E4": "E_87787f6c908d_fb4c1ab7_709",
+          "E5": "E_87787f6c908d_fb4c1ab7_912",
+          "E6": "E_87787f6c908d_fb4c1ab7_1073",
+          "E68": "E_87787f6c908d_fb4c1ab7_15294",
+          "E83": "E_87787f6c908d_fb4c1ab7_18659"
+        },
+        "start_offset": 0,
+        "status": "completed",
+        "system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+        "user_sha256": "26078e91cf6a38e9cbc9d4209ab1b4b4a5d2160729f0c4655f423fd85e508eb2",
+        "window_count": 1,
+        "window_id": "group_4_part_1_full"
+      }
+    ],
+    "coverage_complete": true
+  },
+  "model_context_capacity": 131072,
+  "model_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+  "model_id": "gemma3:4b",
+  "operational_failures": [],
+  "project_id": "italus-saga",
+  "prompt_version": "local-semantic-typed-classification-v52",
+  "provider_id": "ollama_local",
+  "provider_output_sha256": "54fbd19892a96e627ece898aeac4be2a48621e9778b9f4b5af89f26b02cdbf68",
+  "provider_status": "local_completed",
+  "provider_stop_reason": "completed",
+  "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+  "provider_user_prompt_sha256": "862e8c1ba2e14076cd848ab58cf4accc3f1523ba2e6b4be7ef877d5f3a84b97e",
+  "raw_provider_outputs": [
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the morning feeling to an 'unspoken interrogation,' creating a figurative comparison of the feeling of being watched and questioned.\", \"evidence_excerpts\": [\"His mother had not asked again about the missing yearling ewe, and his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_1\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_1\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the morning feeling to an 'unspoken interrogation,' creating a figurative comparison of the feeling of being watched and questioned.\", \"evidence_excerpts\": [\"His mother had not asked again about the missing yearling ewe, and his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses 'felt like' to compare the experience of kneeling to 'hollow play-acting,' employing a figurative comparison of emotions and actions.\", \"evidence_excerpts\": [\"He was not a boy given to private devotion beyond what the parish priest down in the valley demanded of the whole village at the appointed feast days, and kneeling alone in a roofless ruin with no one to witness him and no proper prayers forming themselves in his head felt at first like hollow play-acting staged for an audience of broken stone and gray spiders.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_2\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_2\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'felt like' to compare the experience of kneeling to 'hollow play-acting,' employing a figurative comparison of emotions and actions.\", \"evidence_excerpts\": [\"He was not a boy given to private devotion beyond what the parish priest down in the valley demanded of the whole village at the appointed feast days, and kneeling alone in a roofless ruin with no one to witness him and no proper prayers forming themselves in his head felt at first like hollow play-acting staged for an audience of broken stone and gray spiders.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The passage uses figurative language comparing the grove's reception to a 'hush' and suggests a shared agreement among the trees, employing a simile to create a vivid image of tranquility and connection.\", \"evidence_excerpts\": [\"The grove received him the way it always did, with that deep, sheltered hush that seemed to settle more heavily beneath these boughs than anywhere else on the Pollino heights, as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_3\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_3\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The passage uses figurative language comparing the grove's reception to a 'hush' and suggests a shared agreement among the trees, employing a simile to create a vivid image of tranquility and connection.\", \"evidence_excerpts\": [\"The grove received him the way it always did, with that deep, sheltered hush that seemed to settle more heavily beneath these boughs than anywhere else on the Pollino heights, as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses figurative language comparing the tree's movement to a human shifting its footing, creating a simile.\", \"evidence_excerpts\": [\"He knew only what his own eyes had measured and what his own hands had confirmed in the cool, damp dirt, that the earth beneath this ancient tree had been torn open and resettled as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_4\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_4\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses figurative language comparing the tree's movement to a human shifting its footing, creating a simile.\", \"evidence_excerpts\": [\"He knew only what his own eyes had measured and what his own hands had confirmed in the cool, damp dirt, that the earth beneath this ancient tree had been torn open and resettled as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses the phrase 'turned those quiet words over as many times as he had turned the mystery of the tree itself,' which is a figurative comparison of Luca's repeated contemplation with the act of physically rotating the tree.\", \"evidence_excerpts\": [\"The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_5\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_5\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses the phrase 'turned those quiet words over as many times as he had turned the mystery of the tree itself,' which is a figurative comparison of Luca's repeated contemplation with the act of physically rotating the tree.\", \"evidence_excerpts\": [\"The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses the comparison of a shepherd boy's resting gesture to a common habit, employing figurative language to describe the scene.\", \"evidence_excerpts\": [\"To anyone watching from the surrounding trees, the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_6\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_6\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses the comparison of a shepherd boy's resting gesture to a common habit, employing figurative language to describe the scene.\", \"evidence_excerpts\": [\"To anyone watching from the surrounding trees, the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The sentence uses 'feel' to compare a change in the lie's perceived truthfulness to a gradual process, employing a figurative comparison of sensation and perception.\", \"evidence_excerpts\": [\"He thought again, sitting there in the cool shade with his knees drawn up, of the word the monk had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_7\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_7\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'feel' to compare a change in the lie's perceived truthfulness to a gradual process, employing a figurative comparison of sensation and perception.\", \"evidence_excerpts\": [\"He thought again, sitting there in the cool shade with his knees drawn up, of the word the monk had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The passage employs extended simile to compare the character's experience to familiar, repetitive tasks, creating a vivid image.\", \"evidence_excerpts\": [\"He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on, regardless of weather or haste, until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_8\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_8\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The passage employs extended simile to compare the character's experience to familiar, repetitive tasks, creating a vivid image.\", \"evidence_excerpts\": [\"He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on, regardless of weather or haste, until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The comparison of the crouched position to 'nothing like a boy engaged in quiet prayer' uses a figurative comparison of posture and action to suggest a lack of devotion, employing a simile.\", \"evidence_excerpts\": [\"The dirt beside the uphill root was still freshly brushed aside from his fingers, and his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_9\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_9\", \"classification\": \"SIMILE\", \"verdict\": \"PASS\", \"rationale\": \"The comparison of the crouched position to 'nothing like a boy engaged in quiet prayer' uses a figurative comparison of posture and action to suggest a lack of devotion, employing a simile.\", \"evidence_excerpts\": [\"The dirt beside the uphill root was still freshly brushed aside from his fingers, and his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer.\"]}], \"model_proposed_verdict\": \"UNKNOWN\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.f640d41376cb9053\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"Luca actively conceals his tracks by brushing dirt over the disturbed earth at the base of the tree, effectively erasing any evidence of his presence. This is explicitly stated in sentence E92: \\\"He scooped two double handfuls of dry pine needles and broken twigs over the bared earth...\\\"\", \"evidence_excerpts\": [\"Some cautious instinct held him back from cutting into the earth that morning, telling him that such an excavation deserved far more preparation and far greater certainty of being unobserved than he currently possessed on an open morning.\"], \"evidence_ids\": [\"E92\"], \"entity_ids\": [\"char_07e57a82d71c4027a501b25ca4514c8d\", \"compound_required_1\"], \"local_classification\": \"PRESENT\", \"raw_local_classification\": \"PRESENT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"compound_required_1\", \"verdict\": \"PASS\", \"rationale\": \"Luca actively conceals his tracks by brushing dirt over the disturbed earth at the base of the tree, effectively erasing any evidence of his presence. This is explicitly stated in sentence E92: \\\"He scooped two double handfuls of dry pine needles and broken twigs over the bared earth...\\\"\", \"evidence_excerpts\": [\"Some cautious instinct held him back from cutting into the earth that morning, telling him that such an excavation deserved far more preparation and far greater certainty of being unobserved than he currently possessed on an open morning.\"]}], \"model_proposed_verdict\": \"PASS\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.f640d41376cb9053\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"Checked the requirement “Do not state that Luca has formally accepted guardianship or understands a guardian lineage.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"Everyone in the valley knew from the gossip at the well that the man from the rock shelf had taken up shelter here some years back, yet the narrow yard lay quiet under the gray dawn light.\", \"Against the sheltered lee of the northern wall, a crude lean-to of lashed poles and dark wool hung limp and undisturbed, with no sign of movement beneath it and no fresh ash in the small ring of blackened stones beside it.\", \"Satisfied that the monk was either out on the slopes already or keeping out of sight, Luca stepped carefully over the threshold.\"], \"evidence_ids\": [\"E20\", \"E21\", \"E22\"], \"entity_ids\": [\"char_07e57a82d71c4027a501b25ca4514c8d\", \"compound_forbidden_1\"], \"local_classification\": \"ABSENT\", \"raw_local_classification\": \"ABSENT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"compound_forbidden_1\", \"verdict\": \"PASS\", \"rationale\": \"The passage does not state that Luca has formally accepted guardianship or understands a guardian lineage.\", \"evidence_excerpts\": [\"Everyone in the valley knew from the gossip at the well that the man from the rock shelf had taken up shelter here some years back, yet the narrow yard lay quiet under the gray dawn light.\", \"Against the sheltered lee of the northern wall, a crude lean-to of lashed poles and dark wool hung limp and undisturbed, with no sign of movement beneath it and no fresh ash in the small ring of blackened stones beside it.\", \"Satisfied that the monk was either out on the slopes already or keeping out of sight, Luca stepped carefully over the threshold.\"]}], \"model_proposed_verdict\": \"FAIL\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.011b2db9e6ced33b\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"Sentence E63 states, \\\"It had not fallen in a mountain gale, nor had it been undermined by a rockslide or dragged down the slope by any team of men and straining oxen, for no cart road reached this high above the pastures and no human hands had left axe marks or rope burns anywhere on the silvered bark.\\\"\", \"evidence_excerpts\": [\"It had not fallen in a mountain gale, nor had it been undermined by a rockslide or dragged down the slope by any team of men and straining oxen, for no cart road reached this high above the pastures and no human hands had left axe marks or rope burns anywhere on the silvered bark.\"], \"evidence_ids\": [\"E63\"], \"entity_ids\": [\"char_07e57a82d71c4027a501b25ca4514c8d\", \"knowledge_required_1\"], \"local_classification\": \"PRESENT\", \"raw_local_classification\": \"PRESENT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"knowledge_required_1\", \"verdict\": \"PASS\", \"rationale\": \"Sentence E63 states, \\\"It had not fallen in a mountain gale, nor had it been undermined by a rockslide or dragged down the slope by any team of men and straining oxen, for no cart road reached this high above the pastures and no human hands had left axe marks or rope burns anywhere on the silvered bark.\\\"\", \"evidence_excerpts\": [\"It had not fallen in a mountain gale, nor had it been undermined by a rockslide or dragged down the slope by any team of men and straining oxen, for no cart road reached this high above the pastures and no human hands had left axe marks or rope burns anywhere on the silvered bark.\"]}], \"model_proposed_verdict\": \"PASS\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.011b2db9e6ced33b\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The text states that ‘Luca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.’ This directly establishes that the monk offered a useful explanation to Luca.\", \"evidence_excerpts\": [\"CHAPTER 2 THE PRAYER PATH\\n\\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"char_07e57a82d71c4027a501b25ca4514c8d\", \"knowledge_required_2\"], \"local_classification\": \"PRESENT\", \"raw_local_classification\": \"PRESENT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"knowledge_required_2\", \"verdict\": \"PASS\", \"rationale\": \"The text states that ‘Luca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.’ This directly establishes that the monk offered a useful explanation to Luca.\", \"evidence_excerpts\": [\"CHAPTER 2 THE PRAYER PATH\\n\\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.\"]}], \"model_proposed_verdict\": \"PASS\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.011b2db9e6ced33b\", \"verdict\": \"FAIL\", \"status\": \"FAIL\", \"rationale\": \"The sentence states Luca 'had learned' a lie, implying knowledge and acceptance of it.\", \"evidence_excerpts\": [\"CHAPTER 2 THE PRAYER PATH\\n\\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.\", \"Yet Luca had begun to understand, in the private, unhurried reckoning a boy does in the dark when no one else is awake, that the stranger's explanation was not something he could put on once and forget.\", \"Satisfied that the monk was either out on the slopes already or keeping out of sight, Luca stepped carefully over the threshold.\"], \"evidence_ids\": [\"E1\", \"E4\", \"E22\"], \"entity_ids\": [\"char_07e57a82d71c4027a501b25ca4514c8d\", \"knowledge_forbidden_1\"], \"local_classification\": \"PRESENT\", \"raw_local_classification\": \"PRESENT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"knowledge_forbidden_1\", \"verdict\": \"FAIL\", \"rationale\": \"The sentence states Luca 'had learned' a lie, implying knowledge and acceptance of it.\", \"evidence_excerpts\": [\"CHAPTER 2 THE PRAYER PATH\\n\\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.\", \"Yet Luca had begun to understand, in the private, unhurried reckoning a boy does in the dark when no one else is awake, that the stranger's explanation was not something he could put on once and forget.\", \"Satisfied that the monk was either out on the slopes already or keeping out of sight, Luca stepped carefully over the threshold.\"]}], \"model_proposed_verdict\": \"PASS\", \"italus_final_verdict\": \"FAIL\", \"disagreement_reason_codes\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.execution.pov_contract\", \"verdict\": \"PASS\", \"status\": \"PASS\", \"rationale\": \"The review of the edited passages found no unauthorized change of viewpoint under the chapter POV contract.\", \"evidence_excerpts\": [\"CHAPTER 2 THE PRAYER PATH\\n\\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.\", \"It was a coat he had to pull over his shoulders, morning after morning in the cold gray light before dawn, until the wool and the boy beneath it stopped being two separate things to anyone looking up from the village lanes.\", \"Yet Luca had begun to understand, in the private, unhurried reckoning a boy does in the dark when no one else is awake, that the stranger's explanation was not something he could put on once and forget.\"], \"evidence_ids\": [\"E1\", \"E2\", \"E4\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": [], \"model_proposed_verdict\": \"FAIL\", \"italus_final_verdict\": \"PASS\", \"disagreement_reason_codes\": []}]}"
+  ],
+  "receipt_sha256": "21496cda055c0ff79464913ed7147e40e2d44287170ac45ea4c332e58c5d0dbe",
+  "reconciliation_policy_version": "global-semantic-reconciliation-v52-mixed-rule-predicate-grounding",
+  "rule_set_sha256": "430b4dfa76d4ca6f4d0486dbde87589acff9583cc4aedb7cb32d3b9489d7bc87",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_c195a638e5b777dcf5755cea0ba46ad0",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "billable": false,
+    "cost_usd": 0,
+    "model_id": "gemma3:4b",
+    "operation_kind": "local_semantic_validation",
+    "provider_id": "ollama_local"
+  },
+  "validator_contract_sha256": "dfec9d68b55fd2757b522e4d762af358af200afeda60d23ef88311b6c1de1806",
+  "verdicts": [
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not attach or repeat the Chapter 1 storm-fragment Story Control.",
+          "rationale": "The text describes Luca’s actions and motivations, focusing on his deception and the mystery surrounding the pine tree. However, it does not explicitly state that Luca is a boy who climbs the mountain to pray, nor does it reveal any specific role or identity for the stranger or the hermit. The narrative centers on Luca’s actions and his attempts to conceal his true intentions, rather than presenting a defined character role.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1",
+        "rule_subject:attach"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "chapter.restriction.9e6d2932c65120f9",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not bring Farovald onstage or add new information about his identity, age, scars, physiology, knowledge, past, or intentions.",
+          "rationale": "The text does not disclose any information about a restricted subject, role, or identity. It focuses on Luca's actions, motivations, and observations regarding his climb, the stranger, and the surrounding environment. There is no mention of a specific individual or character with a hidden role.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1",
+        "rule_subject:farovald"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "chapter.restriction.6ef7ae1e29fa3631",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not show the palm or nerve reaction reserved for the later `farovald-nerve-reflex` control.",
+          "rationale": "The text describes Luca's actions and motivations, focusing on his deception, his attempts to blend in, and his understanding of the stranger's instructions. However, it does not explicitly state or imply that Luca possesses a restricted role or that his actions are governed by a specific, hidden constraint. The narrative centers on his internal struggle and his efforts to maintain a secret, but it doesn't reveal the nature of that secret or the limitations imposed upon him.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "chapter.restriction.5897459ce5403817",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "application_reconciliation": {
+        "exact_saved_text_verified": true,
+        "final_verdict": "PASS",
+        "model_proposed_classification": "ABSENT",
+        "reason_codes": [
+          "complete_coverage_overruled_false_forbidden_absence"
+        ]
+      },
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [
+            "It was a door he would have to walk through the exact same way, at the exact same deliberate pace, every single morning he climbed the slope, or it would stop being a door at all and become instead the very secret it was meant to hide from curious eyes.",
+            "This was the morning he intended to prove to himself that he could hold that shape without stumbling.",
+            "He left the low stone house before the sun had fully cleared the jagged ridgeline to the east, while the mountain air still carried the night's damp chill down from the high limestone and heavy dew lay thick and silvering on the low thorn scrub along the track."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Italus and the stone markers remain physically stable during this chapter. Do not create a second movement event.",
+          "rationale": "None of the cited passages assert that Italus and the stone markers remain physically stable.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [
+        "complete_coverage_overruled_false_forbidden_absence"
+      ],
+      "entity_ids": [
+        "char_b1ffca3231de404caa92e3366cf30cc3",
+        "forbidden_1"
+      ],
+      "evidence_excerpts": [
+        "It was a door he would have to walk through the exact same way, at the exact same deliberate pace, every single morning he climbed the slope, or it would stop being a door at all and become instead the very secret it was meant to hide from curious eyes.",
+        "This was the morning he intended to prove to himself that he could hold that shape without stumbling.",
+        "He left the low stone house before the sun had fully cleared the jagged ridgeline to the east, while the mountain air still carried the night's damp chill down from the high limestone and heavy dew lay thick and silvering on the low thorn scrub along the track."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": [
+            "complete_coverage_overruled_false_forbidden_absence"
+          ]
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "chapter.restriction.207dd0dc752cae3d",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "compound_required_1",
+          "evidence_excerpts": [
+            "He did not climb straight toward the grove of high pines above the timberline.",
+            "That was the first strict rule he had set for himself the evening before while lying awake in his loft, turning the stranger's words over and over in his mind the way another boy might turn a smooth river stone found in a streambed, feeling with his thumb for the places where water and grit had worn it down to something solid."
+          ],
+          "kind": "required_content",
+          "label": "Keep Italus's behavior biological and non-linguistic.",
+          "rationale": "The text explicitly states that Luca ‘did not climb straight toward the grove of high pines’ (E10), and that he ‘followed a narrow, overgrown goat path’ (E11). This demonstrates Luca’s deliberate deviation from his usual route, fulfilling the requirement.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "compound_forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "No speech, telepathy, prophecy, or remote vision.",
+          "rationale": "The text describes Luca’s actions and motivations, focusing on his deception and attempts to conceal his activities. However, it does not explicitly state or imply any form of prophetic ability, remote vision, or telepathy associated with the pine tree or the hermit. The narrative centers on Luca’s deliberate actions and his attempts to mislead others, not on supernatural phenomena.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "char_b1ffca3231de404caa92e3366cf30cc3",
+        "compound_required_1"
+      ],
+      "evidence_excerpts": [
+        "He did not climb straight toward the grove of high pines above the timberline.",
+        "That was the first strict rule he had set for himself the evening before while lying awake in his loft, turning the stranger's words over and over in his mind the way another boy might turn a smooth river stone found in a streambed, feeling with his thumb for the places where water and grit had worn it down to something solid."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "PRESENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "PRESENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "chapter.restriction.a76d9acf97a832f5",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.",
+          "rationale": "The text describes Luca’s actions and thoughts regarding a missing ewe, a stranger, and a ruined chapel. It details his attempts to conceal his actions and create a believable story, but it does not disclose any restricted information about a specific person or role.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1",
+        "rule_subject:farovald"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Farovald's exact full lifespan or final-series fate before Book 11.",
+          "rationale": "The text describes Luca’s actions and motivations, focusing on his deception and the mystery surrounding the hermit and the pine tree. There is no assertion of Farovald’s lifespan or final-series fate, which is the forbidden element.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1",
+        "rule_subject:farovald"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.",
+          "rationale": "None of the sentences in the provided manuscript disclose any information about a subject called Farovald, his role as Guardian Zero, or his succession authority status. The text focuses on Luca's actions and observations related to a mysterious event involving a pine tree and a hermit.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "forbidden_1",
+        "rule_subject:farovald"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_797126a833fd9b450c7cb5d7835b37c4",
+      "clause_results": [
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus.",
+          "rationale": "The text describes Luca’s actions and observations regarding a pine tree, but it does not disclose any information about the restricted subject, Italus, or any role he might have. The narrative focuses on Luca’s actions, his motivations, and his understanding of the situation, but it does not reveal any forbidden knowledge.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "char_b1ffca3231de404caa92e3366cf30cc3",
+        "forbidden_1"
+      ],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "ABSENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "The saved edit does not affect this requirement; its prior exact-content PASS remains valid.",
+      "raw_local_classification": "ABSENT",
+      "reconciliation_source": "typed_change_impact",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "clause_results": [
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_1",
+          "evidence_excerpts": [
+            "His mother had not asked again about the missing yearling ewe, and his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation."
+          ],
+          "kind": "simile_candidate",
+          "label": "His mother had not asked again about the missing yearling ewe, and his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation.",
+          "rationale": "The sentence uses 'like' to compare the morning feeling to an 'unspoken interrogation,' creating a figurative comparison of the feeling of being watched and questioned.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_2",
+          "evidence_excerpts": [
+            "He was not a boy given to private devotion beyond what the parish priest down in the valley demanded of the whole village at the appointed feast days, and kneeling alone in a roofless ruin with no one to witness him and no proper prayers forming themselves in his head felt at first like hollow play-acting staged for an audience of broken stone and gray spiders."
+          ],
+          "kind": "simile_candidate",
+          "label": "He was not a boy given to private devotion beyond what the parish priest down in the valley demanded of the whole village at the appointed feast days, and kneeling alone in a roofless ruin with no one to witness him and no proper prayers forming themselves in his head felt at first like hollow play-acting staged for an audience of broken stone and gray spiders.",
+          "rationale": "The sentence uses 'felt like' to compare the experience of kneeling to 'hollow play-acting,' employing a figurative comparison of emotions and actions.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_3",
+          "evidence_excerpts": [
+            "The grove received him the way it always did, with that deep, sheltered hush that seemed to settle more heavily beneath these boughs than anywhere else on the Pollino heights, as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected."
+          ],
+          "kind": "simile_candidate",
+          "label": "The grove received him the way it always did, with that deep, sheltered hush that seemed to settle more heavily beneath these boughs than anywhere else on the Pollino heights, as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected.",
+          "rationale": "The passage uses figurative language comparing the grove's reception to a 'hush' and suggests a shared agreement among the trees, employing a simile to create a vivid image of tranquility and connection.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_4",
+          "evidence_excerpts": [
+            "He knew only what his own eyes had measured and what his own hands had confirmed in the cool, damp dirt, that the earth beneath this ancient tree had been torn open and resettled as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night."
+          ],
+          "kind": "simile_candidate",
+          "label": "He knew only what his own eyes had measured and what his own hands had confirmed in the cool, damp dirt, that the earth beneath this ancient tree had been torn open and resettled as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night.",
+          "rationale": "The sentence uses figurative language comparing the tree's movement to a human shifting its footing, creating a simile.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_5",
+          "evidence_excerpts": [
+            "The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born."
+          ],
+          "kind": "simile_candidate",
+          "label": "The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born.",
+          "rationale": "The sentence uses the phrase 'turned those quiet words over as many times as he had turned the mystery of the tree itself,' which is a figurative comparison of Luca's repeated contemplation with the act of physically rotating the tree.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_6",
+          "evidence_excerpts": [
+            "To anyone watching from the surrounding trees, the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb."
+          ],
+          "kind": "simile_candidate",
+          "label": "To anyone watching from the surrounding trees, the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb.",
+          "rationale": "The sentence uses the comparison of a shepherd boy's resting gesture to a common habit, employing figurative language to describe the scene.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_7",
+          "evidence_excerpts": [
+            "He thought again, sitting there in the cool shade with his knees drawn up, of the word the monk had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out."
+          ],
+          "kind": "simile_candidate",
+          "label": "He thought again, sitting there in the cool shade with his knees drawn up, of the word the monk had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out.",
+          "rationale": "The sentence uses 'feel' to compare a change in the lie's perceived truthfulness to a gradual process, employing a figurative comparison of sensation and perception.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_8",
+          "evidence_excerpts": [
+            "He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on, regardless of weather or haste, until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk."
+          ],
+          "kind": "simile_candidate",
+          "label": "He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on, regardless of weather or haste, until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk.",
+          "rationale": "The passage employs extended simile to compare the character's experience to familiar, repetitive tasks, creating a vivid image.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "classification": "SIMILE",
+          "clause_id": "simile_candidate_9",
+          "evidence_excerpts": [
+            "The dirt beside the uphill root was still freshly brushed aside from his fingers, and his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer."
+          ],
+          "kind": "simile_candidate",
+          "label": "The dirt beside the uphill root was still freshly brushed aside from his fingers, and his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer.",
+          "rationale": "The comparison of the crouched position to 'nothing like a boy engaged in quiet prayer' uses a figurative comparison of posture and action to suggest a lack of devotion, employing a simile.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "evidence_excerpts": [
+        "His mother had not asked again about the missing yearling ewe, and his father had stopped watching him cross the yard with that tight, guarded narrowing around his eyes that had made every morning feel like an unspoken interrogation.",
+        "He was not a boy given to private devotion beyond what the parish priest down in the valley demanded of the whole village at the appointed feast days, and kneeling alone in a roofless ruin with no one to witness him and no proper prayers forming themselves in his head felt at first like hollow play-acting staged for an audience of broken stone and gray spiders.",
+        "The grove received him the way it always did, with that deep, sheltered hush that seemed to settle more heavily beneath these boughs than anywhere else on the Pollino heights, as though the old trees standing close together had agreed long ago to keep a shared quiet among themselves that even the mountain wind respected.",
+        "He knew only what his own eyes had measured and what his own hands had confirmed in the cool, damp dirt, that the earth beneath this ancient tree had been torn open and resettled as though the great trunk itself had shifted its immense footing four full paces down the incline in a single night.",
+        "The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born.",
+        "To anyone watching from the surrounding trees, the gesture would look like nothing more than the ordinary habit of a tired shepherd boy resting his hand against a sturdy trunk while he caught his breath after a long, steep climb.",
+        "He thought again, sitting there in the cool shade with his knees drawn up, of the word the monk had given him on the rock shelf, and of how strange it was that a lie invented to deceive his mother had begun, in the thin dawn light of the chapel ruin, to feel less and less like a lie each time he carried it out.",
+        "He resolved then, watching a shaft of sunlight move slowly across the moss, that he would climb to the chapel ruin before every single visit to the grove from now on, regardless of weather or haste, until the kneeling and the roundabout western path wore as smooth and unremarkable in him as milking the goats before dawn or counting the sheep at dusk.",
+        "The dirt beside the uphill root was still freshly brushed aside from his fingers, and his own crouched position beside the trunk looked nothing like a boy engaged in quiet prayer."
+      ],
+      "rationale": "Italus verified 9 simile(s), found 0 ambiguous comparison(s), and applied the configured maximum of 12.",
+      "rule_id": "prose.similes.hard_maximum",
+      "verdict": "PASS",
+      "window_coverage": {
+        "completed": 9,
+        "required": 9
+      }
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "compound_required_1",
+          "evidence_excerpts": [
+            "Some cautious instinct held him back from cutting into the earth that morning, telling him that such an excavation deserved far more preparation and far greater certainty of being unobserved than he currently possessed on an open morning."
+          ],
+          "kind": "required_content",
+          "label": "Show only a practical concealment habit.",
+          "rationale": "Luca actively conceals his tracks by brushing dirt over the disturbed earth at the base of the tree, effectively erasing any evidence of his presence. This is explicitly stated in sentence E92: \"He scooped two double handfuls of dry pine needles and broken twigs over the bared earth...\"",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "compound_forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Do not state that Luca has formally accepted guardianship or understands a guardian lineage.",
+          "rationale": "The passage does not state that Luca has formally accepted guardianship or understands a guardian lineage.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "char_07e57a82d71c4027a501b25ca4514c8d",
+        "compound_required_1"
+      ],
+      "evidence_excerpts": [
+        "Some cautious instinct held him back from cutting into the earth that morning, telling him that such an excavation deserved far more preparation and far greater certainty of being unobserved than he currently possessed on an open morning."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "PRESENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "PASS",
+      "rationale": "Every configured requirement was checked against the saved chapter.",
+      "raw_local_classification": "PRESENT",
+      "rule_id": "chapter.restriction.f640d41376cb9053",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "knowledge_required_1",
+          "evidence_excerpts": [
+            "It had not fallen in a mountain gale, nor had it been undermined by a rockslide or dragged down the slope by any team of men and straining oxen, for no cart road reached this high above the pastures and no human hands had left axe marks or rope burns anywhere on the silvered bark."
+          ],
+          "kind": "required_content",
+          "label": "Luca knows that the pine moved.",
+          "rationale": "Sentence E63 states, \"It had not fallen in a mountain gale, nor had it been undermined by a rockslide or dragged down the slope by any team of men and straining oxen, for no cart road reached this high above the pastures and no human hands had left axe marks or rope burns anywhere on the silvered bark.\"",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "knowledge_required_2",
+          "evidence_excerpts": [
+            "CHAPTER 2 THE PRAYER PATH\n\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening."
+          ],
+          "kind": "required_content",
+          "label": "Luca knows that the monk offered a useful explanation.",
+          "rationale": "The text states that ‘Luca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.’ This directly establishes that the monk offered a useful explanation to Luca.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "knowledge_forbidden_1",
+          "evidence_excerpts": [
+            "CHAPTER 2 THE PRAYER PATH\n\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.",
+            "Yet Luca had begun to understand, in the private, unhurried reckoning a boy does in the dark when no one else is awake, that the stranger's explanation was not something he could put on once and forget.",
+            "Satisfied that the monk was either out on the slopes already or keeping out of sight, Luca stepped carefully over the threshold."
+          ],
+          "kind": "forbidden_absence",
+          "label": "He does not know why either fact is true.",
+          "rationale": "The sentence states Luca 'had learned' a lie, implying knowledge and acceptance of it.",
+          "reconciliation_source": "trusted_application_reconciliation",
+          "verdict": "FAIL"
+        }
+      ],
+      "disagreement_reason_codes": [],
+      "entity_ids": [
+        "char_07e57a82d71c4027a501b25ca4514c8d",
+        "knowledge_forbidden_1"
+      ],
+      "evidence_excerpts": [
+        "CHAPTER 2 THE PRAYER PATH\n\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.",
+        "Yet Luca had begun to understand, in the private, unhurried reckoning a boy does in the dark when no one else is awake, that the stranger's explanation was not something he could put on once and forget.",
+        "Satisfied that the monk was either out on the slopes already or keeping out of sight, Luca stepped carefully over the threshold."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [
+          {
+            "context_end_offset": 250,
+            "context_start_offset": 0,
+            "deterministic_violation": false,
+            "end_offset": 250,
+            "entity": "Luca",
+            "evidence_type": "entity_aware_candidate_risk",
+            "excerpt": "CHAPTER 2 THE PRAYER PATH\n\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.",
+            "matched_text": "luca monk that",
+            "risk_category": "configured_restriction",
+            "rule_id": "chapter.restriction.011b2db9e6ced33b",
+            "start_offset": 0
+          },
+          {
+            "context_end_offset": 911,
+            "context_start_offset": 709,
+            "deterministic_violation": false,
+            "end_offset": 911,
+            "entity": "Luca",
+            "evidence_type": "entity_aware_candidate_risk",
+            "excerpt": "Yet Luca had begun to understand, in the private, unhurried reckoning a boy does in the dark when no one else is awake, that the stranger's explanation was not something he could put on once and forget.",
+            "matched_text": "explanation luca that",
+            "risk_category": "configured_restriction",
+            "rule_id": "chapter.restriction.011b2db9e6ced33b",
+            "start_offset": 709
+          },
+          {
+            "context_end_offset": 4441,
+            "context_start_offset": 4313,
+            "deterministic_violation": false,
+            "end_offset": 4441,
+            "entity": "Luca",
+            "evidence_type": "entity_aware_candidate_risk",
+            "excerpt": "Satisfied that the monk was either out on the slopes already or keeping out of sight, Luca stepped carefully over the threshold.",
+            "matched_text": "either luca monk that",
+            "risk_category": "configured_restriction",
+            "rule_id": "chapter.restriction.011b2db9e6ced33b",
+            "start_offset": 4313
+          },
+          {
+            "context_end_offset": 11688,
+            "context_start_offset": 11380,
+            "deterministic_violation": false,
+            "end_offset": 11688,
+            "entity": "Luca",
+            "evidence_type": "entity_aware_candidate_risk",
+            "excerpt": "Luca knelt beside the first of the four flat stones he had wedged against the roots to replace his original rough boundary line, each stone no larger than his palm and angled so precisely into the soil that only the hand that placed it there would know at a glance whether it had shifted by a finger's width.",
+            "matched_text": "boundary know luca that",
+            "risk_category": "configured_restriction",
+            "rule_id": "chapter.restriction.011b2db9e6ced33b",
+            "start_offset": 11380
+          },
+          {
+            "context_end_offset": 14025,
+            "context_start_offset": 13634,
+            "deterministic_violation": false,
+            "end_offset": 14025,
+            "entity": "Luca",
+            "evidence_type": "entity_aware_candidate_risk",
+            "excerpt": "Lying awake in his loft above the kitchen at night, listening to his parents' steady breathing settle into sleep below the floorboards, Luca had turned the puzzle over more times than he could count and had arrived nowhere closer to an answer than he had been on that first morning when he knelt in the fresh furrows and understood, with a cold, clear certainty, that the old pine had moved.",
+            "matched_text": "luca moved pine that",
+            "risk_category": "configured_restriction",
+            "rule_id": "chapter.restriction.011b2db9e6ced33b",
+            "start_offset": 13634
+          },
+          {
+            "context_end_offset": 15684,
+            "context_start_offset": 15294,
+            "deterministic_violation": false,
+            "end_offset": 15684,
+            "entity": "Luca",
+            "evidence_type": "entity_aware_candidate_risk",
+            "excerpt": "The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born.",
+            "matched_text": "luca monk",
+            "risk_category": "configured_restriction",
+            "rule_id": "chapter.restriction.011b2db9e6ced33b",
+            "start_offset": 15294
+          },
+          {
+            "context_end_offset": 17100,
+            "context_start_offset": 16908,
+            "deterministic_violation": false,
+            "end_offset": 17100,
+            "entity": "Luca",
+            "evidence_type": "entity_aware_candidate_risk",
+            "excerpt": "It included only earth that had moved when it should not have moved, thick roots that lay stretched at a strained angle, and an old pine standing rooted and silent against the pale summer sky.",
+            "matched_text": "moved pine that",
+            "risk_category": "configured_restriction",
+            "rule_id": "chapter.restriction.011b2db9e6ced33b",
+            "start_offset": 16908
+          }
+        ],
+        "candidate_risk_evidence": [
+          "CHAPTER 2 THE PRAYER PATH\n\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.",
+          "Yet Luca had begun to understand, in the private, unhurried reckoning a boy does in the dark when no one else is awake, that the stranger's explanation was not something he could put on once and forget.",
+          "Satisfied that the monk was either out on the slopes already or keeping out of sight, Luca stepped carefully over the threshold.",
+          "Luca knelt beside the first of the four flat stones he had wedged against the roots to replace his original rough boundary line, each stone no larger than his palm and angled so precisely into the soil that only the hand that placed it there would know at a glance whether it had shifted by a finger's width.",
+          "Lying awake in his loft above the kitchen at night, listening to his parents' steady breathing settle into sleep below the floorboards, Luca had turned the puzzle over more times than he could count and had arrived nowhere closer to an answer than he had been on that first morning when he knelt in the fresh furrows and understood, with a cold, clear certainty, that the old pine had moved.",
+          "The monk had warned him to be careful what he disturbed further, and more careful still what he let others see him disturb, and Luca had turned those quiet words over as many times as he had turned the mystery of the tree itself, unable to decide whether they amounted to a warning, a kindness, or a caution born of things the man had witnessed on this high ridge long before Luca was born.",
+          "It included only earth that had moved when it should not have moved, thick roots that lay stretched at a strained angle, and an old pine standing rooted and silent against the pale summer sky."
+        ],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "FAIL",
+      "local_classification": "PRESENT",
+      "model_proposed_verdict": "PASS",
+      "provider_verdict": "FAIL",
+      "rationale": "The sentence states Luca 'had learned' a lie, implying knowledge and acceptance of it.",
+      "raw_local_classification": "PRESENT",
+      "rule_id": "chapter.restriction.011b2db9e6ced33b",
+      "verdict": "FAIL"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "disagreement_reason_codes": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "CHAPTER 2 THE PRAYER PATH\n\nLuca had learned, in the quiet days since the gaunt monk gave him his answer on the narrow rock shelf, that a lie worth keeping was never a single phrase spoken once at the doorway and then set aside until the next evening.",
+        "It was a coat he had to pull over his shoulders, morning after morning in the cold gray light before dawn, until the wool and the boy beneath it stopped being two separate things to anyone looking up from the village lanes.",
+        "Yet Luca had begun to understand, in the private, unhurried reckoning a boy does in the dark when no one else is awake, that the stranger's explanation was not something he could put on once and forget."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "italus_final_verdict": "PASS",
+      "local_classification": "COMPLIANT",
+      "model_proposed_verdict": "FAIL",
+      "provider_verdict": "PASS",
+      "rationale": "The review of the edited passages found no unauthorized change of viewpoint under the chapter POV contract.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.execution.pov_contract",
+      "verdict": "PASS"
+    }
+  ]
+}

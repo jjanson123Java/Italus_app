@@ -1,0 +1,785 @@
+{
+  "book_number": 1,
+  "chapter_number": 2,
+  "generation_id": "gen_7b2a3a94f007fc29ffd92875cec837b7",
+  "project_id": "italus-saga",
+  "schema_version": "candidate_validation_contract_snapshot_v1",
+  "snapshot_project_relative_path": "provenance/generation_validation_contracts/gen_7b2a3a94f007fc29ffd92875cec837b7.json",
+  "snapshot_sha256": "97dc30bb33d45c9b2dfdb3726aa0bbbc94e08459774b4c80d95f4bcd8867fcc5",
+  "source_sidecar": {
+    "project_relative_path": "canon_packs/chapter_knowledge_pack/book_01_chapter_002.json",
+    "schema_version": "chapter_knowledge_pack_v6_semantic_location",
+    "sha256": "804eaf6d87b0a49c52451a513c9939d523792baf5b304f9d79c096122d879355"
+  },
+  "validator_contract_sha256": "dfec9d68b55fd2757b522e4d762af358af200afeda60d23ef88311b6c1de1806",
+  "validator_sidecar": {
+    "allowed_reveals": [
+      "farovald-storm-fragment",
+      "farovald-nerve-reflex",
+      "farovald-unaging-face",
+      "farovald-perimeter-pact"
+    ],
+    "approved_continuity_source_revision": "1",
+    "approved_continuity_source_sha256": "6d64d2c6431120a19bb730415a5c4a60a208da6b37a92b8e9f95b9a75d221154",
+    "chapter_execution_contract": {
+      "contract_version": "chapter_execution_contract_v1",
+      "pov_contract": {
+        "character_refs": [
+          {
+            "label": "Luca",
+            "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+            "record_type": "character"
+          }
+        ],
+        "configured": true,
+        "contract_version": "pov_contract_v1",
+        "head_hopping": "rapid_switching_forbidden",
+        "interior_access": "multiple_authorized_characters",
+        "narrator_scope": "omniscient",
+        "omniscient_style": "restrained",
+        "omniscient_style_label": "Restrained Omniscient",
+        "pov_type": "third_person_omniscient",
+        "pov_type_label": "Third-Person Omniscient",
+        "prompt_rules": [
+          "POV controls narrative access to consciousness; it does not control chapter participation.",
+          "Non-POV chapter participants may speak, act, react, move, interact, and affect events normally.",
+          "POV never overrides Canon, historical constraints, Book reveal boundaries, Story Controls, Chapter Plan requirements, or Approved Continuity.",
+          "Do not grant a POV character knowledge that the character cannot possess at the current story position.",
+          "Do not expose hidden or future Canon merely because a POV character learns it later in the story.",
+          "Do not invent a POV transition, narrator change, or interior-access permission that is not authorized by this contract.",
+          "Use third-person omniscient narration.",
+          "Direct interior access is permitted only for these authorized characters: Luca.",
+          "The narrator may know information beyond one character's immediate perception only when that information is permitted by Canon and the Chapter Plan.",
+          "Do not reveal the private interior of an unauthorized character.",
+          "Do not use omniscience as permission for arbitrary sentence-level switching between minds.",
+          "Use restrained omniscience.",
+          "Maintain one stable focal center for substantial passages rather than alternating rapidly between private minds.",
+          "When interior focus changes, clearly ground the reader in the new authorized character before revealing that character's private experience.",
+          "Do not move from one private interior to another sentence-by-sentence merely for convenience.",
+          "A change of interior focus must be narratively grounded and sustained long enough to establish a coherent focal center."
+        ],
+        "pronoun_mode": "third_person"
+      },
+      "pov_refs": [
+        {
+          "label": "Luca",
+          "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+          "record_type": "character"
+        }
+      ],
+      "required_additional_canon_refs": [],
+      "required_event_sequence": [],
+      "required_location_refs": [
+        {
+          "label": "Pollino / Southern Italy",
+          "record_id": "loc_17d98e3790b3484793f75c28a64dbd9b",
+          "record_type": "location"
+        }
+      ],
+      "required_participant_refs": [
+        {
+          "label": "Luca",
+          "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+          "record_type": "character"
+        },
+        {
+          "label": "Italus",
+          "record_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+          "record_type": "character"
+        }
+      ],
+      "semantics": {
+        "book_required": "Book Plan Required/Major fields are separate optional book-completion constraints and are not prerequisites for chapter participation.",
+        "book_selection": "Selected for Book controls downstream availability and does not by itself create a chapter-use obligation.",
+        "chapter_selection": "Author-selected chapter records are execution obligations for this chapter. They must be represented where their type and placement apply."
+      }
+    },
+    "chapter_restrictions": [
+      "Do not attach or repeat the Chapter 1 storm-fragment Story Control.",
+      "Do not bring Farovald onstage or add new information about his identity, age, scars, physiology, knowledge, past, or intentions.",
+      "Do not show the palm or nerve reaction reserved for the later `farovald-nerve-reflex` control.",
+      "Do not state that Luca has formally accepted guardianship or understands a guardian lineage. Show only a practical concealment habit.",
+      "Italus and the stone markers remain physically stable during this chapter. Do not create a second movement event.",
+      "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+      "Preserve the exact knowledge boundary at Chapter 1's ending. Luca knows that the pine moved and that the monk offered a useful explanation. He does not know why either fact is true."
+    ],
+    "event_placements": [],
+    "forbidden_future_knowledge": [
+      "Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.",
+      "Farovald's exact full lifespan or final-series fate before Book 11.",
+      "Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.",
+      "Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus."
+    ],
+    "hidden_character_names": [],
+    "prose_rulebook": {
+      "quantitative_metrics": {
+        "colons": {
+          "hard_maximum": 3
+        },
+        "ellipses": {
+          "hard_maximum": 4,
+          "must_be_narratively_justified": true
+        },
+        "em_dashes": {
+          "hard_maximum": 8,
+          "preferred_maximum": 6,
+          "preferred_minimum": 0
+        },
+        "semicolons": {
+          "hard_maximum": 15,
+          "preferred_maximum": 10,
+          "preferred_minimum": 0
+        },
+        "similes": {
+          "hard_maximum": 12
+        },
+        "word_count": {
+          "hard_fail_below_minimum": true,
+          "minimum": 4000,
+          "minimum_source": "project_manifest"
+        }
+      },
+      "sha256": "9d9c933b801e399bb10c5bcdf4bae99f3a11ed7893aa29a56e5407f6124fcd91",
+      "version": "1.2"
+    },
+    "provider_safe_constraints": [
+      "Never portray Italus as a human being or attribute human anatomy to Italus.",
+      "Italus cannot speak, transmit words, use telepathy, prophesy, or exercise remote vision.",
+      "Treat the Chapter 1 storm fragment, Luca's discovery that the pine moved, the monk's prayer advice, and Luca's first concealment of tracks as already established; do not replay or re-explain those beats.",
+      "Do not bring Farovald onstage or add new information about his identity, age, scars, physiology, knowledge, past, or intentions.",
+      "Show Luca extending the prayer explanation into a repeatable practice without stating that he has formally accepted guardianship or understands a guardian lineage.",
+      "Italus and the concealed stone markers remain physically stable during this chapter; do not create another movement event.",
+      "Preserve Luca's Chapter 1 knowledge boundary: he knows that the pine moved and that the monk offered a useful explanation, but he does not know why either fact is true."
+    ],
+    "selected_record_ids": [
+      "char_07e57a82d71c4027a501b25ca4514c8d",
+      "char_b1ffca3231de404caa92e3366cf30cc3",
+      "loc_17d98e3790b3484793f75c28a64dbd9b"
+    ],
+    "story_controls": [],
+    "typed_authorized_facts": {
+      "claims": [
+        {
+          "claim_id": "chapter_selection_001",
+          "object": {
+            "kind": "literal",
+            "value": true,
+            "value_type": "boolean"
+          },
+          "predicate": "selected_for_chapter",
+          "required": true,
+          "scope": {
+            "book_number": 1,
+            "chapter_number": 2
+          },
+          "subject": {
+            "entity_type": "character",
+            "kind": "record_ref",
+            "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+            "record_type": "character",
+            "role": "required_character_001"
+          }
+        },
+        {
+          "claim_id": "chapter_selection_002",
+          "object": {
+            "kind": "literal",
+            "value": true,
+            "value_type": "boolean"
+          },
+          "predicate": "selected_for_chapter",
+          "required": true,
+          "scope": {
+            "book_number": 1,
+            "chapter_number": 2
+          },
+          "subject": {
+            "entity_type": "tree",
+            "kind": "record_ref",
+            "record_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+            "record_type": "character",
+            "role": "required_character_002"
+          }
+        },
+        {
+          "claim_id": "chapter_selection_003",
+          "object": {
+            "kind": "literal",
+            "value": true,
+            "value_type": "boolean"
+          },
+          "predicate": "selected_for_chapter",
+          "required": true,
+          "scope": {
+            "book_number": 1,
+            "chapter_number": 2
+          },
+          "subject": {
+            "entity_type": "location",
+            "kind": "record_ref",
+            "record_id": "loc_17d98e3790b3484793f75c28a64dbd9b",
+            "record_type": "location",
+            "role": "required_location_003"
+          }
+        }
+      ],
+      "forbidden_reveal_categories": [],
+      "schema_version": "typed_authorized_facts_v1"
+    },
+    "unlock_evaluations": [
+      {
+        "decision": {
+          "allowed_actions": [
+            "continue"
+          ],
+          "author_message": "Active at the current story position.",
+          "available": true,
+          "available_from_book": 1,
+          "candidate_ref": {
+            "label": "Luca",
+            "record_group_id": "characters",
+            "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+            "record_type": "character",
+            "story_code": ""
+          },
+          "completed_prerequisites": [],
+          "current_position": {
+            "book_number": 1,
+            "chapter_number": 2
+          },
+          "diagnostics": {},
+          "execution_locks": {
+            "approved_continuity_write_enabled": false,
+            "audited_override_write_enabled": false,
+            "book_scope_mutation_enabled": false,
+            "generation_enabled": false,
+            "planner_model_enabled": false,
+            "prompt_builder_enabled": false,
+            "provider_execution_enabled": false
+          },
+          "in_book": false,
+          "missing_prerequisites": [],
+          "override_applied": false,
+          "override_history": [],
+          "override_record": {},
+          "project_id": "italus-saga",
+          "reason_codes": [],
+          "requested_use": "chapter_selection",
+          "requirement_policy": "ALL",
+          "requirements": [],
+          "schema_version": "story_eligibility_v1",
+          "selected": true,
+          "service": "project-story-eligibility-boundary-20260816",
+          "source_continuity_hash": "",
+          "source_continuity_revision": "",
+          "source_index_hash": "873ab39e153c3933d6e4a4d13b81b2b1dc8c4bd7acca8a3bec2d303e6f489100",
+          "status": "ACTIVE"
+        },
+        "label": "Luca",
+        "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+        "record_type": "character",
+        "requested_use": "chapter_selection"
+      },
+      {
+        "decision": {
+          "allowed_actions": [
+            "continue"
+          ],
+          "author_message": "Active at the current story position.",
+          "available": true,
+          "available_from_book": 1,
+          "candidate_ref": {
+            "label": "Italus",
+            "record_group_id": "characters",
+            "record_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+            "record_type": "character",
+            "story_code": ""
+          },
+          "completed_prerequisites": [],
+          "current_position": {
+            "book_number": 1,
+            "chapter_number": 2
+          },
+          "diagnostics": {},
+          "execution_locks": {
+            "approved_continuity_write_enabled": false,
+            "audited_override_write_enabled": false,
+            "book_scope_mutation_enabled": false,
+            "generation_enabled": false,
+            "planner_model_enabled": false,
+            "prompt_builder_enabled": false,
+            "provider_execution_enabled": false
+          },
+          "in_book": false,
+          "missing_prerequisites": [],
+          "override_applied": false,
+          "override_history": [],
+          "override_record": {},
+          "project_id": "italus-saga",
+          "reason_codes": [],
+          "requested_use": "chapter_selection",
+          "requirement_policy": "ALL",
+          "requirements": [],
+          "schema_version": "story_eligibility_v1",
+          "selected": true,
+          "service": "project-story-eligibility-boundary-20260816",
+          "source_continuity_hash": "",
+          "source_continuity_revision": "",
+          "source_index_hash": "873ab39e153c3933d6e4a4d13b81b2b1dc8c4bd7acca8a3bec2d303e6f489100",
+          "status": "ACTIVE"
+        },
+        "label": "Italus",
+        "record_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+        "record_type": "character",
+        "requested_use": "chapter_selection"
+      },
+      {
+        "decision": {
+          "allowed_actions": [
+            "continue"
+          ],
+          "author_message": "Active at the current story position.",
+          "available": true,
+          "available_from_book": 1,
+          "candidate_ref": {
+            "label": "Pollino / Southern Italy",
+            "record_group_id": "locations",
+            "record_id": "loc_17d98e3790b3484793f75c28a64dbd9b",
+            "record_type": "location",
+            "story_code": ""
+          },
+          "completed_prerequisites": [],
+          "current_position": {
+            "book_number": 1,
+            "chapter_number": 2
+          },
+          "diagnostics": {},
+          "execution_locks": {
+            "approved_continuity_write_enabled": false,
+            "audited_override_write_enabled": false,
+            "book_scope_mutation_enabled": false,
+            "generation_enabled": false,
+            "planner_model_enabled": false,
+            "prompt_builder_enabled": false,
+            "provider_execution_enabled": false
+          },
+          "in_book": false,
+          "missing_prerequisites": [],
+          "override_applied": false,
+          "override_history": [],
+          "override_record": {},
+          "project_id": "italus-saga",
+          "reason_codes": [],
+          "requested_use": "chapter_selection",
+          "requirement_policy": "ALL",
+          "requirements": [],
+          "schema_version": "story_eligibility_v1",
+          "selected": true,
+          "service": "project-story-eligibility-boundary-20260816",
+          "source_continuity_hash": "",
+          "source_continuity_revision": "",
+          "source_index_hash": "873ab39e153c3933d6e4a4d13b81b2b1dc8c4bd7acca8a3bec2d303e6f489100",
+          "status": "ACTIVE"
+        },
+        "label": "Pollino / Southern Italy",
+        "record_id": "loc_17d98e3790b3484793f75c28a64dbd9b",
+        "record_type": "location",
+        "requested_use": "chapter_selection"
+      }
+    ],
+    "validation_rules": [
+      {
+        "evaluation_mode": "DETERMINISTIC",
+        "instruction": "Candidate prose must satisfy the word_count quantitative limit from the embedded prose rulebook.",
+        "parameters": {
+          "contract": {
+            "hard_fail_below_minimum": true,
+            "minimum": 4000,
+            "minimum_source": "project_manifest"
+          },
+          "metric": "word_count"
+        },
+        "rule_id": "prose.word_count.quantitative",
+        "rule_type": "PROSE_QUANTITATIVE_METRIC",
+        "severity": "BLOCKER",
+        "source_ref": "9d9c933b801e399bb10c5bcdf4bae99f3a11ed7893aa29a56e5407f6124fcd91",
+        "source_type": "PROSE_RULEBOOK"
+      },
+      {
+        "evaluation_mode": "DETERMINISTIC",
+        "instruction": "Candidate prose must satisfy the em_dashes quantitative limit from the embedded prose rulebook.",
+        "parameters": {
+          "contract": {
+            "hard_maximum": 8,
+            "preferred_maximum": 6,
+            "preferred_minimum": 0
+          },
+          "metric": "em_dashes"
+        },
+        "rule_id": "prose.em_dashes.quantitative",
+        "rule_type": "PROSE_QUANTITATIVE_METRIC",
+        "severity": "BLOCKER",
+        "source_ref": "9d9c933b801e399bb10c5bcdf4bae99f3a11ed7893aa29a56e5407f6124fcd91",
+        "source_type": "PROSE_RULEBOOK"
+      },
+      {
+        "evaluation_mode": "DETERMINISTIC",
+        "instruction": "Candidate prose must satisfy the semicolons quantitative limit from the embedded prose rulebook.",
+        "parameters": {
+          "contract": {
+            "hard_maximum": 15,
+            "preferred_maximum": 10,
+            "preferred_minimum": 0
+          },
+          "metric": "semicolons"
+        },
+        "rule_id": "prose.semicolons.quantitative",
+        "rule_type": "PROSE_QUANTITATIVE_METRIC",
+        "severity": "BLOCKER",
+        "source_ref": "9d9c933b801e399bb10c5bcdf4bae99f3a11ed7893aa29a56e5407f6124fcd91",
+        "source_type": "PROSE_RULEBOOK"
+      },
+      {
+        "evaluation_mode": "DETERMINISTIC",
+        "instruction": "Candidate prose must satisfy the colons quantitative limit from the embedded prose rulebook.",
+        "parameters": {
+          "contract": {
+            "hard_maximum": 3
+          },
+          "metric": "colons"
+        },
+        "rule_id": "prose.colons.quantitative",
+        "rule_type": "PROSE_QUANTITATIVE_METRIC",
+        "severity": "BLOCKER",
+        "source_ref": "9d9c933b801e399bb10c5bcdf4bae99f3a11ed7893aa29a56e5407f6124fcd91",
+        "source_type": "PROSE_RULEBOOK"
+      },
+      {
+        "evaluation_mode": "DETERMINISTIC",
+        "instruction": "Candidate prose must satisfy the ellipses quantitative limit from the embedded prose rulebook.",
+        "parameters": {
+          "contract": {
+            "hard_maximum": 4,
+            "must_be_narratively_justified": true
+          },
+          "metric": "ellipses"
+        },
+        "rule_id": "prose.ellipses.quantitative",
+        "rule_type": "PROSE_QUANTITATIVE_METRIC",
+        "severity": "BLOCKER",
+        "source_ref": "9d9c933b801e399bb10c5bcdf4bae99f3a11ed7893aa29a56e5407f6124fcd91",
+        "source_type": "PROSE_RULEBOOK"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Confirm every ellipsis in the current prose is narratively justified.",
+        "parameters": {
+          "metric": "ellipses"
+        },
+        "rule_id": "prose.ellipses.narrative_justification",
+        "rule_type": "PROSE_NARRATIVE_JUSTIFICATION",
+        "severity": "BLOCKER",
+        "source_ref": "9d9c933b801e399bb10c5bcdf4bae99f3a11ed7893aa29a56e5407f6124fcd91",
+        "source_type": "PROSE_RULEBOOK"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Confirm the current prose satisfies the rulebook simile limit. Simile identification is not treated as deterministic.",
+        "parameters": {
+          "contract": {
+            "hard_maximum": 12
+          },
+          "metric": "similes"
+        },
+        "rule_id": "prose.similes.hard_maximum",
+        "rule_type": "PROSE_HEURISTIC_METRIC",
+        "severity": "BLOCKER",
+        "source_ref": "9d9c933b801e399bb10c5bcdf4bae99f3a11ed7893aa29a56e5407f6124fcd91",
+        "source_type": "PROSE_RULEBOOK"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Do not attach or repeat the Chapter 1 storm-fragment Story Control.",
+        "parameters": {},
+        "rule_id": "chapter.restriction.9e6d2932c65120f9",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "chapter_restrictions",
+        "source_type": "CHAPTER_PLAN"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Do not bring Farovald onstage or add new information about his identity, age, scars, physiology, knowledge, past, or intentions.",
+        "parameters": {},
+        "rule_id": "chapter.restriction.6ef7ae1e29fa3631",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "chapter_restrictions",
+        "source_type": "CHAPTER_PLAN"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Do not show the palm or nerve reaction reserved for the later `farovald-nerve-reflex` control.",
+        "parameters": {},
+        "rule_id": "chapter.restriction.5897459ce5403817",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "chapter_restrictions",
+        "source_type": "CHAPTER_PLAN"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Do not state that Luca has formally accepted guardianship or understands a guardian lineage. Show only a practical concealment habit.",
+        "parameters": {},
+        "rule_id": "chapter.restriction.f640d41376cb9053",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "chapter_restrictions",
+        "source_type": "CHAPTER_PLAN"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Italus and the stone markers remain physically stable during this chapter. Do not create a second movement event.",
+        "parameters": {},
+        "rule_id": "chapter.restriction.207dd0dc752cae3d",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "chapter_restrictions",
+        "source_type": "CHAPTER_PLAN"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+        "parameters": {},
+        "rule_id": "chapter.restriction.a76d9acf97a832f5",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "chapter_restrictions",
+        "source_type": "CHAPTER_PLAN"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Preserve the exact knowledge boundary at Chapter 1's ending. Luca knows that the pine moved and that the monk offered a useful explanation. He does not know why either fact is true.",
+        "parameters": {},
+        "rule_id": "chapter.restriction.011b2db9e6ced33b",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "chapter_restrictions",
+        "source_type": "CHAPTER_PLAN"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Never portray Italus as a human being or attribute human anatomy to Italus.",
+        "parameters": {
+          "continuity_no_replay": false,
+          "current_chapter_only": true
+        },
+        "rule_id": "chapter.provider_constraint.6e92e08a682176b5",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "provider_safe_constraints",
+        "source_type": "CURRENT_CHAPTER_AUTHORIZATION"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Italus cannot speak, transmit words, use telepathy, prophesy, or exercise remote vision.",
+        "parameters": {
+          "continuity_no_replay": false,
+          "current_chapter_only": true
+        },
+        "rule_id": "chapter.provider_constraint.54f729b81a503442",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "provider_safe_constraints",
+        "source_type": "CURRENT_CHAPTER_AUTHORIZATION"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Treat the Chapter 1 storm fragment, Luca's discovery that the pine moved, the monk's prayer advice, and Luca's first concealment of tracks as already established; do not replay or re-explain those beats.",
+        "parameters": {
+          "continuity_no_replay": true,
+          "current_chapter_only": true
+        },
+        "rule_id": "chapter.provider_constraint.43109118d8e3246a",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "provider_safe_constraints",
+        "source_type": "CURRENT_CHAPTER_AUTHORIZATION"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Show Luca extending the prayer explanation into a repeatable practice without stating that he has formally accepted guardianship or understands a guardian lineage.",
+        "parameters": {
+          "continuity_no_replay": false,
+          "current_chapter_only": true
+        },
+        "rule_id": "chapter.provider_constraint.36f7092d93d66f0d",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "provider_safe_constraints",
+        "source_type": "CURRENT_CHAPTER_AUTHORIZATION"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Italus and the concealed stone markers remain physically stable during this chapter; do not create another movement event.",
+        "parameters": {
+          "continuity_no_replay": false,
+          "current_chapter_only": true
+        },
+        "rule_id": "chapter.provider_constraint.b5d523265f1417a4",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "provider_safe_constraints",
+        "source_type": "CURRENT_CHAPTER_AUTHORIZATION"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Preserve Luca's Chapter 1 knowledge boundary: he knows that the pine moved and that the monk offered a useful explanation, but he does not know why either fact is true.",
+        "parameters": {
+          "continuity_no_replay": false,
+          "current_chapter_only": true
+        },
+        "rule_id": "chapter.provider_constraint.f39951497f3b6b8d",
+        "rule_type": "CHAPTER_RESTRICTION",
+        "severity": "BLOCKER",
+        "source_ref": "provider_safe_constraints",
+        "source_type": "CURRENT_CHAPTER_AUTHORIZATION"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.",
+        "parameters": {},
+        "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+        "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+        "severity": "BLOCKER",
+        "source_ref": "forbidden_future_knowledge",
+        "source_type": "BOOK_REVEAL_BOUNDARY"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Farovald's exact full lifespan or final-series fate before Book 11.",
+        "parameters": {},
+        "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+        "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+        "severity": "BLOCKER",
+        "source_ref": "forbidden_future_knowledge",
+        "source_type": "BOOK_REVEAL_BOUNDARY"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.",
+        "parameters": {},
+        "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+        "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+        "severity": "BLOCKER",
+        "source_ref": "forbidden_future_knowledge",
+        "source_type": "BOOK_REVEAL_BOUNDARY"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus.",
+        "parameters": {},
+        "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+        "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+        "severity": "BLOCKER",
+        "source_ref": "forbidden_future_knowledge",
+        "source_type": "BOOK_REVEAL_BOUNDARY"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Confirm required chapter participants are represented according to the Chapter Execution Contract.",
+        "parameters": {
+          "required_participant_refs": [
+            {
+              "label": "Luca",
+              "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+              "record_type": "character"
+            },
+            {
+              "label": "Italus",
+              "record_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+              "record_type": "character"
+            }
+          ]
+        },
+        "rule_id": "chapter.execution.required_participants",
+        "rule_type": "REQUIRED_PARTICIPANTS",
+        "severity": "BLOCKER",
+        "source_ref": "chapter_execution_contract_v1",
+        "source_type": "CHAPTER_EXECUTION_CONTRACT"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Confirm the chapter remains within the selected parent location; surrounding settings inherit that parent unless the prose explicitly moves elsewhere.",
+        "parameters": {
+          "location_scope_policy": {
+            "explicit_parent_anchors_required": false,
+            "inherit_unnamed_sublocations": true,
+            "mode": "single_parent_inherited_sublocations",
+            "selected_parent_count": 1,
+            "transition_evidence_required": false
+          },
+          "required_location_refs": [
+            {
+              "label": "Pollino / Southern Italy",
+              "record_id": "loc_17d98e3790b3484793f75c28a64dbd9b",
+              "record_type": "location"
+            }
+          ]
+        },
+        "rule_id": "chapter.execution.required_locations",
+        "rule_type": "REQUIRED_LOCATIONS",
+        "severity": "BLOCKER",
+        "source_ref": "chapter_execution_contract_v1",
+        "source_type": "CHAPTER_EXECUTION_CONTRACT"
+      },
+      {
+        "evaluation_mode": "MANUAL",
+        "instruction": "Confirm the current prose follows the configured POV contract, including authorized interior access and head-hopping limits.",
+        "parameters": {
+          "character_refs": [
+            {
+              "label": "Luca",
+              "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+              "record_type": "character"
+            }
+          ],
+          "configured": true,
+          "contract_version": "pov_contract_v1",
+          "head_hopping": "rapid_switching_forbidden",
+          "interior_access": "multiple_authorized_characters",
+          "narrator_scope": "omniscient",
+          "omniscient_style": "restrained",
+          "omniscient_style_label": "Restrained Omniscient",
+          "pov_type": "third_person_omniscient",
+          "pov_type_label": "Third-Person Omniscient",
+          "prompt_rules": [
+            "POV controls narrative access to consciousness; it does not control chapter participation.",
+            "Non-POV chapter participants may speak, act, react, move, interact, and affect events normally.",
+            "POV never overrides Canon, historical constraints, Book reveal boundaries, Story Controls, Chapter Plan requirements, or Approved Continuity.",
+            "Do not grant a POV character knowledge that the character cannot possess at the current story position.",
+            "Do not expose hidden or future Canon merely because a POV character learns it later in the story.",
+            "Do not invent a POV transition, narrator change, or interior-access permission that is not authorized by this contract.",
+            "Use third-person omniscient narration.",
+            "Direct interior access is permitted only for these authorized characters: Luca.",
+            "The narrator may know information beyond one character's immediate perception only when that information is permitted by Canon and the Chapter Plan.",
+            "Do not reveal the private interior of an unauthorized character.",
+            "Do not use omniscience as permission for arbitrary sentence-level switching between minds.",
+            "Use restrained omniscience.",
+            "Maintain one stable focal center for substantial passages rather than alternating rapidly between private minds.",
+            "When interior focus changes, clearly ground the reader in the new authorized character before revealing that character's private experience.",
+            "Do not move from one private interior to another sentence-by-sentence merely for convenience.",
+            "A change of interior focus must be narratively grounded and sustained long enough to establish a coherent focal center."
+          ],
+          "pronoun_mode": "third_person"
+        },
+        "rule_id": "chapter.execution.pov_contract",
+        "rule_type": "POV_CONTRACT",
+        "severity": "BLOCKER",
+        "source_ref": "pov_contract_v1",
+        "source_type": "CHAPTER_EXECUTION_CONTRACT"
+      }
+    ],
+    "validation_rules_schema_version": "candidate_validator_rules_v2_semantic_location"
+  }
+}

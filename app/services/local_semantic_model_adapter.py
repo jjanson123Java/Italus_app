@@ -17,9 +17,16 @@ DEFAULT_ENDPOINT = "http://127.0.0.1:11434/api/generate"
 DEFAULT_TIMEOUT_SECONDS = 60.0
 DEFAULT_CONTEXT_TOKENS = 8192
 MAX_CONTEXT_TOKENS = 131072
-RESERVED_OUTPUT_TOKENS = 2000
+# Compound chapter-plan rules can require several bounded clause verdicts plus
+# exact evidence identifiers.  Gemma 3 4B was reproducibly reaching the former
+# 2,000-token ceiling before closing otherwise valid JSON, which converted a
+# completed local assessment into NOT_EVALUATED.  The context planner subtracts
+# this reserve from the available input budget, so increasing it does not allow
+# the request to exceed the model context window.
+RESERVED_OUTPUT_TOKENS = 4096
 CONTEXT_SAFETY_TOKENS = 512
 ENV_MODEL = "ITALUS_SEMANTIC_VALIDATION_MODEL"
+ENV_EMBEDDING_MODEL = "ITALUS_SEMANTIC_EMBEDDING_MODEL"
 ENV_ENDPOINT = "ITALUS_SEMANTIC_VALIDATION_ENDPOINT"
 ENV_TIMEOUT = "ITALUS_SEMANTIC_VALIDATION_TIMEOUT_SECONDS"
 ENV_CONTEXT = "ITALUS_SEMANTIC_VALIDATION_CONTEXT_TOKENS"
@@ -39,14 +46,28 @@ class LocalSemanticModelError(RuntimeError):
 
 def ollama_launch_environment() -> dict[str, str]:
     """Preserve the configured model store when starting the Ollama server."""
-    return dict(os.environ)
+    environment = dict(os.environ)
+    configured = str(environment.get(ENV_OLLAMA_MODELS) or "").strip()
+    if configured:
+        return environment
+    default_models = os.path.join(os.path.expanduser("~"), ".ollama", "models")
+    resolved_models = os.path.realpath(default_models)
+    if (
+        os.path.normcase(resolved_models) != os.path.normcase(default_models)
+        and os.path.isdir(resolved_models)
+    ):
+        # Ollama 0.40.x rejects a Windows junction in OLLAMA_MODELS while the
+        # resolved target itself is valid. Pass the target to the child process
+        # without changing the author's persistent filesystem layout.
+        environment[ENV_OLLAMA_MODELS] = resolved_models
+    return environment
 
 
 def _timeout() -> float:
     configured = os.getenv(ENV_TIMEOUT)
     if configured is None or not str(configured).strip():
         model = str(os.getenv(ENV_MODEL, "") or "").strip().casefold()
-        if "gemma3:12b" in model:
+        if "gemma3:" in model or "italus-gemma3" in model:
             return 180.0
         return DEFAULT_TIMEOUT_SECONDS
     try:
@@ -82,6 +103,58 @@ def get_status() -> dict[str, Any]:
 def _tags_endpoint(endpoint: str) -> str:
     parsed = urlparse(endpoint)
     return f"{parsed.scheme}://{parsed.netloc}/api/tags"
+
+
+def _embed_endpoint(endpoint: str) -> str:
+    parsed = urlparse(endpoint)
+    return f"{parsed.scheme}://{parsed.netloc}/api/embed"
+
+
+def embed_texts(texts: list[str], *, opener=None) -> dict[str, Any]:
+    """Return local semantic-recall vectors without producing a verdict.
+
+    Embeddings select exact sentence candidates for the assertion matrix. They
+    never determine PASS, FAIL, or REVIEW.
+    """
+    status = get_status()
+    if not status["endpoint_is_local"]:
+        raise LocalSemanticModelError("Local semantic embedding endpoint must use localhost/loopback.")
+    values = [str(value or "").strip() for value in texts]
+    if not values or any(not value for value in values):
+        raise LocalSemanticModelError("Semantic embedding input must contain nonempty text.")
+    model = str(os.getenv(ENV_EMBEDDING_MODEL, "nomic-embed-text") or "nomic-embed-text").strip()
+    request = Request(
+        _embed_endpoint(status["endpoint"]),
+        data=json.dumps({"model": model, "input": values}).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Accept": "application/json"},
+        method="POST",
+    )
+    transport = opener or urlopen
+    try:
+        with transport(request, timeout=max(status["timeout_seconds"], 180.0)) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except Exception as exc:
+        raise LocalSemanticModelError(
+            f"Local semantic candidate embedding failed: {exc}",
+            code="LOCAL_SEMANTIC_EMBEDDING_FAILED",
+        ) from exc
+    embeddings = payload.get("embeddings")
+    if (
+        not isinstance(embeddings, list)
+        or len(embeddings) != len(values)
+        or any(not isinstance(row, list) or not row for row in embeddings)
+    ):
+        raise LocalSemanticModelError(
+            "Local semantic embedding response did not cover every input.",
+            code="LOCAL_SEMANTIC_EMBEDDING_INVALID",
+        )
+    return {
+        "model": str(payload.get("model") or model),
+        "embeddings": embeddings,
+        "prompt_eval_count": payload.get("prompt_eval_count"),
+        "load_duration": payload.get("load_duration"),
+        "total_duration": payload.get("total_duration"),
+    }
 
 
 def probe_readiness(*, opener=urlopen, timeout_seconds: float = 3.0) -> dict[str, Any]:
@@ -239,10 +312,7 @@ def plan_context_window(
 
 def _ollama_compatible_schema(value: Any) -> Any:
     """Project the canonical contract to Ollama's stable structured-output subset."""
-    unsupported = {
-        "const", "enum", "additionalProperties", "minItems", "maxItems",
-        "minLength", "maxLength",
-    }
+    unsupported = {"const"}
     if isinstance(value, dict):
         return {
             key: _ollama_compatible_schema(item)

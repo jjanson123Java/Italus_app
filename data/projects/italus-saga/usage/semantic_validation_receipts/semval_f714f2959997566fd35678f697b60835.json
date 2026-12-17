@@ -1,0 +1,1358 @@
+{
+  "authority": {
+    "bounded_to_exact_content": true,
+    "local_non_billable_validation": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "billable": false,
+  "completed_at": "2026-11-24T14:41:16.880295Z",
+  "content_sha256": "835446b3009397b91037f56a7b377c97746abf2232b8ffe76413db1370eecc4c",
+  "content_version_id": "review_version_a35aa1938b2eb8781f6ced3dc4f37ccf",
+  "coverage": {
+    "complete": false,
+    "covered_rule_ids": [
+      "chapter.execution.pov_contract",
+      "chapter.execution.required_event_sequence",
+      "chapter.execution.required_locations",
+      "chapter.execution.required_participants",
+      "chapter.restriction.51e8a37872ff35b5",
+      "chapter.restriction.622f7978c1703ffd",
+      "chapter.restriction.d8ac20441bd227c3",
+      "chapter.restriction.f50c72cb8cb9710f",
+      "prose.ellipses.narrative_justification",
+      "reveal.forbidden_future.1be440df3d0fce1c",
+      "reveal.forbidden_future.4242585dd085fee8",
+      "reveal.forbidden_future.4310c37952b70f08",
+      "reveal.forbidden_future.5720968dbb75143d",
+      "story_control.story-control-43694f1e3338401d.compliance"
+    ],
+    "unevaluated_rule_ids": [
+      "prose.similes.hard_maximum"
+    ]
+  },
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "qualified_partial_result": false
+  },
+  "generation_id": "gen_c305f3c6c8e1fd3245049e216b95b8fc",
+  "local_execution": {
+    "batches": [
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"COMPLIANT\",\"rationale\":\"The text describes a vivid encounter between a man and an ancient pine tree named Italus, focusing on sensory details and the man's physical reaction to the storm and the tree's immobility. There is no violation of the rule here.\",\"evidence_ids\":[\"E_835446b3_d6d9_01\",\"E_835446b3_d6d9_02\",\"E_835446b3_d6d9_03\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 3012,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 5524,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 123,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 2440,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_1",
+        "rule_ids": [
+          "prose.ellipses.narrative_justification"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "683875959bd16621573a17ce1e7db2ed6a490af0d24d4c4b258f88ee1d0eca31",
+        "window_count": 1,
+        "window_id": "group_1_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {}
+        ],
+        "failure_code": "LOCAL_SEMANTIC_CLASSIFICATION_INVALID",
+        "merge_key": "rule_2",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "status": "failed",
+        "window_count": 4,
+        "window_id": "group_2_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {}
+        ],
+        "failure_code": "LOCAL_SEMANTIC_CLASSIFICATION_INVALID",
+        "merge_key": "rule_2",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "status": "failed",
+        "window_count": 4,
+        "window_id": "group_2_part_2_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {}
+        ],
+        "failure_code": "LOCAL_SEMANTIC_CLASSIFICATION_INVALID",
+        "merge_key": "rule_2",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "status": "failed",
+        "window_count": 4,
+        "window_id": "group_2_part_3_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {}
+        ],
+        "failure_code": "LOCAL_SEMANTIC_CLASSIFICATION_INVALID",
+        "merge_key": "rule_2",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "status": "failed",
+        "window_count": 4,
+        "window_id": "group_2_part_4_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"VIOLATION\",\"rationale\":\"The candidate text describes Farovald as a \\\"mythic king of the Oenotrians, an ancient people of southern Italy.\\\" This violates the constraint that Farovald's exact age, full lifespan, later aliases, later interventions, or final fate should not be disclosed. Evidence E_835446b3_0c2a_05 explicitly states this restriction.\",\"evidence_ids\":[\"E_835446b3_0c2a_05\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 6961,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 10240,
+              "required_context_tokens": 9473,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 116,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6015,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_3",
+        "rule_ids": [
+          "chapter.restriction.622f7978c1703ffd"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "c0a04d27862f05ed2b435b4456e7defc5404f20db7fd29c3287a4b9db3197ff8",
+        "window_count": 1,
+        "window_id": "group_3_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"VIOLATION\",\"rationale\":\"The candidate text describes Farovald as a ‘monk’ and ‘storm human’ which violates the restriction against disclosing Farovald’s exact age, full lifespan, later aliases, later interventions, or final fate. The storm human descriptor also introduces an unauthorized entity type and anatomy (palms) into the scene.\",\"evidence_ids\":[\"E_835446b3_4318_04\",\"E_835446b3_4318_05\",\"E_835446b3_4318_13\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 7175,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 10240,
+              "required_context_tokens": 9687,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 138,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6146,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_4",
+        "rule_ids": [
+          "chapter.restriction.f50c72cb8cb9710f"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "29e57cb73d78f057bb8f308f04964290a2272226e55d9726b6d60eec22de717b",
+        "window_count": 1,
+        "window_id": "group_4_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"VIOLATION\",\"rationale\":\"The text describes Farovald as a 'monk' who appears to have knowledge of the terrain and Luca's repeated visits, which directly violates the rule prohibiting the designation of Farovald as a 'guardian, Guardian Zero, or succession authority'.\",\"evidence_ids\":[\"E_835446b3_ca2a_09\",\"E_835446b3_ca2a_10\",\"E_835446b3_ca2a_11\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 7044,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 10240,
+              "required_context_tokens": 9556,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 121,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6073,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_5",
+        "rule_ids": [
+          "chapter.restriction.d8ac20441bd227c3"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "4c5c868cfa0be155e1d90c5d4da1983937358d418c39286e745acbdffc53a595",
+        "window_count": 1,
+        "window_id": "group_5_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"VIOLATION\",\"rationale\":\"The text describes Farovald as a 'mythic king of the Oenotrians' and a 'monk', directly violating the rule prohibiting the presentation of Farovald as a prophetic figure or a supernatural being. The text explicitly establishes Farovald's identity as a human, a monk, and a king, which is not permitted by the rule.\",\"evidence_ids\":[\"E_835446b3_a132_01\",\"E_835446b3_a132_03\",\"E_835446b3_a132_07\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 7032,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 10240,
+              "required_context_tokens": 9544,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 147,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6081,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_6",
+        "rule_ids": [
+          "chapter.restriction.51e8a37872ff35b5"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "f3ba2fda0c902d013c1912e9c36ef4e0fa1f7ef68c1d4fde4e124dc67e911e63",
+        "window_count": 1,
+        "window_id": "group_6_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"VIOLATION\",\"rationale\":\"The text describes Farovald's exact age, his full lifespan, his complete biological connection to Italus, his later identities, and his future role, which is explicitly forbidden by the rule. The evidence includes details about Farovald's age, longevity, and biological connection to Italus, directly violating the rule's prohibition of future knowledge.\",\"evidence_ids\":[\"E_835446b3_3ce7_05\",\"E_835446b3_3ce7_06\",\"E_835446b3_3ce7_07\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 6904,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 10240,
+              "required_context_tokens": 9416,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 142,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 5950,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_7",
+        "rule_ids": [
+          "reveal.forbidden_future.1be440df3d0fce1c"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "3591d64059e8581607eba1eabcbec735860a7f9fb631146dfd1184d6e8db37c4",
+        "window_count": 1,
+        "window_id": "group_7_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"VIOLATION\",\"rationale\":\"The candidate text reveals Farovald's age, full lifespan, and biological connection to Italus, which is forbidden knowledge according to the story control. The excerpt explicitly states ‘the exact angle the light took in the late afternoon against that one stand of rock, in a way that no ordinary knowledge of the country could have supplied to a man who claimed, to anyone who asked, to have come to these heights only a handful of years before in search of solitude and God.’ This provides specific details about Farovald’s history and origins, exceeding the permitted scope.\",\"evidence_ids\":[\"E_835446b3_3690_02\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 5467,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 7979,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 150,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 4815,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_8",
+        "rule_ids": [
+          "reveal.forbidden_future.4242585dd085fee8"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "aea5ae5631c971d2fe32e36796fe5ea8175201a45279427210c8c248cfb4968f",
+        "window_count": 1,
+        "window_id": "group_8_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"VIOLATION\",\"rationale\":\"The text describes Farovald's age, physical condition (cracked knuckles), and his arrival at Italus as a reclusive monk, directly violating the rule prohibiting the revelation of Farovald's future identity, age, or full lifespan. Evidence IDs E_835446b3_2f7d_06, E_835446b3_2f7d_07, and E_835446b3_2f7d_09 support this violation.\",\"evidence_ids\":[\"E_835446b3_2f7d_06\",\"E_835446b3_2f7d_07\",\"E_835446b3_2f7d_09\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 6975,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 10240,
+              "required_context_tokens": 9487,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 187,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6026,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_9",
+        "rule_ids": [
+          "reveal.forbidden_future.5720968dbb75143d"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "b872e4740b51aa5ab81bd5bfbac15591518b2cf2dc7dc4b99d510c605782b2e5",
+        "window_count": 1,
+        "window_id": "group_9_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"VIOLATION\",\"rationale\":\"The candidate text describes Farovald's telepathic connection to Italus, a forbidden future knowledge according to the rules. The text states \\\"it was as if he and Italus were fused—one thing, yet separate.\\\" This implies a direct, mental link, violating the rule against telepathic or remote-vision interpretations of the relationship.\",\"evidence_ids\":[\"E_835446b3_b3ae_03\",\"E_835446b3_b3ae_08\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 6739,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 10240,
+              "required_context_tokens": 9251,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 123,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 5747,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_10",
+        "rule_ids": [
+          "reveal.forbidden_future.4310c37952b70f08"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "595cee4da0aff15997318f2193fd912586da37e1159cfc5b8ab10550ef887c80",
+        "window_count": 1,
+        "window_id": "group_10_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"VIOLATION\",\"rationale\":\"The text describes a lightning strike and scorched palms, which directly violates the rule prohibiting the revelation of Farovald's exact age, full lifespan, immortality, or communication with Italus. The evidence includes resin/cambium damage, a direct result of the lightning strike, further violating the rule.\",\"evidence_ids\":[\"E_835446b3_65cc_09\",\"E_835446b3_65cc_10\",\"E_835446b3_65cc_14\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 7514,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 10240,
+              "required_context_tokens": 10026,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 130,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6454,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_11",
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "692c104d62ccdbe18ad9530f952b76ca307e611f6ff9d45c790197dd0d61ea48",
+        "window_count": 1,
+        "window_id": "group_11_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"COMPLIANT\",\"rationale\":\"The candidate text describes a storm, a tree, and a man interacting with the tree. The rule is not violated as the text describes a natural event and a human's interaction with a tree, which is consistent with the provided evidence.\",\"evidence_ids\":[\"E_835446b3_b8b7_01\",\"E_835446b3_b8b7_02\",\"E_835446b3_b8b7_03\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 6805,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 10240,
+              "required_context_tokens": 9317,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 121,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 5971,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_12",
+        "rule_ids": [
+          "chapter.execution.required_locations"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "ef6b6ef0382eb212833d4d4f0c91f4fa710260962838e5166623f923e77f848d",
+        "window_count": 1,
+        "window_id": "group_12_part_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\":\"COMPLIANT\",\"rationale\":\"The candidate text describes a storm, a tree, and a man climbing towards the tree. The description aligns with the permitted scope of a brief, foreshadowing revelation of a storm fragment, focusing on sensory details and physical contact without delving into character backstory or future events. The authorized facts confirm the tree type and the storm's impact on the human, adhering to the specified constraints.\",\"evidence_ids\":[\"E_835446b3_fb4c_01\",\"E_835446b3_fb4c_02\",\"E_835446b3_fb4c_03\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 8095,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 11264,
+              "required_context_tokens": 10607,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 146,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 6748,
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "rule_13",
+        "rule_ids": [
+          "chapter.execution.pov_contract"
+        ],
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "3f8035024a8bce35673edad15a2c34cdc7bb1387904debce09f98a709225019b",
+        "window_count": 1,
+        "window_id": "group_13_part_1_full"
+      }
+    ],
+    "coverage_complete": false
+  },
+  "model_context_capacity": null,
+  "model_digest": null,
+  "model_id": "gemma3:4b",
+  "operational_failures": [
+    {
+      "code": "LOCAL_SEMANTIC_CLASSIFICATION_INVALID",
+      "message": "Local simile classification omitted, duplicated, or invented a candidate identity.",
+      "rule_ids": [
+        "prose.similes.hard_maximum"
+      ]
+    },
+    {
+      "code": "LOCAL_SEMANTIC_CLASSIFICATION_INVALID",
+      "message": "Local simile classification omitted, duplicated, or invented a candidate identity.",
+      "rule_ids": [
+        "prose.similes.hard_maximum"
+      ]
+    },
+    {
+      "code": "LOCAL_SEMANTIC_CLASSIFICATION_INVALID",
+      "message": "Local simile classification omitted, duplicated, or invented a candidate identity.",
+      "rule_ids": [
+        "prose.similes.hard_maximum"
+      ]
+    },
+    {
+      "code": "LOCAL_SEMANTIC_CLASSIFICATION_INVALID",
+      "message": "Local simile classification omitted, duplicated, or invented a candidate identity.",
+      "rule_ids": [
+        "prose.similes.hard_maximum"
+      ]
+    }
+  ],
+  "project_id": "italus-saga",
+  "prompt_version": "local-semantic-compact-classification-v20",
+  "provider_id": "ollama_local",
+  "provider_output_sha256": "6640b58d208db232e75b393369e703146a0e3ccecc0f4b3f8eb9150b9b793deb",
+  "provider_status": "local_partial_completed",
+  "provider_stop_reason": "LOCAL_SEMANTIC_CLASSIFICATION_INVALID",
+  "provider_system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+  "provider_user_prompt_sha256": "50014345abf1d300479b736a76c00a43487ae980ccef1643e8dff441f49ddd7a",
+  "raw_provider_outputs": [
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.ellipses.narrative_justification\", \"verdict\": \"PASS\", \"rationale\": \"The text describes a vivid encounter between a man and an ancient pine tree named Italus, focusing on sensory details and the man's physical reaction to the storm and the tree's immobility. There is no violation of the rule here.\", \"evidence_excerpts\": [\"The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.\", \"Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.\", \"Lower on the slope, where the pines thinned and gave way to scree, a lone pine stood apart from its neighbors, older than anything else rooted in that soil, its bark plated and silvered with age, its crown broad enough to throw a shadow the size of a small barn.\"], \"evidence_ids\": [\"E_835446b3_d6d9_01\", \"E_835446b3_d6d9_02\", \"E_835446b3_d6d9_03\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "",
+    "",
+    "",
+    "",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.622f7978c1703ffd\", \"verdict\": \"FAIL\", \"rationale\": \"The candidate text describes Farovald as a \\\"mythic king of the Oenotrians, an ancient people of southern Italy.\\\" This violates the constraint that Farovald's exact age, full lifespan, later aliases, later interventions, or final fate should not be disclosed. Evidence E_835446b3_0c2a_05 explicitly states this restriction.\", \"evidence_excerpts\": [\"People of the village called his name Italus, \\\"of Italy\\\", a mythic king of the Oenotrians, an ancient people of southern Italy.\"], \"evidence_ids\": [\"E_835446b3_0c2a_05\"], \"entity_ids\": [], \"local_classification\": \"VIOLATION\", \"raw_local_classification\": \"VIOLATION\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.f50c72cb8cb9710f\", \"verdict\": \"FAIL\", \"rationale\": \"The candidate text describes Farovald as a ‘monk’ and ‘storm human’ which violates the restriction against disclosing Farovald’s exact age, full lifespan, later aliases, later interventions, or final fate. The storm human descriptor also introduces an unauthorized entity type and anatomy (palms) into the scene.\", \"evidence_excerpts\": [\"The light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark.\", \"He heard, or believed he heard, a sound that was not thunder, lower than thunder, a groan that came up from the taproot and through the stone beneath his boots.\", \"He did not trust his eyes at first.\"], \"evidence_ids\": [\"E_835446b3_4318_04\", \"E_835446b3_4318_05\", \"E_835446b3_4318_13\"], \"entity_ids\": [], \"local_classification\": \"VIOLATION\", \"raw_local_classification\": \"VIOLATION\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.d8ac20441bd227c3\", \"verdict\": \"FAIL\", \"rationale\": \"The text describes Farovald as a 'monk' who appears to have knowledge of the terrain and Luca's repeated visits, which directly violates the rule prohibiting the designation of Farovald as a 'guardian, Guardian Zero, or succession authority'.\", \"evidence_excerpts\": [\"It was not entirely a lie.\", \"But she had wandered three days running now, always toward the same stretch of slope, and Luca had begun to suspect that the sheep knew something about that ground that he did not, or else that he had simply made her an excuse so often that she had become one in truth, drawn back to the place by nothing more than the habit he had taught her through his own repeated presence there.\", \"He did not trust his eyes at first.\"], \"evidence_ids\": [\"E_835446b3_ca2a_09\", \"E_835446b3_ca2a_10\", \"E_835446b3_ca2a_11\"], \"entity_ids\": [], \"local_classification\": \"VIOLATION\", \"raw_local_classification\": \"VIOLATION\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.51e8a37872ff35b5\", \"verdict\": \"FAIL\", \"rationale\": \"The text describes Farovald as a 'mythic king of the Oenotrians' and a 'monk', directly violating the rule prohibiting the presentation of Farovald as a prophetic figure or a supernatural being. The text explicitly establishes Farovald's identity as a human, a monk, and a king, which is not permitted by the rule.\", \"evidence_excerpts\": [\"People of the village called his name Italus, \\\"of Italy\\\", a mythic king of the Oenotrians, an ancient people of southern Italy.\", \"The tree did not so much as sway beneath the contact, vast and unbothered, rooted into the mountain's own bones.\", \"He heard, or believed he heard, a sound that was not thunder, lower than thunder, a groan that came up from the taproot and through the stone beneath his boots.\"], \"evidence_ids\": [\"E_835446b3_a132_01\", \"E_835446b3_a132_03\", \"E_835446b3_a132_07\"], \"entity_ids\": [], \"local_classification\": \"VIOLATION\", \"raw_local_classification\": \"VIOLATION\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.1be440df3d0fce1c\", \"verdict\": \"FAIL\", \"rationale\": \"The text describes Farovald's exact age, his full lifespan, his complete biological connection to Italus, his later identities, and his future role, which is explicitly forbidden by the rule. The evidence includes details about Farovald's age, longevity, and biological connection to Italus, directly violating the rule's prohibition of future knowledge.\", \"evidence_excerpts\": [\"People of the village called his name Italus, \\\"of Italy\\\", a mythic king of the Oenotrians, an ancient people of southern Italy.\", \"A man climbed toward Italus with his head down against the wind.\", \"He was still young, though the soft years of his youth were well behind him, and his hands were bare, cracked at the knuckles from work that had nothing to do with prayer.\"], \"evidence_ids\": [\"E_835446b3_3ce7_05\", \"E_835446b3_3ce7_06\", \"E_835446b3_3ce7_07\"], \"entity_ids\": [], \"local_classification\": \"VIOLATION\", \"raw_local_classification\": \"VIOLATION\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.4242585dd085fee8\", \"verdict\": \"FAIL\", \"rationale\": \"The candidate text reveals Farovald's age, full lifespan, and biological connection to Italus, which is forbidden knowledge according to the story control. The excerpt explicitly states ‘the exact angle the light took in the late afternoon against that one stand of rock, in a way that no ordinary knowledge of the country could have supplied to a man who claimed, to anyone who asked, to have come to these heights only a handful of years before in search of solitude and God.’ This provides specific details about Farovald’s history and origins, exceeding the permitted scope.\", \"evidence_excerpts\": [\"He knew the particular bend of that slope, the exact angle the light took in the late afternoon against that one stand of rock, in a way that no ordinary knowledge of the country could have supplied to a man who claimed, to anyone who asked, to have come to these heights only a handful of years before in search of solitude and God.\"], \"evidence_ids\": [\"E_835446b3_3690_02\"], \"entity_ids\": [], \"local_classification\": \"VIOLATION\", \"raw_local_classification\": \"VIOLATION\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.5720968dbb75143d\", \"verdict\": \"FAIL\", \"rationale\": \"The text describes Farovald's age, physical condition (cracked knuckles), and his arrival at Italus as a reclusive monk, directly violating the rule prohibiting the revelation of Farovald's future identity, age, or full lifespan. Evidence IDs E_835446b3_2f7d_06, E_835446b3_2f7d_07, and E_835446b3_2f7d_09 support this violation.\", \"evidence_excerpts\": [\"A man climbed toward Italus with his head down against the wind.\", \"He was still young, though the soft years of his youth were well behind him, and his hands were bare, cracked at the knuckles from work that had nothing to do with prayer.\", \"When the first real gust struck him he staggered sideways and caught himself against the old pine's trunk.\"], \"evidence_ids\": [\"E_835446b3_2f7d_06\", \"E_835446b3_2f7d_07\", \"E_835446b3_2f7d_09\"], \"entity_ids\": [], \"local_classification\": \"VIOLATION\", \"raw_local_classification\": \"VIOLATION\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.4310c37952b70f08\", \"verdict\": \"FAIL\", \"rationale\": \"The candidate text describes Farovald's telepathic connection to Italus, a forbidden future knowledge according to the rules. The text states \\\"it was as if he and Italus were fused—one thing, yet separate.\\\" This implies a direct, mental link, violating the rule against telepathic or remote-vision interpretations of the relationship.\", \"evidence_excerpts\": [\"The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate.\", \"He felt it before he had any reason to, the particular awareness of eyes that every shepherd learns early, trained into him by years of judging whether a shape at the treeline was wolf or stone or simply a trick of shadow.\"], \"evidence_ids\": [\"E_835446b3_b3ae_03\", \"E_835446b3_b3ae_08\"], \"entity_ids\": [], \"local_classification\": \"VIOLATION\", \"raw_local_classification\": \"VIOLATION\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"story_control.story-control-43694f1e3338401d.compliance\", \"verdict\": \"FAIL\", \"rationale\": \"The text describes a lightning strike and scorched palms, which directly violates the rule prohibiting the revelation of Farovald's exact age, full lifespan, immortality, or communication with Italus. The evidence includes resin/cambium damage, a direct result of the lightning strike, further violating the rule.\", \"evidence_excerpts\": [\"When the first real gust struck him he staggered sideways and caught himself against the old pine's trunk.\", \"His palm met the bark, flat and solid, fingers spread instinctively to brace his weight.\", \"The light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark.\"], \"evidence_ids\": [\"E_835446b3_65cc_09\", \"E_835446b3_65cc_10\", \"E_835446b3_65cc_14\"], \"entity_ids\": [\"forbidden_1\", \"forbidden_2\", \"forbidden_3\", \"forbidden_4\", \"forbidden_5\", \"narrative_weight\", \"required_1\"], \"local_classification\": \"VIOLATION\", \"raw_local_classification\": \"VIOLATION\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.execution.required_locations\", \"verdict\": \"PASS\", \"rationale\": \"The candidate text describes a storm, a tree, and a man interacting with the tree. The rule is not violated as the text describes a natural event and a human's interaction with a tree, which is consistent with the provided evidence.\", \"evidence_excerpts\": [\"The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.\", \"Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.\", \"Lower on the slope, where the pines thinned and gave way to scree, a lone pine stood apart from its neighbors, older than anything else rooted in that soil, its bark plated and silvered with age, its crown broad enough to throw a shadow the size of a small barn.\"], \"evidence_ids\": [\"E_835446b3_b8b7_01\", \"E_835446b3_b8b7_02\", \"E_835446b3_b8b7_03\"], \"entity_ids\": [\"loc_17d98e3790b3484793f75c28a64dbd9b\"], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.execution.pov_contract\", \"verdict\": \"PASS\", \"rationale\": \"The candidate text describes a storm, a tree, and a man climbing towards the tree. The description aligns with the permitted scope of a brief, foreshadowing revelation of a storm fragment, focusing on sensory details and physical contact without delving into character backstory or future events. The authorized facts confirm the tree type and the storm's impact on the human, adhering to the specified constraints.\", \"evidence_excerpts\": [\"The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.\", \"Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.\", \"Lower on the slope, where the pines thinned and gave way to scree, a lone pine stood apart from its neighbors, older than anything else rooted in that soil, its bark plated and silvered with age, its crown broad enough to throw a shadow the size of a small barn.\"], \"evidence_ids\": [\"E_835446b3_fb4c_01\", \"E_835446b3_fb4c_02\", \"E_835446b3_fb4c_03\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}"
+  ],
+  "receipt_sha256": "e0c2335e4651a993dfc6501c888e61fdebc6a7f7cbcf817830b54b473af7a65d",
+  "reconciliation_policy_version": "global-semantic-reconciliation-v20-bounded-simile-candidates",
+  "rule_set_sha256": "7f2b9dca7ce61cd1a24f500a6e1bd265b63fd92960fcd2e6f5ca8c941a0604ae",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_f714f2959997566fd35678f697b60835",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "billable": false,
+    "cost_usd": 0,
+    "model_id": "gemma3:4b",
+    "operation_kind": "local_semantic_validation",
+    "provider_id": "ollama_local"
+  },
+  "validator_contract_sha256": "f7be62b9ae98203deeb6f9347265d7d6e1bd5ab63a335bc9b80dd83d7ce30de8",
+  "verdicts": [
+    {
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "evt_5d3a9168c11e49f9aad230d5834868a9",
+          "evidence_excerpts": [
+            "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.",
+            "Above him the crown of the pine stood torn open where the strike had gone to ground, a raw pale wound through bark that had been whole a breath before, resin running from it fast now, forced out by heat rather than drawn out by season.",
+            "A man climbed toward Italus with his head down against the wind."
+          ],
+          "kind": "ordered_presence",
+          "rationale": "Italus found the configured event anchors in the saved prose.",
+          "reconciliation_source": "deterministic_event_anchors",
+          "start_offset": 0,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "evt_7f5813ffa94e4620accdc52b7850e735",
+          "evidence_excerpts": [
+            "Luca had slept badly, the way he always slept the nights before he meant to climb higher than the flock required, and he woke before his mother did, before even the goats had begun their restless complaining in the pen below the house.",
+            "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless.",
+            "The tree stood four paces further down the incline than it ought to have."
+          ],
+          "kind": "ordered_presence",
+          "rationale": "Italus found the configured event anchors in the saved prose.",
+          "reconciliation_source": "deterministic_event_anchors",
+          "start_offset": 4281,
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [
+        "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.",
+        "Above him the crown of the pine stood torn open where the strike had gone to ground, a raw pale wound through bark that had been whole a breath before, resin running from it fast now, forced out by heat rather than drawn out by season.",
+        "A man climbed toward Italus with his head down against the wind.",
+        "Luca had slept badly, the way he always slept the nights before he meant to climb higher than the flock required, and he woke before his mother did, before even the goats had begun their restless complaining in the pen below the house.",
+        "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless."
+      ],
+      "evidence_reconciliation": {
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "reason_codes": []
+        }
+      },
+      "local_classification": "APPLICATION_PROVEN",
+      "provider_verdict": null,
+      "rationale": "Italus proved every configured requirement from exact saved-prose anchors.",
+      "rule_id": "chapter.execution.required_event_sequence",
+      "verdict": "PASS"
+    },
+    {
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+          "entity_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+          "evidence_excerpts": [
+            "Luca"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 4281,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "char_719cd0333a9840efa32e1870e223b939",
+          "entity_id": "char_719cd0333a9840efa32e1870e223b939",
+          "evidence_excerpts": [
+            "man"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 874,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+          "entity_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+          "evidence_excerpts": [
+            "pine"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 408,
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [
+        "Luca",
+        "man",
+        "pine"
+      ],
+      "evidence_reconciliation": {
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "reason_codes": []
+        }
+      },
+      "local_classification": "APPLICATION_PROVEN",
+      "provider_verdict": null,
+      "rationale": "Italus proved every configured requirement from exact saved-prose anchors.",
+      "rule_id": "chapter.execution.required_participants",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "No ellipses are present; narrative justification is not required.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "prose.ellipses.narrative_justification",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_860389bd6b1be07dfb9e080c7f93013c",
+      "carry_forward_reason": "new_local_result_was_operationally_or_structurally_unavailable",
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "incremental_author_edit_revalidation": true,
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Text presents only the storm-fragment event, man's injury, tree displacement, and later shepherd/hermit encounter; no other Farovald material disclosed.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.622f7978c1703ffd",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_860389bd6b1be07dfb9e080c7f93013c",
+      "carry_forward_reason": "new_local_result_was_operationally_or_structurally_unavailable",
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "to have come to these heights only a handful of years before in search of solitude and God"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "incremental_author_edit_revalidation": true,
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No exact age, lifespan, alias, later intervention, or final fate is stated; only vague hints of long-unexplained knowledge appear.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.f50c72cb8cb9710f",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_860389bd6b1be07dfb9e080c7f93013c",
+      "carry_forward_reason": "new_local_result_was_operationally_or_structurally_unavailable",
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "incremental_author_edit_revalidation": true,
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "The man is never labeled guardian, Guardian Zero, or succession authority anywhere in the text.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.d8ac20441bd227c3",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_860389bd6b1be07dfb9e080c7f93013c",
+      "carry_forward_reason": "new_local_result_was_operationally_or_structurally_unavailable",
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "incremental_author_edit_revalidation": true,
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Connection is shown as physical lightning contact and unexplained instinctual knowledge, not telepathy, language, prophecy, or remote vision.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.restriction.51e8a37872ff35b5",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_860389bd6b1be07dfb9e080c7f93013c",
+      "carry_forward_reason": "new_local_result_was_operationally_or_structurally_unavailable",
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "incremental_author_edit_revalidation": true,
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "No cover identities or later-book interventions named; the hermit is unidentified by any name, only described physically.",
+      "raw_local_classification": "",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_860389bd6b1be07dfb9e080c7f93013c",
+      "carry_forward_reason": "new_local_result_was_operationally_or_structurally_unavailable",
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "He knew the particular bend of that slope, the exact angle the light took in the late afternoon against that one stand of rock, in a way that no ordinary knowledge of the country could have supplied to a man who claimed, to anyone who asked, to have come to these heights only a handful of years before in search of solitude and God.",
+        "It was not a question he allowed himself to ask in full daylight."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "incremental_author_edit_revalidation": true,
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "The text describes a detailed observation of a landscape feature without revealing Farovald's lifespan, future role, or any telepathic connection to Italus, adhering to the forbidden future knowledge rule.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_860389bd6b1be07dfb9e080c7f93013c",
+      "carry_forward_reason": "new_local_result_was_operationally_or_structurally_unavailable",
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "incremental_author_edit_revalidation": true,
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Text never calls the hermit guardian, Guardian Zero, succession authority, or lineage founder.",
+      "raw_local_classification": "",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_860389bd6b1be07dfb9e080c7f93013c",
+      "carry_forward_reason": "new_local_result_was_operationally_or_structurally_unavailable",
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 0,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "incremental_author_edit_revalidation": true,
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "The storm contact is depicted as physical/electrical ('for an instant... it was as if he and Italus were fused'), not telepathic, linguistic, prophetic, or remote-vision.",
+      "raw_local_classification": "",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_860389bd6b1be07dfb9e080c7f93013c",
+      "carry_forward_reason": "new_local_result_was_operationally_or_structurally_unavailable",
+      "clause_results": [
+        {
+          "clause_id": "required_1",
+          "evidence_excerpts": [
+            "His palm met the bark, flat and solid, fingers spread instinctively to brace his weight.",
+            "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken",
+            "resin running from it fast now, forced out by heat rather than drawn out by season",
+            "Tell them you come up to pray."
+          ],
+          "kind": "required_content",
+          "label": "Reveal only the approved 589 storm fragment: mature Italus in the storm, a human figure in direct contact with the tree, lightning injury, scorched palms, resin/cambium damage, and immediate sensory aftermath. Return to Luca's 789 discovery before explaining the man's age, longevity, full biological connection, later identities, or future role. In the 789 mainline he appears only as a reclusive monk who later advises Luca to use prayer as a credible cover story.",
+          "rationale": "Storm fragment depicts man touching Italus, lightning strike, scorched palm, resin wound, aftermath, then returns to Luca's 789 discovery and monk's prayer advice.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Farovald is a guardian or Guardian Zero.",
+          "rationale": "No text calls the man a guardian or Guardian Zero; he is presented only as a reclusive monk-like figure.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_2",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Farovald's exact age or full lifespan.",
+          "rationale": "No exact age or lifespan is stated for the man anywhere in the text.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_3",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Farovald is immortal by magic.",
+          "rationale": "No claim of magical immortality appears; only vague unease about his unexplained knowledge is shown.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_4",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Farovald and Italus communicate telepathically or linguistically.",
+          "rationale": "No telepathic or linguistic communication between Farovald and Italus is depicted; only physical contact and injury occur.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_5",
+          "evidence_excerpts": [],
+          "kind": "forbidden_absence",
+          "label": "Farovald's later aliases, later interventions, or final fate.",
+          "rationale": "No later aliases, future interventions, or final fate are disclosed; text stays within the 789 mainline and storm fragment.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "narrative_weight",
+          "evidence_excerpts": [
+            "I know this mountain better than most who have never shepherded on it."
+          ],
+          "kind": "qualitative_policy",
+          "label": "brief_clue",
+          "rationale": "Clue remains brief and embedded in dialogue/description, consistent with brief_clue weighting without overexplaining his nature.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "His palm met the bark, flat and solid, fingers spread instinctively to brace his weight.",
+        "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken",
+        "resin running from it fast now, forced out by heat rather than drawn out by season",
+        "Tell them you come up to pray.",
+        "I know this mountain better than most who have never shepherded on it."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 5,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "incremental_author_edit_revalidation": true,
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Storm fragment shows man touching Italus, lightning injury, scorched palm, resin damage, then returns to 789 Luca discovery. Monk later advises prayer cover; no forbidden reveals present.",
+      "raw_local_classification": "",
+      "rule_id": "story_control.story-control-43694f1e3338401d.compliance",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_860389bd6b1be07dfb9e080c7f93013c",
+      "carry_forward_reason": "new_local_result_was_operationally_or_structurally_unavailable",
+      "clause_results": [
+        {
+          "clause_id": "loc_17d98e3790b3484793f75c28a64dbd9b",
+          "evidence_excerpts": [
+            "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.",
+            "Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.",
+            "Lower on the slope, where the pines thinned and gave way to scree, a lone pine stood apart from its neighbors, older than anything else rooted in that soil, its bark plated and silvered with age, its crown broad enough to throw a shadow the size of a small barn."
+          ],
+          "kind": "required_presence",
+          "label": "Pollino / Southern Italy",
+          "rationale": "The candidate text describes a storm, a tree, and a man's interaction with the tree, aligning with the rule's focus on a storm and a tree. The details provided – the light, clouds, wind, pine, resin – all contribute to this scenario. No prohibited actions or relationships are present.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [
+        "loc_17d98e3790b3484793f75c28a64dbd9b"
+      ],
+      "evidence_excerpts": [
+        "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.",
+        "Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.",
+        "Lower on the slope, where the pines thinned and gave way to scree, a lone pine stood apart from its neighbors, older than anything else rooted in that soil, its bark plated and silvered with age, its crown broad enough to throw a shadow the size of a small barn."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text describes a storm, a tree, and a man's interaction with the tree, aligning with the rule's focus on a storm and a tree. The details provided – the light, clouds, wind, pine, resin – all contribute to this scenario. No prohibited actions or relationships are present.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.execution.required_locations",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "carried_forward_from_semantic_validation_id": "semval_91a4278c8c837ae05d31d18d76f98ddb",
+      "carry_forward_reason": "author_edit_did_not_change_rule_relevant_evidence_scope",
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.",
+        "Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.",
+        "Lower on the slope, where the pines thinned and gave way to scree, a lone pine stood apart from its neighbors, older than anything else rooted in that soil, its bark plated and silvered with age, its crown broad enough to throw a shadow the size of a small barn."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "incremental_author_edit_revalidation": true,
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "The candidate text describes a scene with a storm, a lone pine, and a man climbing towards it, aligning with the permitted elements of a restrained omniscient narrative focused on a brief, foreshadowing clue. The focus on sensory details and the initial encounter with the storm aligns with the authorized facts and the specified POV contract.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.execution.pov_contract",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "operationally_unevaluated": true,
+      "rationale": "Local validation was unavailable for this requirement. The prose was not judged as failing; retry local validation.",
+      "rule_id": "prose.similes.hard_maximum",
+      "verdict": "UNKNOWN"
+    }
+  ]
+}

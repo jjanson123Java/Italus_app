@@ -1,0 +1,556 @@
+{
+  "approved_continuity_committed": false,
+  "author_review_persisted": false,
+  "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+  "book_number": 1,
+  "chapter_number": 2,
+  "composition_usage_event": {
+    "actual_cost": "0.099554",
+    "actual_input_tokens": 17712,
+    "actual_output_tokens": 6413,
+    "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_c43f1c792f32902abfbc14c75e090470",
+    "generation_type": "original",
+    "inference_scope": "global",
+    "model_id": "claude-sonnet-5",
+    "pricing_snapshot": {
+      "created_at": "2026-11-21T06:38:40.570091Z",
+      "currency": "USD",
+      "effective_from": "2026-11-21T06:37:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.2",
+        "cache_write_1h_per_mtok": "4",
+        "cache_write_5m_per_mtok": "2.5",
+        "input_per_mtok": "2",
+        "output_per_mtok": "10"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-11-21T06:37:00Z"
+    },
+    "pricing_version_id": "pricing_e363f8078174eaf9a791",
+    "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+    "prompt_sha256": "0b1aa4ee8113887b1e110db231e80f46028327e90f6e4bdf3b4e30c7a3d52919",
+    "provider_execution_schema_version": "primary45c-provider-execution-v3",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_pass_role": "composition",
+    "provider_request_id": "msg_011ChXaYmHercu77UX3MzvPr",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "517d2326872db2646f2c6c91b352260a938c72d9040068fc25ca78f49efc7069",
+    "provider_user_prompt_sha256": "4bf74d633073d83689ae2be5180e23c80a65b7bace8432043fbf9d9df866f766",
+    "recorded_at": "2026-11-29T17:04:33.063705Z",
+    "request_content_sha256": "ebecebe0371474c6491f97a7349f12a3bf9f05320d4d6799fa2f2f7b629cf58e",
+    "requested_output_token_ceiling": 12012,
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "service_tier": "standard",
+    "usage_event_id": "usage_c43f1c792f32902abfbc14c75e090470_composition"
+  },
+  "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+  "execution_fingerprint": "fb5a773cf79797f0bbfe01425f3752b0abc19c6652e527c1804208549cd9248f",
+  "generation_id": "gen_c43f1c792f32902abfbc14c75e090470",
+  "generation_quality_gate": {
+    "blockers": [],
+    "deterministic_metrics": {
+      "colons": {
+        "measurement": 0,
+        "message": "Colons count is 0; hard maximum is 3.",
+        "metric": "colons",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 3
+      },
+      "ellipses": {
+        "measurement": 0,
+        "message": "Ellipses count is 0; hard maximum is 4.",
+        "metric": "ellipses",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 4
+      },
+      "em_dashes": {
+        "measurement": 0,
+        "message": "Em Dashes count is 0; hard maximum is 8.",
+        "metric": "em_dashes",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 8
+      },
+      "semicolons": {
+        "measurement": 0,
+        "message": "Semicolons count is 0; hard maximum is 15.",
+        "metric": "semicolons",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 15
+      },
+      "word_count": {
+        "measurement": 4138,
+        "message": "Word count is 4138; minimum is 4000 and hard maximum is 4400.",
+        "metric": "word_count",
+        "operator": "bounded_range",
+        "passed": true,
+        "threshold": {
+          "hard_maximum": 4400,
+          "minimum": 4000
+        }
+      }
+    },
+    "passed": true,
+    "schema_version": "generation_quality_gate_v1",
+    "service": "primary45c-generation-quality-gate-v1",
+    "stop_reason": "end_turn"
+  },
+  "inference_scope": "global",
+  "model_id": "claude-sonnet-5",
+  "output_content_type": "text/plain",
+  "output_text": "Luca waited three days before he climbed again, because the man from the chapel ruin had told him, without quite telling him, that three days was a believable interval for a boy whose prayers were not so urgent as to demand daily attention, and not so cold as to suggest he had stopped caring. He had worked this out walking home that first evening, turning the stranger's words over the way he might have turned a stone to see what lived beneath it. A boy who prayed every day might be thought holy, and holiness invited its own kind of watching. A boy who prayed once and never again had only been frightened, and fright passed. He needed something in between, something with a rhythm steady enough to look like habit and loose enough to leave him room.\n\nSo he waited, and on the third morning he told his mother he meant to go up and pray for the ewe, and this time he did not say it quickly or with his eyes on the floor. He said it the way he imagined a boy might say it if he had said it many times already and expected to say it many times again, without weight, as though the words had been worn smooth by use. His mother, kneading dough at the table with her sleeves pushed back past her elbows, only nodded and told him to mind the weather, because clouds were building over the western ridges and she did not like the look of them.\n\nHe noticed, walking out past the pen where the remaining sheep stood with their heads low and incurious, that it had cost him almost nothing to say it this time. The lie had not caught in his throat the way it had before. He did not know yet whether that was a comfort or a thing to be wary of.\n\nThe path to the chapel ruin broke off from the main track below the treeline, a crumbling file of stone steps half swallowed by bramble, leading down into a fold of the hillside where the old hermitage sat with its roof long since fallen in on one side. Luca had passed it a hundred times in his life without much thought, the way a boy passes any ruin that has stood ruined longer than he has been alive, but he had never gone out of his way to visit it before the day the stranger stepped onto the path above him. Now he turned toward it deliberately, because the stranger's advice would mean nothing if he did not also act as though he believed it himself.\n\nHe knelt at the broken threshold where a door had once hung, and for a while he only looked at the chapel's single standing wall, where a weathered niche still held the suggestion of a painted figure too faded to name. Then, because an observer watching from a distance would expect more than looking, he folded his hands as his mother did at the evening meal and murmured the opening of a prayer he had known since before he could properly speak it, the simple one every child in the village learned before any other, and he let the words come slow and uneven, the way real prayer sounded when it was not performed for anyone.\n\nIt struck him, kneeling there with the cold stone biting through the knees of his trousers, that he had never before asked himself what prayer was supposed to feel like from the inside. He had said the words a thousand times in chapel and at table without wondering whether anything in him answered them. Now, needing the shape of devotion without necessarily possessing the thing itself, he found the distinction harder to ignore. He murmured the words again, more slowly, and tried to mean at least the part about his mother's health, since that part, unlike the ewe, was not a lie at all. She had been coughing through the nights of late, a small dry sound she tried to muffle against her sleeve, and that worry at least was real enough to lend his voice an honest unsteadiness that he suspected would serve him well if anyone ever asked to hear it.\n\nA sound from the upper track made him go still, more from old habit than any real alarm, and he waited a long moment with his head bowed before he understood it for what it was, only a goat somewhere above dislodging stones as it browsed along the scrub. He let his breath out slowly. Even now, days after the stranger's warning, his body had not yet unlearned the leap of apprehension that came whenever the forest made an unexpected noise. He supposed that was its own kind of lesson, a reminder that the cover he was building was not only for other people's benefit. He would need to believe a little of it himself, or his own flinching would give him away before any villager's question could.\n\nHe stayed at the ruin longer than strictly necessary, perhaps the length of two Our Fathers and a decade of something resembling contemplation, because he had decided that a boy truly committed to the practice of prayer would not simply kneel and rise and hurry off toward other business. He made himself notice the chapel the way he imagined a devout visitor might, the crumbled corner where swallows had built against the old stone, the black scorch marks low on one wall where some long-ago traveler had lit a fire for warmth, the single surviving pane of colored glass, no larger than his palm, wedged still in its leaden frame above the ruined altar, catching what thin morning light reached it and throwing a small stained patch of blue onto the floor. He thought, briefly and without being entirely sure why the thought occurred to him then, that whoever had carried glass like that up into these hills, long before his grandfather's grandfather had walked this ground, must have wanted the chapel to matter in a way that the chapel itself no longer seemed to. The thought passed through him and left nothing behind but a faint, unplaceable disquiet, and he did not examine it further.\n\nWhen he judged enough time had passed, he rose, brushed the dirt from his knees, and made the sign of the cross with the unhurried deliberation of someone who had done it so many times the gesture required no thought at all. Then he turned from the chapel not toward the main track, which climbed directly and visibly toward the higher slopes where any observer below might trace his whole route at a glance, but along a narrower deer path that curved first eastward through a stand of chestnut before doubling back west higher up the mountain. He had scouted this alternative on his last two climbs, walking it slowly and marking its turns in his memory the way he had once marked the positions of lost sheep, and today was the first time he used it in earnest, with purpose, as something more than an idea he was testing.\n\nThe deer path was harder going than the main track, narrower and more often blocked by low branches that forced him to duck or turn sideways, and twice he lost the thread of it entirely among a tangle of fallen chestnut mast and had to backtrack until he found the faint continuation again. But it kept him, for the better part of an hour, entirely out of sight of anyone who might be watching from below, and it brought him out onto the higher slope from a direction no one would expect a boy bound for prayer at the chapel ruin to approach. He thought, moving carefully along it, that this was probably closer to what the stranger had meant by being careful what others saw him disturb. It was not enough merely to have a story. The story had to be matched by behavior that made the story worth believing, and that meant varying his path, varying the hour, never letting the pattern itself become the kind of thing a sharp-eyed neighbor might notice and start asking after.\n\nIt also meant, he was beginning to understand with a kind of reluctant clarity, that the story now governed him as much as it governed anyone who heard it. He could not simply climb when he wished, by the route he preferred, at whatever hour suited him. He had bound himself to a shape, prayer, undertaken with a certain regularity and a certain plausible route and a certain acceptable duration, and if he wanted the shape to hold, he would have to live inside it even when no one else was present to see whether he did. A lie told once might be forgotten. A lie performed daily had to be maintained in its details, consistent with itself, or it would eventually betray its own falseness through its inconsistencies alone. He had not expected, when he first heard the stranger's suggestion, that accepting it would feel less like being given a convenient tool and more like accepting a discipline, something that asked small sacrifices of him in exchange for its protection. He found, oddly, that he did not resent this. It felt instead like the first real evidence that what he had found beneath the old pine was worth protecting with more than hope.\n\nBy the time he came out above the chestnut stand onto the familiar upper slope, the sun had climbed well past midmorning and the light had taken on the particular gold-green cast it wore in the hour before noon, filtered down through beech leaves still fresh with the season's growth. He knew this stretch of ground as well as he knew the floor of his own house, every root and outcrop of stone, and he crossed it now with the easy, unthinking speed of long familiarity until the old pine came into view, standing apart from its neighbors the way it always had, its lower branches long since shed and its crown rising dark and solitary above the surrounding canopy.\n\nHe slowed as he approached, not from caution exactly, but from something closer to habit now, the small ritual pause he had begun performing each time he neared the place, as though the ground itself demanded a moment of attention before he was permitted to go further. He studied the earth beneath the pine from several paces off, the way he had learned to study a flock before counting it, looking first for the overall shape of things before he looked for any single detail. Nothing seemed disturbed. The needles he had scattered across the gouged earth on his last visit lay where he remembered leaving them, undisturbed by rain, which told him there had been none since, and by any foot heavier than a bird's, which told him something more important still.\n\nHe knelt and brushed the needles carefully aside, working with the unhurried patience that had become, in these last weeks, as natural to him as breathing. Beneath them the ground had settled further even since his last visit, the exposed roots drawing back under new soil at whatever slow pace roots did such things, the raw red brown earth fading toward the ordinary color of the forest floor around it. He found the first stone marker exactly where he had pressed it back into the soil, undisturbed, its flat upper face still bearing the faint scrape he had scored into it with his knife so that he would know, by touch alone if necessary, whether it had been lifted and replaced by some other hand. It had not. He felt beneath it with two fingers to be certain, and found the soil packed as tightly around its base as he had left it.\n\nThe second marker, a little further along the disturbed ground, was likewise undisturbed, and the third, set furthest from the trunk where the ground first began to show the signs of whatever old disturbance had once torn at the pine's roots, was also exactly as he had left it. He sat back on his heels and allowed himself, for the first time that morning, something like satisfaction. Three markers, three confirmations, nothing moved, nothing found. Whatever had disturbed this ground before, it had not come again since his last visit, or if it had, it had been careful enough, or indifferent enough, to leave the markers precisely as it found them.\n\nOnly then did he turn his attention fully to Italus.\n\nThe man sat where he always sat, or where Luca had always found him sitting, at the base of the old pine with his back against the trunk and his legs drawn up loosely before him, his hands resting open on his knees in an attitude of such complete and unhurried stillness that Luca, on his first several visits, had genuinely wondered whether the man was entirely alive in the ordinary sense, before he had learned better. He did not startle at Luca's approach, had never once startled at it in all the visits that had come before, and his eyes, when they found Luca's, carried the same unplaceable quality Luca had noticed from the very first afternoon, a depth to the gaze that seemed to measure more than it needed to and to already know more than it asked.\n\n\"You took the long way,\" Italus said. His voice was quiet, unhurried, carrying the faint rasp of someone who spoke seldom and without need to raise it.\n\nLuca settled cross-legged a careful distance off, close enough to speak without raising his own voice, far enough that he did not feel he was crowding whatever space the man preferred to keep around himself. \"I stopped at the chapel first.\"\n\n\"I know. I felt you there.\" Italus said this the way another man might have remarked on the weather, without any apparent awareness that it was a strange thing to say, or perhaps with full awareness and simple indifference to how strange it sounded.\n\nLuca considered this for a moment, turning it over, and decided not to ask how a man sitting still beneath a pine tree on the upper slope could feel the presence of a boy kneeling at a ruined chapel some considerable distance below. He had learned, in these weeks, that most questions he put to Italus returned either silence or an answer that only produced further questions, and he had begun to ration his curiosity the way his mother rationed salt, spending it only where the need seemed greatest. \"I'm supposed to be praying,\" he said instead. \"For my mother. And the ewe I lost.\"\n\n\"Are you.\"\n\n\"It's what I tell them. At home.\" He hesitated, and then, because something in Italus's stillness invited confession the way silence sometimes did, he found himself explaining the whole of it, the stranger on the path, the suggestion about prayer, the deliberate kneeling at the chapel ruin, the deer path through the chestnuts. He told it haltingly at first and then with more fluency as he went, surprised at how much relief there was in saying it all aloud to someone who could be trusted not to repeat it to anyone in the village below, since Italus, so far as Luca had ever observed, did not go down to the village at all.\n\nItalus listened without interrupting, his gaze fixed somewhere past Luca's shoulder for most of it, and when the boy had finished he was quiet long enough that Luca began to wonder whether any answer was coming at all.\n\n\"It is well thought,\" Italus said finally. \"Better thought than I would have expected from you alone, which tells me the man who gave it to you understood something about villages that you have not yet had cause to learn.\" He paused. \"But you have missed the harder part of it.\"\n\n\"What part?\"\n\n\"That the lie must cost you something, or it is not a lie at all, only a wish.\" Italus turned his head then, and looked at Luca directly, and there was something in the look that was not quite reproach and not quite warning but held a little of each. \"You cannot say you climb to pray and then climb carelessly, as a boy chasing curiosity climbs. You cannot say your heart is troubled over your mother and then forget, the moment you are out of her sight, that she coughs in the night and that you are afraid of it. A story worn loosely falls away at the first tug. A story worn like a second skin becomes difficult for anyone, even you, to peel back and see what lies beneath.\"\n\nLuca frowned, turning this over. \"You mean I should actually pray.\"\n\n\"I mean you should understand what you are protecting, and let that understanding govern you, so that the shape you wear is not only shown to others but inhabited by yourself. A boy who merely performs piety will eventually perform it badly, in some unguarded moment, before someone sharp enough to notice the difference between performance and belief. A boy who has made the performance partly true will not.\"\n\n\"And if someone follows me? If someone doesn't believe the prayer and climbs up to see for themselves?\"\n\nSomething shifted in Italus's face then, not quite a change of expression so much as a settling, a weight dropping fractionally behind the eyes. \"Then you will have a harder discipline still to learn,\" he said, \"and I would rather you did not need to learn it soon.\" He did not explain further, and Luca, mindful of his rationed curiosity, did not press him to.\n\nThey sat a while without speaking after that, Luca content, as he had grown content on each of these visits, simply to be near the old man and the strange quiet stillness that surrounded him, a quiet that did not feel empty the way silence sometimes did but instead felt full, as though something vast were holding itself carefully in check. He noticed, not for the first time, the slow and even rise and fall of Italus's chest, the way his stillness seemed less like the stillness of a man resting than the stillness of something listening with its whole body. He did not know what to make of it, and he had learned, by now, not to ask after every strange thing he noticed, since the asking so rarely bought him an answer worth the cost of the question. He asked, after a time, a smaller thing instead, the question that had been sitting in him since the chapel ruin.\n\n\"Did you ever live down in the village? Before you came up here?\"\n\n\"No,\" Italus said, and nothing more, in a tone that closed the subject as firmly as a door drawn shut, and Luca understood, from long practice now, that this particular door would not open again today no matter how he knocked at it.\n\nHe asked instead about the pine, whether it had always stood alone on the slope the way it did now, apart from its neighbors, and Italus told him, with more willingness, that the tree had likely grown that way because of some old disturbance in the soil long before Luca's grandfather's grandfather had walked this ground, a disturbance that had killed off whatever other trees might have grown nearby and left this one alone to claim the space for itself. He said it plainly, without any weight beneath the words that Luca could detect, and yet something in the phrasing snagged at the boy's attention, the particular reach of that span of time, longer than any living memory could verify, offered as casually as a man might remark on the shape of a familiar hill. Luca turned the thought over without quite knowing what to do with it, filed it away beside the stained glass and the scorch marks and all the other small unexplained things this mountain kept offering him, and did not ask further, because he had already spent more of his ration of questions today than he had intended, and because some part of him sensed, without being able to name why, that pressing on this particular thread might cost him more than he wished to pay just now.\n\nThe light had begun, by slow degrees, to take on the deeper gold of early afternoon, and Luca knew without needing to check the sun's position that he ought to think soon of turning back, lest his absence stretch past what even a devoted prayer could plausibly explain. He was gathering himself to say as much, already composing in his mind the ordinary words of parting he had used on each of his last several visits, when a sound reached him from below, carried up faint and indistinct through the trees, the unmistakable crack of a dry branch giving way under a deliberate footstep, followed a moment later by the lower, rhythmic murmur of a voice, too far off yet to carry words, but near enough that its presence on the lower track was beyond question.\n\nLuca went very still. Italus, beside him, had gone still in the same instant, though nothing in his posture had visibly changed, only a quality of attention that sharpened the air between them.\n\n\"Someone's on the path,\" Luca whispered.\n\n\"Yes.\"\n\n\"Is it him? The man from the chapel?\"\n\nItalus did not answer at once, his head tilted very slightly as though listening past the sound itself toward something beneath it that Luca's ears could not yet parse. \"I don't know,\" he said finally, and something in his voice, quiet as it was, carried enough weight that Luca did not think to doubt it. \"Go. Now. Take the chestnut path back, not the main track, and do not run, whatever you hear behind you. A boy walking is a boy at prayer. A boy running is a boy with something to hide.\"\n\nLuca was already rising, brushing the pine needles from his knees with one quick motion, his mind racing ahead to all the questions he had not asked and would now have to carry back down the mountain unanswered, the stained glass, the old disturbance in the soil, the strange unbroken stillness of the man who would be sitting here alone again within moments, as though he had never had company at all. \"Will you be here? When I come back?\"\n\n\"I am always here,\" Italus said, and there was something almost gentle in it, a small mercy offered against the boy's reluctance to leave. \"Go.\"\n\nLuca went, slipping back along the narrower track that curved down through the chestnuts, moving quickly but with the deliberate, unhurried gait of a boy who had nowhere urgent to be, exactly as he had been taught to move only days before by a stranger on an open path, and exactly as Italus had now told him again. He kept his hands loose at his sides and his eyes forward, the way he imagined a boy truly bound for nothing more than the ordinary end of an ordinary errand might carry himself, and he found that the carrying of it, the deliberate casualness laid over real fear, was its own kind of labor, one that asked more of him with every step than simple walking ever had.\n\nBehind him, the voice on the lower track grew no clearer, and no footsteps seemed to follow him onto the chestnut path itself, but his heart kept its quickened pace the whole way down. He thought, descending through the dappled afternoon light with the taste of his own unanswered questions still sharp in his mouth, of how carefully he would have to choose his words when he reached the house again, how he would need to let his mother see a boy returning unhurried and untroubled from prayer, and how far that boy already was from the one who had climbed up that morning. He understood, by the time the roofs of the village first showed through the trees below him, that the discipline the stranger and Italus had both tried to teach him was already proving harder to keep than the mere telling of a lie had ever been, and that he had only just begun to learn the shape of what it would cost him to keep it.\n\nHe slowed his steps as the first stone walls of the lower terraces came into view, schooling his breath, letting his shoulders settle into the loose, unhurried posture of a boy with nothing on his conscience, and he found, with a kind of tired wonder, that some part of him had already begun to believe it.",
+  "output_text_sha256": "9f50fd45cb6739aeef3a831b1d7c59ffbe5fec6506e612bca11af63439c9ebab",
+  "pricing_version_id": "pricing_e363f8078174eaf9a791",
+  "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+  "project_id": "italus-saga",
+  "prompt_sha256": "0b1aa4ee8113887b1e110db231e80f46028327e90f6e4bdf3b4e30c7a3d52919",
+  "provider_id": "anthropic",
+  "provider_received_at": "2026-11-29T17:04:33.055510Z",
+  "provider_request_id": "msg_011ChXag1mjtwJyqQKG8WuBP",
+  "provider_status": "completed",
+  "provider_system_sha256": "517d2326872db2646f2c6c91b352260a938c72d9040068fc25ca78f49efc7069",
+  "provider_user_prompt_sha256": "4bf74d633073d83689ae2be5180e23c80a65b7bace8432043fbf9d9df866f766",
+  "receipt_sha256": "a376fd37a982d9de6be9d62b520c6879a9920e5437fac158837dadd5bd6fd29e",
+  "recorded_at": "2026-11-29T17:04:33.133331Z",
+  "request_content_sha256": "ebecebe0371474c6491f97a7349f12a3bf9f05320d4d6799fa2f2f7b629cf58e",
+  "schema_version": "primary33.2.2-provider-generation-receipt-v1",
+  "service_tier": "standard",
+  "stop_reason": "end_turn",
+  "target_output": {
+    "content_type": "text/plain",
+    "estimated_output_tokens": 5720,
+    "hard_maximum_words": 4400,
+    "output_policy_version": "project_word_contract_x1_30_with_x2_10_two_pass_safety_v3",
+    "preferred_maximum_words": 4200,
+    "project_target_words": 4000,
+    "prose_goal_words": 4000,
+    "prose_rulebook_minimum_words": 4000,
+    "requested_output_token_ceiling": 12012,
+    "word_count_contract": {
+      "estimated_tokens_at_hard_maximum": 5720,
+      "hard_maximum_words": 4400,
+      "minimum_words": 4000,
+      "policy_version": "project_word_contract_x1_30_with_x2_10_two_pass_safety_v3",
+      "preferred_maximum_words": 4200,
+      "requested_output_token_ceiling": 12012,
+      "target_words": 4000
+    }
+  },
+  "two_pass_execution": {
+    "bounded_repair": {
+      "automatic_model_upgrade": false,
+      "eligible": false,
+      "maximum_additional_calls": 1,
+      "model_id": "claude-sonnet-5",
+      "remaining_blockers": [],
+      "requires_author_confirmation": true
+    },
+    "composition_pass": {
+      "provider_request_id": "msg_011ChXaYmHercu77UX3MzvPr",
+      "provider_status": "completed",
+      "received_at": "2026-11-29T17:03:44.339283Z",
+      "returned_model_id": "claude-sonnet-5",
+      "role": "composition",
+      "sha256": "8c0addaf5b456b3d9f5fae5386ab27c16b55241dd62ab1c585545635cee99c1e",
+      "stop_reason": "end_turn",
+      "text": "Luca waited three days before he climbed again, because the man from the chapel ruin had told him, without quite telling him, that three days was a believable interval for a boy whose prayers were not so urgent as to demand daily attention, and not so cold as to suggest he had stopped caring. He had worked this out walking home that first evening, turning the stranger's words over the way he might have turned a stone to see what lived beneath it. A boy who prayed every day might be thought holy, and holiness invited its own kind of watching. A boy who prayed once and never again had only been frightened, and fright passed. He needed something in between, something with a rhythm steady enough to look like habit and loose enough to leave him room.\n\nSo he waited, and on the third morning he told his mother he meant to go up and pray for the ewe, and this time he did not say it quickly or with his eyes on the floor. He said it the way he imagined a boy might say it if he had said it many times already and expected to say it many times again, without weight, as though the words had been worn smooth by use. His mother, kneading dough at the table with her sleeves pushed back past her elbows, only nodded and told him to mind the weather, because clouds were building over the western ridges and she did not like the look of them.\n\nHe noticed, walking out past the pen where the remaining sheep stood with their heads low and incurious, that it had cost him almost nothing to say it this time. The lie had not caught in his throat the way it had before. He did not know yet whether that was a comfort or a thing to be wary of.\n\nThe path to the chapel ruin broke off from the main track below the treeline, a crumbling file of stone steps half swallowed by bramble, leading down into a fold of the hillside where the old hermitage sat with its roof long since fallen in on one side. Luca had passed it a hundred times in his life without much thought, the way a boy passes any ruin that has stood ruined longer than he has been alive, but he had never gone out of his way to visit it before the day the stranger stepped onto the path above him. Now he turned toward it deliberately, because the stranger's advice would mean nothing if he did not also act as though he believed it himself.\n\nHe knelt at the broken threshold where a door had once hung, and for a while he only looked at the chapel's single standing wall, where a weathered niche still held the suggestion of a painted figure too faded to name. Then, because an observer watching from a distance would expect more than looking, he folded his hands as his mother did at the evening meal and murmured the opening of a prayer he had known since before he could properly speak it, the simple one every child in the village learned before any other, and he let the words come slow and uneven, the way real prayer sounded when it was not performed for anyone.\n\nIt struck him, kneeling there with the cold stone biting through the knees of his trousers, that he had never before asked himself what prayer was supposed to feel like from the inside. He had said the words a thousand times in chapel and at table without wondering whether anything in him answered them. Now, needing the shape of devotion without necessarily possessing the thing itself, he found the distinction harder to ignore. He murmured the words again, more slowly, and tried to mean at least the part about his mother's health, since that part, unlike the ewe, was not a lie at all. She had been coughing through the nights of late, a small dry sound she tried to muffle against her sleeve, and that worry at least was real enough to lend his voice an honest unsteadiness that he suspected would serve him well if anyone ever asked to hear it.\n\nA sound from the upper track made him go still, more from old habit than any real alarm, and he waited a long moment with his head bowed before he understood it for what it was, only a goat somewhere above dislodging stones as it browsed along the scrub. He let his breath out slowly. Even now, days after the stranger's warning, his body had not yet unlearned the leap of apprehension that came whenever the forest made an unexpected noise. He supposed that was its own kind of lesson, a reminder that the cover he was building was not only for other people's benefit. He would need to believe a little of it himself, or his own flinching would give him away before any villager's question could.\n\nHe stayed at the ruin longer than strictly necessary, perhaps the length of two Our Fathers and a decade of something resembling contemplation, because he had decided that a boy truly committed to the practice of prayer would not simply kneel and rise and hurry off toward other business. He made himself notice the chapel the way he imagined a devout visitor might, the crumbled corner where swallows had built against the old stone, the black scorch marks low on one wall where some long-ago traveler had lit a fire for warmth, the single surviving pane of colored glass, no larger than his palm, wedged still in its leaden frame above the ruined altar, catching what thin morning light reached it and throwing a small stained patch of blue onto the floor. He thought, briefly and without being entirely sure why the thought occurred to him then, that whoever had carried glass like that up into these hills, long before his grandfather's grandfather had walked this ground, must have wanted the chapel to matter in a way that the chapel itself no longer seemed to. The thought passed through him and left nothing behind but a faint, unplaceable disquiet, and he did not examine it further.\n\nWhen he judged enough time had passed, he rose, brushed the dirt from his knees, and made the sign of the cross with the unhurried deliberation of someone who had done it so many times the gesture required no thought at all. Then he turned from the chapel not toward the main track, which climbed directly and visibly toward the higher slopes where any observer below might trace his whole route at a glance, but along a narrower deer path that curved first eastward through a stand of chestnut before doubling back west higher up the mountain. He had scouted this alternative on his last two climbs, walking it slowly and marking its turns in his memory the way he had once marked the positions of lost sheep, and today was the first time he used it in earnest, with purpose, as something more than an idea he was testing.\n\nThe deer path was harder going than the main track, narrower and more often blocked by low branches that forced him to duck or turn sideways, and twice he lost the thread of it entirely among a tangle of fallen chestnut mast and had to backtrack until he found the faint continuation again. But it kept him, for the better part of an hour, entirely out of sight of anyone who might be watching from below, and it brought him out onto the higher slope from a direction no one would expect a boy bound for prayer at the chapel ruin to approach. He thought, moving carefully along it, that this was probably closer to what the stranger had meant by being careful what others saw him disturb. It was not enough merely to have a story. The story had to be matched by behavior that made the story worth believing, and that meant varying his path, varying the hour, never letting the pattern itself become the kind of thing a sharp-eyed neighbor might notice and start asking after.\n\nIt also meant, he was beginning to understand with a kind of reluctant clarity, that the story now governed him as much as it governed anyone who heard it. He could not simply climb when he wished, by the route he preferred, at whatever hour suited him. He had bound himself to a shape, prayer, undertaken with a certain regularity and a certain plausible route and a certain acceptable duration, and if he wanted the shape to hold, he would have to live inside it even when no one else was present to see whether he did. A lie told once might be forgotten. A lie performed daily had to be maintained in its details, consistent with itself, or it would eventually betray its own falseness through its inconsistencies alone. He had not expected, when he first heard the stranger's suggestion, that accepting it would feel less like being given a convenient tool and more like accepting a discipline, something that asked small sacrifices of him in exchange for its protection. He found, oddly, that he did not resent this. It felt instead like the first real evidence that what he had found beneath the old pine was worth protecting with more than hope.\n\nBy the time he came out above the chestnut stand onto the familiar upper slope, the sun had climbed well past midmorning and the light had taken on the particular gold-green cast it wore in the hour before noon, filtered down through beech leaves still fresh with the season's growth. He knew this stretch of ground as well as he knew the floor of his own house, every root and outcrop of stone, and he crossed it now with the easy, unthinking speed of long familiarity until the old pine came into view, standing apart from its neighbors the way it always had, its lower branches long since shed and its crown rising dark and solitary above the surrounding canopy.\n\nHe slowed as he approached, not from caution exactly, but from something closer to habit now, the small ritual pause he had begun performing each time he neared the place, as though the ground itself demanded a moment of attention before he was permitted to go further. He studied the earth beneath the pine from several paces off, the way he had learned to study a flock before counting it, looking first for the overall shape of things before he looked for any single detail. Nothing seemed disturbed. The needles he had scattered across the gouged earth on his last visit lay where he remembered leaving them, undisturbed by rain, which told him there had been none since, and by any foot heavier than a bird's, which told him something more important still.\n\nHe knelt and brushed the needles carefully aside, working with the unhurried patience that had become, in these last weeks, as natural to him as breathing. Beneath them the ground had settled further even since his last visit, the exposed roots drawing back under new soil at whatever slow pace roots did such things, the raw red-brown earth fading toward the ordinary color of the forest floor around it. He found the first stone marker exactly where he had pressed it back into the soil, undisturbed, its flat upper face still bearing the faint scrape he had scored into it with his knife so that he would know, by touch alone if necessary, whether it had been lifted and replaced by some other hand. It had not. He felt beneath it with two fingers to be certain, and found the soil packed as tightly around its base as he had left it.\n\nThe second marker, a little further along the disturbed ground, was likewise undisturbed, and the third, set furthest from the trunk where the ground first began to show signs of the old pine's slow and inexplicable assault upon its roots, was also exactly as he had left it. He sat back on his heels and allowed himself, for the first time that morning, something like satisfaction. Three markers, three confirmations, nothing moved, nothing found. Whatever walked this mountain capable of disturbing earth that should not have been disturbed, it had not walked here again since his last visit, or if it had, it had been careful enough, or indifferent enough, to leave the markers precisely as it found them.\n\nOnly then did he turn his attention fully to Italus.\n\nThe man sat where he always sat, or where Luca had always found him sitting, at the base of the old pine with his back against the trunk and his legs drawn up loosely before him, his hands resting open on his knees in an attitude of such complete and unhurried stillness that Luca, on his first several visits, had genuinely wondered whether the man was entirely alive in the ordinary sense, before he had learned better. He did not startle at Luca's approach, had never once startled at it in all the visits that had come before, and his eyes, when they found Luca's, carried the same unplaceable quality Luca had noticed from the very first afternoon, a depth to the gaze that seemed to measure more than it needed to and to already know more than it asked.\n\n\"You took the long way,\" Italus said. His voice was quiet, unhurried, carrying the faint rasp of someone who spoke seldom and without need to raise it.\n\nLuca settled cross-legged a careful distance off, close enough to speak without raising his own voice, far enough that he did not feel he was crowding whatever space the man preferred to keep around himself. \"I stopped at the chapel first.\"\n\n\"I know. I felt you there.\" Italus said this the way another man might have remarked on the weather, without any apparent awareness that it was a strange thing to say, or perhaps with full awareness and simple indifference to how strange it sounded.\n\nLuca considered this for a moment, turning it over, and decided not to ask how a man sitting still beneath a pine tree on the upper slope could feel the presence of a boy kneeling at a ruined chapel some considerable distance below. He had learned, in these weeks, that most questions he put to Italus returned either silence or an answer that only produced further questions, and he had begun to ration his curiosity the way his mother rationed salt, spending it only where the need seemed greatest. \"I'm supposed to be praying,\" he said instead. \"For my mother. And the ewe I lost.\"\n\n\"Are you.\"\n\n\"It's what I tell them. At home.\" He hesitated, and then, because something in Italus's stillness invited confession the way silence sometimes did, he found himself explaining the whole of it, the stranger on the path, the suggestion about prayer, the deliberate kneeling at the chapel ruin, the deer path through the chestnuts. He told it haltingly at first and then with more fluency as he went, surprised at how much relief there was in saying it all aloud to someone who could be trusted not to repeat it to anyone in the village below, since Italus, so far as Luca had ever observed, did not go down to the village at all.\n\nItalus listened without interrupting, his gaze fixed somewhere past Luca's shoulder for most of it, and when the boy had finished he was quiet long enough that Luca began to wonder whether any answer was coming at all.\n\n\"It is well thought,\" Italus said finally. \"Better thought than I would have expected from you alone, which tells me the man who gave it to you understood something about villages that you have not yet had cause to learn.\" He paused. \"But you have missed the harder part of it.\"\n\n\"What part?\"\n\n\"That the lie must cost you something, or it is not a lie at all, only a wish.\" Italus turned his head then, and looked at Luca directly, and there was something in the look that was not quite reproach and not quite warning but held a little of each. \"You cannot say you climb to pray and then climb carelessly, as a boy chasing curiosity climbs. You cannot say your heart is troubled over your mother and then forget, the moment you are out of her sight, that she coughs in the night and that you are afraid of it. A story worn loosely falls away at the first tug. A story worn like a second skin becomes difficult for anyone, even you, to peel back and see what lies beneath.\"\n\nLuca frowned, turning this over. \"You mean I should actually pray.\"\n\n\"I mean you should understand what you are protecting, and let that understanding govern you, so that the shape you wear is not only shown to others but inhabited by yourself. A boy who merely performs piety will eventually perform it badly, in some unguarded moment, before someone sharp enough to notice the difference between performance and belief. A boy who has made the performance partly true will not.\"\n\n\"And if someone follows me? If someone doesn't believe the prayer and climbs up to see for themselves?\"\n\nSomething shifted in Italus's face then, not quite a change of expression so much as a settling, a weight dropping fractionally behind the eyes. \"Then you will have a harder discipline still to learn,\" he said, \"and I would rather you did not need to learn it soon.\" He did not explain further, and Luca, mindful of his rationed curiosity, did not press him to.\n\nThey sat a while without speaking after that, Luca content, as he had grown content on each of these visits, simply to be near the old man and the strange quiet stillness that surrounded him, a quiet that did not feel empty the way silence sometimes did but instead felt full, as though something vast were holding itself carefully in check. He asked, after a time, the question that had been sitting in him since the chapel ruin.\n\n\"Did you ever live down in the village? Before you came up here?\"\n\n\"No,\" Italus said, and nothing more, in a tone that closed the subject as firmly as a door drawn shut, and Luca understood, from long practice now, that this particular door would not open again today no matter how he knocked at it.\n\nHe asked instead about the pine, whether it had always stood alone on the slope the way it did now, apart from its neighbors, and Italus told him, with more willingness, that the tree had likely grown that way because of some old disturbance in the soil long before Luca's grandfather's grandfather had walked this ground, a disturbance that had killed off whatever other trees might have grown nearby and left this one alone to claim the space for itself. He said it plainly, without any weight beneath the words that Luca could detect, and yet something in the phrasing snagged at the boy's attention, the particular reach of that span of time, longer than any living memory could verify, offered as casually as a man might remark on the shape of a familiar hill. Luca turned the thought over without quite knowing what to do with it, filed it away beside the stained glass and the scorch marks and all the other small unexplained things this mountain kept offering him, and did not ask further, because he had already spent more of his ration of questions today than he had intended, and because some part of him sensed, without being able to name why, that pressing on this particular thread might cost him more than he wished to pay just now.\n\nThe light had begun, by slow degrees, to take on the deeper gold of early afternoon, and Luca knew without needing to check the sun's position that he ought to think soon of turning back, lest his absence stretch past what even a devoted prayer could plausibly explain. He was gathering himself to say as much, already composing in his mind the ordinary words of parting he had used on each of his last several visits, when a sound reached him from below, carried up faint and indistinct through the trees, the unmistakable crack of a dry branch giving way under a deliberate footstep, followed a moment later by the lower, rhythmic murmur of a voice, too far off yet to carry words, but near enough that its presence on the lower track was beyond question.\n\nLuca went very still. Italus, beside him, had gone still in the same instant, though nothing in his posture had visibly changed, only a quality of attention that sharpened the air between them.\n\n\"Someone's on the path,\" Luca whispered.\n\n\"Yes.\"\n\n\"Is it him? The man from the chapel?\"\n\nItalus did not answer at once, his head tilted very slightly as though listening past the sound itself toward something beneath it that Luca's ears could not yet parse. \"I don't know,\" he said finally, and something in his voice, quiet as it was, carried enough weight that Luca did not think to doubt it. \"Go. Now. Take the chestnut path back, not the main track, and do not run, whatever you hear behind you. A boy walking is a boy at prayer. A boy running is a boy with something to hide.\"\n\nLuca was already rising, brushing the pine needles from his knees with one quick motion, his mind racing ahead to all the questions he had not asked and would now have to carry back down the mountain unanswered, the stained glass, the old disturbance in the soil, the strange unbroken stillness of the man who would be sitting here alone again within moments, as though he had never had company at all. \"Will you be here? When I come back?\"\n\n\"I am always here,\" Italus said, and there was something almost gentle in it, a small mercy offered against the boy's reluctance to leave. \"Go.\"\n\nLuca went, slipping back along the narrower track that curved down through the chestnuts, moving quickly but with the deliberate, unhurried gait of a boy who had nowhere urgent to be, exactly as he had been taught to move only days before by a stranger on an open path, and exactly as Italus had now told him again. Behind him, the voice on the lower track grew no clearer, and no footsteps seemed to follow him onto the chestnut path itself, but his heart kept its quickened pace the whole way down, and he found, descending through the dappled afternoon light with the taste of his own unanswered questions still sharp in his mouth, that the discipline the stranger and Italus had both tried to teach him was already proving harder to keep than the mere telling of a lie had ever been.",
+      "usage": {
+        "actual_input_tokens": 17712,
+        "actual_output_tokens": 6413,
+        "cache_read_tokens": 0,
+        "cache_write_1h_tokens": 0,
+        "cache_write_5m_tokens": 0
+      }
+    },
+    "composition_quality_gate": {
+      "blockers": [
+        {
+          "code": "DETERMINISTIC_PROSE_FAILURE",
+          "measurement": 3852,
+          "message": "Word count is 3852; minimum is 4000 and hard maximum is 4400.",
+          "metric": "word_count",
+          "operator": "bounded_range",
+          "threshold": {
+            "hard_maximum": 4400,
+            "minimum": 4000
+          }
+        }
+      ],
+      "deterministic_metrics": {
+        "colons": {
+          "measurement": 0,
+          "message": "Colons count is 0; hard maximum is 3.",
+          "metric": "colons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 3
+        },
+        "ellipses": {
+          "measurement": 0,
+          "message": "Ellipses count is 0; hard maximum is 4.",
+          "metric": "ellipses",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 4
+        },
+        "em_dashes": {
+          "measurement": 0,
+          "message": "Em Dashes count is 0; hard maximum is 8.",
+          "metric": "em_dashes",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 8
+        },
+        "semicolons": {
+          "measurement": 0,
+          "message": "Semicolons count is 0; hard maximum is 15.",
+          "metric": "semicolons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 15
+        },
+        "word_count": {
+          "measurement": 3852,
+          "message": "Word count is 3852; minimum is 4000 and hard maximum is 4400.",
+          "metric": "word_count",
+          "operator": "bounded_range",
+          "passed": false,
+          "threshold": {
+            "hard_maximum": 4400,
+            "minimum": 4000
+          }
+        }
+      },
+      "passed": false,
+      "schema_version": "generation_quality_gate_v1",
+      "service": "primary45c-generation-quality-gate-v1",
+      "stop_reason": "end_turn"
+    },
+    "correction_manifest": {
+      "candidate_risk_passages": [],
+      "deterministic_failures": {
+        "word_count": {
+          "actual": 3852,
+          "minimum": 4000,
+          "operator": "bounded_range",
+          "required_action": "Word count is 3852; minimum is 4000 and hard maximum is 4400.",
+          "required_additional_words": 148,
+          "threshold": {
+            "hard_maximum": 4400,
+            "minimum": 4000
+          }
+        }
+      },
+      "instructions": [
+        "Correct every deterministic failure to its stated bound.",
+        "Resolve each risk passage against the governing canon/reveal restriction; remove or rewrite it when unauthorized.",
+        "Verify every rule-specific requirement against the edited draft, including events, participants, locations, POV, and reveal boundaries.",
+        "Preserve authorized facts, event sequence, POV, participants, locations, and required beats."
+      ],
+      "rule_specific_corrections": [],
+      "rule_specific_requirements": [
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm every ellipsis in the current prose is narratively justified.",
+          "rule_id": "prose.ellipses.narrative_justification",
+          "rule_type": "PROSE_NARRATIVE_JUSTIFICATION",
+          "source_type": "PROSE_RULEBOOK"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the current prose satisfies the rulebook simile limit. Simile identification is not treated as deterministic.",
+          "rule_id": "prose.similes.hard_maximum",
+          "rule_type": "PROSE_HEURISTIC_METRIC",
+          "source_type": "PROSE_RULEBOOK"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Do not attach or repeat the Chapter 1 storm-fragment Story Control.",
+          "rule_id": "chapter.restriction.9e6d2932c65120f9",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Do not bring Farovald onstage or add new information about his identity, age, scars, physiology, knowledge, past, or intentions.",
+          "rule_id": "chapter.restriction.6ef7ae1e29fa3631",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Do not show the palm or nerve reaction reserved for the later `farovald-nerve-reflex` control.",
+          "rule_id": "chapter.restriction.5897459ce5403817",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Do not state that Luca has formally accepted guardianship or understands a guardian lineage. Show only a practical concealment habit.",
+          "rule_id": "chapter.restriction.f640d41376cb9053",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Italus and the stone markers remain physically stable during this chapter. Do not create a second movement event.",
+          "rule_id": "chapter.restriction.207dd0dc752cae3d",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+          "rule_id": "chapter.restriction.a76d9acf97a832f5",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Preserve the exact knowledge boundary at Chapter 1's ending. Luca knows that the pine moved and that the monk offered a useful explanation. He does not know why either fact is true.",
+          "rule_id": "chapter.restriction.011b2db9e6ced33b",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.",
+          "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Farovald's exact full lifespan or final-series fate before Book 11.",
+          "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.",
+          "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus.",
+          "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm required chapter participants are represented according to the Chapter Execution Contract.",
+          "rule_id": "chapter.execution.required_participants",
+          "rule_type": "REQUIRED_PARTICIPANTS",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm required chapter locations are represented according to the Chapter Execution Contract.",
+          "rule_id": "chapter.execution.required_locations",
+          "rule_type": "REQUIRED_LOCATIONS",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the current prose follows the configured POV contract, including authorized interior access and head-hopping limits.",
+          "rule_id": "chapter.execution.pov_contract",
+          "rule_type": "POV_CONTRACT",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        }
+      ],
+      "schema_version": "h5_pass1_correction_manifest_v1",
+      "sha256": "feb09bae5f202b5533b5cda0438843e7eb8954a592f2b4b2c06c2b60b0635549",
+      "target_output": {
+        "content_type": "text/plain",
+        "estimated_output_tokens": 5720,
+        "hard_maximum_words": 4400,
+        "output_policy_version": "project_word_contract_x1_30_with_x2_10_two_pass_safety_v3",
+        "preferred_maximum_words": 4200,
+        "project_target_words": 4000,
+        "prose_goal_words": 4000,
+        "prose_rulebook_minimum_words": 4000,
+        "requested_output_token_ceiling": 12012,
+        "word_count_contract": {
+          "estimated_tokens_at_hard_maximum": 5720,
+          "hard_maximum_words": 4400,
+          "minimum_words": 4000,
+          "policy_version": "project_word_contract_x1_30_with_x2_10_two_pass_safety_v3",
+          "preferred_maximum_words": 4200,
+          "requested_output_token_ceiling": 12012,
+          "target_words": 4000
+        }
+      }
+    },
+    "editorial_pass": {
+      "provider_request_id": "msg_011ChXag1mjtwJyqQKG8WuBP",
+      "provider_status": "completed",
+      "received_at": "2026-11-29T17:04:33.055510Z",
+      "returned_model_id": "claude-sonnet-5",
+      "role": "editorial",
+      "sha256": "9f50fd45cb6739aeef3a831b1d7c59ffbe5fec6506e612bca11af63439c9ebab",
+      "stop_reason": "end_turn",
+      "text": "Luca waited three days before he climbed again, because the man from the chapel ruin had told him, without quite telling him, that three days was a believable interval for a boy whose prayers were not so urgent as to demand daily attention, and not so cold as to suggest he had stopped caring. He had worked this out walking home that first evening, turning the stranger's words over the way he might have turned a stone to see what lived beneath it. A boy who prayed every day might be thought holy, and holiness invited its own kind of watching. A boy who prayed once and never again had only been frightened, and fright passed. He needed something in between, something with a rhythm steady enough to look like habit and loose enough to leave him room.\n\nSo he waited, and on the third morning he told his mother he meant to go up and pray for the ewe, and this time he did not say it quickly or with his eyes on the floor. He said it the way he imagined a boy might say it if he had said it many times already and expected to say it many times again, without weight, as though the words had been worn smooth by use. His mother, kneading dough at the table with her sleeves pushed back past her elbows, only nodded and told him to mind the weather, because clouds were building over the western ridges and she did not like the look of them.\n\nHe noticed, walking out past the pen where the remaining sheep stood with their heads low and incurious, that it had cost him almost nothing to say it this time. The lie had not caught in his throat the way it had before. He did not know yet whether that was a comfort or a thing to be wary of.\n\nThe path to the chapel ruin broke off from the main track below the treeline, a crumbling file of stone steps half swallowed by bramble, leading down into a fold of the hillside where the old hermitage sat with its roof long since fallen in on one side. Luca had passed it a hundred times in his life without much thought, the way a boy passes any ruin that has stood ruined longer than he has been alive, but he had never gone out of his way to visit it before the day the stranger stepped onto the path above him. Now he turned toward it deliberately, because the stranger's advice would mean nothing if he did not also act as though he believed it himself.\n\nHe knelt at the broken threshold where a door had once hung, and for a while he only looked at the chapel's single standing wall, where a weathered niche still held the suggestion of a painted figure too faded to name. Then, because an observer watching from a distance would expect more than looking, he folded his hands as his mother did at the evening meal and murmured the opening of a prayer he had known since before he could properly speak it, the simple one every child in the village learned before any other, and he let the words come slow and uneven, the way real prayer sounded when it was not performed for anyone.\n\nIt struck him, kneeling there with the cold stone biting through the knees of his trousers, that he had never before asked himself what prayer was supposed to feel like from the inside. He had said the words a thousand times in chapel and at table without wondering whether anything in him answered them. Now, needing the shape of devotion without necessarily possessing the thing itself, he found the distinction harder to ignore. He murmured the words again, more slowly, and tried to mean at least the part about his mother's health, since that part, unlike the ewe, was not a lie at all. She had been coughing through the nights of late, a small dry sound she tried to muffle against her sleeve, and that worry at least was real enough to lend his voice an honest unsteadiness that he suspected would serve him well if anyone ever asked to hear it.\n\nA sound from the upper track made him go still, more from old habit than any real alarm, and he waited a long moment with his head bowed before he understood it for what it was, only a goat somewhere above dislodging stones as it browsed along the scrub. He let his breath out slowly. Even now, days after the stranger's warning, his body had not yet unlearned the leap of apprehension that came whenever the forest made an unexpected noise. He supposed that was its own kind of lesson, a reminder that the cover he was building was not only for other people's benefit. He would need to believe a little of it himself, or his own flinching would give him away before any villager's question could.\n\nHe stayed at the ruin longer than strictly necessary, perhaps the length of two Our Fathers and a decade of something resembling contemplation, because he had decided that a boy truly committed to the practice of prayer would not simply kneel and rise and hurry off toward other business. He made himself notice the chapel the way he imagined a devout visitor might, the crumbled corner where swallows had built against the old stone, the black scorch marks low on one wall where some long-ago traveler had lit a fire for warmth, the single surviving pane of colored glass, no larger than his palm, wedged still in its leaden frame above the ruined altar, catching what thin morning light reached it and throwing a small stained patch of blue onto the floor. He thought, briefly and without being entirely sure why the thought occurred to him then, that whoever had carried glass like that up into these hills, long before his grandfather's grandfather had walked this ground, must have wanted the chapel to matter in a way that the chapel itself no longer seemed to. The thought passed through him and left nothing behind but a faint, unplaceable disquiet, and he did not examine it further.\n\nWhen he judged enough time had passed, he rose, brushed the dirt from his knees, and made the sign of the cross with the unhurried deliberation of someone who had done it so many times the gesture required no thought at all. Then he turned from the chapel not toward the main track, which climbed directly and visibly toward the higher slopes where any observer below might trace his whole route at a glance, but along a narrower deer path that curved first eastward through a stand of chestnut before doubling back west higher up the mountain. He had scouted this alternative on his last two climbs, walking it slowly and marking its turns in his memory the way he had once marked the positions of lost sheep, and today was the first time he used it in earnest, with purpose, as something more than an idea he was testing.\n\nThe deer path was harder going than the main track, narrower and more often blocked by low branches that forced him to duck or turn sideways, and twice he lost the thread of it entirely among a tangle of fallen chestnut mast and had to backtrack until he found the faint continuation again. But it kept him, for the better part of an hour, entirely out of sight of anyone who might be watching from below, and it brought him out onto the higher slope from a direction no one would expect a boy bound for prayer at the chapel ruin to approach. He thought, moving carefully along it, that this was probably closer to what the stranger had meant by being careful what others saw him disturb. It was not enough merely to have a story. The story had to be matched by behavior that made the story worth believing, and that meant varying his path, varying the hour, never letting the pattern itself become the kind of thing a sharp-eyed neighbor might notice and start asking after.\n\nIt also meant, he was beginning to understand with a kind of reluctant clarity, that the story now governed him as much as it governed anyone who heard it. He could not simply climb when he wished, by the route he preferred, at whatever hour suited him. He had bound himself to a shape, prayer, undertaken with a certain regularity and a certain plausible route and a certain acceptable duration, and if he wanted the shape to hold, he would have to live inside it even when no one else was present to see whether he did. A lie told once might be forgotten. A lie performed daily had to be maintained in its details, consistent with itself, or it would eventually betray its own falseness through its inconsistencies alone. He had not expected, when he first heard the stranger's suggestion, that accepting it would feel less like being given a convenient tool and more like accepting a discipline, something that asked small sacrifices of him in exchange for its protection. He found, oddly, that he did not resent this. It felt instead like the first real evidence that what he had found beneath the old pine was worth protecting with more than hope.\n\nBy the time he came out above the chestnut stand onto the familiar upper slope, the sun had climbed well past midmorning and the light had taken on the particular gold-green cast it wore in the hour before noon, filtered down through beech leaves still fresh with the season's growth. He knew this stretch of ground as well as he knew the floor of his own house, every root and outcrop of stone, and he crossed it now with the easy, unthinking speed of long familiarity until the old pine came into view, standing apart from its neighbors the way it always had, its lower branches long since shed and its crown rising dark and solitary above the surrounding canopy.\n\nHe slowed as he approached, not from caution exactly, but from something closer to habit now, the small ritual pause he had begun performing each time he neared the place, as though the ground itself demanded a moment of attention before he was permitted to go further. He studied the earth beneath the pine from several paces off, the way he had learned to study a flock before counting it, looking first for the overall shape of things before he looked for any single detail. Nothing seemed disturbed. The needles he had scattered across the gouged earth on his last visit lay where he remembered leaving them, undisturbed by rain, which told him there had been none since, and by any foot heavier than a bird's, which told him something more important still.\n\nHe knelt and brushed the needles carefully aside, working with the unhurried patience that had become, in these last weeks, as natural to him as breathing. Beneath them the ground had settled further even since his last visit, the exposed roots drawing back under new soil at whatever slow pace roots did such things, the raw red brown earth fading toward the ordinary color of the forest floor around it. He found the first stone marker exactly where he had pressed it back into the soil, undisturbed, its flat upper face still bearing the faint scrape he had scored into it with his knife so that he would know, by touch alone if necessary, whether it had been lifted and replaced by some other hand. It had not. He felt beneath it with two fingers to be certain, and found the soil packed as tightly around its base as he had left it.\n\nThe second marker, a little further along the disturbed ground, was likewise undisturbed, and the third, set furthest from the trunk where the ground first began to show the signs of whatever old disturbance had once torn at the pine's roots, was also exactly as he had left it. He sat back on his heels and allowed himself, for the first time that morning, something like satisfaction. Three markers, three confirmations, nothing moved, nothing found. Whatever had disturbed this ground before, it had not come again since his last visit, or if it had, it had been careful enough, or indifferent enough, to leave the markers precisely as it found them.\n\nOnly then did he turn his attention fully to Italus.\n\nThe man sat where he always sat, or where Luca had always found him sitting, at the base of the old pine with his back against the trunk and his legs drawn up loosely before him, his hands resting open on his knees in an attitude of such complete and unhurried stillness that Luca, on his first several visits, had genuinely wondered whether the man was entirely alive in the ordinary sense, before he had learned better. He did not startle at Luca's approach, had never once startled at it in all the visits that had come before, and his eyes, when they found Luca's, carried the same unplaceable quality Luca had noticed from the very first afternoon, a depth to the gaze that seemed to measure more than it needed to and to already know more than it asked.\n\n\"You took the long way,\" Italus said. His voice was quiet, unhurried, carrying the faint rasp of someone who spoke seldom and without need to raise it.\n\nLuca settled cross-legged a careful distance off, close enough to speak without raising his own voice, far enough that he did not feel he was crowding whatever space the man preferred to keep around himself. \"I stopped at the chapel first.\"\n\n\"I know. I felt you there.\" Italus said this the way another man might have remarked on the weather, without any apparent awareness that it was a strange thing to say, or perhaps with full awareness and simple indifference to how strange it sounded.\n\nLuca considered this for a moment, turning it over, and decided not to ask how a man sitting still beneath a pine tree on the upper slope could feel the presence of a boy kneeling at a ruined chapel some considerable distance below. He had learned, in these weeks, that most questions he put to Italus returned either silence or an answer that only produced further questions, and he had begun to ration his curiosity the way his mother rationed salt, spending it only where the need seemed greatest. \"I'm supposed to be praying,\" he said instead. \"For my mother. And the ewe I lost.\"\n\n\"Are you.\"\n\n\"It's what I tell them. At home.\" He hesitated, and then, because something in Italus's stillness invited confession the way silence sometimes did, he found himself explaining the whole of it, the stranger on the path, the suggestion about prayer, the deliberate kneeling at the chapel ruin, the deer path through the chestnuts. He told it haltingly at first and then with more fluency as he went, surprised at how much relief there was in saying it all aloud to someone who could be trusted not to repeat it to anyone in the village below, since Italus, so far as Luca had ever observed, did not go down to the village at all.\n\nItalus listened without interrupting, his gaze fixed somewhere past Luca's shoulder for most of it, and when the boy had finished he was quiet long enough that Luca began to wonder whether any answer was coming at all.\n\n\"It is well thought,\" Italus said finally. \"Better thought than I would have expected from you alone, which tells me the man who gave it to you understood something about villages that you have not yet had cause to learn.\" He paused. \"But you have missed the harder part of it.\"\n\n\"What part?\"\n\n\"That the lie must cost you something, or it is not a lie at all, only a wish.\" Italus turned his head then, and looked at Luca directly, and there was something in the look that was not quite reproach and not quite warning but held a little of each. \"You cannot say you climb to pray and then climb carelessly, as a boy chasing curiosity climbs. You cannot say your heart is troubled over your mother and then forget, the moment you are out of her sight, that she coughs in the night and that you are afraid of it. A story worn loosely falls away at the first tug. A story worn like a second skin becomes difficult for anyone, even you, to peel back and see what lies beneath.\"\n\nLuca frowned, turning this over. \"You mean I should actually pray.\"\n\n\"I mean you should understand what you are protecting, and let that understanding govern you, so that the shape you wear is not only shown to others but inhabited by yourself. A boy who merely performs piety will eventually perform it badly, in some unguarded moment, before someone sharp enough to notice the difference between performance and belief. A boy who has made the performance partly true will not.\"\n\n\"And if someone follows me? If someone doesn't believe the prayer and climbs up to see for themselves?\"\n\nSomething shifted in Italus's face then, not quite a change of expression so much as a settling, a weight dropping fractionally behind the eyes. \"Then you will have a harder discipline still to learn,\" he said, \"and I would rather you did not need to learn it soon.\" He did not explain further, and Luca, mindful of his rationed curiosity, did not press him to.\n\nThey sat a while without speaking after that, Luca content, as he had grown content on each of these visits, simply to be near the old man and the strange quiet stillness that surrounded him, a quiet that did not feel empty the way silence sometimes did but instead felt full, as though something vast were holding itself carefully in check. He noticed, not for the first time, the slow and even rise and fall of Italus's chest, the way his stillness seemed less like the stillness of a man resting than the stillness of something listening with its whole body. He did not know what to make of it, and he had learned, by now, not to ask after every strange thing he noticed, since the asking so rarely bought him an answer worth the cost of the question. He asked, after a time, a smaller thing instead, the question that had been sitting in him since the chapel ruin.\n\n\"Did you ever live down in the village? Before you came up here?\"\n\n\"No,\" Italus said, and nothing more, in a tone that closed the subject as firmly as a door drawn shut, and Luca understood, from long practice now, that this particular door would not open again today no matter how he knocked at it.\n\nHe asked instead about the pine, whether it had always stood alone on the slope the way it did now, apart from its neighbors, and Italus told him, with more willingness, that the tree had likely grown that way because of some old disturbance in the soil long before Luca's grandfather's grandfather had walked this ground, a disturbance that had killed off whatever other trees might have grown nearby and left this one alone to claim the space for itself. He said it plainly, without any weight beneath the words that Luca could detect, and yet something in the phrasing snagged at the boy's attention, the particular reach of that span of time, longer than any living memory could verify, offered as casually as a man might remark on the shape of a familiar hill. Luca turned the thought over without quite knowing what to do with it, filed it away beside the stained glass and the scorch marks and all the other small unexplained things this mountain kept offering him, and did not ask further, because he had already spent more of his ration of questions today than he had intended, and because some part of him sensed, without being able to name why, that pressing on this particular thread might cost him more than he wished to pay just now.\n\nThe light had begun, by slow degrees, to take on the deeper gold of early afternoon, and Luca knew without needing to check the sun's position that he ought to think soon of turning back, lest his absence stretch past what even a devoted prayer could plausibly explain. He was gathering himself to say as much, already composing in his mind the ordinary words of parting he had used on each of his last several visits, when a sound reached him from below, carried up faint and indistinct through the trees, the unmistakable crack of a dry branch giving way under a deliberate footstep, followed a moment later by the lower, rhythmic murmur of a voice, too far off yet to carry words, but near enough that its presence on the lower track was beyond question.\n\nLuca went very still. Italus, beside him, had gone still in the same instant, though nothing in his posture had visibly changed, only a quality of attention that sharpened the air between them.\n\n\"Someone's on the path,\" Luca whispered.\n\n\"Yes.\"\n\n\"Is it him? The man from the chapel?\"\n\nItalus did not answer at once, his head tilted very slightly as though listening past the sound itself toward something beneath it that Luca's ears could not yet parse. \"I don't know,\" he said finally, and something in his voice, quiet as it was, carried enough weight that Luca did not think to doubt it. \"Go. Now. Take the chestnut path back, not the main track, and do not run, whatever you hear behind you. A boy walking is a boy at prayer. A boy running is a boy with something to hide.\"\n\nLuca was already rising, brushing the pine needles from his knees with one quick motion, his mind racing ahead to all the questions he had not asked and would now have to carry back down the mountain unanswered, the stained glass, the old disturbance in the soil, the strange unbroken stillness of the man who would be sitting here alone again within moments, as though he had never had company at all. \"Will you be here? When I come back?\"\n\n\"I am always here,\" Italus said, and there was something almost gentle in it, a small mercy offered against the boy's reluctance to leave. \"Go.\"\n\nLuca went, slipping back along the narrower track that curved down through the chestnuts, moving quickly but with the deliberate, unhurried gait of a boy who had nowhere urgent to be, exactly as he had been taught to move only days before by a stranger on an open path, and exactly as Italus had now told him again. He kept his hands loose at his sides and his eyes forward, the way he imagined a boy truly bound for nothing more than the ordinary end of an ordinary errand might carry himself, and he found that the carrying of it, the deliberate casualness laid over real fear, was its own kind of labor, one that asked more of him with every step than simple walking ever had.\n\nBehind him, the voice on the lower track grew no clearer, and no footsteps seemed to follow him onto the chestnut path itself, but his heart kept its quickened pace the whole way down. He thought, descending through the dappled afternoon light with the taste of his own unanswered questions still sharp in his mouth, of how carefully he would have to choose his words when he reached the house again, how he would need to let his mother see a boy returning unhurried and untroubled from prayer, and how far that boy already was from the one who had climbed up that morning. He understood, by the time the roofs of the village first showed through the trees below him, that the discipline the stranger and Italus had both tried to teach him was already proving harder to keep than the mere telling of a lie had ever been, and that he had only just begun to learn the shape of what it would cost him to keep it.\n\nHe slowed his steps as the first stone walls of the lower terraces came into view, schooling his breath, letting his shoulders settle into the loose, unhurried posture of a boy with nothing on his conscience, and he found, with a kind of tired wonder, that some part of him had already begun to believe it.",
+      "usage": {
+        "actual_input_tokens": 20116,
+        "actual_output_tokens": 6856,
+        "cache_read_tokens": 0,
+        "cache_write_1h_tokens": 0,
+        "cache_write_5m_tokens": 0
+      }
+    },
+    "editorial_quality_gate": {
+      "blockers": [],
+      "deterministic_metrics": {
+        "colons": {
+          "measurement": 0,
+          "message": "Colons count is 0; hard maximum is 3.",
+          "metric": "colons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 3
+        },
+        "ellipses": {
+          "measurement": 0,
+          "message": "Ellipses count is 0; hard maximum is 4.",
+          "metric": "ellipses",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 4
+        },
+        "em_dashes": {
+          "measurement": 0,
+          "message": "Em Dashes count is 0; hard maximum is 8.",
+          "metric": "em_dashes",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 8
+        },
+        "semicolons": {
+          "measurement": 0,
+          "message": "Semicolons count is 0; hard maximum is 15.",
+          "metric": "semicolons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 15
+        },
+        "word_count": {
+          "measurement": 4138,
+          "message": "Word count is 4138; minimum is 4000 and hard maximum is 4400.",
+          "metric": "word_count",
+          "operator": "bounded_range",
+          "passed": true,
+          "threshold": {
+            "hard_maximum": 4400,
+            "minimum": 4000
+          }
+        }
+      },
+      "passed": true,
+      "schema_version": "generation_quality_gate_v1",
+      "service": "primary45c-generation-quality-gate-v1",
+      "stop_reason": "end_turn"
+    },
+    "editorial_request": {
+      "composition_sha256": "8c0addaf5b456b3d9f5fae5386ab27c16b55241dd62ab1c585545635cee99c1e",
+      "correction_manifest_sha256": "feb09bae5f202b5533b5cda0438843e7eb8954a592f2b4b2c06c2b60b0635549",
+      "prompt_sha256": "2afe1914018be8fb3bab50a637c21e28278547e88f37ffffb52ab095b4e91f4c",
+      "system_sha256": "39f35af139b16498f2d0759149f115c842461d99e5c2e3e1ae3cdd4fa8cba577"
+    },
+    "editorial_status": "complete",
+    "schema_version": "h5_two_pass_editorial_v1"
+  },
+  "usage_event": {
+    "actual_cost": "0.108792",
+    "actual_input_tokens": 20116,
+    "actual_output_tokens": 6856,
+    "actual_word_count": 4138,
+    "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "candidate_promoted_to_author_review": true,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_c43f1c792f32902abfbc14c75e090470",
+    "generation_quality_gate_passed": true,
+    "generation_type": "original",
+    "hard_maximum_words": 4400,
+    "inference_scope": "global",
+    "minimum_words": 4000,
+    "model_id": "claude-sonnet-5",
+    "output_truncated": false,
+    "preferred_maximum_words": 4200,
+    "pricing_snapshot": {
+      "created_at": "2026-11-21T06:38:40.570091Z",
+      "currency": "USD",
+      "effective_from": "2026-11-21T06:37:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.2",
+        "cache_write_1h_per_mtok": "4",
+        "cache_write_5m_per_mtok": "2.5",
+        "input_per_mtok": "2",
+        "output_per_mtok": "10"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-11-21T06:37:00Z"
+    },
+    "pricing_version_id": "pricing_e363f8078174eaf9a791",
+    "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+    "prompt_sha256": "0b1aa4ee8113887b1e110db231e80f46028327e90f6e4bdf3b4e30c7a3d52919",
+    "provider_execution_schema_version": "primary45c-provider-execution-v3",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_pass_role": "editorial",
+    "provider_request_id": "msg_011ChXag1mjtwJyqQKG8WuBP",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "517d2326872db2646f2c6c91b352260a938c72d9040068fc25ca78f49efc7069",
+    "provider_user_prompt_sha256": "4bf74d633073d83689ae2be5180e23c80a65b7bace8432043fbf9d9df866f766",
+    "recorded_at": "2026-11-29T17:04:33.085763Z",
+    "request_content_sha256": "ebecebe0371474c6491f97a7349f12a3bf9f05320d4d6799fa2f2f7b629cf58e",
+    "requested_output_token_ceiling": 12012,
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "service_tier": "standard",
+    "target_words": 4000,
+    "usage_event_id": "usage_c43f1c792f32902abfbc14c75e090470_editorial"
+  },
+  "validator_contract_sha256": "46125ff16da31bdf51ef1bb7f3324174a4f5a1478759743a5d75357a954332c7",
+  "validator_sidecar_sha256": "d7f02e15ca32ee5043d9545e2c1785e6951f13551e903a66390021bd9a60ad51",
+  "validator_snapshot_project_relative_path": "provenance/generation_validation_contracts/gen_c43f1c792f32902abfbc14c75e090470.json",
+  "validator_snapshot_sha256": "5d90c8c8be02e57aee99cb6dc90d840cd9489be49d1b8415342cb565ecc6ffc8"
+}

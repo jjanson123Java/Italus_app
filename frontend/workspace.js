@@ -2,10 +2,13 @@
   const params = new URLSearchParams(window.location.search);
   const projectId = params.get('project_id');
   const legacyMode = params.get('mode') || 'workspace';
+  const approvedContinuityState = window.ItalusApprovedContinuityState;
 
   const state = {
     bootstrap: null,
     activeSection: 'dashboard',
+    activeBookNumber: 1,
+    activeChapterNumber: 1,
     projectRuntimeContext: null,
     projectRuntimeContextLoading: false,
     projectRuntimeContextApprovalLoading: false,
@@ -48,7 +51,7 @@
     chapterKnowledgePack: null,
     chapterKnowledgePackLoading: false,
     chapterBookKnowledgeCompileLoading: false,
-    chapterPriorEndingContext: '',
+    chapterKnowledgePackError: '',
     chapterPlanDraft: null,
     chapterPlanDirectionsLoading: false,
     chapterPlanDirectionsQueried: false,
@@ -70,6 +73,8 @@
     authorReviewPreloadGenerationId: '',
     authorReviewPreloadPromise: null,
     authorReviewGenerationId: '',
+    authorReviewVersionHistory: [],
+    authorReviewSelectedVersionId: '',
     authorReviewValidation: null,
     authorReviewStatus: null,
     authorReviewClassification: null,
@@ -78,17 +83,29 @@
     authorReviewLoading: false,
     authorReviewSaving: false,
     authorReviewPendingAction: '',
+    authorReviewLocalProgress: null,
+    authorReviewLocalOutcome: null,
+    authorReviewLocalProgressTimer: null,
+    authorReviewGenerationProgress: null,
+    authorReviewGenerationProgressTimer: null,
+    authorReviewEscalationProgress: null,
+    authorReviewEscalationProgressTimer: null,
     authorReviewEditorDraft: null,
     authorReviewResolutionSaving: false,
     authorReviewSemanticValidationRunning: false,
+    authorReviewSemanticRefreshTimer: null,
+    authorReviewSemanticRefreshGenerationId: '',
+    authorReviewSemanticRefreshAttempts: 0,
     authorReviewSemanticValidationIdempotencyKey: '',
     authorReviewEscalationStatus: null,
     authorValidationReportDirty: false,
     approvedContinuitySaving: false,
+    approvedContinuityReopening: false,
     authorReviewError: '',
     approvedContinuityError: '',
     generationReadiness: null,
     generationReadinessLoading: false,
+    generationInteractionPending: false,
     generationExecuting: false,
     generationRequestKind: '',
     generationResult: null,
@@ -106,7 +123,7 @@
   const plannerViewTargets = ['book_plan', 'chapter_planner', 'library'];
   const plannerViewModeValues = ['default', 'collapse', 'expand'];
 
-  const workspaceJsVersion = 'workspace-primary36d-approved-continuity-ui-v1-20260907';
+  const workspaceJsVersion = 'workspace-editorial-observation-disclosure-v2-20261210';
   console.info(`[ITALUS] ${workspaceJsVersion} loaded`);
   const plannerIntentVersion = 'workspace-planner-intent-model-v1-20260817';
   console.info(`[ITALUS] ${plannerIntentVersion} loaded`);
@@ -178,6 +195,15 @@
     try {
       const bootstrap = await apiFetch(`/api/project/${encodeURIComponent(id)}/workspace/bootstrap`);
       state.bootstrap = bootstrap;
+      const activePosition = bootstrap.active_position || {};
+      state.activeBookNumber = Math.max(1, Number(activePosition.book_number || 1));
+      state.activeChapterNumber = Math.max(1, Number(activePosition.chapter_number || 1));
+      state.bookPlanBookNumber = state.activeBookNumber;
+      state.bookScopeBookNumber = state.activeBookNumber;
+      state.chapterPlanBookNumber = state.activeBookNumber;
+      state.chapterPlanChapterNumber = state.activeChapterNumber;
+      state.generationBookNumber = state.activeBookNumber;
+      state.generationChapterNumber = state.activeChapterNumber;
       state.activeSection = 'dashboard';
 
       applyMenuState(bootstrap);
@@ -257,11 +283,12 @@
         options.querySelector('button').focus();
       });
       options.addEventListener('click', event => {
-        const command = event.target.closest('[data-ledger-section], [data-top-menu]');
+        const command = event.target.closest('[data-ledger-section], [data-top-menu], [data-workspace-section]');
         if (!command || command.dataset.topMenu === 'view') return;
         closeMenu();
         trigger.focus();
         if (command.dataset.ledgerSection) renderSection(command.dataset.ledgerSection);
+        if (command.dataset.workspaceSection) renderSection(command.dataset.workspaceSection);
       });
       menu.addEventListener('focusout', event => {
         if (!menu.contains(event.relatedTarget)) closeMenu();
@@ -386,6 +413,41 @@
       window.localStorage.setItem(plannerViewPreferenceStorageKey, JSON.stringify(saved));
     } catch (error) {
       console.warn('[ITALUS] Planner View preferences could not be saved.', error);
+    }
+  }
+
+  async function rememberWorkspacePosition(bookNumber, chapterNumber, { rerender = true } = {}) {
+    const manifest = (state.bootstrap || {}).manifest || {};
+    const nextBook = Math.min(
+      Math.max(1, Number(bookNumber || 1)),
+      Math.max(1, Number(manifest.book_count || 1))
+    );
+    const nextChapter = Math.min(
+      Math.max(1, Number(chapterNumber || 1)),
+      Math.max(1, Number(manifest.chapters_per_book || 1))
+    );
+    state.activeBookNumber = nextBook;
+    state.activeChapterNumber = nextChapter;
+    state.bookPlanBookNumber = nextBook;
+    state.bookScopeBookNumber = nextBook;
+    state.generationBookNumber = nextBook;
+    state.generationChapterNumber = nextChapter;
+    try {
+      const saved = await apiFetch(`/api/project/${encodeURIComponent(projectId)}/workspace/position`, {
+        method: 'PUT',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ book_number: nextBook, chapter_number: nextChapter })
+      });
+      if (state.bootstrap) state.bootstrap.active_position = saved;
+      if (state.authorLibrary) state.authorLibrary.active_position = saved;
+      if (rerender && ['dashboard', 'books', 'chapters'].includes(state.activeSection)) {
+        renderSection(state.activeSection);
+      }
+      setLog(`Active writing position set to ${chapterCompactText(nextBook, nextChapter)}.`);
+      return saved;
+    } catch (error) {
+      setLog(`Active writing position could not be saved: ${error.message || error}`);
+      return null;
     }
   }
 
@@ -743,7 +805,7 @@
 
       if (!enabled) {
         const authorDisabledReasons = {
-          memory_continuity: 'Continuity will become available when accepted manuscript chapters can be carried forward as established story history.',
+          author_voice: 'Author Voice is derived from chapters committed to Approved Continuity.',
           validation: 'Validation will become available when generated chapters can be checked against the project’s Canon, Book Knowledge, and Chapter Knowledge.',
           output: 'Export will become available after manuscript generation and author review are enabled.',
           archive: 'This archived project is read-only.'
@@ -888,7 +950,7 @@
   }
 
   async function executeWorkspaceGeneration(bootstrap, options = {}) {
-    if (state.generationExecuting) return;
+    if (state.generationExecuting || state.generationInteractionPending) return;
 
     const replacement = options.replacement === true;
     const replacementForGenerationId = replacement
@@ -920,6 +982,16 @@
       }
     };
 
+    state.generationInteractionPending = true;
+    state.generationRequestKind = replacement ? 'replacement' : 'chapter';
+    const initiatingButton = replacement
+      ? document.getElementById('author-review-generate-replacement')
+      : document.getElementById('generation-execute');
+    if (initiatingButton) {
+      initiatingButton.disabled = true;
+      initiatingButton.textContent = 'Preparing provider request…';
+    }
+
     const readiness = await loadGenerationReadiness(bootstrap, { render: false });
     const runtime = (readiness || {}).production_runtime || {};
     const allowed = readiness
@@ -937,6 +1009,8 @@
         ? reasons.join(' | ')
         : (state.generationError || 'Generation readiness is unavailable or disabled.');
       state.generationError = `Generation blocked: ${detail}`;
+      state.generationInteractionPending = false;
+      state.generationRequestKind = '';
       if (replacement) state.authorReviewError = state.generationError;
       setLog(state.generationError);
       await renderExecutionState();
@@ -944,20 +1018,28 @@
     }
 
     const position = generationPositionFromState(bootstrap);
+    const priorFailureWarning = state.generationFailure?.freshAttemptRequired === true
+      ? ' The prior provider attempt has no complete immutable receipt and will not be replayed. This confirmation creates a new billable attempt. The provider may still report a charge for the prior attempt.'
+      : '';
     const confirmed = window.confirm(
       `${replacement ? 'Generate a replacement draft for' : 'Generate'} ` +
-      `Book ${position.bookNumber}, Chapter ${position.chapterNumber}? ` +
+      `${chapterCompactText(position.bookNumber, position.chapterNumber)}? ` +
       'This will make a separate billable provider call using the project-bound provider/model and current immutable pricing. ' +
       (replacement
         ? 'The rejected draft remains in provenance and the replacement will receive a new generation identity.'
-        : 'The returned candidate will remain subject to Validation & Review.')
+        : 'The returned candidate will remain subject to Validation & Review.') +
+      priorFailureWarning
     );
     if (!confirmed) {
+      state.generationInteractionPending = false;
+      state.generationRequestKind = '';
       setLog('Generation cancelled before provider execution.');
+      await renderExecutionState();
       return;
     }
 
     state.generationExecuting = true;
+    state.generationInteractionPending = false;
     state.generationRequestKind = replacement ? 'replacement' : 'chapter';
     state.generationError = '';
     state.generationFailure = null;
@@ -966,6 +1048,14 @@
     await renderExecutionState();
 
     const idempotencyKey = generationIdempotencyKey(position.bookNumber, position.chapterNumber);
+    state.authorReviewGenerationProgress = {
+      status: 'running', progress: {
+        phase: 'preparing_provider_request', phase_index: 1, phase_total: 8,
+        author_message: 'Italus is preparing the project-bound provider request and immutable billing identity.'
+      }
+    };
+    paintWorkspaceGenerationProgress();
+    pollProviderGenerationProgress(idempotencyKey);
     try {
       const result = await apiFetch(
         `/api/provider/projects/${encodeURIComponent(projectId)}/generation/execute`,
@@ -986,6 +1076,17 @@
         }
       );
       state.generationResult = result;
+      state.authorReviewGenerationProgress = {
+        status: 'completed', overall_percent: 100,
+        progress: {
+          phase: 'completed', phase_index: 8, phase_total: 8,
+          author_message: 'The provider workflow, local validation, card reconciliation, and immutable receipts completed.'
+        }
+      };
+      if (state.activeSection === 'validation') {
+        paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+        await new Promise((resolve) => window.setTimeout(resolve, 500));
+      }
       state.generationIdempotencyKey = '';
       state.authorReviewGenerationId = String(result.generation_id || '');
       state.authorReviewGenerationOptions = mergeAuthorReviewGenerationOptions(
@@ -1006,7 +1107,7 @@
       const proseFailed = qualityGate.passed === false;
       setLog(
         `${replacement ? 'Replacement generation' : 'Generation'} completed for ` +
-        `Book ${position.bookNumber}, Chapter ${position.chapterNumber}. ` +
+        `${chapterCompactText(position.bookNumber, position.chapterNumber)}. ` +
         (proseFailed
           ? 'The returned prose failed deterministic writing checks. The candidate remains available to edit, revalidate, or reject; acceptance is blocked until validation passes. '
           : '') +
@@ -1014,17 +1115,42 @@
       );
     } catch (error) {
       state.generationError = generationErrorMessage(error);
+      const failureDetail = error && error.detail && typeof error.detail === 'object'
+        ? error.detail
+        : {};
+      const failureDetails = failureDetail.details && typeof failureDetail.details === 'object'
+        ? failureDetail.details
+        : {};
+      const priorIntent = failureDetails.intent && typeof failureDetails.intent === 'object'
+        ? failureDetails.intent
+        : {};
+      const priorReconciliation = priorIntent.reconciliation && typeof priorIntent.reconciliation === 'object'
+        ? priorIntent.reconciliation
+        : {};
+      const terminalFailureCode = String(failureDetail.code || priorReconciliation.code || '').trim();
+      const terminalFailureAllowsNewAttempt = failureDetails.new_attempt_allowed === true
+        || ['H5_COMPOSITION_TRUNCATED', 'H5_COMPOSITION_EMPTY'].includes(terminalFailureCode);
+      if (terminalFailureAllowsNewAttempt) {
+        state.generationIdempotencyKey = '';
+      }
       state.generationFailure = {
         code: String((error && error.code) || ((error && error.detail) || {}).code || ''),
-        message: state.generationError
+        message: state.generationError,
+        freshAttemptRequired: failureDetails.fresh_confirmation_required === true,
+        possiblePriorCharge: failureDetails.possible_prior_charge === true
       };
       if (replacement) state.authorReviewError = state.generationError;
       setLog(
         `Generation did not complete: ${state.generationError}. ` +
-        'The same idempotency key will be reused if you retry this position.'
+        (terminalFailureAllowsNewAttempt
+          ? 'The failed billable attempt remains recorded. If you choose Generate again, Italus will ask for confirmation and create a separate provider attempt.'
+          : 'Italus retained the execution identity because the provider outcome still requires reconciliation; no automatic replay will occur.')
       );
     } finally {
+      if (state.authorReviewGenerationProgressTimer) window.clearTimeout(state.authorReviewGenerationProgressTimer);
+      state.authorReviewGenerationProgressTimer = null;
       state.generationExecuting = false;
+      state.generationInteractionPending = false;
       state.generationRequestKind = '';
       await renderExecutionState({ reloadReview: Boolean(state.generationResult?.generation_id) });
     }
@@ -1059,15 +1185,57 @@
     });
   }
 
+  function workspaceGenerationProgressMarkup(progressResult) {
+    const generationProgressApi = window.ItalusGenerationProgress;
+    const view = generationProgressApi
+      ? generationProgressApi.viewModel(progressResult || {})
+      : { visible: false };
+    return view.visible
+      ? `<div class="workspace-local-validation-progress workspace-provider-progress workspace-provider-generation-progress" role="status" aria-live="polite">
+          ${view.status === 'running' ? '<span class="workspace-local-validation-spinner" aria-hidden="true"></span>' : ''}
+          <span class="workspace-local-validation-copy"><strong>Generation progress · ${escapeHtml(view.phase_label)}</strong>
+            ${escapeHtml(view.message)}
+            <span class="workspace-local-validation-meter" role="progressbar" aria-label="Generation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${view.percent}"><span style="width:${view.percent}%"></span></span>
+            <small>${view.percent}% complete</small>
+          </span>
+        </div>`
+      : '';
+  }
+
+  function paintWorkspaceGenerationProgress() {
+    const region = document.getElementById('workspace-generation-progress-region');
+    if (!region) return;
+    region.innerHTML = workspaceGenerationProgressMarkup(
+      state.authorReviewGenerationProgress || {}
+    );
+  }
+
   async function renderGenerationPanel(bootstrap, { refresh = true } = {}) {
     setHeading('Generate');
+    try {
+      await ensureAuthorLibrary(true);
+    } catch (error) {
+      state.generationError = `Chapter names could not be loaded: ${generationErrorMessage(error)}`;
+    }
     const position = generationPositionFromState(bootstrap);
+    const generationChapterItems = ((((state.authorLibrary || {}).universal || {}).chapters || {}).items || []);
+    const generationBookItems = ((((state.authorLibrary || {}).universal || {}).books || {}).items || []);
+    const positionChapterItem = generationChapterItems.find((chapter) =>
+      Number(chapter.book_number || 0) === Number(position.bookNumber)
+      && Number(chapter.chapter_number || 0) === Number(position.chapterNumber)
+    ) || {};
+    const positionChapter = {
+      title: String(positionChapterItem.chapter_title || '').trim(),
+      decorator: chapterDecoratorValue(positionChapterItem.chapter_decorator)
+    };
     const manifest = (bootstrap && bootstrap.manifest) || {};
     const readOnly = bootstrap && bootstrap.read_only === true;
     const readiness = state.generationReadiness;
     const runtime = (readiness || {}).production_runtime || {};
+    const generationBusy = state.generationExecuting || state.generationInteractionPending;
     const canExecute = !readOnly
-      && !state.generationExecuting
+      && positionChapterItem.generation_locked !== true
+      && !generationBusy
       && readiness
       && readiness.generation_enabled === true
       && readiness.provider_execution_enabled === true
@@ -1082,23 +1250,21 @@
       && state.authorReviewPreloadGenerationId === String(result.generation_id)
     );
     const resultMarkup = result.generation_id
-      ? `
-        <section class="workspace-section-card">
-          <h3>Generated Candidate</h3>
-          <dl class="workspace-definition-list compact">
-            ${definition('Generation ID', result.generation_id)}
-            ${definition('Provider', provider.provider_id || '—')}
-            ${definition('Model', provider.model_id || '—')}
-            ${definition('Input Tokens', number(usage.actual_input_tokens || 0))}
-            ${definition('Output Tokens', number(usage.actual_output_tokens || 0))}
-            ${definition('Actual Cost', usage.actual_cost == null ? '—' : `${usage.currency || 'USD'} ${usage.actual_cost}`)}
-          </dl>
-          <pre>${escapeHtml(draft.text || '')}</pre>
-          <button type="button" id="generation-open-review" class="primary-action" ${reviewPreparing ? 'disabled' : ''}>
-            ${reviewPreparing ? 'Preparing Validation &amp; Review…' : 'Open Validation &amp; Review'}
-          </button>
-        </section>`
+      ? window.ItalusGenerationCandidate.render(
+          {
+            generation_id: result.generation_id,
+            provider,
+            usage,
+            draft,
+            review_preparing: reviewPreparing
+          },
+          { escapeHtml, formatNumber: number }
+        )
       : '';
+
+    const generationProgressMarkup = workspaceGenerationProgressMarkup(
+      state.authorReviewGenerationProgress || {}
+    );
 
     mainPanel.innerHTML = `
       <div class="workspace-content">
@@ -1109,37 +1275,52 @@
 
         <section class="workspace-section-card">
           <h3>Generation Position</h3>
+          ${chapterIdentityMarkup(position.bookNumber, position.chapterNumber, positionChapter, 'surface')}
           <div class="generation-position-grid">
             <label class="generation-position-field">
               <span>Book</span>
-              <select id="generation-book-number" ${readOnly || state.generationExecuting ? 'disabled' : ''}>
+              <select id="generation-book-number" ${readOnly || generationBusy ? 'disabled' : ''}>
                 ${Array.from({ length: position.maxBooks }, (_, index) => index + 1)
-                  .map((bookNumber) => `
-                    <option value="${bookNumber}" ${bookNumber === position.bookNumber ? 'selected' : ''}>
-                      Book ${bookNumber}
-                    </option>
-                  `).join('')}
+                  .map((bookNumber) => {
+                    const bookItem = generationBookItems.find((item) => Number(item.book_number || 0) === bookNumber) || {};
+                    const title = String(bookItem.title || '').trim();
+                    return `<option value="${bookNumber}" ${bookNumber === position.bookNumber ? 'selected' : ''}>${escapeHtml(`Book ${bookNumber}${title ? ` — ${title}` : ''}`)}</option>`;
+                  }).join('')}
               </select>
             </label>
             <label class="generation-position-field">
               <span>Chapter</span>
-              <select id="generation-chapter-number" ${readOnly || state.generationExecuting ? 'disabled' : ''}>
+              <select id="generation-chapter-number" ${readOnly || generationBusy ? 'disabled' : ''}>
                 ${Array.from({ length: position.maxChapters }, (_, index) => index + 1)
-                  .map((chapterNumber) => `
-                    <option value="${chapterNumber}" ${chapterNumber === position.chapterNumber ? 'selected' : ''}>
-                      Chapter ${chapterNumber}
-                    </option>
-                  `).join('')}
+                  .map((chapterNumber) => {
+                    const item = generationChapterItems.find((chapter) =>
+                      Number(chapter.book_number || 0) === Number(position.bookNumber)
+                      && Number(chapter.chapter_number || 0) === Number(chapterNumber)
+                    ) || {};
+                    const savedTitle = String(item.chapter_title || '').trim();
+                    const locked = item.generation_locked === true;
+                    const reopened = item.continuity_reopening === true;
+                    const label = `Chapter ${chapterNumber}${savedTitle ? ` · ${savedTitle}` : ''}${reopened ? ' — Correction in progress' : locked ? ' — Approved Continuity' : ''}`;
+                    return `
+                      <option value="${chapterNumber}" ${chapterNumber === position.chapterNumber ? 'selected' : ''} ${locked ? 'disabled' : ''}>
+                        ${escapeHtml(label)}
+                      </option>
+                    `;
+                  }).join('')}
               </select>
             </label>
           </div>
-          <div class="workspace-actions">
-            <button type="button" id="generation-check-readiness" ${state.generationExecuting ? 'disabled' : ''}>
-              ${state.generationReadinessLoading ? 'Checking…' : 'Check Readiness'}
-            </button>
-            <button type="button" id="generation-execute" class="primary-action" ${canExecute ? '' : 'disabled'}>
-              ${state.generationExecuting ? 'Generating…' : 'Generate Chapter Candidate'}
-            </button>
+          ${positionChapterItem.continuity_reopening === true ? '<div class="workspace-warning-note"><strong>Correction in progress:</strong> Edit and revalidate the existing accepted draft. New provider generation remains blocked until it is accepted and recommitted.</div>' : positionChapterItem.continuity_locked === true ? '<div class="workspace-success-note"><strong>Approved Continuity:</strong> This chapter is locked against new generation. Its manuscript and history remain available in Validation &amp; Review and the Ledger.</div>' : ''}
+          <div class="workspace-generation-action-layout">
+            <div class="workspace-actions">
+              <button type="button" id="generation-check-readiness" ${generationBusy ? 'disabled' : ''}>
+                ${state.generationReadinessLoading ? 'Checking…' : 'Check Readiness'}
+              </button>
+              <button type="button" id="generation-execute" class="primary-button primary-action" ${canExecute ? '' : 'disabled'}>
+                ${state.generationExecuting ? 'Generating…' : (state.generationInteractionPending ? 'Preparing provider request…' : 'Generate Chapter Candidate')}
+              </button>
+            </div>
+            <div id="workspace-generation-progress-region">${generationProgressMarkup}</div>
           </div>
         </section>
 
@@ -1154,10 +1335,12 @@
     const resetPosition = () => {
       state.generationBookNumber = Number(bookInput?.value || 1);
       state.generationChapterNumber = Number(chapterInput?.value || 1);
+      void rememberWorkspacePosition(state.generationBookNumber, state.generationChapterNumber, { rerender: false });
       state.generationReadiness = null;
       state.generationResult = null;
       state.generationError = '';
       state.generationIdempotencyKey = '';
+      state.authorReviewGenerationProgress = null;
       renderGenerationPanel(bootstrap, { refresh: true });
     };
     bookInput?.addEventListener('change', resetPosition);
@@ -1241,7 +1424,7 @@
       provider_status: () => { void renderProviderStatusPanel(manifest, bootstrap); },
       runtime_storage_preview: () => renderRuntimeStoragePreview(manifest, context, bootstrap),
       archive: () => renderArchiveView(manifest, wizard),
-      memory_continuity: () => renderDisabled('Continuity', 'Continuity will become available when accepted manuscript chapters can be carried forward as established story history.'),
+      author_voice: () => { void renderAuthorVoicePanel(); },
       validation: () => { void renderAuthorReviewPanel(manifest, context, bootstrap); },
       output: () => renderExportReadinessPanel(manifest, context, bootstrap)
     };
@@ -1255,9 +1438,132 @@
     renderer();
   }
 
+  async function renderAuthorVoicePanel() {
+    setHeading("Author's Voice");
+    mainPanel.innerHTML = `
+      <section class="workspace-panel author-voice-panel">
+        <p class="eyebrow">Accepted Book Voice</p>
+        <h2>Author's Voice</h2>
+        <p>Italus learns a compact style signature only from chapters you accepted and committed to Approved Continuity. Your manuscript prose remains in Approved Continuity and is never copied into this profile.</p>
+        <div class="workspace-loading"><span class="workspace-spinner" aria-hidden="true"></span> Reading accepted chapter signatures…</div>
+      </section>`;
+    try {
+      const selectedGeneration = String(state.authorReviewGenerationId || '').trim();
+      const voiceUrl = `/api/projects/${encodeURIComponent(projectId)}/author-voice${selectedGeneration ? `?generation_id=${encodeURIComponent(selectedGeneration)}` : ''}`;
+      const result = await apiFetch(voiceUrl);
+      const sync = result.sync || {};
+      const projection = result.projection || {};
+      const books = Array.isArray(sync.books) ? sync.books : [];
+      const insightByBook = new Map((Array.isArray(result.book_insights) ? result.book_insights : []).map((item) => [Number(item.book_number), item]));
+      const baseline = sync.designated_baseline || null;
+      const genre = projection.declared_genre || {};
+      mainPanel.innerHTML = `
+        <section class="workspace-panel author-voice-panel">
+          <p class="eyebrow">Accepted Book Voice</p>
+          <h2>Author's Voice</h2>
+          <p>The finished prose you approve defines this project's voice. Italus stores compact measurements and guidance, while Approved Continuity remains the only source of accepted manuscript text.</p>
+          <div class="workspace-stats author-voice-stats">
+            ${statCard('Accepted Chapters', String(sync.active_signature_count || 0))}
+            ${statCard('Declared Genre', labelFor(genre.genre || 'Not set'))}
+            ${statCard('Project Baseline', baseline ? `Book ${baseline.book_number}` : 'Not established')}
+            ${statCard('Raw Prose Copied', 'No')}
+          </div>
+          <section class="author-voice-layers">
+            <h3>Voice layers used for generation</h3>
+            <ol>
+              <li><strong>Core Author Voice</strong> — genre-neutral tendencies from completed book baselines.</li>
+              <li><strong>Genre Adaptation</strong> — ${escapeHtml(genre.genre || 'the project genre')} from Project Settings, never guessed from prose.</li>
+              <li><strong>Project Book Baseline</strong> — ${baseline ? `Book ${escapeHtml(String(baseline.book_number))}` : 'the first completed book will become the baseline automatically'}.</li>
+              <li><strong>Current Book Tendency</strong> — accepted earlier chapters in the book being written.</li>
+            </ol>
+          </section>
+          <section>
+            <div class="workspace-section-heading"><div><h3>Books</h3><p>A book becomes eligible only when every planned chapter has Approved Continuity.</p></div></div>
+            <div class="author-voice-book-list">
+              ${books.map((book) => {
+                const insight = insightByBook.get(Number(book.book_number)) || {};
+                const confidence = insight.evidence_confidence || {};
+                const accepted = insight.accepted_voice || {};
+                const provisional = insight.provisional_draft || null;
+                const tendencies = Array.isArray(accepted.creative_tendencies) ? accepted.creative_tendencies : [];
+                const technical = insight.technical_details || {};
+                const acceptedMetrics = technical.accepted_metrics || {};
+                const provisionalMetrics = technical.provisional_metrics || {};
+                return `
+                <details class="workspace-stat-card author-voice-book">
+                  <summary>
+                    <span class="author-voice-book-summary-copy">
+                      <span>BOOK ${escapeHtml(String(book.book_number))}</span>
+                      <strong>${escapeHtml(String(book.committed_chapters))} of ${escapeHtml(String(book.expected_chapters))} chapters</strong>
+                      <small>${escapeHtml(confidence.label || (book.voice_complete ? 'Established evidence' : 'Voice not established'))}</small>
+                    </span>
+                    <span class="author-voice-disclosure" aria-hidden="true">⌄</span>
+                  </summary>
+                  <div class="author-voice-book-body">
+                    <section>
+                      <h4>Accepted voice</h4>
+                      <p>${escapeHtml(accepted.message || 'Accepted voice will appear after a chapter enters Approved Continuity.')}</p>
+                      ${confidence.message ? `<p class="author-voice-confidence"><strong>${escapeHtml(confidence.label || 'Evidence')}</strong> — ${escapeHtml(confidence.message)}</p>` : ''}
+                      ${tendencies.length ? `<dl class="author-voice-tendencies">${tendencies.map((item) => `<div><dt>${escapeHtml(item.label || '')}</dt><dd>${escapeHtml(item.description || '')}</dd></div>`).join('')}</dl>` : '<p>No accepted creative tendencies are available yet.</p>'}
+                    </section>
+                    ${provisional ? `<section class="author-voice-provisional">
+                      <h4>Current draft preview</h4>
+                      <p>${escapeHtml(provisional.message || '')}</p>
+                      ${(Array.isArray(provisional.creative_observations) ? provisional.creative_observations : []).length ? `<ul>${provisional.creative_observations.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : ''}
+                    </section>` : ''}
+                    <details class="author-voice-technical">
+                      <summary>Technical details</summary>
+                      <p>Compact measurements only. Manuscript prose remains in Approved Continuity.</p>
+                      <dl>${Object.entries(acceptedMetrics).map(([key, value]) => `<div><dt>${escapeHtml(labelFor(key.replaceAll('_', ' ')))}</dt><dd>${escapeHtml(String(value))}</dd></div>`).join('')}</dl>
+                      ${Object.keys(provisionalMetrics).length ? `<h5>Current draft measurements</h5><dl>${Object.entries(provisionalMetrics).map(([key, value]) => `<div><dt>${escapeHtml(labelFor(key.replaceAll('_', ' ')))}</dt><dd>${escapeHtml(String(value))}</dd></div>`).join('')}</dl>` : ''}
+                    </details>
+                    <button type="button" class="secondary" data-author-voice-baseline="${escapeHtml(String(book.book_number))}" ${book.voice_complete ? '' : 'disabled'}>
+                      ${baseline && Number(baseline.book_number) === Number(book.book_number) ? 'Current baseline' : 'Use as project baseline'}
+                    </button>
+                  </div>
+                </details>`;
+              }).join('')}
+            </div>
+          </section>
+          <div class="workspace-actions">
+            <button type="button" id="author-voice-refresh" class="primary">Refresh from Approved Continuity</button>
+          </div>
+          <div id="author-voice-message" class="workspace-inline-notice" role="status"></div>
+        </section>`;
+      document.getElementById('author-voice-refresh')?.addEventListener('click', async () => {
+        const message = document.getElementById('author-voice-message');
+        if (message) message.textContent = 'Refreshing accepted chapter signatures…';
+        try {
+          await apiFetch(`/api/projects/${encodeURIComponent(projectId)}/author-voice/refresh`, { method: 'POST' });
+          await renderAuthorVoicePanel();
+        } catch (error) { if (message) message.textContent = error.message || String(error); }
+      });
+      mainPanel.querySelectorAll('[data-author-voice-baseline]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const bookNumber = Number(button.dataset.authorVoiceBaseline || 0);
+          if (!bookNumber || button.disabled) return;
+          button.disabled = true;
+          try {
+            await apiFetch(`/api/projects/${encodeURIComponent(projectId)}/author-voice/baseline`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ book_number: bookNumber })
+            });
+            await renderAuthorVoicePanel();
+          } catch (error) {
+            const message = document.getElementById('author-voice-message');
+            if (message) message.textContent = error.message || String(error);
+            button.disabled = false;
+          }
+        });
+      });
+    } catch (error) {
+      mainPanel.innerHTML = `<section class="workspace-panel"><h2>Author's Voice</h2><div class="workspace-error">${escapeHtml(error.message || String(error))}</div></section>`;
+    }
+  }
+
   async function renderEnginePanel() {
     setHeading('Engine');
-    mainPanel.innerHTML = '<div class="workspace-content"><p class="placeholder">Checking the local semantic engine…</p></div>';
+    mainPanel.innerHTML = '<div class="workspace-content"><p class="placeholder">Loading the last engine check…</p></div>';
     let status;
     try {
       status = await apiFetch('/api/engine/local-semantic/status', { cache: 'no-store' });
@@ -1267,6 +1573,13 @@
     }
     if (state.activeSection !== 'engine') return;
     const readiness = status.startup_readiness || {};
+    const checkedAt = Date.parse(readiness.checked_at || '');
+    const lastChecked = Number.isFinite(checkedAt)
+      ? new Date(checkedAt).toLocaleString(undefined, {
+          year: 'numeric', month: 'short', day: 'numeric',
+          hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short'
+        })
+      : readiness.checked ? 'Time unavailable' : 'Not checked yet';
     const ready = readiness.ready === true;
     const reason = String(readiness.reason || (status.configured ? 'not_checked' : 'local_model_not_configured'));
     const installed = readiness.model_installed === true;
@@ -1276,6 +1589,7 @@
         <h3>Ollama / Local Semantic Model</h3>
         <div class="workspace-author-review-check-grid">
           ${definition('Overall Status', ready ? 'READY' : 'NOT READY')}
+          ${definition('Last checked', lastChecked)}
           ${definition('Ollama Reachable', readiness.service_reachable === true ? 'Yes' : 'No')}
           ${definition('Configured Model', status.model || 'Not configured')}
           ${definition('Model Installed', installed ? 'Yes' : 'No')}
@@ -1358,46 +1672,40 @@
       projectContextSummary = 'Waiting on Canon — complete the required Canon before Project Context can be prepared.';
     }
 
-    const plannedBooks = libraryBooks
-      .filter((item) =>
-        number(item.planned_chapters) > 0
-        || !['', 'not_ready'].includes(String(item.approval_status || '').trim().toLowerCase())
-      )
-      .sort((a, b) => number(b.book_number) - number(a.book_number));
-
-    const latestChapter = libraryChapters
-      .slice()
-      .sort((a, b) =>
-        number(b.book_number) - number(a.book_number)
-        || number(b.chapter_number) - number(a.chapter_number)
-      )[0] || null;
-
-    const latestBookNumber = latestChapter
-      ? number(latestChapter.book_number)
-      : (plannedBooks[0] ? number(plannedBooks[0].book_number) : 0);
-    const latestBook = libraryBooks.find((item) => number(item.book_number) === latestBookNumber) || {};
-    const latestBookTitle = String(latestBook.title || '').trim();
-    const latestBookDisplay = latestBookNumber
-      ? `Book ${latestBookNumber}${latestBookTitle ? ` — ${latestBookTitle}` : ''}`
+    const projectedPosition = (authorLibrary || {}).active_position || (bootstrap || {}).active_position || {};
+    const activeBookNumber = Number(projectedPosition.book_number || state.activeBookNumber || 1);
+    const activeChapterNumber = Number(projectedPosition.chapter_number || state.activeChapterNumber || 1);
+    const activeBook = libraryBooks.find((item) => Number(item.book_number) === activeBookNumber) || {};
+    const activeChapter = libraryChapters.find((item) =>
+      Number(item.book_number) === activeBookNumber
+      && Number(item.chapter_number) === activeChapterNumber
+    ) || null;
+    const activeBookTitle = String(activeBook.title || '').trim();
+    const activeBookDisplay = activeBookNumber
+      ? `Book ${activeBookNumber}${activeBookTitle && activeBookTitle !== `Book ${activeBookNumber}` ? ` — ${activeBookTitle}` : ''}`
       : 'No Book Plan activity recorded';
 
     const bookPlanningSummary = !libraryLoaded
       ? 'Loading Book and Chapter planning summary…'
-      : latestBookNumber
-        ? `${latestBookDisplay} · ${bookPlanApprovalStatusLabel(latestBook.approval_status || 'not_ready')} · ${number(latestBook.planned_chapters)} / ${number(latestBook.target_chapters || manifest.chapters_per_book)} chapters planned`
+      : activeBookNumber
+        ? `${activeBookDisplay} · ${bookPlanApprovalStatusLabel(activeBook.approval_status || 'not_ready')} · ${number(activeBook.planned_chapters)} / ${number(activeBook.target_chapters || manifest.chapters_per_book)} chapters planned`
         : 'No Book Plan or Chapter Plan activity is recorded yet.';
 
-    const latestChapterSummary = !libraryLoaded
-      ? 'Loading latest planned Chapter…'
-      : latestChapter
-        ? `Book ${number(latestChapter.book_number)}, Chapter ${number(latestChapter.chapter_number)} — ${chapterPlanningStatusLabel(latestChapter.status || 'draft')}`
-        : 'No Chapter Plan has been created yet.';
+    const activeChapterSummary = !libraryLoaded
+      ? 'Loading active planned Chapter…'
+      : activeChapter
+        ? `${chapterCompactText(activeChapter.book_number, activeChapter.chapter_number, activeChapter.chapter_title || activeChapter.title)} — ${chapterPlanningStatusLabel(activeChapter.status || 'draft')}`
+        : `${chapterCompactText(activeBookNumber, activeChapterNumber)} — no saved Chapter Plan yet`;
 
     const planningCoverageSummary = !libraryLoaded
       ? 'Loading planning coverage…'
-      : latestBookNumber
-        ? `${number(latestBook.planned_chapters)} / ${number(latestBook.target_chapters || manifest.chapters_per_book)} chapters planned in Book ${latestBookNumber}`
+      : activeBookNumber
+        ? `${number(activeBook.planned_chapters)} / ${number(activeBook.target_chapters || manifest.chapters_per_book)} chapters planned in Book ${activeBookNumber}`
         : `0 / ${number(manifest.chapters_per_book)} chapters planned`;
+    const approvedContinuityCount = Number((authorLibrary || {}).approved_continuity_count || 0);
+    const approvedContinuitySummary = approvedContinuityCount
+      ? `${number(approvedContinuityCount)} chapter${approvedContinuityCount === 1 ? '' : 's'} Accepted and committed to Approved Continuity.`
+      : 'No chapters have been accepted and committed to Approved Continuity yet.';
 
     const seriesName = String(manifest.series_name || manifest.project_name || 'This project').trim();
     const seriesPlanSummary = number(manifest.book_count) === 1
@@ -1441,7 +1749,7 @@
       }
       if (chapterIssues.length) {
         const issue = chapterIssues[0];
-        attention.push(`Book ${number(issue.book_number)}, Chapter ${number(issue.chapter_number)} planning needs review: ${chapterPlanningStatusLabel(issue.status || 'outdated')}.`);
+        attention.push(`${chapterCompactText(issue.book_number, issue.chapter_number)} planning needs review: ${chapterPlanningStatusLabel(issue.status || 'outdated')}.`);
       }
     }
 
@@ -1501,10 +1809,10 @@
             <h3>Writing Position</h3>
             <div class="workspace-author-metric-list">
               <div><strong>Series Plan</strong><span>${escapeHtml(seriesPlanSummary)}</span></div>
-              <div><strong>Latest Planned Book</strong><span>${escapeHtml(latestBookDisplay)}</span></div>
-              <div><strong>Latest Planned Chapter</strong><span>${escapeHtml(latestChapterSummary)}</span></div>
+              <div><strong>Active Planned Book</strong><span>${escapeHtml(activeBookDisplay)}</span></div>
+              <div><strong>Active Planned Chapter</strong><span>${escapeHtml(activeChapterSummary)}</span></div>
               <div><strong>Planning Coverage</strong><span>${escapeHtml(planningCoverageSummary)}</span></div>
-              <div><strong>Author-Accepted Chapters</strong><span>Available after chapter review and acceptance are enabled.</span></div>
+              <div><strong>Author-Accepted Chapters</strong><span>${escapeHtml(approvedContinuitySummary)}</span></div>
             </div>
           </article>
         </section>
@@ -1865,7 +2173,7 @@
 
     const singleLifetimeCost = summary.cumulative_cost_available
       ? definition(
-          'Project Lifetime Recorded Cost',
+          'Calculated Project Cost',
           formatMoney(summary.actual_cost, summary.currency)
         )
       : '';
@@ -1959,6 +2267,10 @@
           ${singleLifetimeCost}
           ${currencyRows}
         </dl>
+        <p class="placeholder">
+          Calculated from provider-reported token usage and the immutable prices saved by Italus for each call.
+          This total is not marked as invoice-confirmed until a future invoice reconciliation is recorded.
+        </p>
         ${mixedCurrencyWarning}
         <details class="workspace-technical-details" open>
           <summary>Billing History</summary>
@@ -2197,8 +2509,8 @@
     bindWorkspaceProjectModelControl(providerSummary, budget, manifest);
   }
 
-  async function ensureAuthorLibrary() {
-    if (state.authorLibrary) return state.authorLibrary;
+  async function ensureAuthorLibrary(forceRefresh = false) {
+    if (state.authorLibrary && !forceRefresh) return state.authorLibrary;
     if (state.authorLibraryLoading) {
       while (state.authorLibraryLoading) {
         await new Promise((resolve) => window.setTimeout(resolve, 25));
@@ -2306,6 +2618,8 @@
     setHeading('Library — Books');
     const books = (((library || {}).universal || {}).books || {});
     const items = Array.isArray(books.items) ? books.items : [];
+    const activeBookNumber = Number(((library || {}).active_position || {}).book_number || state.activeBookNumber || 1);
+    const visibleItems = items.filter((book) => Number(book.book_number) === activeBookNumber);
     const planned = Number(books.planned_count || 0);
     const expected = Number(books.expected_count || 0);
     const summary = `
@@ -2315,10 +2629,23 @@
         ${statCard('Genre', labelFor(library.genre || '—'))}
         ${statCard('Token Usage', ((library.budget || {}).actual_usage_available ? 'Tracked' : 'Not yet tracked'))}
       </div>
+      <label class="workspace-field">Active Book
+        <select id="library-active-book">
+          ${items.map((book) => `<option value="${number(book.book_number)}" ${Number(book.book_number) === activeBookNumber ? 'selected' : ''}>${escapeHtml(`Book ${number(book.book_number)}${book.title ? ` — ${book.title}` : ''}`)}</option>`).join('')}
+        </select>
+      </label>
     `;
-    const cards = items.map((book) => {
+    const cards = visibleItems.map((book) => {
       const pct = Number(book.planning_percent || 0);
-      const active = book.active_chapter ? `Chapter ${number(book.active_chapter)}` : 'Not yet planned';
+      const activeChapter = book.active_chapter
+        ? ((((library || {}).universal || {}).chapters || {}).items || []).find((item) =>
+            Number(item.book_number) === Number(book.book_number)
+            && Number(item.chapter_number) === Number(book.active_chapter)
+          )
+        : null;
+      const active = book.active_chapter
+        ? chapterCompactText(book.book_number, book.active_chapter, (activeChapter || {}).chapter_title || (activeChapter || {}).title, false)
+        : 'Not yet planned';
       const tokens = Number(book.estimated_tokens || 0);
       return `
         <article class="library-card">
@@ -2339,9 +2666,14 @@
     }).join('') || `<p class="placeholder">No Book Plan entries exist yet.</p>`;
 
     mainPanel.innerHTML = `<div class="workspace-content library-author-view">
-      ${librarySection('Series Progress', 'A planning view of the current series. Draft completion is intentionally separate from planning progress.', summary)}
-      ${librarySection('Books', 'Book titles, planning coverage, approval state, and configured budget estimates.', `<div class="library-card-list">${cards}</div>`)}
+      ${librarySection('Series Progress', 'Choose the book you are actively developing. Italus keeps other planned books available without treating the highest-numbered draft as current.', summary)}
+      ${librarySection('Active Book', 'Planning coverage, approval state, and configured budget estimates for the selected book.', `<div class="library-card-list">${cards}</div>`)}
     </div>`;
+    document.getElementById('library-active-book')?.addEventListener('change', (event) => {
+      const nextBook = Number(event.target.value || 1);
+      const book = items.find((item) => Number(item.book_number) === nextBook) || {};
+      void rememberWorkspacePosition(nextBook, Number(book.active_chapter || 1));
+    });
   }
 
   function chapterPlanningStatusLabel(status) {
@@ -2361,11 +2693,13 @@
     const books = (((library || {}).universal || {}).books || {});
     const items = Array.isArray(chapters.items) ? chapters.items : [];
     const bookItems = Array.isArray(books.items) ? books.items : [];
+    const activeBookNumber = Number(((library || {}).active_position || {}).book_number || state.activeBookNumber || 1);
+    const visibleItems = items.filter((chapter) => Number(chapter.book_number) === activeBookNumber);
     const bookTitleByNumber = new Map(
       bookItems.map((book) => [Number(book.book_number || 0), String(book.title || '').trim()])
     );
-    const expected = Number(chapters.expected_count || 0);
-    const planned = Number(chapters.planned_count || 0);
+    const expected = Number(books.chapters_per_book || 0);
+    const planned = visibleItems.length;
     const pct = expected > 0 ? Math.min(100, (planned / expected) * 100) : 0;
     const overview = `
       <div class="workspace-stat-grid library-stat-grid">
@@ -2373,8 +2707,13 @@
         ${statCard('Planning Coverage', `${pct.toFixed(1)}%`)}
       </div>
       ${libraryProgress(pct, 'Overall chapter planning coverage')}
+      <label class="workspace-field">Active Book
+        <select id="library-active-book">
+          ${bookItems.map((book) => `<option value="${number(book.book_number)}" ${Number(book.book_number) === activeBookNumber ? 'selected' : ''}>${escapeHtml(`Book ${number(book.book_number)}${book.title ? ` — ${book.title}` : ''}`)}</option>`).join('')}
+        </select>
+      </label>
     `;
-    const cards = items.map((chapter) => {
+    const cards = visibleItems.map((chapter) => {
       const bookNumber = Number(chapter.book_number || 0);
       const bookTitle = bookTitleByNumber.get(bookNumber) || '';
       const bookLabel = bookTitle ? `Book ${number(bookNumber)} — ${bookTitle}` : `Book ${number(bookNumber)}`;
@@ -2383,7 +2722,10 @@
           <header>
             <div>
               <span class="library-chapter-book-context">${escapeHtml(bookLabel)}</span>
-              <h4>${escapeHtml(chapter.title || `Chapter ${number(chapter.chapter_number)}`)}</h4>
+              ${chapterIdentityMarkup(bookNumber, chapter.chapter_number, {
+                title: chapter.chapter_title || chapter.title || '',
+                decorator: chapter.chapter_decorator || 'none'
+              }, 'compact')}
             </div>
             <div class="library-card-status">${statusBadge(chapterPlanningStatusLabel(chapter.status))}</div>
           </header>
@@ -2392,14 +2734,21 @@
             <div><strong>Assigned Events</strong><span>${number(chapter.event_count)}</span></div>
             <div><strong>Saved Version</strong><span>${number(chapter.revision)}</span></div>
           </div>
+          ${(chapter.selected_canon_labels || []).length ? `<div class="library-chapter-detail-block"><strong>Canon Used</strong><div class="library-chip-list">${chapter.selected_canon_labels.map((label) => `<span>${escapeHtml(label)}</span>`).join('')}</div></div>` : ''}
+          ${(chapter.assigned_event_labels || []).length ? `<div class="library-chapter-detail-block"><strong>Events Used</strong><div class="library-readable-text"><ul>${chapter.assigned_event_labels.map((label) => `<li>${escapeHtml(label)}</li>`).join('')}</ul></div></div>` : ''}
           ${chapter.kickoff ? `<p class="library-excerpt"><strong>Kickoff:</strong> ${escapeHtml(chapter.kickoff)}</p>` : ''}
         </article>
       `;
     }).join('') || `<p class="placeholder">No Chapter Plans have been saved yet.</p>`;
     mainPanel.innerHTML = `<div class="workspace-content library-author-view">
-      ${librarySection('Chapter Planning Progress', 'Planning coverage reflects saved Chapter Plans, not manuscript completion.', overview)}
-      ${librarySection('Chapters', 'Saved Chapter Plans across the series.', `<div class="library-card-list">${cards}</div>`)}
+      ${librarySection('Chapter Planning Progress', 'Planning coverage reflects saved Chapter Plans in the active book, not manuscript completion.', overview)}
+      ${librarySection('Chapters', 'Saved Chapter Plans in the active book.', `<div class="library-card-list">${cards}</div>`)}
     </div>`;
+    document.getElementById('library-active-book')?.addEventListener('change', (event) => {
+      const nextBook = Number(event.target.value || 1);
+      const book = bookItems.find((item) => Number(item.book_number) === nextBook) || {};
+      void rememberWorkspacePosition(nextBook, Number(book.active_chapter || 1));
+    });
   }
 
   function renderAuthorLibraryScenes(library) {
@@ -2433,10 +2782,15 @@
     </div>`;
   }
 
-  function libraryRecordHeading(record) {
+  function libraryReferenceLabel(value, library) {
+    const key = String(value || '').trim();
+    return String((((library || {}).reference_labels || {})[key]) || key);
+  }
+
+  function libraryRecordHeading(record, library) {
     return String(
       record.name || record.title || record.label || record.event_summary ||
-      record.story_code || record.internal_id || record.item_id || 'Canon Record'
+      record.story_code || libraryReferenceLabel(record.internal_id || record.item_id, library) || 'Canon Record'
     );
   }
 
@@ -2452,21 +2806,27 @@
     return escapeHtml(String(value || '')).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   }
 
-  function libraryFormattedText(value) {
+  function libraryFormattedText(value, library) {
     if (value === undefined || value === null || value === '') {
       return '<span class="library-readable-empty">—</span>';
     }
 
     if (Array.isArray(value)) {
       if (!value.length) return '<span class="library-readable-empty">—</span>';
-      return `<div class="library-readable-text"><ul>${value.map((item) => `<li>${libraryInlineRichText(formatCell(item))}</li>`).join('')}</ul></div>`;
+      return `<div class="library-readable-text"><ul>${value.map((item) => {
+        const display = item && typeof item === 'object'
+          ? libraryReferenceLabel(item.label || item.name || item.record_id || item.internal_id || formatCell(item), library)
+          : libraryReferenceLabel(item, library);
+        return `<li>${libraryInlineRichText(display)}</li>`;
+      }).join('')}</ul></div>`;
     }
 
     if (value && typeof value === 'object') {
-      return `<div class="library-readable-text"><p>${libraryInlineRichText(formatCell(value))}</p></div>`;
+      const display = libraryReferenceLabel(value.label || value.name || value.record_id || value.internal_id || formatCell(value), library);
+      return `<div class="library-readable-text"><p>${libraryInlineRichText(display)}</p></div>`;
     }
 
-    const text = String(value).replace(/\r\n/g, '\n').trim();
+    const text = libraryReferenceLabel(value, library).replace(/\r\n/g, '\n').trim();
     if (!text) return '<span class="library-readable-empty">—</span>';
 
     const lines = text.split('\n');
@@ -2531,9 +2891,9 @@
         return value !== undefined && value !== null && value !== '';
       });
       return `<article class="library-card compact">
-        <header><div><span class="library-kicker">${escapeHtml(collection.label)}</span><h4>${escapeHtml(libraryRecordHeading(record))}</h4></div></header>
+        <header><div><span class="library-kicker">${escapeHtml(collection.label)}</span><h4>${escapeHtml(libraryRecordHeading(record, library))}</h4></div></header>
         <dl class="library-record-fields">
-          ${fields.map((field) => `<div><dt>${escapeHtml(labelFor(field))}</dt><dd>${libraryFormattedText(record[field])}</dd></div>`).join('')}
+          ${fields.map((field) => `<div><dt>${escapeHtml(labelFor(field))}</dt><dd>${libraryFormattedText(record[field], library)}</dd></div>`).join('')}
         </dl>
       </article>`;
     }).join('') || `<p class="placeholder">No ${escapeHtml(collection.label)} records have been added yet.</p>`;
@@ -2556,10 +2916,10 @@
     const body = fields.map((field) => {
       const value = answers[field.field_id];
       if (value === undefined || value === null || value === '') return '';
-      return `<article class="library-reference-card"><strong>${escapeHtml(field.label || labelFor(field.field_id))}</strong>${libraryFormattedText(value)}</article>`;
+      return `<article class="library-reference-card"><strong>${escapeHtml(field.label || labelFor(field.field_id))}</strong>${libraryFormattedText(value, library)}</article>`;
     }).join('') || `<p class="placeholder">No authored values have been saved in this Canon reference section yet.</p>`;
     mainPanel.innerHTML = `<div class="workspace-content library-author-view">
-      ${librarySection(`${reference.label} Overview`, reference.purpose || 'Genre-specific Canon guidance.', reference.author_guidance ? `<div class="library-guidance">${libraryFormattedText(reference.author_guidance)}</div>` : '')}
+      ${librarySection(`${reference.label} Overview`, reference.purpose || 'Genre-specific Canon guidance.', reference.author_guidance ? `<div class="library-guidance">${libraryFormattedText(reference.author_guidance, library)}</div>` : '')}
       ${librarySection(reference.label, 'Review-only Canon reference for this project.', `<div class="library-reference-grid">${body}</div>`)}
     </div>`;
   }
@@ -3066,7 +3426,17 @@
         <div class="workspace-disabled-note">Add/Return updates Canon for This Book. Approve it when the selection is ready; later chapter-level additions or removals are handled from Chapter Planner.</div>
       </div>`;
 
-    document.getElementById('book-canon-book')?.addEventListener('change', (event) => { state.bookScopeBookNumber = Number(event.target.value || 1); state.bookScopeCatalog = null; state.bookScopeError = ''; void loadBookCanonPlanner(); });
+    document.getElementById('book-canon-book')?.addEventListener('change', (event) => {
+      state.bookScopeBookNumber = Number(event.target.value || 1);
+      void rememberWorkspacePosition(
+        state.bookScopeBookNumber,
+        state.activeBookNumber === state.bookScopeBookNumber ? state.activeChapterNumber : 1,
+        { rerender: false }
+      );
+      state.bookScopeCatalog = null;
+      state.bookScopeError = '';
+      void loadBookCanonPlanner();
+    });
     let filterTimer = null;
     document.getElementById('book-canon-query')?.addEventListener('input', (event) => { clearTimeout(filterTimer); filterTimer = setTimeout(() => { state.bookScopeQuery = String(event.target.value || '').trim(); void loadBookScopeCatalog(); }, 250); });
     document.getElementById('book-canon-show-future')?.addEventListener('change', (event) => { state.bookScopeIncludeFuture = event.target.checked === true; void loadBookScopeCatalog(); });
@@ -3374,6 +3744,8 @@
       : '';
     state.chapterPlanDraft = {
       key: chapterDraftKey(),
+      chapter_title: String(document.getElementById('chapter-plan-title')?.value ?? current.chapter_title ?? '').trim(),
+      chapter_decorator: String(document.getElementById('chapter-plan-decorator')?.value || current.chapter_decorator || 'none'),
       selected_canon_refs: selectedCanonRefs,
       pov,
       pov_type: povType,
@@ -3400,6 +3772,8 @@
     if (!draft || draft.key !== chapterDraftKey()) return savedChapter;
     return {
       ...savedChapter,
+      chapter_title: draft.chapter_title ?? savedChapter.chapter_title ?? '',
+      chapter_decorator: draft.chapter_decorator ?? savedChapter.chapter_decorator ?? 'none',
       selected_canon_refs: draft.selected_canon_refs || savedChapter.selected_canon_refs || [],
       pov: draft.pov || savedChapter.pov || [],
       pov_type: draft.pov_type ?? savedChapter.pov_type ?? '',
@@ -3584,7 +3958,19 @@
   function renderChapterPlanner(bootstrap) {
     setHeading('Chapter Planner');
 
-    const readOnly = bootstrap.read_only === true;
+    const plannerLibraryChapters = ((((state.authorLibrary || {}).universal || {}).chapters || {}).items || []);
+    const plannerLibraryBooks = ((((state.authorLibrary || {}).universal || {}).books || {}).items || []);
+    const plannerLibraryChapter = plannerLibraryChapters.find((item) =>
+      Number(item.book_number || 0) === Number(state.chapterPlanBookNumber || 1)
+      && Number(item.chapter_number || 0) === Number(state.chapterPlanChapterNumber || 1)
+    ) || {};
+    const plannerLocked = plannerLibraryChapter.planner_locked === true;
+    const continuityLocked = plannerLibraryChapter.continuity_locked === true;
+    const upstreamCorrectionLocked = plannerLibraryChapter.upstream_correction_locked === true;
+    const upstreamCorrection = plannerLibraryChapter.upstream_correction || {};
+    const continuityReopening = plannerLibraryChapter.continuity_reopening === true;
+    const continuityReopenMode = String(plannerLibraryChapter.continuity_reopen_mode || '');
+    const readOnly = bootstrap.read_only === true || plannerLocked;
     const loading = state.chapterPlanLoading === true || state.chapterPlanSaving === true;
     const manifest = bootstrap.manifest || {};
     const bookCount = Math.max(1, Number(manifest.book_count || 1));
@@ -3602,6 +3988,8 @@
     const savedChapter = response.chapter || {
       book_number: state.chapterPlanBookNumber,
       chapter_number: state.chapterPlanChapterNumber,
+      chapter_title: '',
+      chapter_decorator: 'none',
       lifecycle_state: 'draft',
       revision: 0,
       selected_canon_refs: [],
@@ -3619,6 +4007,8 @@
       generation_readiness: { ready: false, generation_enabled: false }
     };
     const chapter = chapterForRender(savedChapter);
+    const chapterTitle = String(chapter.chapter_title || '').trim();
+    const chapterDecorator = chapterDecoratorValue(chapter.chapter_decorator);
 
     const catalog = state.chapterPlanBookCatalog || { categories: [] };
     const effectiveScope = state.chapterPlanEffectiveScope || { selection_ids: [] };
@@ -4071,22 +4461,26 @@
             Book
             <select id="chapter-plan-book" ${loading ? 'disabled' : ''}>
               ${Array.from({ length: bookCount }, (_, index) => index + 1)
-                .map((bookNumber) => `
-                  <option value="${bookNumber}" ${bookNumber === state.chapterPlanBookNumber ? 'selected' : ''}>
-                    Book ${bookNumber}
-                  </option>
-                `).join('')}
+                .map((bookNumber) => {
+                  const libraryBook = plannerLibraryBooks.find((item) => Number(item.book_number || 0) === bookNumber) || {};
+                  const title = String(libraryBook.title || '').trim();
+                  return `<option value="${bookNumber}" ${bookNumber === state.chapterPlanBookNumber ? 'selected' : ''}>${escapeHtml(`Book ${bookNumber}${title ? ` — ${title}` : ''}`)}</option>`;
+                }).join('')}
             </select>
           </label>
           <label>
             Chapter
             <select id="chapter-plan-chapter" ${loading ? 'disabled' : ''}>
               ${Array.from({ length: chaptersPerBook }, (_, index) => index + 1)
-                .map((chapterNumber) => `
-                  <option value="${chapterNumber}" ${chapterNumber === state.chapterPlanChapterNumber ? 'selected' : ''}>
-                    Chapter ${chapterNumber}
-                  </option>
-                `).join('')}
+                .map((chapterNumber) => {
+                  const libraryChapter = plannerLibraryChapters.find((item) =>
+                    Number(item.book_number || 0) === Number(state.chapterPlanBookNumber)
+                    && Number(item.chapter_number || 0) === chapterNumber
+                  ) || {};
+                  const title = String(libraryChapter.chapter_title || '').trim();
+                  const locked = libraryChapter.continuity_locked === true;
+                  return `<option value="${chapterNumber}" ${chapterNumber === state.chapterPlanChapterNumber ? 'selected' : ''}>${escapeHtml(`Chapter ${chapterNumber}${title ? ` · ${title}` : ''}${locked ? ' — Approved Continuity' : ''}`)}</option>`;
+                }).join('')}
             </select>
           </label>
           <label>
@@ -4100,6 +4494,31 @@
             title="Reloads the saved Chapter Plan and current planning choices. Unsaved changes currently on screen are discarded."
             ${loading ? 'disabled' : ''}>${loading ? 'Loading…' : 'Refresh'}</button>
         </div>
+        ${continuityReopening ? `<div class="workspace-warning-note"><strong>Approved Continuity correction:</strong> ${continuityReopenMode === 'planner_and_text_correction' ? 'This plan is open for the approved chapter correction. Save the amended plan, update Chapter Knowledge, then revalidate the existing draft.' : 'This correction is text-only. The Chapter Plan remains locked.'}</div>` : upstreamCorrectionLocked ? `<div class="workspace-warning-note"><strong>Earlier chapter correction in progress:</strong> Book ${escapeHtml(number(upstreamCorrection.book_number || 0))}, Chapter ${escapeHtml(number(upstreamCorrection.chapter_number || 0))} must be recommitted before this later Chapter Plan can change. This chapter remains available for reference.</div>` : continuityLocked ? '<div class="workspace-success-note"><strong>Approved Continuity:</strong> This Chapter Plan remains available for reference, but its authoring controls are locked. Choose another chapter to continue planning.</div>' : ''}
+
+        <section class="chapter-title-composer" aria-labelledby="chapter-title-composer-label">
+          <div class="chapter-title-preview" id="chapter-title-preview">
+            <span class="chapter-title-number" id="chapter-title-composer-label">CHAPTER ${number(state.chapterPlanChapterNumber)}</span>
+            <span class="chapter-title-decorator" id="chapter-title-preview-decorator" aria-hidden="true" ${chapterTitle && chapterDecorator !== 'none' ? '' : 'hidden'}>${escapeHtml(chapterDecoratorGlyph(chapterDecorator))}</span>
+            <h2 class="chapter-title-name" id="chapter-title-preview-name" ${chapterTitle ? '' : 'hidden'}>${escapeHtml(chapterTitle)}</h2>
+          </div>
+          <div class="chapter-title-fields">
+            <label class="chapter-planner-field">
+              Chapter title (optional)
+              <input id="chapter-plan-title" type="text" maxlength="200"
+                value="${escapeHtml(chapterTitle)}"
+                placeholder="Example: Storm on the Horizon"
+                ${readOnly || loading ? 'disabled' : ''}>
+            </label>
+            <label class="chapter-planner-field">
+              Chapter decorator (optional)
+              <select id="chapter-plan-decorator" ${readOnly || loading ? 'disabled' : ''}>
+                ${chapterDecoratorOptions().map(([value, label]) => `<option value="${escapeHtml(value)}" ${chapterDecorator === value ? 'selected' : ''}>${escapeHtml(label)}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          <p class="placeholder chapter-title-help">The title and ornament are display metadata. They are not manuscript prose and do not change generation or validation authority.</p>
+        </section>
 
         <details id="chapter-selected-section" class="chapter-planner-card planner-selected-summary" open>
           <summary>
@@ -4234,6 +4653,7 @@
           </label>
           <label class="chapter-planner-field">
             Optional restrictions — one per line
+            <small>Enter one complete restriction per line. Let long text wrap automatically; do not press Enter within a restriction.</small>
             <textarea id="chapter-plan-restrictions" ${readOnly || loading ? 'disabled' : ''}
               placeholder="Do not reveal…">${escapeHtml((chapter.restrictions || []).join('\n'))}</textarea>
           </label>
@@ -4520,14 +4940,8 @@
             ${knowledgePackUnlockRows || '<div class="workspace-disabled-note">No selected Canon items need an early-use decision.</div>'}
           </div>
 
-          ${state.chapterPlanChapterNumber > 1
-            ? `<label class="chapter-planner-field">
-                Optional previous-chapter ending context
-                <textarea id="chapter-knowledge-pack-prior-ending"
-                  ${readOnly || loading || knowledgePackBusy ? 'disabled' : ''}
-                  maxlength="8000"
-                  placeholder="Optional ending excerpt or reminder from the previous chapter.">${escapeHtml(state.chapterPriorEndingContext || '')}</textarea>
-              </label>`
+          ${state.chapterKnowledgePackError
+            ? `<div class="workspace-error-note chapter-pack-next-step"><strong>Chapter Knowledge was not prepared.</strong> ${escapeHtml(state.chapterKnowledgePackError)} Review the message, correct the saved plan if needed, and try again.</div>`
             : ''}
 
           ${(knowledgePackTokens.chapter_knowledge_pack_estimated_tokens || 0) > 0
@@ -4590,6 +5004,7 @@
     document.getElementById('chapter-plan-book')?.addEventListener('change', (event) => {
       state.chapterPlanBookNumber = Number(event.target.value || 1);
       state.chapterPlanChapterNumber = 1;
+      void rememberWorkspacePosition(state.chapterPlanBookNumber, 1, { rerender: false });
       state.chapterPlan = null;
       state.chapterPlanBookCatalog = null;
       state.chapterPlanEffectiveScope = null;
@@ -4599,7 +5014,7 @@
       state.storyControls = null;
       state.plannerRevealCatalog = null;
       state.chapterKnowledgePack = null;
-      state.chapterPriorEndingContext = '';
+      state.chapterKnowledgePackError = '';
       state.chapterPlanEventCandidates = null;
       state.chapterPlanPossibleDirections = null;
       state.chapterPlanAnchorEventId = '';
@@ -4611,13 +5026,14 @@
     });
     document.getElementById('chapter-plan-chapter')?.addEventListener('change', (event) => {
       state.chapterPlanChapterNumber = Number(event.target.value || 1);
+      void rememberWorkspacePosition(state.chapterPlanBookNumber, state.chapterPlanChapterNumber, { rerender: false });
       state.chapterPlan = null;
       state.chapterPlanEffectiveScope = null;
       state.chapterPlanIntentResult = null;
       state.chapterPlanIntentQuery = '';
       state.storyControls = null;
       state.chapterKnowledgePack = null;
-      state.chapterPriorEndingContext = '';
+      state.chapterKnowledgePackError = '';
       state.chapterPlanEventCandidates = null;
       state.chapterPlanPossibleDirections = null;
       clearChapterPlannerDraft();
@@ -4753,8 +5169,6 @@
       });
     });
     document.getElementById('chapter-knowledge-pack-compile')?.addEventListener('click', () => {
-      const priorEnding = document.getElementById('chapter-knowledge-pack-prior-ending');
-      state.chapterPriorEndingContext = String(priorEnding?.value || state.chapterPriorEndingContext || '');
       if (state.chapterPlanDraftDirty) {
         showChapterSaveRequiredModal('prepare Chapter Knowledge');
         return;
@@ -4817,10 +5231,13 @@
       });
     });
 
-    mainPanel.querySelectorAll('#chapter-plan-kickoff, #chapter-plan-objective, #chapter-plan-restrictions, #chapter-pov-omniscient-style, [data-chapter-event-position], [data-chapter-event-role], [data-chapter-event-relationship], [data-chapter-event-anchor], [data-chapter-event-objective], [data-chapter-hide-name], [data-chapter-presentation-name], [data-chapter-event-presentation], [data-story-control-ref], #story-control-type, #story-control-subject, #story-control-instruction, #story-control-certainty, #story-control-presentation, #story-control-weight').forEach((node) => {
+    mainPanel.querySelectorAll('#chapter-plan-title, #chapter-plan-decorator, #chapter-plan-kickoff, #chapter-plan-objective, #chapter-plan-restrictions, #chapter-pov-omniscient-style, [data-chapter-event-position], [data-chapter-event-role], [data-chapter-event-relationship], [data-chapter-event-anchor], [data-chapter-event-objective], [data-chapter-hide-name], [data-chapter-presentation-name], [data-chapter-event-presentation], [data-story-control-ref], #story-control-type, #story-control-subject, #story-control-instruction, #story-control-certainty, #story-control-presentation, #story-control-weight').forEach((node) => {
       node.addEventListener(node.tagName === 'TEXTAREA' || node.tagName === 'INPUT' ? 'input' : 'change', () => markChapterPlannerDraftDirty());
       if (node.tagName === 'SELECT' || node.type === 'checkbox') node.addEventListener('change', () => markChapterPlannerDraftDirty());
     });
+
+    document.getElementById('chapter-plan-title')?.addEventListener('input', syncChapterTitlePreview);
+    document.getElementById('chapter-plan-decorator')?.addEventListener('change', syncChapterTitlePreview);
 
     mainPanel.querySelectorAll('[data-chapter-hide-name]').forEach((node) => {
       node.addEventListener('change', () => {
@@ -4872,14 +5289,16 @@
         catalogResult,
         storyControlsResult,
         revealCatalogResult,
-        eventCandidatesResult
+        eventCandidatesResult,
+        _authorLibraryResult
       ] = await Promise.all([
         apiFetch(`/api/project/${encodeURIComponent(projectId)}/chapter-plan/${bookNumber}/${chapterNumber}`),
         apiFetch(`/api/project/${encodeURIComponent(projectId)}/book-scope/${bookNumber}/chapter-snapshot?chapter_number=${chapterNumber}`),
         apiFetch(`/api/project/${encodeURIComponent(projectId)}/book-scope/catalog?${params.toString()}`),
         apiFetch(`/api/project/${encodeURIComponent(projectId)}/story-controls?book_number=${bookNumber}&chapter_number=${chapterNumber}`),
         apiFetch(`/api/project/${encodeURIComponent(projectId)}/planner-reveal-catalog?book_number=${bookNumber}`),
-        apiFetch(`/api/project/${encodeURIComponent(projectId)}/chapter-plan/${bookNumber}/${chapterNumber}/event-candidates?${eventParams.toString()}`)
+        apiFetch(`/api/project/${encodeURIComponent(projectId)}/chapter-plan/${bookNumber}/${chapterNumber}/event-candidates?${eventParams.toString()}`),
+        ensureAuthorLibrary(true)
       ]);
       state.chapterPlan = chapterPlanResult;
       state.bookScope = { document: { books: [scopeSnapshotResult.book || {}] } };
@@ -4888,7 +5307,7 @@
       state.storyControls = storyControlsResult;
       state.plannerRevealCatalog = revealCatalogResult;
       state.chapterPlanEventCandidates = eventCandidatesResult;
-      setLog(`Chapter Plan loaded for Book ${bookNumber}, Chapter ${chapterNumber}.`);
+      setLog(`Chapter Plan loaded for ${chapterCompactText(bookNumber, chapterNumber)}.`);
     } catch (error) {
       setLog(`Chapter Plan load failed: ${error.message}`);
     } finally {
@@ -4979,6 +5398,7 @@
   async function compileChapterKnowledgePack() {
     if (!projectId || state.chapterKnowledgePackLoading || state.bootstrap.read_only === true) return;
     captureChapterPlannerDraft();
+    state.chapterKnowledgePackError = '';
     state.chapterKnowledgePackLoading = true;
     if (state.activeSection === 'chapter_planner') {
       renderChapterPlannerPreservingUi('chapter-knowledge-pack-section');
@@ -4989,20 +5409,20 @@
         {
           method: 'POST',
           headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            prior_ending_context: String(state.chapterPriorEndingContext || '')
-          })
+          body: JSON.stringify({})
         }
       );
+      state.chapterKnowledgePackError = '';
       setLog(
         `Chapter Knowledge prepared for Book ${state.chapterPlanBookNumber}, ` +
-        `Chapter ${state.chapterPlanChapterNumber}. Writing generation is available from the Generate menu after project-local readiness passes.`
+        `${chapterCompactText(state.chapterPlanBookNumber, state.chapterPlanChapterNumber, null, false)}. Writing generation is available from the Generate menu after project-local readiness passes.`
       );
       await loadChapterKnowledgePackStatus(true);
       if ((result.token_accounting || {}).chapter_knowledge_pack_estimated_tokens) {
         state.chapterKnowledgePack.token_accounting = result.token_accounting;
       }
     } catch (error) {
+      state.chapterKnowledgePackError = String(error?.message || 'Chapter Knowledge compilation failed.');
       setLog(`Chapter Knowledge could not be prepared: ${error.message}`);
       await loadChapterKnowledgePackStatus(true);
     } finally {
@@ -5248,7 +5668,7 @@
       state.chapterKnowledgePack = null;
       setLog(
         `${action === 'remove' ? 'Removed from' : 'Added to'} Canon for Book ${state.chapterPlanBookNumber} ` +
-        `starting with Chapter ${state.chapterPlanChapterNumber}. Review and re-approve Canon for This Book before another change.`
+        `starting with ${chapterCompactText(state.chapterPlanBookNumber, state.chapterPlanChapterNumber, null, false)}. Review and re-approve Canon for This Book before another change.`
       );
       await loadChapterPlannerAfterAmendment();
     } catch (error) {
@@ -5439,6 +5859,8 @@
           method: 'PUT',
           headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            chapter_title: String(draft.chapter_title ?? current.chapter_title ?? '').trim(),
+            chapter_decorator: String(draft.chapter_decorator || current.chapter_decorator || 'none'),
             selected_canon_refs: selectedCanonRefs,
             assigned_event_refs: assignedEventRefs,
             event_placements: eventPlacements,
@@ -5464,12 +5886,17 @@
         status: 'ok',
         chapter: chapter || {}
       };
+      // Chapter identity is shared presentation metadata. Refresh the shared
+      // Library projection now so every dependent surface sees the saved value
+      // without requiring a browser refresh.
+      state.authorLibrary = null;
+      await ensureAuthorLibrary();
       clearChapterPlannerDraft();
-      state.chapterPlanSavedNotice = `Chapter ${state.chapterPlanChapterNumber} plan saved. Selections and instructions are current.`;
+      state.chapterPlanSavedNotice = `${chapterCompactText(state.chapterPlanBookNumber, state.chapterPlanChapterNumber, null, false)} plan saved. Selections and instructions are current.`;
       await loadChapterEventCandidates(true);
       state.chapterPlanPossibleDirections = null;
       state.chapterPlanDirectionsQueried = false;
-      setLog(`Chapter Plan saved for Book ${state.chapterPlanBookNumber}, Chapter ${state.chapterPlanChapterNumber}.`);
+      setLog(`Chapter Plan saved for ${chapterCompactText(state.chapterPlanBookNumber, state.chapterPlanChapterNumber)}.`);
 
       // Saving persists the Chapter Plan only. Refresh readiness without entering the compiler busy state.
       await loadChapterKnowledgePackStatus(true);
@@ -5754,7 +6181,11 @@
       <div class="workspace-stat-grid">${statCard('Status', labelFor(plan.status || 'not_started'), { humanReadable: true })}${statCard('Complete Books', `${number(validation.complete_book_count)} / ${number(expectedBookCount)}`)}${statCard('Saved Version', number(plan.revision))}${statCard(`Book ${bookNumber} Approval`, labelFor(approvalStatus), { humanReadable: true })}${statCard('Freshness', approvalFresh ? 'Current' : (approvalStatus === 'outdated' ? 'Outdated' : 'Not Approved'))}</div>
 
       <section class="workspace-detail-card planner-book-selector">
-        <select id="book-plan-book-number" aria-label="Choose book to configure">${Array.from({length: expectedBookCount}, (_, index) => index + 1).map((value) => `<option value="${value}" ${value === state.bookPlanBookNumber ? 'selected' : ''}>Book ${value}</option>`).join('')}</select>
+        <select id="book-plan-book-number" aria-label="Choose book to configure">${Array.from({length: expectedBookCount}, (_, index) => index + 1).map((value) => {
+          const plannedBook = books.find((item) => Number(item.book_number || 0) === value) || {};
+          const title = String(plannedBook.title || '').trim();
+          return `<option value="${value}" ${value === state.bookPlanBookNumber ? 'selected' : ''}>${escapeHtml(`Book ${value}${title ? ` — ${title}` : ''}`)}</option>`;
+        }).join('')}</select>
       </section>
 
       ${renderEmbeddedBookCanon(bootstrap, state.bookPlanBookNumber, scopeBook, catalog)}
@@ -5781,6 +6212,11 @@
 
     document.getElementById('book-plan-book-number')?.addEventListener('change', (event) => {
       state.bookPlanBookNumber = Number(event.target.value || 1);
+      void rememberWorkspacePosition(
+        state.bookPlanBookNumber,
+        state.activeBookNumber === state.bookPlanBookNumber ? state.activeChapterNumber : 1,
+        { rerender: false }
+      );
       state.bookScopeBookNumber = state.bookPlanBookNumber;
       state.bookScopeQuery = '';
       state.bookScopeIncludeFuture = false;
@@ -6216,7 +6652,7 @@
           <div class="workspace-author-metric-list">
             <div><strong>Planning Coverage</strong><span>${state.authorLibrary ? `${number(plannedChapters)} / ${number(targetChapters)} chapters planned` : 'Loading planning coverage…'}</span></div>
             <div><strong>Author-Accepted Chapters</strong><span>Available after chapter review is enabled</span></div>
-            <div><strong>Chapter in Progress</strong><span>${activeChapter ? `Chapter ${number(activeChapter)} — ${escapeHtml(chapterStatus)}` : 'Not yet planned'}</span></div>
+            <div><strong>Chapter in Progress</strong><span>${activeChapter ? `${escapeHtml(chapterCompactText(bookNumber, activeChapter, chapterRecord.chapter_title || chapterRecord.title, false))} — ${escapeHtml(chapterStatus)}` : 'Not yet planned'}</span></div>
             <div><strong>Selected Canon</strong><span>${number(target.selected_record_count || 0)} items</span></div>
             <div><strong>Estimated Knowledge Size</strong><span>${number(target.estimated_tokens || 0)} tokens</span></div>
           </div>
@@ -6559,7 +6995,7 @@
   }
 
   function renderRuntimeStoragePreview(manifest, context, bootstrap) {
-    setHeading('Writing Memory');
+    setHeading('Project Storage Status');
 
     const projectIdValue = (manifest && manifest.project_id) || projectId || '<project_id>';
     const projectNameValue = (manifest && manifest.project_name) || projectIdValue;
@@ -6578,7 +7014,7 @@
           { label: 'Chapter Continuity Digests', role: 'internal_continuity', relative_path: `${storageRoot}chapter_continuity_digests.json`, description: 'Internal project-local continuity digests used by later runtime migration stages.', status: 'not_created' }
         ];
 
-    const writingMemoryConcepts = [
+    const storageConcepts = [
       {
         label: 'Manuscript Progress',
         description: 'Keeps track of the books, chapters, and scenes created for this project and where the manuscript currently stands.'
@@ -6596,11 +7032,11 @@
     mainPanel.innerHTML = `
       <div class="workspace-content workspace-writing-memory-author-phase-a">
         <section class="workspace-author-hero">
-          <h3 class="workspace-author-hero-title">PROJECT WRITING STATE</h3>
+          <h3 class="workspace-author-hero-title">PROJECT STORAGE STATUS</h3>
           <p>
-            Writing Memory helps Italus remember your manuscript, where you left off, and what has already
-            happened in the story. It allows you to return to your project and continue writing without losing
-            the important story details established along the way.
+            Review the project-local runtime files Italus uses for writing position, manuscript records,
+            continuity, and generation readiness. This diagnostic page reports storage state; it does not
+            generate prose or change Canon.
           </p>
         </section>
 
@@ -6613,9 +7049,9 @@
         </section>
 
         <section class="workspace-author-summary-card">
-          <h3>What Italus Remembers</h3>
+          <h3>What Italus Stores</h3>
           <div class="workspace-writing-memory-concept-grid">
-            ${writingMemoryConcepts.map((item) => `
+            ${storageConcepts.map((item) => `
               <article class="workspace-writing-memory-concept-card">
                 <h4>${escapeHtml(item.label)}</h4>
                 <p>${escapeHtml(item.description)}</p>
@@ -6680,11 +7116,15 @@
 
   function authorReviewGenerationOptionFromResult(result) {
     const provider = (result && result.provider) || {};
+    const validatorContext = (result && result.validator_context) || {};
     return {
       generation_id: String((result && result.generation_id) || '').trim(),
       recorded_at: '',
       provider_id: String(provider.provider_id || '').trim(),
-      model_id: String(provider.model_id || '').trim()
+      model_id: String(provider.model_id || '').trim(),
+      book_number: Number(validatorContext.book_number || 0),
+      chapter_number: Number(validatorContext.chapter_number || 0),
+      chapter_title: String(validatorContext.chapter_title || '').trim()
     };
   }
 
@@ -6722,7 +7162,10 @@
         generation_id: String((event && event.generation_id) || '').trim(),
         recorded_at: String((event && event.recorded_at) || '').trim(),
         provider_id: String((event && event.provider_id) || '').trim(),
-        model_id: String((event && event.model_id) || '').trim()
+        model_id: String((event && event.model_id) || '').trim(),
+        book_number: Number((event && event.book_number) || 0),
+        chapter_number: Number((event && event.chapter_number) || 0),
+        chapter_title: String((event && event.chapter_title) || '').trim()
       }));
       const selected = String(state.authorReviewGenerationId || '');
       const selectedSeed = state.authorReviewGenerationOptions.filter(
@@ -6764,6 +7207,8 @@
     state.authorReviewClassification = null;
     state.authorReviewContinuity = null;
     state.authorReviewContinuitySelection = [];
+    state.authorReviewVersionHistory = [];
+    state.authorReviewSelectedVersionId = '';
     state.authorReviewError = '';
     state.approvedContinuityError = '';
     state.authorReviewPreloadGenerationId = generationId;
@@ -6789,6 +7234,12 @@
 
   async function renderAuthorReviewPanel(manifest, context, bootstrap) {
     setHeading('Validation & Author Review');
+
+    try {
+      await ensureAuthorLibrary(true);
+    } catch (error) {
+      state.authorReviewError = state.authorReviewError || `Approved Continuity status could not be loaded: ${error.message || String(error)}`;
+    }
 
     if (state.authorReviewLoading) {
       mainPanel.innerHTML = `
@@ -6829,6 +7280,15 @@
 
   async function loadAuthorReviewGeneration(generationId, options = {}) {
     const selected = String(generationId || '').trim();
+    if (
+      state.authorReviewSemanticRefreshTimer !== null
+      && state.authorReviewSemanticRefreshGenerationId !== selected
+    ) {
+      window.clearTimeout(state.authorReviewSemanticRefreshTimer);
+      state.authorReviewSemanticRefreshTimer = null;
+      state.authorReviewSemanticRefreshGenerationId = '';
+      state.authorReviewSemanticRefreshAttempts = 0;
+    }
     state.authorReviewEditorDraft = null;
     if (!selected) {
       state.authorReviewGenerationId = '';
@@ -6837,6 +7297,8 @@
       state.authorReviewClassification = null;
       state.authorReviewContinuity = null;
       state.authorReviewContinuitySelection = [];
+      state.authorReviewVersionHistory = [];
+      state.authorReviewSelectedVersionId = '';
       state.authorValidationReportDirty = false;
       state.authorReviewError = '';
       state.approvedContinuityError = '';
@@ -6858,7 +7320,7 @@
     try {
       const encodedProject = encodeURIComponent(projectId);
       const encodedGeneration = encodeURIComponent(selected);
-      const [validation, review, classification, continuity] = await Promise.all([
+      const [validation, review, classification, continuity, versions] = await Promise.all([
         apiFetch(
           `/api/provider/projects/${encodedProject}/generation/${encodedGeneration}/validation`,
           { cache: 'no-store' }
@@ -6874,18 +7336,27 @@
         apiFetch(
           `/api/provider/projects/${encodedProject}/generation/${encodedGeneration}/approved-continuity`,
           { cache: 'no-store' }
+        ),
+        apiFetch(
+          `/api/provider/projects/${encodedProject}/generation/${encodedGeneration}/review/versions`,
+          { cache: 'no-store' }
         )
       ]);
       state.authorReviewValidation = validation;
       state.authorReviewStatus = review;
       state.authorReviewClassification = classification;
       state.authorReviewContinuity = continuity;
+      state.authorReviewContinuitySelection = approvedContinuityState.defaultSelection(continuity);
+      state.authorReviewVersionHistory = Array.isArray(versions.revisions) ? versions.revisions : [];
+      state.authorReviewSelectedVersionId = String(versions.current_version_id || review.current_version_id || '');
     } catch (error) {
       state.authorReviewValidation = null;
       state.authorReviewStatus = null;
       state.authorReviewClassification = null;
       state.authorReviewContinuity = null;
       state.authorReviewContinuitySelection = [];
+      state.authorReviewVersionHistory = [];
+      state.authorReviewSelectedVersionId = '';
       state.authorReviewError = error.message || String(error);
     } finally {
       state.authorReviewLoading = false;
@@ -6941,6 +7412,36 @@
     if (ruleId.startsWith('story_control.')) return 'Story Control';
     if (item.rule_type && !['INTEGRITY', 'PROSE_QUANTITATIVE_METRIC'].includes(String(item.rule_type))) return labelFor(item.rule_type);
     return item.name || ruleId || 'Validation requirement';
+  }
+
+  function authorValidationPassDetailsMarkup(item) {
+    const descriptor = window.ItalusValidationCardDetails?.describePass(item);
+    if (!descriptor || !Array.isArray(descriptor.rows) || !descriptor.rows.length) return '';
+    const rows = descriptor.rows.map((row) => `
+      <div class="workspace-author-review-pass-detail-row">
+        <dt>${escapeHtml(row.label || 'Requirement')}</dt>
+        <dd>${escapeHtml(row.value || '')}</dd>
+      </div>
+    `).join('');
+    return `<details class="workspace-author-review-pass-details"><summary>${escapeHtml(descriptor.summary || 'What passed')}</summary><dl>${rows}</dl></details>`;
+  }
+
+  function authorValidationReviewDetailsMarkup(item) {
+    const descriptor = window.ItalusValidationCardDetails?.describeReview(item);
+    if (!descriptor) return '';
+    const rows = (descriptor.rows || []).map((row) => `
+      <div class="workspace-author-review-pass-detail-row">
+        <dt>${escapeHtml(row.label || 'Requirement')}</dt>
+        <dd>${escapeHtml(row.value || '')}</dd>
+      </div>
+    `).join('');
+    const evidence = Array.isArray(descriptor.evidence) ? descriptor.evidence : [];
+    const visibleEvidence = evidence.slice(0, 3);
+    return `<details class="workspace-author-review-pass-details workspace-author-review-review-details">
+      <summary>${escapeHtml(descriptor.summary || 'What to review')}</summary>
+      ${rows ? `<dl>${rows}</dl>` : ''}
+      ${visibleEvidence.length ? `<div class="workspace-author-review-evidence-body">${visibleEvidence.map((excerpt) => `<blockquote>${escapeHtml(excerpt)}</blockquote>`).join('')}${evidence.length > visibleEvidence.length ? `<p class="workspace-author-review-evidence-guidance">${escapeHtml(evidence.length - visibleEvidence.length)} additional passage${evidence.length - visibleEvidence.length === 1 ? '' : 's'} appear in the Validation Report.</p>` : ''}</div>` : ''}
+    </details>`;
   }
 
   function authorValidationSourceContext(item) {
@@ -7078,6 +7579,8 @@
     const generatedAt = new Date().toLocaleString();
     const groupMarkup = authorGroups.map(authorValidationGroupMarkup).join('') + authorValidationTechnicalGroupMarkup(technicalGroup, validation, context);
     const activeTheme = ['original', 'sci-fi', 'mystery', 'fantasy'].includes(document.documentElement.dataset.theme) ? document.documentElement.dataset.theme : 'original';
+    const reportChapter = chapterMetadata(context.book_number, context.chapter_number);
+    const reportDecorator = reportChapter.title ? chapterDecoratorGlyph(reportChapter.decorator) : '';
     const report = authorValidationReportWindow.document;
     report.open();
     report.write(`<!doctype html><html lang="en" data-theme="${escapeHtml(activeTheme)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Italus Validation Report</title><style>
@@ -7086,12 +7589,14 @@
       html[data-theme="mystery"] { --report-bg:#120d0b; --report-panel:rgba(24,16,13,.97); --report-panel-soft:rgba(35,22,17,.90); --report-border:rgba(201,161,93,.38); --report-accent:#c9a15d; --report-text:#efe5d4; --report-muted:#c8b8a1; --report-input:rgba(14,9,7,.84); }
       html[data-theme="fantasy"] { --report-bg:#070b1d; --report-panel:rgba(10,14,40,.97); --report-panel-soft:rgba(17,23,58,.90); --report-border:rgba(157,107,255,.40); --report-accent:#9d6bff; --report-text:#e7f0ff; --report-muted:#a9b7d0; --report-input:rgba(5,8,29,.84); font-family:Inter,"Segoe UI",Arial,sans-serif; }
       *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at 88% 5%,color-mix(in srgb,var(--report-accent) 12%,transparent),transparent 34%),var(--report-bg);color:var(--report-text)} main{max-width:1120px;margin:0 auto;padding:26px} h1,h2,h3,p{margin-top:0} h1{color:var(--report-accent);font-size:1.65rem;margin-bottom:6px} h2{color:var(--report-accent);font-size:1.18rem;margin-bottom:4px} h3{display:flex;justify-content:space-between;align-items:center;margin:18px 0 9px;font-size:.94rem;text-transform:uppercase;letter-spacing:.05em}
+      .chapter-report-identity{display:grid;justify-items:center;gap:7px;margin:18px 0;padding:14px;border-block:1px solid var(--report-border);text-align:center}.chapter-report-identity strong{color:var(--report-accent);font-size:.78rem;letter-spacing:.18em}.chapter-report-identity i{color:var(--report-accent);font-style:normal}.chapter-report-identity span{font-size:1.3rem;font-weight:700}
       h3 span,.count,.passed-rules summary span{min-width:28px;text-align:center;border:1px solid var(--report-border);border-radius:999px;padding:3px 8px;color:var(--report-accent);background:var(--report-input)} .subtitle,.group-heading p,.footer{color:var(--report-muted)} .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:18px 0}.summary>div{background:var(--report-panel);border:1px solid var(--report-border);border-radius:10px;padding:11px 13px;overflow-wrap:anywhere}.summary strong{display:block;color:var(--report-accent);font-size:.73rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}.result-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.result-summary>div{text-align:center;font-size:1.45rem;font-weight:800}.result-summary span{display:block;font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:3px}.result-summary .failed{border-color:#dc5d5d;color:#ffb4b4}.result-summary .review{border-color:#d99b2b;color:#ffd27a}.result-summary .passed{border-color:#2f9f72;color:#9be7bf}
       .notice{padding:12px 14px;border-radius:9px;margin:16px 0;line-height:1.45}.attention{background:rgba(120,53,15,.64);border:1px solid #d99b2b;color:#fff0c2}.ready{background:rgba(6,78,59,.66);border:1px solid #2f9f72;color:#d1fae5}.report-group{margin-top:28px}.group-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--report-border);padding-bottom:10px;margin-bottom:12px}.group-heading p{margin-bottom:0;font-size:.9rem}.count{white-space:nowrap}.group-status-summary{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.group-status-summary span{border:1px solid var(--report-border);border-radius:999px;padding:4px 8px;font-size:.76rem;font-weight:700}.group-status-summary .is-fail{border-color:#dc5d5d;color:#ffb4b4}.group-status-summary .is-review{border-color:#d99b2b;color:#ffd27a}.group-status-summary .is-pass{border-color:#2f9f72;color:#9be7bf}.validation-check{background:var(--report-panel);border:1px solid var(--report-border);border-left-width:5px;border-radius:10px;padding:15px;margin:10px 0;box-shadow:0 12px 28px rgba(0,0,0,.18)}.validation-check.fail{border-left-color:#ef4444}.validation-check.review{border-left-color:#f59e0b}.validation-check.pass{border-left-color:#10b981}
       .check-heading,.evidence-heading{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.check-heading>span{font-size:.73rem;font-weight:800;letter-spacing:.05em}.validation-check.fail .check-heading>span{color:#fca5a5}.validation-check.review .check-heading>span{color:#fbbf24}.validation-check.pass .check-heading>span{color:#86efac}.validation-check p{margin:10px 0;line-height:1.5}.metric,.resolution-note,.evidence-notice,.author-source-context{background:var(--report-input);border-radius:7px;padding:9px 11px}.author-source-context{margin-top:10px;color:var(--report-muted);font-size:.84rem}.author-source-context strong{color:var(--report-text)}dl{display:grid;grid-template-columns:92px 1fr;gap:4px 10px;margin-bottom:0;font-size:.8rem}dt{color:var(--report-muted)}dd{margin:0;overflow-wrap:anywhere}.evidence-list,.passed-rules{margin-top:12px}.evidence-list>summary,.passed-rules>summary{cursor:pointer;color:var(--report-accent);font-weight:700}.evidence-list ol{padding-left:26px}.evidence-row{padding:10px 0;border-bottom:1px solid var(--report-border)}.evidence-heading{color:var(--report-muted);font-size:.8rem}blockquote{margin:8px 0;padding:10px 12px;border-left:3px solid var(--report-accent);background:var(--report-input);line-height:1.5;white-space:pre-wrap}code{color:var(--report-accent)}button.locate-evidence{border:1px solid var(--report-border);border-radius:7px;background:var(--report-panel-soft);color:var(--report-text);padding:7px 10px;cursor:pointer}button.locate-evidence:hover,button.locate-evidence:focus-visible{border-color:var(--report-accent);color:var(--report-accent);outline:none}.empty{padding:10px 12px;border:1px solid var(--report-border);border-radius:8px;color:var(--report-muted);background:var(--report-input)}.passed-rules{padding-top:6px}.technical-validation{margin-top:30px;border:1px solid var(--report-border);border-radius:10px;background:var(--report-panel-soft)}.technical-validation>summary{display:flex;justify-content:space-between;gap:16px;cursor:pointer;padding:14px 16px;color:var(--report-accent);font-weight:700}.technical-validation>summary strong{color:var(--report-muted);font-size:.86rem}.technical-validation-body{padding:0 16px 16px}.technical-validation-body>p{color:var(--report-muted);line-height:1.5}.technical-identity{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}.technical-identity>div{background:var(--report-input);border-radius:7px;padding:9px 11px;overflow-wrap:anywhere;font-size:.8rem}.technical-identity strong{display:block;color:var(--report-muted);font-size:.72rem;text-transform:uppercase;margin-bottom:3px}.footer{margin-top:28px;font-size:.82rem}@media(max-width:680px){main{padding:16px}.result-summary{grid-template-columns:1fr}.group-heading,.check-heading,.technical-validation>summary{display:block}.count{display:inline-block;margin-top:8px}dl{grid-template-columns:1fr}}
     </style></head><body><main><h1>Italus Validation Report</h1><p class="subtitle">Keep this themed report open on a second screen while editing the saved draft in the main workspace.</p>
+      ${context.chapter_number ? `<div class="chapter-report-identity"><strong>CHAPTER ${escapeHtml(context.chapter_number)}</strong>${reportDecorator ? `<i>${escapeHtml(reportDecorator)}</i>` : ''}${reportChapter.title ? `<span>${escapeHtml(reportChapter.title)}</span>` : ''}</div>` : ''}
       ${state.authorValidationReportDirty ? '<div class="notice attention"><strong>Unsaved editor changes:</strong> this report still describes the last saved version. Click Save &amp; Revalidate to refresh it.</div>' : notEvaluated ? `<div class="notice attention"><strong>${notEvaluated} rule${notEvaluated === 1 ? ' was' : 's were'} not evaluated.</strong> Local semantic recovery did not complete coverage. These are operational gaps, not author judgments; acceptance remains blocked.</div>` : failed || reviewRequired ? '<div class="notice attention"><strong>The saved draft is not acceptance-ready.</strong> Correct detected failures and review every unresolved canon or narrative requirement.</div>' : '<div class="notice ready"><strong>All required checks passed.</strong> The saved draft is acceptance-ready.</div>'}
-      <div class="summary result-summary"><div class="failed">${failed}<span>Detected Failures</span></div><div class="review">${notEvaluated}<span>Not Evaluated</span></div><div class="review">${reviewRequired}<span>Author Review</span></div><div class="passed">${passed}<span>Passed Author Rules</span></div></div><div class="summary"><div><strong>Position</strong>${context.book_number && context.chapter_number ? `Book ${escapeHtml(context.book_number)}, Chapter ${escapeHtml(context.chapter_number)}` : '—'}</div><div><strong>Validation state</strong>${escapeHtml(labelFor(validation.validation_state || '—'))}</div><div><strong>Acceptance ready</strong>${validation.acceptable_for_author_acceptance === true ? 'Yes' : 'No'}</div></div>${groupMarkup}<p class="footer">Updated ${escapeHtml(generatedAt)}. Exact excerpts identify deterministic findings. Related canon passages are review aids, not automatic verdicts. Technical lineage checks are available in the collapsed Technical Validation section and do not require author action when they pass. This read-only report refreshes after Save &amp; Revalidate or narrative-rule resolution.</p></main><script>document.querySelectorAll('.locate-evidence').forEach(function(button){button.addEventListener('click',function(){if(!window.opener)return;window.opener.postMessage({type:'italus:validation-report-locate',start_offset:Number(button.dataset.startOffset),end_offset:Number(button.dataset.endOffset)},window.location.origin);});});</script></body></html>`);
+      <div class="summary result-summary"><div class="failed">${failed}<span>Detected Failures</span></div><div class="review">${notEvaluated}<span>Not Evaluated</span></div><div class="review">${reviewRequired}<span>Author Review</span></div><div class="passed">${passed}<span>Passed Author Rules</span></div></div><div class="summary"><div><strong>Position</strong>${context.book_number && context.chapter_number ? escapeHtml(chapterCompactText(context.book_number, context.chapter_number)) : '—'}</div><div><strong>Validation state</strong>${escapeHtml(labelFor(validation.validation_state || '—'))}</div><div><strong>Acceptance ready</strong>${validation.acceptable_for_author_acceptance === true ? 'Yes' : 'No'}</div></div>${groupMarkup}<p class="footer">Updated ${escapeHtml(generatedAt)}. Exact excerpts identify deterministic findings. Related canon passages are review aids, not automatic verdicts. Technical lineage checks are available in the collapsed Technical Validation section and do not require author action when they pass. This read-only report refreshes after Save &amp; Revalidate or narrative-rule resolution.</p></main><script>document.querySelectorAll('.locate-evidence').forEach(function(button){button.addEventListener('click',function(){if(!window.opener)return;window.opener.postMessage({type:'italus:validation-report-locate',start_offset:Number(button.dataset.startOffset),end_offset:Number(button.dataset.endOffset)},window.location.origin);});});</script></body></html>`);
     report.close();
     syncAuthorValidationReportButton();
   }
@@ -7113,6 +7618,9 @@
     const candidate = validation.candidate || {};
     const validatorContext = validation.validator_context || {};
     const checks = Array.isArray(validation.checks) ? validation.checks : [];
+    const editorialObservations = Array.isArray(validation.editorial_observations)
+      ? validation.editorial_observations
+      : [];
     const blockers = Array.isArray(validation.blockers) ? validation.blockers : [];
     const manualRules = Array.isArray(validation.manual_resolution_required)
       ? validation.manual_resolution_required
@@ -7126,6 +7634,34 @@
     const localSemanticModel = validation.local_semantic_model || {};
     const semanticExecutionStatus = String(semanticExecution.status || 'not_started');
     const semanticPending = semanticExecutionStatus === 'provider_call_pending';
+    const selectedGeneration = String(state.authorReviewGenerationId || '').trim();
+    if (semanticPending && selectedGeneration) {
+      if (
+        state.authorReviewSemanticRefreshTimer === null
+        && state.authorReviewSemanticRefreshAttempts < 480
+      ) {
+        state.authorReviewSemanticRefreshGenerationId = selectedGeneration;
+        state.authorReviewSemanticRefreshAttempts += 1;
+        state.authorReviewSemanticRefreshTimer = window.setTimeout(() => {
+          state.authorReviewSemanticRefreshTimer = null;
+          if (
+            state.activeSection === 'validation'
+            && state.authorReviewGenerationId === selectedGeneration
+            && state.authorReviewSemanticRefreshGenerationId === selectedGeneration
+          ) {
+            void loadAuthorReviewGeneration(selectedGeneration);
+          }
+        }, 2500);
+      }
+    } else if (state.authorReviewSemanticRefreshTimer !== null) {
+      window.clearTimeout(state.authorReviewSemanticRefreshTimer);
+      state.authorReviewSemanticRefreshTimer = null;
+      state.authorReviewSemanticRefreshGenerationId = '';
+      state.authorReviewSemanticRefreshAttempts = 0;
+    } else if (!semanticPending) {
+      state.authorReviewSemanticRefreshGenerationId = '';
+      state.authorReviewSemanticRefreshAttempts = 0;
+    }
     const semanticFailure = semanticExecution.failure || {};
     const localReadiness = localSemanticModel.startup_readiness || {};
     const localSemanticStatusMarkup = localSemanticModel.configured === false
@@ -7133,7 +7669,7 @@
       : localReadiness.checked === true && localReadiness.ready !== true
         ? `<div class="workspace-author-review-boundary"><strong>Local semantic validator not ready:</strong> ${escapeHtml(localReadiness.reason || 'Ollama model readiness check failed')}. Narrative cards remain UNKNOWN until the service and configured model are ready. <button type="button" data-open-engine>Open Engine</button></div>`
         : localReadiness.ready === true
-          ? `<div class="workspace-author-review-boundary"><strong>Local semantic validator ready:</strong> ${escapeHtml(localSemanticModel.model || 'configured model')} is installed and Ollama responded to the startup health check.</div>`
+          ? '<div class="workspace-author-review-boundary"><strong>Local semantic validator ready:</strong> The configured local validator is installed and responded to the startup health check.</div>'
           : '';
     const semanticStatusMarkup = semanticPending
       ? '<div class="workspace-author-review-boundary"><strong>Semantic validation in progress:</strong> The provider request is pending. Keep this draft unchanged; results will appear in Validation Results when complete.</div>'
@@ -7144,12 +7680,22 @@
     const acceptanceReady = validation.acceptable_for_author_acceptance === true;
     const terminal = review.terminal === true;
     const readOnly = bootstrap && bootstrap.read_only === true;
+    const libraryChapters = ((((state.authorLibrary || {}).universal || {}).chapters || {}).items || []);
+    const lockedChapter = libraryChapters.find((chapter) =>
+      Number(chapter.book_number || 0) === Number(validatorContext.book_number || 0)
+      && Number(chapter.chapter_number || 0) === Number(validatorContext.chapter_number || 0)
+    ) || {};
+    const continuityLocked = lockedChapter.continuity_locked === true;
+    const upstreamCorrectionLocked = lockedChapter.upstream_correction_locked === true;
+    const upstreamCorrection = lockedChapter.upstream_correction || {};
+    const authorReviewReadOnly = readOnly || continuityLocked || upstreamCorrectionLocked;
     const busy = (
       state.authorReviewLoading
       || state.authorReviewSaving
       || state.authorReviewResolutionSaving
       || state.authorReviewSemanticValidationRunning
       || state.approvedContinuitySaving
+      || state.generationInteractionPending
       || state.generationExecuting
     );
     const reviewState = String(review.review_state || (
@@ -7159,38 +7705,135 @@
     const persistedCurrentContent = String(
       review.current_content != null ? review.current_content : (candidate.text || '')
     );
-    const currentContent = state.authorReviewEditorDraft !== null
+    const versionHistory = Array.isArray(state.authorReviewVersionHistory)
+      ? state.authorReviewVersionHistory : [];
+    const currentVersionFromHistory = versionHistory.find((item) => item.is_current === true) || null;
+    const selectedVersionId = String(
+      state.authorReviewSelectedVersionId
+      || (currentVersionFromHistory || {}).version_id
+      || review.current_version_id
+      || ''
+    );
+    const selectedRevision = versionHistory.find((item) => String(item.version_id || '') === selectedVersionId)
+      || currentVersionFromHistory;
+    const viewingHistoricalRevision = Boolean(selectedRevision && selectedRevision.is_current !== true);
+    const currentContent = viewingHistoricalRevision
+      ? String(selectedRevision.content || '')
+      : state.authorReviewEditorDraft !== null
       ? String(state.authorReviewEditorDraft)
       : persistedCurrentContent;
-    const currentVersionId = String(review.current_version_id || candidate.model_origin_version_id || '');
-    const reviewedHash = String(review.current_content_sha256 || '');
-    const validatedVersionId = String(validatorContext.current_content_version_id || '');
-    const validatedHash = String(validatorContext.candidate_content_sha256 || '');
-    const validationGenerationId = String(validation.generation_id || '');
-    const reviewGenerationId = String(review.generation_id || '');
-    // A result applies only to the same generation, saved version, and exact content.
+    const versionState = window.ItalusValidationVersionState;
+    // A terminal acceptance is an immutable same-content child of the exact
+    // validated revision. The lineage helper verifies that relationship rather
+    // than incorrectly requiring parent and child version IDs to be identical.
     const staleValidation = Boolean(selected) && (
-      !reviewedHash || !validatedHash || !currentVersionId || !validatedVersionId
-      || !validationGenerationId || !reviewGenerationId
-      || validationGenerationId !== selected || reviewGenerationId !== selected
-      || currentVersionId !== validatedVersionId || reviewedHash !== validatedHash
+      !versionState
+      || versionState.isStale({ selectedGenerationId: selected, review, validation })
     );
     const localRevalidationRunning = state.authorReviewSaving && state.authorReviewPendingAction === 'edit';
-    const localValidatorName = String(localSemanticModel.model || '').trim() || 'The configured local validator';
+    const activeProgress = state.authorReviewLocalProgress && state.authorReviewLocalProgress.progress
+      ? state.authorReviewLocalProgress.progress : {};
+    const progressPhase = String(activeProgress.phase || 'saving_draft').replaceAll('_', ' ');
+    const progressCurrent = Number(activeProgress.phase_index || 0);
+    const progressTotal = Math.max(Number(activeProgress.phase_total || 8), 1);
+    const progressBatchCurrent = Math.max(Number(activeProgress.batch_current || 0), 0);
+    const progressBatchTotal = Math.max(Number(activeProgress.batch_total || 0), 0);
+    const progressComplete = String(activeProgress.phase || '').toLowerCase() === 'complete';
+    const phaseProgress = progressBatchTotal > 0
+      ? (Math.max(progressCurrent - 1, 0) + Math.min(progressBatchCurrent / progressBatchTotal, 1)) / progressTotal
+      : progressCurrent / progressTotal;
+    const progressPercent = progressComplete ? 100
+      : Math.max(4, Math.min(96, Math.round(phaseProgress * 100)));
+    const currentCards = Array.isArray(activeProgress.current_card_titles) ? activeProgress.current_card_titles : [];
+    const progressMessage = String(activeProgress.author_message || 'The local validator is preparing the newly saved text.');
     const localRevalidationMarkup = localRevalidationRunning
       ? `<div class="workspace-local-validation-progress" role="status" aria-live="polite">
           <span class="workspace-local-validation-spinner" aria-hidden="true"></span>
-          <span><strong>Local validation in progress</strong> ${escapeHtml(localValidatorName)} is checking the newly saved text. This can take several minutes. The current validation cards remain visible while ${escapeHtml(localValidatorName)} checks the saved edit; Italus will replace them only after an exact-content receipt completes.</span>
+          <span class="workspace-local-validation-copy"><strong>Local validation in progress · ${escapeHtml(labelFor(progressPhase))}</strong>
+            ${escapeHtml(progressMessage)}
+            ${currentCards.length ? `<small>Current check: ${escapeHtml(currentCards.join(', '))}</small>` : ''}
+            <span class="workspace-local-validation-meter" aria-hidden="true"><span style="width:${progressPercent}%"></span></span>
+            <small>The current cards remain visible until Italus commits the exact-content receipt.</small>
+          </span>
+        </div>`
+      : '';
+    const localOutcome = state.authorReviewLocalOutcome && typeof state.authorReviewLocalOutcome === 'object'
+      ? state.authorReviewLocalOutcome : {};
+    const localOutcomeStatus = String(localOutcome.status || '').toLowerCase();
+    const localUnavailableMarkup = !localRevalidationRunning && localOutcomeStatus === 'unavailable'
+      ? `<div class="workspace-local-validation-progress workspace-author-review-boundary" role="alert" aria-live="assertive">
+          <span class="workspace-local-validation-copy"><strong>The internal AI engine is not running.</strong>
+            Open <strong>Settings &rarr; Engine</strong>. Restart the local AI engine, then try Save &amp; Revalidate again.
+            No semantic cards were updated, and no billable provider call was made.
+            <button type="button" data-open-engine>Open Engine</button>
+          </span>
+        </div>`
+      : '';
+    const providerProgress = (state.authorReviewGenerationProgress || {}).progress || {};
+    const providerPhaseIndex = Math.max(Number(providerProgress.phase_index || 1), 1);
+    const providerPhaseTotal = Math.max(Number(providerProgress.phase_total || 6), 1);
+    const providerPassCurrent = Math.max(Number(providerProgress.pass_current || 0), 0);
+    const providerPassTotal = Math.max(Number(providerProgress.pass_total || 0), 0);
+    const providerPercent = Math.max(4, Math.min(100, Number(
+      (state.authorReviewGenerationProgress || {}).overall_percent
+      || Math.round(((providerPhaseIndex - 1) + (providerPassTotal ? providerPassCurrent / providerPassTotal : 0.35)) / providerPhaseTotal * 100)
+    )));
+    const providerGenerationProgressMarkup = state.generationExecuting && state.generationRequestKind === 'replacement'
+      ? `<div class="workspace-local-validation-progress workspace-provider-progress workspace-provider-generation-progress" role="status" aria-live="polite">
+          <span class="workspace-local-validation-spinner" aria-hidden="true"></span>
+          <span class="workspace-local-validation-copy"><strong>Replacement draft generation in progress · ${escapeHtml(providerProgressPhaseLabel(providerProgress.phase))}</strong>
+            ${escapeHtml(String(providerProgress.author_message || 'Italus is preparing the provider workflow.'))}
+            <span class="workspace-local-validation-meter" aria-hidden="true"><span style="width:${providerPercent}%"></span></span>
+            <small>The rejected draft and current cards remain visible until both provider passes and validation complete.</small>
+          </span>
+        </div>`
+      : '';
+    const escalationProgress = (state.authorReviewEscalationProgress || {}).progress || {};
+    const escalationPhaseIndex = Math.max(Number(escalationProgress.phase_index || 1), 1);
+    const escalationPhaseTotal = Math.max(Number(escalationProgress.phase_total || 4), 1);
+    const escalationBatchCurrent = Math.max(Number(escalationProgress.batch_current || 0), 0);
+    const escalationBatchTotal = Math.max(Number(escalationProgress.batch_total || 0), 0);
+    const escalationPercent = Math.max(4, Math.min(98, Math.round(
+      ((escalationPhaseIndex - 1) + (escalationBatchTotal ? escalationBatchCurrent / escalationBatchTotal : 0.35))
+      / escalationPhaseTotal * 100
+    )));
+    const providerEscalationProgressMarkup = state.authorReviewSemanticValidationRunning
+      ? `<div class="workspace-local-validation-progress workspace-provider-progress workspace-provider-escalation-progress" role="status" aria-live="polite">
+          <span class="workspace-local-validation-spinner" aria-hidden="true"></span>
+          <span class="workspace-local-validation-copy"><strong>Provider escalation in progress · ${escapeHtml(providerProgressPhaseLabel(escalationProgress.phase))}</strong>
+            ${escapeHtml(String(escalationProgress.author_message || 'Italus is preparing the bounded billable validation audit.'))}
+            <span class="workspace-local-validation-meter" aria-hidden="true"><span style="width:${escalationPercent}%"></span></span>
+            <small>The current cards remain visible until Italus accepts the complete exact-content receipt.</small>
+          </span>
         </div>`
       : '';
     const bookNumber = Number(validatorContext.book_number || 0);
     const chapterNumber = Number(validatorContext.chapter_number || 0);
     const generationOptions = options.map((item) => {
       const labelParts = [
+        item.book_number && item.chapter_number
+          ? chapterCompactText(item.book_number, item.chapter_number, item.chapter_title)
+          : '',
         item.recorded_at ? formatHumanDateTime(item.recorded_at) : 'Generated draft',
         item.provider_id && item.model_id ? `${item.provider_id} / ${item.model_id}` : ''
       ].filter(Boolean);
       return `<option value="${escapeHtml(item.generation_id)}" ${item.generation_id === selected ? 'selected' : ''}>${escapeHtml(labelParts.join(' — '))}</option>`;
+    }).join('');
+    const revisionOptions = versionHistory.map((item, index) => {
+      const action = String(item.review_action || 'revision').toLowerCase();
+      const actionLabels = {
+        provider_original: 'Provider original',
+        save: 'Saved author revision',
+        edit: 'Saved & revalidated',
+        accept: 'Accepted version',
+        reject: 'Rejected version'
+      };
+      const label = [
+        item.is_current === true ? 'Current' : `Revision ${index + 1}`,
+        actionLabels[action] || labelFor(action),
+        item.recorded_at ? formatHumanDateTime(item.recorded_at) : ''
+      ].filter(Boolean).join(' — ');
+      return `<option value="${escapeHtml(item.version_id)}" ${String(item.version_id || '') === selectedVersionId ? 'selected' : ''}>${escapeHtml(label)}</option>`;
     }).join('');
 
     // A manual-resolution requirement does not negate a semantic result.
@@ -7200,7 +7843,7 @@
     ));
     const checkCards = authorFacingChecks.length
       ? authorFacingChecks.map((item) => {
-          const status = String(item.status || (item.passed ? 'PASS' : 'FAIL')).toUpperCase();
+          const status = authorValidationReportStatus(item);
           const statusClass = status === 'PASS' || status === 'PASS_BY_AUTHOR'
             ? 'is-pass'
             : status === 'FAIL'
@@ -7209,23 +7852,69 @@
           const details = item.details || {};
           const evidence = Array.isArray(details.evidence) ? details.evidence : [];
           const riskEvidence = evidence.filter((entry) => String((entry || {}).evidence_type || '') === 'entity_aware_candidate_risk');
+          const visibleRiskEvidence = riskEvidence.slice(0, 3);
           const riskMarkup = riskEvidence.length
-            ? `<div class="workspace-author-review-boundary"><strong>Exact passage to review:</strong>${riskEvidence.slice(0, 3).map((entry) => `<blockquote>${escapeHtml(entry.excerpt || '')}</blockquote>`).join('')}${details.rule_entity ? `<p><strong>Entity:</strong> ${escapeHtml(details.rule_entity)}</p>` : ''}${details.governing_rule ? `<p><strong>Rule:</strong> ${escapeHtml(details.governing_rule)}</p>` : ''}${details.author_action ? `<p><strong>What to do:</strong> ${escapeHtml(details.author_action)}</p>` : ''}</div>`
+            ? `<details class="workspace-author-review-boundary workspace-author-review-evidence"><summary>Review evidence · ${riskEvidence.length} exact passage${riskEvidence.length === 1 ? '' : 's'}</summary><div class="workspace-author-review-evidence-body"><p class="workspace-author-review-evidence-guidance">Expand the evidence here, or use Open Validation Report for complete evidence and passage-location tools.</p>${visibleRiskEvidence.map((entry) => `<blockquote>${escapeHtml(entry.excerpt || '')}</blockquote>`).join('')}${riskEvidence.length > visibleRiskEvidence.length ? `<p class="workspace-author-review-evidence-guidance">${escapeHtml(riskEvidence.length - visibleRiskEvidence.length)} additional passage${riskEvidence.length - visibleRiskEvidence.length === 1 ? '' : 's'} appear in the Validation Report.</p>` : ''}${details.rule_entity ? `<p><strong>Entity:</strong> ${escapeHtml(details.rule_entity)}</p>` : ''}${details.governing_rule ? `<p><strong>Rule:</strong> ${escapeHtml(details.governing_rule)}</p>` : ''}${details.author_action ? `<p><strong>What to do:</strong> ${escapeHtml(details.author_action)}</p>` : ''}</div></details>`
             : '';
           const authorDecisionMarkup = String(details.resolution_authority || '') === 'author_confirmed_compliant'
-            ? `<div class="workspace-author-review-boundary"><strong>Author editorial decision:</strong> This exact content was approved by the author after local semantic review.${details.semantic_verdict_before_author_decision ? `<p><strong>Gemma result before approval:</strong> ${escapeHtml(details.semantic_verdict_before_author_decision)}</p>` : ''}${details.semantic_rationale_before_author_decision ? `<p>${escapeHtml(details.semantic_rationale_before_author_decision)}</p>` : ''}</div>`
+            ? `<div class="workspace-author-review-boundary"><strong>Author planner exception:</strong> The author approved this exact saved wording after reviewing the semantic result. The decision and required note are retained in the ledger.${details.semantic_verdict_before_author_decision ? `<p><strong>Semantic result before approval:</strong> ${escapeHtml(details.semantic_verdict_before_author_decision)}</p>` : ''}${details.semantic_rationale_before_author_decision ? `<p>${escapeHtml(details.semantic_rationale_before_author_decision)}</p>` : ''}</div>`
             : '';
+          const passDetailsMarkup = authorValidationPassDetailsMarkup(item);
+          const reviewDetailsMarkup = authorValidationReviewDetailsMarkup(item);
           return `
             <article class="workspace-author-review-check ${statusClass}">
               <strong>${escapeHtml(authorValidationRuleLabel(item))}</strong>
               <span>${escapeHtml(status)}</span>
               <p>${escapeHtml(item.message || '')}</p>
-              ${riskMarkup}
+              ${passDetailsMarkup}
+              ${reviewDetailsMarkup || riskMarkup}
               ${authorDecisionMarkup}
             </article>
           `;
         }).join('')
       : '<div class="workspace-disabled-note">No completed author-facing validation results are available yet.</div>';
+
+    const editorialObservationDisclosure = window.ItalusValidationCardDetails
+      ?.describeEditorialObservations?.({ count: editorialObservations.length }) || {
+        closed: {
+          chevron: '▶',
+          label: `${editorialObservations.length} optional prose observations available`,
+          action: 'Expand to review'
+        },
+        open: {
+          chevron: '▼',
+          label: 'Optional prose observations',
+          action: 'Collapse'
+        }
+      };
+    const editorialObservationMarkup = editorialObservations.length
+      ? `<details class="workspace-editorial-observations">
+          <summary title="Expand or collapse optional prose observations">
+            <span class="workspace-editorial-observations-summary is-closed">
+              <span class="workspace-editorial-observations-chevron" aria-hidden="true">${escapeHtml(editorialObservationDisclosure.closed.chevron)}</span>
+              <span>${escapeHtml(editorialObservationDisclosure.closed.label)}</span>
+              <span class="workspace-editorial-observations-action">${escapeHtml(editorialObservationDisclosure.closed.action)}</span>
+            </span>
+            <span class="workspace-editorial-observations-summary is-open">
+              <span class="workspace-editorial-observations-chevron" aria-hidden="true">${escapeHtml(editorialObservationDisclosure.open.chevron)}</span>
+              <span>${escapeHtml(editorialObservationDisclosure.open.label)}</span>
+              <span class="workspace-editorial-observations-action">${escapeHtml(editorialObservationDisclosure.open.action)}</span>
+            </span>
+          </summary>
+          <div class="workspace-editorial-observations-body">
+            <p>These are nonblocking craft suggestions from the prose rulebook. They are not validation cards and do not affect chapter acceptance.</p>
+            ${editorialObservations.map((observation) => {
+              const evidence = Array.isArray(observation.evidence) ? observation.evidence.slice(0, 5) : [];
+              return `<article class="workspace-editorial-observation">
+                <h4>${escapeHtml(observation.title || 'Prose observation')}</h4>
+                <p>${escapeHtml(observation.comment || '')}</p>
+                ${observation.suggestion ? `<p><strong>Consider:</strong> ${escapeHtml(observation.suggestion)}</p>` : ''}
+                ${evidence.length ? `<details class="workspace-author-review-evidence"><summary>Possible passage${evidence.length === 1 ? '' : 's'} · ${evidence.length}</summary><div class="workspace-author-review-evidence-body">${evidence.map((entry) => `<blockquote>${escapeHtml(entry.excerpt || '')}</blockquote>`).join('')}</div></details>` : ''}
+              </article>`;
+            }).join('')}
+          </div>
+        </details>`
+      : '';
 
     const blockerMarkup = blockers.length
       ? `
@@ -7238,31 +7927,32 @@
       `
       : '';
 
-    const manualResolutionMarkup = !staleValidation && semanticEscalationRules.length
+    const manualResolutionMarkup = !staleValidation && Boolean(selected)
       ? `
         <section class="workspace-panel">
           <div class="workspace-author-review-heading">
             <div>
               <p class="eyebrow">Narrative Contract Review</p>
-              <h3>Author Resolution Required</h3>
+              <h3>Provider Semantic Audit &amp; Planner Exceptions</h3>
             </div>
-            <span class="workspace-author-review-state">${semanticEscalationRules.length} unresolved</span>
+            <span class="workspace-author-review-state">${semanticEscalationRules.length ? `${semanticEscalationRules.length} unresolved` : 'All current cards passed'}</span>
           </div>
           <div class="workspace-author-review-boundary">
-            These editorial checks remain unresolved. Eligible REVIEW results and audited Simile Limit failures may be resolved manually, or you may run an
-            explicit billable semantic validation against this exact saved draft. Semantic
+            ${semanticEscalationRules.length ? 'These semantic checks remain unresolved.' : 'The current cards pass, but you may still request an independent provider audit of every semantic card.'} A completed semantic REVIEW or FAIL may be recorded as an audited author planner exception for this exact saved text. Deterministic rule failures, incomplete checks, and validator errors cannot be overridden. You may run an
+            explicit billable semantic audit against this exact saved draft. Semantic
             validation may return PASS, FAIL, or UNKNOWN. UNKNOWN remains author-review work.
             A content edit invalidates these semantic verdicts and author confirmations automatically.
           </div>
           <div class="workspace-author-review-actions">
-            <button type="button" id="author-validation-run-semantic"
-              ${busy || semanticPending || terminal || readOnly ? 'disabled' : ''}>
+            <button type="button" id="author-validation-run-semantic" data-tooltip="Send the exact saved draft and eligible validation results to the project-bound provider. This is billable; the estimate appears before submission."
+              title="Billable provider audit of the exact saved draft"
+              ${busy || semanticPending || terminal || authorReviewReadOnly ? 'disabled' : ''}>
               ${state.authorReviewSemanticValidationRunning || semanticPending
                 ? 'Running Semantic Validation…'
                 : 'Escalate Semantic Validation (billable)'}
             </button>
           </div>
-          ${state.authorReviewEscalationStatus ? `
+          ${state.authorReviewEscalationStatus && state.authorReviewEscalationStatus.kind !== 'working' ? `
             <div id="workspace-escalation-status" class="workspace-escalation-status ${escapeHtml(state.authorReviewEscalationStatus.kind || 'info')}" role="status" aria-live="polite">
               <strong>${escapeHtml(state.authorReviewEscalationStatus.title || 'Provider escalation')}</strong>
               <span>${escapeHtml(state.authorReviewEscalationStatus.message || '')}</span>
@@ -7275,14 +7965,14 @@
                 <input type="checkbox"
                   data-author-validation-rule
                   data-rule-id="${escapeHtml(item.rule_id || '')}"
-                  ${terminal || readOnly || state.authorReviewResolutionSaving ? 'disabled' : ''}>
+                  ${terminal || authorReviewReadOnly || state.authorReviewResolutionSaving ? 'disabled' : ''}>
                 <span>
                   <strong>${escapeHtml(authorValidationRuleLabel(item))}</strong>
                   <small>${escapeHtml(item.instruction || item.message || '')}</small>
                 </span>
               </label>
             `).join('')}
-          </div>` : '<div class="workspace-disabled-note">No cards in this result are eligible for an author editorial override. Provider escalation remains available.</div>'}
+          </div>` : '<div class="workspace-disabled-note">No completed semantic cards in this result are eligible for an author planner exception. Deterministic failures and checks that did not complete must be corrected or rerun. Provider escalation remains available when eligible rules exist.</div>'}
           <label class="workspace-author-review-editor-label" for="author-validation-resolution-note">
             Resolution note
           </label>
@@ -7291,11 +7981,11 @@
             rows="3"
             maxlength="2000"
             ${terminal || readOnly || state.authorReviewResolutionSaving ? 'readonly' : ''}
-            placeholder="Record why the selected rules are satisfied by this exact draft."></textarea>
+            placeholder="Explain why this exact saved wording is an intentional exception to the selected planner rule."></textarea>
           <div class="workspace-author-review-actions">
-            <button type="button" id="author-validation-resolve"
+            <button type="button" id="author-validation-resolve" data-tooltip="Record the selected eligible REVIEW or semantic disagreement as an audited author planner exception for this exact saved text." title="Record selected author planner exceptions"
               ${busy || terminal || readOnly ? 'disabled' : ''}>
-              ${state.authorReviewResolutionSaving ? 'Recording…' : 'Confirm Selected Rules'}
+              ${state.authorReviewResolutionSaving ? 'Recording…' : 'Record Selected Exceptions'}
             </button>
           </div>
         </section>
@@ -7314,9 +8004,16 @@
     const continuityCommit = (
       ((continuity.approved_continuity || {}).generation_commit) || {}
     );
+    const continuityCore = (continuity.approved_continuity || {});
+    const continuityReopening = continuity.reopening || continuityCore.generation_reopening || {};
     const continuityBlockers = Array.isArray(continuity.blockers) ? continuity.blockers : [];
     const allowedEstablishments = continuity.allowed_establishments || {};
     const selectedEstablishmentKeys = new Set(state.authorReviewContinuitySelection || []);
+    const missingRequiredEstablishments = approvedContinuityState.missingRequired(
+      continuity,
+      state.authorReviewContinuitySelection
+    );
+    const acceptedPresentation = approvedContinuityState.acceptedPresentation(reviewState);
     const establishmentGroups = [
       ['event_established', 'Events established'],
       ['reveal_established', 'Reveals established']
@@ -7339,9 +8036,10 @@
                     data-establishment-type="${escapeHtml(type)}"
                     data-target-ref="${escapeHtml(targetRef)}"
                     ${checked}
-                    ${readOnly || continuityStatus !== 'ready' || state.approvedContinuitySaving ? 'disabled' : ''}>
+                    ${authorReviewReadOnly || continuityStatus !== 'ready' || state.approvedContinuitySaving ? 'disabled' : ''}>
                   <span>
                     <strong>${escapeHtml(item.label || targetRef)}</strong>
+                    ${item.required === true ? '<small><strong>Required event — verified in accepted prose</strong></small>' : ''}
                     <small>${escapeHtml(targetRef)}</small>
                   </span>
                 </label>
@@ -7357,6 +8055,7 @@
       && (
         continuityCommitted
         || continuityStatus === 'ready'
+        || continuityStatus === 'reopened'
         || reviewState === 'accepted_pending_approved_continuity'
       )
     )
@@ -7376,7 +8075,7 @@
                 ${definition(
                   'Book / Chapter',
                   continuityCommit.book_number && continuityCommit.chapter_number
-                    ? `Book ${continuityCommit.book_number}, Chapter ${continuityCommit.chapter_number}`
+                    ? chapterCompactText(continuityCommit.book_number, continuityCommit.chapter_number)
                     : '—'
                 )}
                 ${definition('Accepted Version', continuityCommit.accepted_version_id || '—')}
@@ -7388,24 +8087,56 @@
                 )}
               </dl>
               <div class="workspace-success-note">
-                This generation is part of Approved Continuity. Replaying the same commit is idempotent.
+                This chapter is part of your approved story continuity. Reopening it preserves the approved version and starts a documented correction cycle.
               </div>
+              ${continuityCore.reopen_allowed === true ? `
+                <div class="workspace-author-review-actions">
+                  <button type="button" id="approved-continuity-reopen" class="secondary-action"
+                    data-tooltip="Reopen only this latest committed chapter for a documented correction. Prior acceptance and continuity remain in the ledger as superseded history."
+                    ${busy || authorReviewReadOnly || state.approvedContinuityReopening ? 'disabled' : ''}>
+                    ${state.approvedContinuityReopening ? 'Reopening…' : 'Reopen Latest Chapter'}
+                  </button>
+                </div>
+              ` : ''}
             `
+            : continuityStatus === 'reopened'
+              ? `
+                <div class="workspace-warning-note">
+                  <strong>Correction cycle open:</strong> ${escapeHtml(continuityReopening.reason || 'The latest continuity chapter is open for correction.')}
+                  <p>${continuityReopening.mode === 'planner_and_text_correction' ? 'Chapter Plan and text corrections are permitted.' : 'Only text correction is permitted; the Chapter Plan remains locked.'}</p>
+                  <p>Save and revalidate the corrected draft, accept it, then commit Approved Continuity again.</p>
+                </div>
+                ${continuityReopening.mode === 'text_correction' ? `
+                  <div class="workspace-author-review-actions">
+                    <button type="button" id="approved-continuity-expand-scope" class="secondary-action"
+                      data-tooltip="Preserve the original reopening record and permit Chapter Plan and text corrections in this cycle."
+                      ${busy || readOnly || state.approvedContinuityScopeChanging ? 'disabled' : ''}>
+                      ${state.approvedContinuityScopeChanging ? 'Expanding…' : 'Expand Correction to Chapter Plan + Text'}
+                    </button>
+                  </div>
+                ` : ''}
+              `
             : continuityStatus === 'ready'
               ? `
                 <div class="workspace-author-review-boundary">
                   <strong>Continuity boundary:</strong>
-                  Confirm only planned events or reveals that actually occurred in the accepted prose.
-                  Leaving every option unchecked commits the accepted chapter without establishing a planned event/reveal.
+                  Checked events and reveals become established story continuity and are carried into later Chapter Knowledge. This confirmation does not directly edit a provider prompt.
+                  Required events already verified in the accepted prose are selected automatically and cannot be omitted. Optional reveals remain unchecked until you confirm them.
                 </div>
                 ${establishmentMarkup || `
                   <div class="workspace-disabled-note">
-                    This Chapter Plan has no event/reveal references available for explicit establishment.
+                    This Chapter Plan has no event or reveal to establish. You may commit the accepted chapter without a selection.
                   </div>
                 `}
+                ${missingRequiredEstablishments.length ? `
+                  <div id="approved-continuity-required-warning" class="workspace-warning-note" tabindex="-1">
+                    <strong>Required event selection needed:</strong>
+                    Restore ${escapeHtml(missingRequiredEstablishments.map((item) => item.label || item.target_ref).join(', '))}, or reopen the chapter if the event should not become established continuity.
+                  </div>
+                ` : ''}
                 <div class="workspace-author-review-actions">
-                  <button type="button" id="approved-continuity-commit" class="primary"
-                    ${busy || readOnly || continuity.commit_ready !== true ? 'disabled' : ''}>
+                  <button type="button" id="approved-continuity-commit" class="primary" data-tooltip="Commit this accepted chapter to Approved Continuity and establish only the selected planned events or reveals." title="Commit accepted chapter continuity"
+                    ${busy || authorReviewReadOnly || continuity.commit_ready !== true || missingRequiredEstablishments.length ? 'disabled' : ''}>
                     ${state.approvedContinuitySaving ? 'Committing…' : 'Commit Approved Continuity'}
                   </button>
                 </div>
@@ -7430,26 +8161,26 @@
     const selectedMarkup = selected && state.authorReviewValidation && state.authorReviewStatus
       ? `
         <section class="workspace-panel">
+          ${chapterIdentityMarkup(bookNumber, chapterNumber, chapterMetadata(bookNumber, chapterNumber), 'surface')}
           <div class="workspace-author-review-heading">
             <div>
-              <h3>Generated Draft</h3>
+              <h3>${viewingHistoricalRevision ? 'Saved Revision Preview' : 'Generated Draft'}</h3>
             </div>
             <span class="workspace-author-review-state">${escapeHtml(labelFor(reviewState))}</span>
           </div>
 
           <dl class="workspace-definition-list">
-            ${definition('Book / Chapter', bookNumber && chapterNumber ? `Book ${bookNumber}, Chapter ${chapterNumber}` : '—')}
+            ${definition('Book / Chapter', bookNumber && chapterNumber ? chapterCompactText(bookNumber, chapterNumber) : '—')}
             ${definition('Provider / Model', [validatorContext.provider_id, validatorContext.model_id].filter(Boolean).join(' / ') || '—')}
-            ${definition('Validation State', localRevalidationRunning ? 'REVALIDATING — previous results remain visible' : staleValidation ? 'STALE — revalidate this draft' : labelFor(validation.validation_state || '—'))}
-            ${definition('Acceptance Ready', !staleValidation && acceptanceReady ? 'Yes' : 'No')}
-            ${definition('Approved Continuity', continuityCommitted ? 'Committed' : labelFor(continuityStatus))}
+            ${definition('Validation State', viewingHistoricalRevision ? 'Historical preview — validation cards are not displayed' : localRevalidationRunning ? 'REVALIDATING — previous results remain visible' : staleValidation ? 'STALE — revalidate this draft' : labelFor(validation.validation_state || '—'))}
+            ${definition('Acceptance Ready', !viewingHistoricalRevision && !staleValidation && acceptanceReady ? 'Yes' : 'No')}
+            ${definition('Approved Continuity', continuityLocked || continuityCommitted ? 'Committed — chapter locked' : labelFor(continuityStatus))}
           </dl>
 
           ${localRevalidationMarkup}
-
-          ${validation.provider_generation_quality_gate && validation.provider_generation_quality_gate.passed === false
-            ? `<div class="workspace-author-review-boundary"><strong>Editorial correction incomplete:</strong> The final editorial pass still failed one or more hard writing requirements. Review the listed failures; this draft is not represented as compliant.</div>`
-            : ''}
+          ${localUnavailableMarkup}
+          ${providerGenerationProgressMarkup}
+          ${providerEscalationProgressMarkup}
 
           ${staleValidation ? (localRevalidationRunning ? '<div class="workspace-author-review-boundary"><strong>Revalidation in progress:</strong> The displayed cards apply to the previous saved version and remain visible for reference. Italus will replace them after the configured local validator completes and an exact-content receipt is accepted.</div>' : '<div class="workspace-author-review-boundary"><strong>Validation is out of date:</strong> These results do not match the currently displayed draft. Save &amp; Revalidate before relying on them or accepting the draft.</div>') : blockerMarkup}
 
@@ -7460,46 +8191,54 @@
             id="author-review-content"
             class="workspace-author-review-editor"
             rows="24"
-            ${terminal || readOnly || !reviewable ? 'readonly' : ''}
+            ${terminal || authorReviewReadOnly || !reviewable || viewingHistoricalRevision ? 'readonly' : ''}
           ></textarea>
 
+          ${viewingHistoricalRevision
+            ? `<div class="workspace-author-review-boundary"><strong>Historical saved revision:</strong> This text is read-only. ${continuityLocked ? 'Approved Continuity locks this chapter, so it cannot become a new working copy.' : 'Use it as a new working copy only when you intend to continue from this earlier wording.'}</div>
+              ${!terminal && !authorReviewReadOnly ? '<div class="workspace-author-review-actions"><button type="button" id="author-review-use-version" class="secondary-action" data-tooltip="Create a new append-only author revision from this historical wording. Existing history is preserved.">Use as current working copy</button></div>' : ''}`
+            : ''}
+
+          ${continuityLocked ? '<div class="workspace-success-note"><strong>Approved Continuity:</strong> This chapter is locked. Its drafts and saved revisions remain available for audit, but generation and editing are disabled.</div>' : upstreamCorrectionLocked ? `<div class="workspace-warning-note"><strong>Earlier chapter correction in progress:</strong> Book ${escapeHtml(number(upstreamCorrection.book_number || 0))}, Chapter ${escapeHtml(number(upstreamCorrection.chapter_number || 0))} must be recommitted before this later draft can be edited, revalidated, escalated, accepted, or committed to continuity.</div>` : ''}
+
+          ${acceptedPresentation ? `<div class="workspace-success-note"><strong>Draft accepted:</strong> ${escapeHtml(acceptedPresentation.instruction)}</div>` : ''}
+
           <div class="workspace-author-review-actions">
-            <button type="button" data-author-review-action="save"
-              ${busy || terminal || readOnly || validation.ready_for_author_review !== true ? 'disabled' : ''}>
+            <button type="button" data-author-review-action="save" data-tooltip="Save the current draft text and record the author edit. Validation cards are not changed." title="Save text without changing validation cards"
+              ${busy || terminal || authorReviewReadOnly || viewingHistoricalRevision || validation.ready_for_author_review !== true ? 'disabled' : ''}>
               ${state.authorReviewSaving && state.authorReviewPendingAction === 'save' ? 'Saving…' : 'Save current text'}
             </button>
-            <button type="button" data-author-review-action="edit"
-              ${busy || terminal || readOnly || validation.ready_for_author_review !== true ? 'disabled' : ''}>
+            <button type="button" data-author-review-action="edit" data-tooltip="Save the current draft and run deterministic plus configured local validation. No billable authoring-provider call is made." title="Save and run non-billable local validation"
+              ${busy || terminal || authorReviewReadOnly || viewingHistoricalRevision || validation.ready_for_author_review !== true ? 'disabled' : ''}>
               ${state.authorReviewSaving && state.authorReviewPendingAction === 'edit' ? 'Saving & Revalidating…' : 'Save & Revalidate'}
             </button>
-            <button type="button" data-author-review-action="accept" class="primary"
-              ${busy || terminal || readOnly || staleValidation || !acceptanceReady ? 'disabled' : ''}>
-              Accept Draft
+            <button type="button" data-author-review-action="accept" class="primary" data-tooltip="${escapeHtml(acceptedPresentation ? acceptedPresentation.instruction : 'Accept this exact saved and validated draft. Approved Continuity is committed separately after acceptance.')}" title="${escapeHtml(acceptedPresentation ? 'Draft acceptance is complete' : 'Accept the current validated draft')}"
+              ${busy || terminal || authorReviewReadOnly || viewingHistoricalRevision || staleValidation || !acceptanceReady ? 'disabled' : ''}>
+              ${escapeHtml(acceptedPresentation ? acceptedPresentation.buttonLabel : 'Accept Draft')}
             </button>
-            <button type="button" data-author-review-action="reject" class="danger"
-              ${busy || terminal || readOnly || validation.ready_for_author_review !== true ? 'disabled' : ''}>
+            <button type="button" data-author-review-action="reject" class="danger" data-tooltip="Reject this draft while preserving it in project history. You may then generate a separate replacement." title="Reject and preserve this draft"
+              ${busy || terminal || authorReviewReadOnly || viewingHistoricalRevision || validation.ready_for_author_review !== true ? 'disabled' : ''}>
               Reject Draft
             </button>
           </div>
-          <div class="workspace-author-review-boundary"><strong>Save &amp; Revalidate is local:</strong> Italus checks the saved text with deterministic rules and the configured local validator. No billable authoring-model call was made.</div>
-
-          ${rejected ? `<div class="workspace-author-review-boundary"><strong>Rejected draft:</strong> This draft remains in project history. Generate Replacement Draft starts a separate billable provider call for Book ${bookNumber}, Chapter ${chapterNumber}.<div class="workspace-author-review-actions"><button type="button" id="author-review-generate-replacement" class="primary" ${busy || readOnly ? 'disabled' : ''}>${state.generationExecuting && state.generationRequestKind === 'replacement' ? 'Generating Replacement Draft…' : 'Generate Replacement Draft'}</button></div></div>` : ''}
-
-          <div class="workspace-author-review-boundary">
-            <strong>Acceptance:</strong>
-            Accepting this draft records your approval. Continuity is confirmed separately after acceptance.
-          </div>
+          ${rejected ? `<div class="workspace-author-review-boundary"><strong>Rejected draft:</strong> This draft remains in project history. Generate Replacement Draft starts a separate billable provider call for ${escapeHtml(chapterCompactText(bookNumber, chapterNumber))}.<div class="workspace-author-review-actions"><button type="button" id="author-review-generate-replacement" class="primary" data-tooltip="Run the project-bound provider composition pass, editorial pass, and Italus validation for a new billable replacement draft." title="Generate a separate billable replacement" ${busy || authorReviewReadOnly ? 'disabled' : ''}>${state.generationExecuting && state.generationRequestKind === 'replacement' ? 'Generating Replacement Draft…' : 'Generate Replacement Draft'}</button></div></div>` : ''}
         </section>
 
-        <section class="workspace-panel">
-          <div class="workspace-author-review-heading"><div><h3>Validation Results</h3><p>Review completed writing and story checks here. The detailed report includes supporting evidence and collapsed technical diagnostics.</p></div><button type="button" id="author-validation-report-popout" ${staleValidation ? 'disabled' : ''}>${authorValidationReportIsOpen() ? 'Bring Report to Front' : 'Open Validation Report'}</button></div>
-          ${staleValidation ? `<div class="workspace-author-review-boundary"><strong>Previous validation — not current:</strong> These cards belong to the previously saved text. They remain visible for comparison but do not authorize acceptance of the current draft. Use Save &amp; Revalidate to create an exact-content result.</div><div class="workspace-author-review-check-grid is-historical">${checkCards}</div>` : `<div class="workspace-author-review-check-grid">${checkCards}</div>`}
-        </section>
+        ${viewingHistoricalRevision ? `
+          <section class="workspace-panel">
+            <div class="workspace-disabled-note">
+              Validation cards are bound to an exact saved version and are intentionally hidden while this historical wording is previewed. Select the Current saved revision to see its cards.
+            </div>
+          </section>
+        ` : `<section class="workspace-panel">
+          <div class="workspace-author-review-heading"><div><h3>Validation Results</h3><p>Review completed writing and story checks here. The detailed report includes supporting evidence and collapsed technical diagnostics.</p></div><button type="button" id="author-validation-report-popout" class="workspace-author-review-report-button" data-tooltip="Open the detailed exact-content validation report with evidence and technical diagnostics." title="Open detailed validation evidence" ${staleValidation ? 'disabled' : ''}>${authorValidationReportIsOpen() ? 'Bring Report to Front' : 'Open Validation Report'}</button></div>
+          ${staleValidation ? `<div class="workspace-author-review-boundary"><strong>Previous validation — not current:</strong> These cards belong to the previously saved text. They remain visible for comparison but do not authorize acceptance of the current draft. Use Save &amp; Revalidate to create an exact-content result.</div><div class="workspace-author-review-check-grid is-historical">${checkCards}</div>` : `${editorialObservationMarkup}<div class="workspace-author-review-check-grid">${checkCards}</div>`}
+        </section>`}
 
-        ${manualResolutionMarkup}
+        ${viewingHistoricalRevision ? '' : manualResolutionMarkup}
 
-        ${classificationMarkup}
-        ${continuityMarkup}
+        ${viewingHistoricalRevision ? '' : classificationMarkup}
+        ${viewingHistoricalRevision ? '' : continuityMarkup}
       `
       : '';
 
@@ -7516,11 +8255,20 @@
             options.length
               ? `
                 <label class="workspace-author-review-select-label" for="author-review-generation">
-                  Recent provider generation
+                  Provider Draft
                 </label>
                 <select id="author-review-generation" class="workspace-author-review-select">
                   ${generationOptions}
                 </select>
+                ${selected && revisionOptions ? `
+                  <label class="workspace-author-review-select-label" for="author-review-version">
+                    Saved Revision
+                  </label>
+                  <select id="author-review-version" class="workspace-author-review-select">
+                    ${revisionOptions}
+                  </select>
+                  <small class="workspace-field-help">Provider drafts choose the generation branch. Saved revisions show the provider original and every author save on that branch.</small>
+                ` : ''}
               `
               : `
                 <div class="workspace-disabled-note">
@@ -7547,9 +8295,21 @@
       state.authorReviewClassification = null;
       state.authorReviewContinuity = null;
       state.authorReviewContinuitySelection = [];
+      state.authorReviewVersionHistory = [];
+      state.authorReviewSelectedVersionId = '';
       state.authorValidationReportDirty = false;
       state.approvedContinuityError = '';
       void loadAuthorReviewGeneration(event.target.value);
+    });
+
+    document.getElementById('author-review-version')?.addEventListener('change', (event) => {
+      state.authorReviewEditorDraft = null;
+      state.authorReviewSelectedVersionId = String(event.target.value || '');
+      paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+    });
+
+    document.getElementById('author-review-use-version')?.addEventListener('click', () => {
+      void useHistoricalRevisionAsWorkingCopy();
     });
 
     mainPanel.querySelectorAll('[data-approved-continuity-establishment]').forEach((input) => {
@@ -7564,11 +8324,19 @@
           next.delete(key);
         }
         state.authorReviewContinuitySelection = Array.from(next);
+        state.approvedContinuityError = '';
+        paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
       });
     });
 
     document.getElementById('approved-continuity-commit')?.addEventListener('click', () => {
       void submitApprovedContinuityCommit();
+    });
+    document.getElementById('approved-continuity-reopen')?.addEventListener('click', () => {
+      showApprovedContinuityReopenModal();
+    });
+    document.getElementById('approved-continuity-expand-scope')?.addEventListener('click', () => {
+      showApprovedContinuityScopeChangeModal();
     });
 
     document.getElementById('author-validation-run-semantic')?.addEventListener('click', () => {
@@ -7586,15 +8354,16 @@
     const authorReviewEditor = document.getElementById('author-review-content');
     if (authorReviewEditor) {
       // Populate through the DOM so a leading return is preserved on every repaint.
-      authorReviewEditor.defaultValue = persistedCurrentContent;
+      authorReviewEditor.defaultValue = viewingHistoricalRevision ? currentContent : persistedCurrentContent;
       authorReviewEditor.value = currentContent;
     }
     const authorAcceptButton = mainPanel.querySelector('[data-author-review-action="accept"]');
     authorReviewEditor?.addEventListener('input', () => {
+      if (viewingHistoricalRevision) return;
       const dirty = authorReviewEditor.value !== persistedCurrentContent.replace(/\r\n?/g, '\n');
       state.authorReviewEditorDraft = dirty ? String(authorReviewEditor.value || '') : null;
       state.authorValidationReportDirty = dirty;
-      if (authorAcceptButton) authorAcceptButton.disabled = busy || terminal || readOnly || !acceptanceReady || dirty;
+      if (authorAcceptButton) authorAcceptButton.disabled = busy || terminal || authorReviewReadOnly || !acceptanceReady || dirty;
       renderAuthorValidationReport();
     });
 
@@ -7667,7 +8436,7 @@
           ${refreshedNotice}
           <dl class="workspace-definition-list">
             ${definition('Provider / Model', `${plan.provider_id || '—'} / ${plan.model_id || '—'}`)}
-            ${definition('Unresolved cards', String(plan.unresolved_rule_count || 0))}
+            ${definition('Semantic cards checked', String(plan.semantic_rule_count || plan.unresolved_rule_count || 0))}
             ${definition('Planned billable calls', String(plan.planned_call_count || 0))}
             ${definition('Pricing', `USD ${rates.input_per_mtok || '0'} input / ${rates.output_per_mtok || '0'} output per MTok`)}
             ${definition('Estimated maximum cost', `USD $${Number(plan.estimated_maximum_cost || 0).toFixed(6)}`)}
@@ -7675,8 +8444,8 @@
           <p>${saveNotice}</p>
           <p>Cards update only after Italus accepts the complete escalation for the exact saved text.</p>
           <div class="workspace-escalation-actions">
-            <button type="button" class="workspace-escalation-primary" id="author-semantic-save-escalate">Escalate to Provider</button>
-            <button type="button" class="workspace-escalation-secondary" id="author-semantic-cancel">Continue Editing</button>
+            <button type="button" class="workspace-escalation-primary" id="author-semantic-save-escalate" data-tooltip="Confirm the displayed bounded billable provider audit." title="Start billable provider audit">Escalate to Provider</button>
+            <button type="button" class="workspace-escalation-secondary" id="author-semantic-cancel" data-tooltip="Close this estimate without sending a provider request." title="Return without a provider charge">Continue Editing</button>
           </div>
         </div>`;
       mainPanel.appendChild(modal);
@@ -7766,6 +8535,13 @@
     };
     paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
     const idempotencyKey = semanticValidationIdempotencyKey(generationId);
+    state.authorReviewEscalationProgress = {
+      status: 'running', progress: {
+        phase: 'preparing_provider_audit', phase_index: 1, phase_total: 4,
+        author_message: 'Italus is preparing the bounded provider audit and immutable billing identity.'
+      }
+    };
+    pollProviderEscalationProgress(generationId);
     try {
       const response = await apiFetch(
         `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/semantic-validation/execute`,
@@ -7809,6 +8585,9 @@
       };
       setLog(`Semantic validation failed: ${state.authorReviewError}`);
     } finally {
+      if (state.authorReviewEscalationProgressTimer) window.clearTimeout(state.authorReviewEscalationProgressTimer);
+      state.authorReviewEscalationProgressTimer = null;
+      state.authorReviewEscalationProgress = null;
       state.authorReviewSemanticValidationRunning = false;
     }
 
@@ -7874,6 +8653,42 @@
   }
 
 
+  async function useHistoricalRevisionAsWorkingCopy() {
+    const generationId = String(state.authorReviewGenerationId || '').trim();
+    const versionId = String(state.authorReviewSelectedVersionId || '').trim();
+    const revision = (state.authorReviewVersionHistory || []).find(
+      (item) => String(item.version_id || '') === versionId
+    );
+    if (!generationId || !revision || revision.is_current === true || state.authorReviewSaving) return;
+
+    state.authorReviewSaving = true;
+    state.authorReviewPendingAction = 'save';
+    state.authorReviewError = '';
+    paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+    try {
+      await apiFetch(
+        `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/review`,
+        {
+          method: 'POST',
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save', content: String(revision.content || '') })
+        }
+      );
+      await loadAuthorReviewGeneration(generationId, { render: false });
+      setLog('Historical wording was copied into a new append-only author revision. Earlier versions remain unchanged.');
+    } catch (error) {
+      state.authorReviewError = error.message || String(error);
+      setLog(`Saved revision could not become the working copy: ${state.authorReviewError}`);
+    } finally {
+      state.authorReviewSaving = false;
+      state.authorReviewPendingAction = '';
+    }
+    if (state.activeSection === 'validation') {
+      paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+    }
+  }
+
+
   async function submitAuthorReviewAction(action) {
     const generationId = String(state.authorReviewGenerationId || '').trim();
     if (!generationId || state.authorReviewSaving) return;
@@ -7897,6 +8712,8 @@
     }
     state.authorReviewSaving = true;
     state.authorReviewPendingAction = normalizedAction;
+    state.authorReviewLocalProgress = null;
+    state.authorReviewLocalOutcome = null;
     state.authorReviewError = '';
     paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
     try {
@@ -7904,6 +8721,7 @@
       const body = revalidate ? { content } : { action: normalizedAction };
       if (!revalidate && (normalizedAction === 'save' || normalizedAction === 'accept')) body.content = content;
 
+      if (revalidate) pollLocalRevalidationProgress(generationId);
       const response = await apiFetch(
         `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/review${revalidate ? '/revalidate' : ''}`,
         {
@@ -7916,11 +8734,41 @@
         }
       );
 
+      if (revalidate) {
+        try {
+          const terminalProgress = await apiFetch(
+            `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/review/revalidate/progress`,
+            { cache: 'no-store' }
+          );
+          if (terminalProgress && terminalProgress.status === 'completed') {
+            state.authorReviewLocalProgress = terminalProgress;
+            if (state.activeSection === 'validation') {
+              paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+            }
+          }
+        } catch (_) {
+          // The completed POST remains authoritative if the terminal progress read is unavailable.
+        }
+      }
+
       state.authorReviewStatus = response;
+      const localResult = response.local_semantic_validation && typeof response.local_semantic_validation === 'object'
+        ? response.local_semantic_validation : null;
+      if (normalizedAction === 'edit') state.authorReviewLocalOutcome = localResult;
       if (normalizedAction !== 'save') {
         state.authorReviewValidation = response.validation || state.authorReviewValidation;
       }
       state.authorReviewEditorDraft = null;
+      try {
+        const versions = await apiFetch(
+          `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/review/versions`,
+          { cache: 'no-store' }
+        );
+        state.authorReviewVersionHistory = Array.isArray(versions.revisions) ? versions.revisions : [];
+        state.authorReviewSelectedVersionId = String(versions.current_version_id || response.current_version_id || '');
+      } catch (versionError) {
+        state.authorReviewError = `Author review was recorded, but saved revision history could not be refreshed: ${versionError.message || String(versionError)}`;
+      }
       if (normalizedAction === 'edit') state.authorValidationReportDirty = false;
       try {
         state.authorReviewClassification = await apiFetch(
@@ -7953,12 +8801,87 @@
       state.authorReviewError = error.message || String(error);
       setLog(`Author review could not be recorded: ${state.authorReviewError}`);
     } finally {
+      if (state.authorReviewLocalProgressTimer) window.clearTimeout(state.authorReviewLocalProgressTimer);
+      state.authorReviewLocalProgressTimer = null;
+      state.authorReviewLocalProgress = null;
       state.authorReviewSaving = false;
       state.authorReviewPendingAction = '';
     }
 
     if (state.activeSection === 'validation') {
       paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+    }
+  }
+
+  async function pollLocalRevalidationProgress(generationId) {
+    if (!state.authorReviewSaving || state.authorReviewPendingAction !== 'edit'
+        || String(state.authorReviewGenerationId || '') !== String(generationId || '')) return;
+    try {
+      const result = await apiFetch(
+        `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/review/revalidate/progress`,
+        { cache: 'no-store' }
+      );
+      if (result && (result.status === 'running' || result.status === 'completed')) {
+        state.authorReviewLocalProgress = result;
+        if (state.activeSection === 'validation') {
+          paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+        }
+      }
+    } catch (_) {
+      // The owning POST remains authoritative; transient polling failures do not alter cards.
+    }
+    if (state.authorReviewSaving && state.authorReviewPendingAction === 'edit') {
+      state.authorReviewLocalProgressTimer = window.setTimeout(
+        () => pollLocalRevalidationProgress(generationId), 1200
+      );
+    }
+  }
+
+  async function pollProviderGenerationProgress(idempotencyKey) {
+    if (!state.generationExecuting || !idempotencyKey) return;
+    try {
+      const result = await apiFetch(
+        `/api/provider/projects/${encodeURIComponent(projectId)}/generation/execute/progress`,
+        { cache: 'no-store', headers: { 'Idempotency-Key': idempotencyKey } }
+      );
+      if (result && (result.status === 'running' || result.status === 'completed')) {
+        state.authorReviewGenerationProgress = result;
+        if (state.activeSection === 'validation') {
+          paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+        } else if (state.activeSection === 'generation') {
+          paintWorkspaceGenerationProgress();
+        }
+      }
+    } catch (_) {
+      // The owning generation POST remains authoritative.
+    }
+    if (state.generationExecuting) {
+      state.authorReviewGenerationProgressTimer = window.setTimeout(
+        () => pollProviderGenerationProgress(idempotencyKey), 1200
+      );
+    }
+  }
+
+  async function pollProviderEscalationProgress(generationId) {
+    if (!state.authorReviewSemanticValidationRunning || !generationId) return;
+    try {
+      const result = await apiFetch(
+        `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/semantic-validation/progress`,
+        { cache: 'no-store' }
+      );
+      if (result && result.status === 'running') {
+        state.authorReviewEscalationProgress = result;
+        if (state.activeSection === 'validation') {
+          paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+        }
+      }
+    } catch (_) {
+      // The owning provider audit POST remains authoritative.
+    }
+    if (state.authorReviewSemanticValidationRunning) {
+      state.authorReviewEscalationProgressTimer = window.setTimeout(
+        () => pollProviderEscalationProgress(generationId), 1200
+      );
     }
   }
 
@@ -7984,6 +8907,17 @@
     const continuity = state.authorReviewContinuity || {};
     if (continuity.status !== 'ready' || continuity.commit_ready !== true) return;
 
+    const missingRequired = approvedContinuityState.missingRequired(
+      continuity,
+      state.authorReviewContinuitySelection
+    );
+    if (missingRequired.length) {
+      state.approvedContinuityError = 'A required event verified in the accepted prose must remain selected. Restore it, or reopen the chapter if the event should not be established.';
+      paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+      window.setTimeout(() => document.getElementById('approved-continuity-required-warning')?.focus(), 0);
+      return;
+    }
+
     const established = (state.authorReviewContinuitySelection || []).map((key) => {
       const separator = key.indexOf('::');
       return {
@@ -7994,7 +8928,7 @@
 
     const confirmed = window.confirm(
       'Commit this author-accepted chapter to Approved Continuity? '
-      + 'Only the checked planned events/reveals will be established.'
+      + 'The checked events and reveals will become established story continuity and feed later Chapter Knowledge.'
     );
     if (!confirmed) return;
 
@@ -8029,6 +8963,184 @@
 
     if (state.activeSection === 'validation') {
       paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+    }
+  }
+
+  function showApprovedContinuityReopenModal() {
+    const generationId = String(state.authorReviewGenerationId || '').trim();
+    const continuity = state.authorReviewContinuity || {};
+    const core = continuity.approved_continuity || {};
+    if (!generationId || core.reopen_allowed !== true || state.approvedContinuityReopening) return;
+
+    document.getElementById('approved-continuity-reopen-modal')?.remove();
+    const modal = document.createElement('div');
+    modal.id = 'approved-continuity-reopen-modal';
+    modal.className = 'workspace-modal-backdrop';
+    modal.innerHTML = `
+      <div class="workspace-modal-card" role="dialog" aria-modal="true" aria-labelledby="approved-continuity-reopen-title">
+        <h3 id="approved-continuity-reopen-title">Reopen Latest Chapter</h3>
+        <p>This opens a documented correction cycle. The prior acceptance and continuity commit remain in the ledger as superseded history. Reopening is not billable.</p>
+        <label class="chapter-planner-field">
+          Correction type
+          <select id="approved-continuity-reopen-mode">
+            <option value="text_correction">Text correction only</option>
+            <option value="planner_and_text_correction">Chapter Plan and text correction</option>
+          </select>
+        </label>
+        <label class="chapter-planner-field">
+          Reason for reopening
+          <textarea id="approved-continuity-reopen-reason" rows="4" maxlength="2000" placeholder="Describe the correction and why it is needed."></textarea>
+        </label>
+        <div class="workspace-warning-note"><strong>After reopening:</strong> Revalidate the corrected text, accept it, and commit Approved Continuity again. New chapter generation stays blocked during correction.</div>
+        <div id="approved-continuity-reopen-error" class="workspace-error-note" role="alert" hidden></div>
+        <div class="workspace-action-row">
+          <button type="button" id="approved-continuity-reopen-confirm" class="primary-action">Reopen Chapter</button>
+          <button type="button" id="approved-continuity-reopen-cancel" class="secondary-action">Cancel</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    modal.querySelector('#approved-continuity-reopen-cancel')?.addEventListener('click', () => modal.remove());
+    let submitStarted = false;
+    modal.querySelector('#approved-continuity-reopen-confirm')?.addEventListener('click', async () => {
+      if (submitStarted || state.approvedContinuityReopening) return;
+      const confirmButton = modal.querySelector('#approved-continuity-reopen-confirm');
+      const cancelButton = modal.querySelector('#approved-continuity-reopen-cancel');
+      const errorNode = modal.querySelector('#approved-continuity-reopen-error');
+      const mode = String(modal.querySelector('#approved-continuity-reopen-mode')?.value || 'text_correction');
+      const reason = String(modal.querySelector('#approved-continuity-reopen-reason')?.value || '').trim();
+      if (reason.length < 10) {
+        state.approvedContinuityError = 'Enter at least 10 characters explaining why this chapter must be reopened.';
+        if (errorNode) {
+          errorNode.textContent = state.approvedContinuityError;
+          errorNode.hidden = false;
+        }
+        modal.querySelector('#approved-continuity-reopen-reason')?.focus();
+        return;
+      }
+      submitStarted = true;
+      state.approvedContinuityReopening = true;
+      state.approvedContinuityError = '';
+      if (errorNode) {
+        errorNode.textContent = '';
+        errorNode.hidden = true;
+      }
+      if (confirmButton) {
+        confirmButton.disabled = true;
+        confirmButton.textContent = 'Opening Chapter…';
+      }
+      if (cancelButton) cancelButton.disabled = true;
+      const reopenId = `reopen_${window.crypto?.randomUUID ? window.crypto.randomUUID().replace(/-/g, '') : `${Date.now()}_${Math.random().toString(16).slice(2)}`}`;
+      try {
+        await apiFetch(
+          `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/approved-continuity/reopen`,
+          {
+            method: 'POST',
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ reopen_id: reopenId, reason, mode })
+          }
+        );
+        modal.remove();
+        state.authorLibrary = null;
+        await ensureAuthorLibrary(true);
+        await loadAuthorReviewGeneration(generationId, { render: false });
+        setLog('Chapter reopened. Make the correction, Save & Revalidate, accept the draft, and approve continuity again.');
+      } catch (error) {
+        const detail = String(error.message || error || '').trim();
+        state.approvedContinuityError = detail
+          ? `Italus could not reopen this chapter: ${detail}`
+          : 'Italus could not reopen this chapter. Review the correction type and reason, then try again.';
+        if (errorNode) {
+          errorNode.textContent = state.approvedContinuityError;
+          errorNode.hidden = false;
+        }
+        setLog(state.approvedContinuityError);
+        submitStarted = false;
+        if (confirmButton) {
+          confirmButton.disabled = false;
+          confirmButton.textContent = 'Reopen Chapter';
+        }
+        if (cancelButton) cancelButton.disabled = false;
+      } finally {
+        state.approvedContinuityReopening = false;
+        if (state.activeSection === 'validation') {
+          paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+        }
+      }
+    });
+  }
+
+  function showApprovedContinuityScopeChangeModal() {
+    document.getElementById('approved-continuity-reopen-modal')?.remove();
+    const modal = document.createElement('div');
+    modal.id = 'approved-continuity-reopen-modal';
+    modal.className = 'workspace-modal-backdrop';
+    modal.innerHTML = `
+      <div class="workspace-modal-card" role="dialog" aria-modal="true" aria-labelledby="approved-continuity-scope-title">
+        <h3 id="approved-continuity-scope-title">Expand Correction Scope</h3>
+        <p>The original text-only reopening remains in the audit history. This adds permission to amend the Chapter Plan during the same correction cycle.</p>
+        <label class="chapter-planner-field">
+          Reason for changing scope
+          <textarea id="approved-continuity-scope-reason" rows="4" maxlength="2000" placeholder="Explain why the Chapter Plan must also change."></textarea>
+        </label>
+        <div class="workspace-warning-note"><strong>Still blocked:</strong> New generation remains unavailable until the corrected draft is revalidated, accepted, and recommitted to Approved Continuity.</div>
+        <div class="workspace-action-row">
+          <button type="button" id="approved-continuity-scope-confirm" class="primary-action">Expand Scope</button>
+          <button type="button" id="approved-continuity-scope-cancel" class="secondary-action">Cancel</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    modal.querySelector('#approved-continuity-scope-cancel')?.addEventListener('click', () => modal.remove());
+    modal.querySelector('#approved-continuity-scope-confirm')?.addEventListener('click', () => {
+      const reason = String(modal.querySelector('#approved-continuity-scope-reason')?.value || '').trim();
+      if (reason.length < 10) {
+        state.approvedContinuityError = 'Enter at least 10 characters explaining the Chapter Plan scope change.';
+        modal.querySelector('#approved-continuity-scope-reason')?.focus();
+        return;
+      }
+      modal.remove();
+      void expandApprovedContinuityReopenScope(reason);
+    });
+  }
+
+  async function expandApprovedContinuityReopenScope(explanation) {
+    const generationId = String(state.authorReviewGenerationId || '').trim();
+    const continuity = state.authorReviewContinuity || {};
+    const core = continuity.approved_continuity || {};
+    const reopening = continuity.reopening || core.generation_reopening || {};
+    const reopenId = String(reopening.reopen_id || '').trim();
+    if (!generationId || !reopenId || reopening.mode !== 'text_correction' || state.approvedContinuityScopeChanging) return;
+    explanation = String(explanation || '').trim();
+    if (explanation.length < 10) return;
+    state.approvedContinuityScopeChanging = true;
+    state.approvedContinuityError = '';
+    paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+    const scopeChangeId = `scope_${window.crypto?.randomUUID ? window.crypto.randomUUID().replace(/-/g, '') : `${Date.now()}_${Math.random().toString(16).slice(2)}`}`;
+    try {
+      await apiFetch(
+        `/api/provider/projects/${encodeURIComponent(projectId)}/generation/${encodeURIComponent(generationId)}/approved-continuity/reopen/scope`,
+        {
+          method: 'POST',
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            reopen_id: reopenId,
+            scope_change_id: scopeChangeId,
+            reason: explanation,
+            mode: 'planner_and_text_correction'
+          })
+        }
+      );
+      state.authorLibrary = null;
+      await ensureAuthorLibrary(true);
+      await loadAuthorReviewGeneration(generationId, { render: false });
+      setLog('Correction scope expanded. Chapter Plan and text changes are permitted; generation remains blocked.');
+    } catch (error) {
+      state.approvedContinuityError = error.message || String(error);
+      setLog(`Correction scope could not be expanded: ${state.approvedContinuityError}`);
+    } finally {
+      state.approvedContinuityScopeChanging = false;
+      if (state.activeSection === 'validation') {
+        paintAuthorReviewPanel((state.bootstrap || {}).manifest || {}, state.bootstrap || {});
+      }
     }
   }
 
@@ -8629,9 +9741,14 @@
 
     if (!response.ok) {
       const detail = payload.detail;
-      const message = payload.detail && typeof payload.detail === 'object'
-        ? String(payload.detail.message || payload.detail.code || response.statusText || 'Request failed')
-        : String(detail || response.statusText || 'Request failed');
+      const validationMessages = Array.isArray(detail)
+        ? detail.map((item) => String((item && item.msg) || '').trim()).filter(Boolean)
+        : [];
+      const message = validationMessages.length
+        ? validationMessages.join(' ')
+        : payload.detail && typeof payload.detail === 'object'
+          ? String(payload.detail.message || payload.detail.code || response.statusText || 'Request failed')
+          : String(detail || response.statusText || 'Request failed');
       const requestError = new Error(message);
       requestError.detail = detail && typeof detail === 'object' ? detail : null;
       requestError.code = String((requestError.detail && requestError.detail.code) || '');
@@ -8693,6 +9810,88 @@
     `;
   }
 
+  function chapterDecoratorOptions() {
+    return [
+      ['none', 'None'],
+      ['classic_flourish', 'Classic Flourish — ───── ✦ ─────'],
+      ['botanical', 'Botanical — ───── ❦ ─────'],
+      ['celestial', 'Celestial — ─── ✧ ✦ ✧ ───'],
+      ['ornamental_diamond', 'Ornamental Diamond — ─── ◇ ◆ ◇ ───']
+    ];
+  }
+
+  function chapterDecoratorValue(value) {
+    const normalized = String(value || 'none').trim();
+    return chapterDecoratorOptions().some(([candidate]) => candidate === normalized) ? normalized : 'none';
+  }
+
+  function chapterDecoratorGlyph(value) {
+    return {
+      classic_flourish: '───── ✦ ─────',
+      botanical: '───── ❦ ─────',
+      celestial: '─── ✧ ✦ ✧ ───',
+      ornamental_diamond: '─── ◇ ◆ ◇ ───'
+    }[chapterDecoratorValue(value)] || '';
+  }
+
+  function chapterMetadata(bookNumber, chapterNumber) {
+    const current = (state.chapterPlan || {}).chapter || {};
+    if (
+      Number(current.book_number || state.chapterPlanBookNumber || 0) === Number(bookNumber)
+      && Number(current.chapter_number || state.chapterPlanChapterNumber || 0) === Number(chapterNumber)
+    ) {
+      return {
+        title: String(current.chapter_title || '').trim(),
+        decorator: chapterDecoratorValue(current.chapter_decorator)
+      };
+    }
+    const items = ((((state.authorLibrary || {}).universal || {}).chapters || {}).items || []);
+    const item = items.find((chapter) =>
+      Number(chapter.book_number || 0) === Number(bookNumber)
+      && Number(chapter.chapter_number || 0) === Number(chapterNumber)
+    ) || {};
+    return {
+      title: String(item.chapter_title || '').trim(),
+      decorator: chapterDecoratorValue(item.chapter_decorator)
+    };
+  }
+
+  function chapterCompactText(bookNumber, chapterNumber, explicitTitle = null, includeBook = true) {
+    const metadata = chapterMetadata(bookNumber, chapterNumber);
+    const title = explicitTitle == null ? metadata.title : String(explicitTitle || '').trim();
+    const prefix = includeBook ? `Book ${Number(bookNumber) || 1}, ` : '';
+    return `${prefix}Chapter ${Number(chapterNumber) || 1}${title ? ` · ${title}` : ''}`;
+  }
+
+  function chapterIdentityMarkup(bookNumber, chapterNumber, metadata = {}, variant = 'surface') {
+    if (!Number(chapterNumber)) return '';
+    const chapterTitle = String((metadata || {}).title || '').trim();
+    const decorator = chapterDecoratorValue((metadata || {}).decorator || 'none');
+    const glyph = chapterTitle ? chapterDecoratorGlyph(decorator) : '';
+    return `
+      <div class="chapter-identity chapter-identity-${escapeHtml(variant)}" data-book-number="${number(bookNumber)}" data-chapter-number="${number(chapterNumber)}">
+        <span class="chapter-identity-number">CHAPTER ${number(chapterNumber)}</span>
+        ${glyph ? `<span class="chapter-identity-decorator" aria-hidden="true">${escapeHtml(glyph)}</span>` : ''}
+        ${chapterTitle ? `<span class="chapter-identity-title">${escapeHtml(chapterTitle)}</span>` : ''}
+      </div>
+    `;
+  }
+
+  function syncChapterTitlePreview() {
+    const title = String(document.getElementById('chapter-plan-title')?.value || '').trim();
+    const decorator = chapterDecoratorValue(document.getElementById('chapter-plan-decorator')?.value);
+    const titleNode = document.getElementById('chapter-title-preview-name');
+    const decoratorNode = document.getElementById('chapter-title-preview-decorator');
+    if (titleNode) {
+      titleNode.textContent = title;
+      titleNode.hidden = !title;
+    }
+    if (decoratorNode) {
+      decoratorNode.textContent = chapterDecoratorGlyph(decorator);
+      decoratorNode.hidden = !title || decorator === 'none';
+    }
+  }
+
   function number(value) {
     const parsed = Number(value);
     return Number.isFinite(parsed) ? parsed.toLocaleString() : '—';
@@ -8738,6 +9937,25 @@
   function lifecycleLabel(value) {
     const raw = String(value || '').trim();
     return lifecycleLabels[raw] || labelFor(raw || 'Unknown');
+  }
+
+  function providerProgressPhaseLabel(value) {
+    const phase = String(value || '').trim();
+    const labels = {
+      preparing_provider_request: 'Preparing provider request',
+      composition_started: 'Provider composition pass',
+      composition_completed: 'Composition pass accepted',
+      editorial_started: 'Provider editorial pass',
+      editorial_completed: 'Editorial pass accepted',
+      committing_provider_receipt: 'Committing generation receipt',
+      local_validation: 'Italus validation',
+      preparing_provider_audit: 'Preparing provider audit',
+      provider_semantic_review: 'Provider validation batches',
+      reconciling_provider_results: 'Reconciling exact evidence',
+      committing_provider_receipt: 'Committing validation receipt',
+      completed: 'Completed'
+    };
+    return labels[phase] || labelFor(phase || 'preparing_provider_request');
   }
 
   function labelFor(value) {

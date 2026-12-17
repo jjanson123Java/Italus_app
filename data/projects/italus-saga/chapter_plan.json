@@ -9,13 +9,15 @@
           "book_number": 1,
           "chapter_number": 1,
           "status": "complete",
-          "revision": 19,
-          "content_hash": "d813529e72fcc801111fa6fab3a25f145ccac0c9bf6154394caf17d6b313fa31",
+          "revision": 20,
+          "content_hash": "da4b5d0c01f4b15489c5fe1412b7ff0a6fb604336aa3a30750d6574b37074a8a",
           "book_scope_revision": 28,
           "book_scope_hash": "5c9283b67769beb124f1001ca6d98f9fd5cbf63668e701285484a31e1503e376",
           "book_plan_revision": 5,
           "book_plan_hash": "5ac3b430e643fbece7813c8415a45f9a587d7205b840a7ceef5db081c54d288e",
           "continuity_revision": "",
+          "chapter_title": "Storm On The Horizon",
+          "chapter_decorator": "classic_flourish",
           "selected_canon_refs": [
             {
               "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
@@ -74,7 +76,7 @@
                 "source_record_hash": "1afa071397267c3899fd80c3958ff913e9413dfffef85aa7084c72c627c4d7c9"
               },
               "position": "opening",
-              "relationship_to_anchor": "",
+              "relationship_to_anchor": "precedes",
               "anchor_event_ref": {
                 "record_id": "evt_7f5813ffa94e4620accdc52b7850e735",
                 "record_type": "event",
@@ -93,14 +95,14 @@
                 "source_record_hash": "39723626f0f5819232a996548c94d27b74ebab1a648eeed073d48b6b8775fa97"
               },
               "position": "early",
-              "relationship_to_anchor": "same_anchor",
+              "relationship_to_anchor": "",
               "anchor_event_ref": null,
-              "chapter_role": "opening",
-              "objective": "Open in 789 with Luca discovering fresh scored ground and changed tree position.",
+              "chapter_role": "investigation",
+              "objective": "After the 589 external flashback, continue in the 789 mainline with Luca discovering fresh scored ground and changed tree position.",
               "ordinal": 1
             }
           ],
-          "generation_kickoff": "1. The Flashback (589 AD): Trigger one brief external analepsis (flashback) to the 589 Pollino storm. The transition should be seamless because the flashback begins with the exact same feeling: The 589 Pollino shared lightning singularity alters mature Italus and Farovald.\n\n2. The Sensory Bridge: Transition from the flashback The Return (789 AD): Cut directly back to the 789 mainline narrative. The roar of the storm abruptly drops away, snapping Luca back to the quiet of the present as he stands over the disturbed ground, now certain of Italus’s trail to focusing on Luca's internal calculation. As he paces out the physical measurements of the missing or moved tree, the overwhelming mental effort of trying to read a altered, deceptive landscape triggers a wave of vertigo and spatial disorientation.  opening Hook (789 AD): Start immediately in media res with Luca investigating the landscape. He finds fresh physical evidence that Italus recently moved through the area: freshly disturbed ground and a deliberate discrepancy in the local terrain. According to Luca's meticulous mental surveying and reckoning, a specific pine tree that should be here has been modified, moved, or cleared away.",
+          "generation_kickoff": "Begin with one brief external analepsis to the 589 Pollino storm. Show only the authorized storm fragment, then use the storm's sensory collapse as the bridge back to the 789 mainline. Continue with Luca investigating freshly disturbed ground and the changed position of Italus, using his surveying and reckoning to recognize the discrepancy in the landscape.",
           "pov": [
             {
               "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
@@ -129,7 +131,208 @@
           ],
           "advanced_sequence": [],
           "created_at": "2026-08-19T19:19:13.029628+00:00",
-          "updated_at": "2026-10-19T00:20:23.082101+00:00"
+          "updated_at": "2026-11-29T19:28:30.420356+00:00"
+        },
+        {
+          "book_number": 1,
+          "chapter_number": 2,
+          "status": "complete",
+          "revision": 2,
+          "content_hash": "626153260f1b66d86338504a2c2b1507ae0b22770fbbde2f77720c56033b972e",
+          "book_scope_revision": 28,
+          "book_scope_hash": "5c9283b67769beb124f1001ca6d98f9fd5cbf63668e701285484a31e1503e376",
+          "book_plan_revision": 5,
+          "book_plan_hash": "5ac3b430e643fbece7813c8415a45f9a587d7205b840a7ceef5db081c54d288e",
+          "continuity_revision": "",
+          "chapter_title": "The Prayer Path",
+          "chapter_decorator": "classic_flourish",
+          "selected_canon_refs": [
+            {
+              "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+              "record_type": "character",
+              "label": "Luca",
+              "source_record_hash": "c93c39f03672c5cc16f5163172c3473cbdb443f9137bc105879f2573c740b78e",
+              "hide_name_in_prose": false,
+              "presentation_name": "",
+              "event_presentations": {}
+            },
+            {
+              "record_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+              "record_type": "character",
+              "label": "Italus",
+              "source_record_hash": "3463a0fd9a97d6e27a0f1461f004e16c30d4a4c8e349cab417de31c3d8bf57bc",
+              "hide_name_in_prose": false,
+              "presentation_name": "",
+              "event_presentations": {}
+            },
+            {
+              "record_id": "loc_17d98e3790b3484793f75c28a64dbd9b",
+              "record_type": "location",
+              "label": "Pollino / Southern Italy",
+              "source_record_hash": "b173432c612c026978a8830549c9afd65e9cf4b6ada58fb3c7d0d6cabc7cfa6d"
+            }
+          ],
+          "assigned_event_refs": [],
+          "event_placements": [],
+          "generation_kickoff": "Open on Luca's next permitted climb after his mother accepts the prayer explanation. Before approaching Italus, he\ndeliberately stops at the chapel ruin and performs enough of the claimed errand that anyone observing him would see\na believable routine. He then takes a less direct route to the grove and checks the concealed stone markers.",
+          "pov": [
+            {
+              "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+              "record_type": "character",
+              "label": "Luca",
+              "source_record_hash": "c93c39f03672c5cc16f5163172c3473cbdb443f9137bc105879f2573c740b78e"
+            }
+          ],
+          "pov_type": "third_person_omniscient",
+          "pov_omniscient_style": "restrained",
+          "chapter_objective": "Convert the improvised prayer explanation from Chapter 1 into Luca's first repeatable concealment practice. Luca\nmust learn that a useful cover story constrains his conduct as well as other people's questions. At the grove, he\nverifies that Italus and the concealed markers have not moved again. End when a distant sound on the path makes Luca\nleave before satisfying all of his curiosity. The chapter advances Luca's discipline without advancing the Farovald\nmystery.",
+          "restrictions": [
+            "Do not attach or repeat the Chapter 1 storm-fragment Story Control.",
+            "Do not bring Farovald onstage or add new information about his identity, age, scars, physiology, knowledge, past, or intentions.",
+            "Do not show the palm or nerve reaction reserved for the later `farovald-nerve-reflex` control.",
+            "Do not state that Luca has formally accepted guardianship or understands a guardian lineage. Show only a practical concealment habit.",
+            "Italus and the stone markers remain physically stable during this chapter. Do not create a second movement event.",
+            "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+            "Preserve the exact knowledge boundary at Chapter 1's ending. Luca knows that the pine moved and that the monk offered a useful explanation. He does not know why either fact is true."
+          ],
+          "story_control_refs": [],
+          "advanced_sequence": [],
+          "created_at": "2026-11-29T14:49:47.694249+00:00",
+          "updated_at": "2026-12-03T16:09:56.155486+00:00"
+        },
+        {
+          "book_number": 1,
+          "chapter_number": 3,
+          "status": "complete",
+          "revision": 3,
+          "content_hash": "7d92dc1a81523813294d47c1681daeb69287871c787c8519a5f40f2d82951bb0",
+          "book_scope_revision": 28,
+          "book_scope_hash": "5c9283b67769beb124f1001ca6d98f9fd5cbf63668e701285484a31e1503e376",
+          "book_plan_revision": 5,
+          "book_plan_hash": "5ac3b430e643fbece7813c8415a45f9a587d7205b840a7ceef5db081c54d288e",
+          "continuity_revision": "",
+          "chapter_title": "Roadside News",
+          "chapter_decorator": "classic_flourish",
+          "selected_canon_refs": [
+            {
+              "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+              "record_type": "character",
+              "label": "Luca",
+              "source_record_hash": "c93c39f03672c5cc16f5163172c3473cbdb443f9137bc105879f2573c740b78e",
+              "hide_name_in_prose": false,
+              "presentation_name": "",
+              "event_presentations": {}
+            },
+            {
+              "record_id": "loc_d01f24cd51c44df3997592c5195d0e0a",
+              "record_type": "location",
+              "label": "Calabria uplands",
+              "source_record_hash": "2142b0aea179e2987145784a890addd4186618ca686884ce61a157d211125697"
+            }
+          ],
+          "assigned_event_refs": [
+            {
+              "record_id": "evt_79812835de3348a08fd2a80ccbba111a",
+              "record_type": "event",
+              "label": "789 — Charlemagne consolidates Frankish power in western Europe",
+              "source_record_hash": "e72b82c52f0874be4e0f21bc63b7b1b0c451e18482f2d80e93fee0b52efcab02"
+            }
+          ],
+          "event_placements": [
+            {
+              "event_ref": {
+                "record_id": "evt_79812835de3348a08fd2a80ccbba111a",
+                "record_type": "event",
+                "label": "789 — Charlemagne consolidates Frankish power in western Europe",
+                "source_record_hash": "e72b82c52f0874be4e0f21bc63b7b1b0c451e18482f2d80e93fee0b52efcab02"
+              },
+              "position": "opening",
+              "relationship_to_anchor": "",
+              "anchor_event_ref": null,
+              "chapter_role": "historical_anchor",
+              "objective": "",
+              "ordinal": 0
+            }
+          ],
+          "generation_kickoff": "Open with “Roadside news” as an immediate scene. A monk on the road speaks of a Frankish king whose power keeps widening beyond the mountains. Let the rumour of Frankish power draw people onto the path Luca has just lost. Keep the opening in Luca’s present experience and move into explanation only after a concrete action, observation, or interruption.",
+          "pov": [
+            {
+              "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+              "record_type": "character",
+              "label": "Luca",
+              "source_record_hash": "c93c39f03672c5cc16f5163172c3473cbdb443f9137bc105879f2573c740b78e"
+            }
+          ],
+          "pov_type": "third_person_omniscient",
+          "pov_omniscient_style": "restrained",
+          "chapter_objective": "Let the rumour of Frankish power draw people onto the path Luca has just lost.",
+          "restrictions": [
+            "Keep the date and public outcome fixed. Give the on-page witnesses only information that could reach them by the chosen scene.",
+            "Do not advance the next scheduled reveal or introduce a different protected disclosure.",
+            "Do not present inherited knowledge as a new discovery.",
+            "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+            "Preserve fixed historical outcomes and give characters only knowledge available through the selected scene."
+          ],
+          "story_control_refs": [],
+          "advanced_sequence": [],
+          "created_at": "2026-12-09T22:37:04.248236+00:00",
+          "updated_at": "2026-12-11T20:00:15.295654+00:00"
+        },
+        {
+          "book_number": 1,
+          "chapter_number": 4,
+          "status": "complete",
+          "revision": 1,
+          "content_hash": "ea747ead509e5600eb578ca4f475cd05cd718f7ebd83e30d718c20b983c7dfb3",
+          "book_scope_revision": 28,
+          "book_scope_hash": "5c9283b67769beb124f1001ca6d98f9fd5cbf63668e701285484a31e1503e376",
+          "book_plan_revision": 5,
+          "book_plan_hash": "5ac3b430e643fbece7813c8415a45f9a587d7205b840a7ceef5db081c54d288e",
+          "continuity_revision": "",
+          "chapter_title": "A Detour For The Flock",
+          "chapter_decorator": "classic_flourish",
+          "selected_canon_refs": [
+            {
+              "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+              "record_type": "character",
+              "label": "Luca",
+              "source_record_hash": "c93c39f03672c5cc16f5163172c3473cbdb443f9137bc105879f2573c740b78e",
+              "hide_name_in_prose": false,
+              "presentation_name": "",
+              "event_presentations": {}
+            },
+            {
+              "record_id": "loc_d01f24cd51c44df3997592c5195d0e0a",
+              "record_type": "location",
+              "label": "Calabria uplands",
+              "source_record_hash": "2142b0aea179e2987145784a890addd4186618ca686884ce61a157d211125697"
+            }
+          ],
+          "assigned_event_refs": [],
+          "event_placements": [],
+          "generation_kickoff": "Open with 'A detour for the flock' as an immediate scene. Luca walks a longer ordinary grazing\ncircuit; he can reach the slope without repeatedly disappearing from home. Keep the opening in the\nactive guardian's present experience and move into explanation only after a concrete action,\nobservation, or interruption.",
+          "pov": [
+            {
+              "record_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+              "record_type": "character",
+              "label": "Luca",
+              "source_record_hash": "c93c39f03672c5cc16f5163172c3473cbdb443f9137bc105879f2573c740b78e"
+            }
+          ],
+          "pov_type": "third_person_omniscient",
+          "pov_omniscient_style": "restrained",
+          "chapter_objective": "Luca walks a longer ordinary grazing circuit; he can reach the slope without repeatedly\ndisappearing from home.",
+          "restrictions": [
+            "Keep Luca the first guardian. Until the pact use the monk’s public appearance. Preserve the Book 1 disclosure sequence.",
+            "Do not advance the next scheduled reveal or introduce a different protected disclosure.",
+            "Do not present inherited knowledge as a new discovery.",
+            "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+            "Preserve fixed historical outcomes and give characters only knowledge available through the selected scene."
+          ],
+          "story_control_refs": [],
+          "advanced_sequence": [],
+          "created_at": "2026-12-14T19:43:19.691335+00:00",
+          "updated_at": "2026-12-14T19:43:19.691335+00:00"
         }
       ]
     },
@@ -175,5 +378,5 @@
     }
   ],
   "created_at": "2026-08-19T19:19:13.029628+00:00",
-  "updated_at": "2026-10-19T00:20:23.082101+00:00"
+  "updated_at": "2026-12-14T19:43:19.691335+00:00"
 }

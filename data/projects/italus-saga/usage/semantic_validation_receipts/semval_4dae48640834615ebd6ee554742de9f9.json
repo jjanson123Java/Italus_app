@@ -1,0 +1,164 @@
+{
+  "authority": {
+    "related_passages_are_semantic_verdicts": false,
+    "semantic_provider_verdicts_are_bounded_to_exact_content": true,
+    "unknown_requires_author_resolution_or_edit": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+  "completed_at": "2026-11-25T19:25:15.824325Z",
+  "content_sha256": "4ccd840a902e97849a791c6e546a5554e9ebcdd980d03687b2fdbb330dbd89e3",
+  "content_version_id": "review_version_35fcdc0e6d5b507b835f3e1136a4d3cc",
+  "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+  "estimated_maximum_cost": 0.12144,
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "downgraded_rule_count": 0,
+    "qualified_partial_result": false,
+    "rejected_non_exact_excerpt_count": 0
+  },
+  "execution_plan": {
+    "batch_ids": [
+      "batch_001"
+    ],
+    "completed_call_count": 1,
+    "estimated_maximum_cost": 0.12144,
+    "planned_call_count": 1,
+    "schema_version": "italus_semantic_validation_plan_v1"
+  },
+  "execution_plan_sha256": "692b75b8522b62d50c795f33092ad8e40a3dfa21d2c628344f2133f0672fb1c9",
+  "generation_id": "gen_c305f3c6c8e1fd3245049e216b95b8fc",
+  "model_id": "claude-sonnet-5",
+  "planned_call_count": 1,
+  "pricing_version_id": "pricing_e363f8078174eaf9a791",
+  "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+  "project_id": "italus-saga",
+  "provider_id": "anthropic",
+  "provider_output_sha256": "b6809c92af4a7d183ba4047352a8806feaff05db222a50f832ad2f17197cde5f",
+  "provider_request_id": null,
+  "provider_status": "completed",
+  "provider_stop_reason": "end_turn",
+  "provider_system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+  "provider_user_prompt_sha256": "928a7846e212ec8217d04029000908e03312ba3f49aa914f15c254fdac7b038a",
+  "receipt_sha256": "abf2469e3eeb54f423e2ebdb19008cb3153b32c0879091ac3c510c8082785dc3",
+  "requested_output_token_ceiling": 8000,
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_4dae48640834615ebd6ee554742de9f9",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "actual_cost": "0.03145",
+    "actual_input_tokens": 14620,
+    "actual_output_tokens": 221,
+    "schema_version": "semantic_validation_usage_summary_v1",
+    "segment_count": 1,
+    "usage_event_ids": [
+      "usage_semval_4dae48640834615ebd6ee554742de9f9_001"
+    ]
+  },
+  "usage_events": [
+    {
+      "actual_cost": "0.03145",
+      "actual_input_tokens": 14620,
+      "actual_output_tokens": 221,
+      "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_5m_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_basis": "immutable_pricing_snapshot_calculation",
+      "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+      "currency": "USD",
+      "estimated_maximum_cost_authorized": 0.12144,
+      "generation_id": "gen_c305f3c6c8e1fd3245049e216b95b8fc",
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "operation_kind": "semantic_validation",
+      "pricing_snapshot": {
+        "created_at": "2026-11-21T06:38:40.570091Z",
+        "currency": "USD",
+        "effective_from": "2026-11-21T06:37:00Z",
+        "immutable": true,
+        "inference_scope": "global",
+        "model_id": "claude-sonnet-5",
+        "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+        "pricing_version_id": "pricing_e363f8078174eaf9a791",
+        "provider_id": "anthropic",
+        "rates_per_mtok": {
+          "cache_read_per_mtok": "0.2",
+          "cache_write_1h_per_mtok": "4",
+          "cache_write_5m_per_mtok": "2.5",
+          "input_per_mtok": "2",
+          "output_per_mtok": "10"
+        },
+        "schema_version": "primary33.1-provider-pricing-v1",
+        "service_tier": "standard",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified_at": "2026-11-21T06:37:00Z"
+      },
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+      "provider_id": "anthropic",
+      "provider_invoice_reconciled": false,
+      "provider_request_id": "msg_011ChQCDyF85soPEekV3fbS3",
+      "provider_status": "completed",
+      "provider_stop_reason": "end_turn",
+      "provider_system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+      "provider_user_prompt_sha256": "4e0bb5b9ca3bd7eb6e0d842809516eebcb741d5540d2dd19f2053a0aadb66367",
+      "recorded_at": "2026-11-25T19:25:15.798769Z",
+      "requested_output_token_ceiling": 8000,
+      "schema_version": "primary33.1-provider-usage-event-v2",
+      "semantic_validation_batch_count": 1,
+      "semantic_validation_batch_id": "batch_001",
+      "semantic_validation_batch_index": 1,
+      "semantic_validation_id": "semval_4dae48640834615ebd6ee554742de9f9",
+      "semantic_validation_segment": true,
+      "service_tier": "standard",
+      "usage_event_id": "usage_semval_4dae48640834615ebd6ee554742de9f9_001"
+    }
+  ],
+  "validator_contract_sha256": "f7be62b9ae98203deeb6f9347265d7d6e1bd5ab63a335bc9b80dd83d7ce30de8",
+  "verdicts": [
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "A man climbed toward Italus with his head down against the wind.",
+        "Luca had slept badly, the way he always slept the nights before he meant to climb higher than the flock required",
+        "He had watched the boy's visits accumulate for longer than the boy himself seemed to realize"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 3,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 3,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "",
+      "provider_verdict": "PASS",
+      "rationale": "Narration alternates between two sustained focal sections: the storm man's interior, then Luca's, each grounded with scene breaks and sustained passages, not sentence-level head-hopping.",
+      "raw_local_classification": "",
+      "rule_id": "chapter.execution.pov_contract",
+      "verdict": "PASS"
+    }
+  ]
+}

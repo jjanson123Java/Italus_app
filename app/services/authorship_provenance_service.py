@@ -86,6 +86,8 @@ EVENT_TYPES = frozenset(
         "SYSTEM_NORMALIZE",
         "AUTHOR_REJECT",
         "AUTHOR_ACCEPT",
+        "AUTHOR_REOPEN",
+        "AUTHOR_REOPEN_SCOPE_CHANGE",
     }
 )
 
@@ -94,6 +96,8 @@ _STATE_ONLY_OR_STRUCTURAL_EVENTS = frozenset(
         "AUTHOR_MOVE",
         "AUTHOR_REJECT",
         "AUTHOR_ACCEPT",
+        "AUTHOR_REOPEN",
+        "AUTHOR_REOPEN_SCOPE_CHANGE",
     }
 )
 

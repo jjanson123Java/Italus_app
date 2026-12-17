@@ -103,12 +103,20 @@ def read_book(project_id, number, chapter=0):
     chapter_titles = {ch["chapter_number"]: ch.get("title") or ch.get("chapter_title") or ""
                       for b in chapter_plan.get("books", []) if b["book_number"] == number
                       for ch in b.get("chapters", [])}
+    chapter_decorators = {ch["chapter_number"]: ch.get("chapter_decorator") or "none"
+                          for b in chapter_plan.get("books", []) if b["book_number"] == number
+                          for ch in b.get("chapters", [])}
     excluded = set()
     for path in (root / "ledger_baselines").glob("*.json"):
         baseline = project_loader.read_json(path)
         if baseline.get("project_id") == project_id:
             excluded.update(baseline.get("archived_development_generation_ids", []))
-    commits = {r["generation_id"]: r for r in continuity.read_approved_continuity_document(project_id)["document"]["commits"]}
+    continuity_document = continuity.read_approved_continuity_document(project_id)["document"]
+    commits = {r["generation_id"]: r for r in continuity_document["commits"]}
+    superseded_commits = {r["generation_id"]: r for r in continuity_document.get("superseded_commits", [])}
+    reopenings_by_generation = defaultdict(list)
+    for reopening in continuity_document.get("reopenings", []):
+        reopenings_by_generation[str(reopening.get("generation_id") or "")].append(reopening)
     origin_by_gen = {}
     for path in (root / "provenance/origins").glob("origin_*.json"):
         row = project_loader.read_json(path)
@@ -181,7 +189,9 @@ def read_book(project_id, number, chapter=0):
             op = event["operation"]
             action = (event.get("metadata") or {}).get("review_action")
             title = {"AUTHOR_EDIT": "Saved and requested local revalidation" if action == "edit" else "Saved current text",
-                     "AUTHOR_REJECT": "Rejected draft", "AUTHOR_ACCEPT": "Accepted draft"}.get(op, op.replace("_", " ").title())
+                     "AUTHOR_REJECT": "Rejected draft", "AUTHOR_ACCEPT": "Accepted draft",
+                     "AUTHOR_REOPEN": "Reopened latest chapter for correction",
+                     "AUTHOR_REOPEN_SCOPE_CHANGE": "Expanded correction scope to Chapter Plan and text"}.get(op, op.replace("_", " ").title())
             item = {"title": title, "operation": op, "time": event["timestamp"], "version": event["version_id"], "sha": next_hash}
             parents = event["parent_version_ids"]
             prior = versions.get((gid, parents[0])) if len(parents) == 1 else None
@@ -205,6 +215,12 @@ def read_book(project_id, number, chapter=0):
             if op in ("AUTHOR_ACCEPT", "AUTHOR_REJECT"):
                 state = title
         commit = commits.get(gid)
+        superseded_commit = superseded_commits.get(gid)
+        if superseded_commit:
+            timeline.append({"title": "Approved Continuity superseded for correction", "time": superseded_commit.get("superseded_at") or superseded_commit.get("committed_at"),
+                             "sha": superseded_commit["accepted_content_sha256"], "version": superseded_commit["accepted_version_id"],
+                             "reason": superseded_commit.get("supersession_reason"), "mode": superseded_commit.get("supersession_mode"),
+                             "commit_id": superseded_commit.get("commit_id")})
         if commit:
             sha = commit["accepted_content_sha256"]
             version = commit["accepted_version_id"]
@@ -212,6 +228,11 @@ def read_book(project_id, number, chapter=0):
                 raise ValueError("Approved chapter does not match its recorded version.")
             state = "Approved Continuity"
             timeline.append({"title": state, "time": commit["committed_at"], "sha": sha, "version": version})
+        for reopening in reopenings_by_generation.get(gid, []):
+            timeline.append({"title": "Chapter correction cycle opened", "time": reopening.get("reopened_at"),
+                             "version": reopening.get("accepted_version_id"), "sha": reopening.get("accepted_content_sha256"),
+                             "reason": reopening.get("reason"), "mode": reopening.get("mode"), "status": reopening.get("status"),
+                             "replacement_commit_id": reopening.get("replacement_commit_id")})
         for row in resolution_rows[gid]:
             timeline.append({"title": "Author resolved a rule", "time": row["created_at"], "version": row["content_version_id"],
                              "sha": row["content_sha256"], "note": row["author_note"], "rule": row["rule_instruction"]})
@@ -302,6 +323,7 @@ def read_book(project_id, number, chapter=0):
                          "usage": [selected(u, "actual_cost currency provider_stop_reason") for u in charges]})
     return {"project": project_id, "name": manifest.project_name, "number": number, "attempts": attempts,
             "book_title": titles.get(number), "chapter_titles": chapter_titles,
+            "chapter_decorators": chapter_decorators,
             "books": manifest.book_count, "chapters": manifest.chapters_per_book,
             "chapter": chapter, "drafts": result, "texts": texts, "warnings": warnings,
             "recorded_cost": {k: str(v) for k,v in counts.items()}}

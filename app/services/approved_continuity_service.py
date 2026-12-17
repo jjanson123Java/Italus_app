@@ -124,6 +124,29 @@ def get_approved_continuity_status(
             ),
             None,
         )
+    active_commits = document.get("commits", [])
+    latest_commit = (
+        max(
+            active_commits,
+            key=lambda item: (
+                int(item.get("book_number") or 0),
+                int(item.get("chapter_number") or 0),
+            ),
+        )
+        if active_commits
+        else None
+    )
+    matching_reopening = None
+    if generation:
+        matching_reopening = next(
+            (
+                deepcopy(item)
+                for item in document.get("reopenings", [])
+                if str(item.get("generation_id") or "") == generation
+                and str(item.get("status") or "") == "open"
+            ),
+            None,
+        )
     return {
         "status": "ok",
         "service": APPROVED_CONTINUITY_SERVICE_MARKER,
@@ -137,6 +160,15 @@ def get_approved_continuity_status(
         "generation_id": generation or None,
         "generation_committed": matching is not None if generation else None,
         "generation_commit": matching,
+        "generation_reopening": matching_reopening,
+        "generation_reopened": matching_reopening is not None if generation else None,
+        "reopen_allowed": bool(
+            generation
+            and matching is not None
+            and latest_commit is not None
+            and str(latest_commit.get("generation_id") or "") == generation
+        ),
+        "latest_active_commit": deepcopy(latest_commit),
         "path": str(path),
     }
 
@@ -173,6 +205,75 @@ def read_approved_continuity_document(project_id: str) -> dict[str, Any]:
     }
 
 
+def effective_open_reopenings(document: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return correction cycles that have no later replacement commit.
+
+    A replacement generation may legitimately have a different generation ID
+    from the generation that was reopened. Position and time therefore define
+    whether a persisted open cycle is still operational; generation identity
+    remains audit evidence, not the downstream lock key.
+    """
+
+    commits_by_position: dict[tuple[int, int], list[dict[str, Any]]] = {}
+    for commit in document.get("commits") or []:
+        if not isinstance(commit, dict):
+            continue
+        position = (
+            int(commit.get("book_number") or 0),
+            int(commit.get("chapter_number") or 0),
+        )
+        commits_by_position.setdefault(position, []).append(commit)
+
+    result: list[dict[str, Any]] = []
+    for reopening in document.get("reopenings") or []:
+        if not isinstance(reopening, dict) or str(reopening.get("status") or "") != "open":
+            continue
+        position = (
+            int(reopening.get("book_number") or 0),
+            int(reopening.get("chapter_number") or 0),
+        )
+        reopened_at = str(reopening.get("reopened_at") or "")
+        replaced = any(
+            str(commit.get("committed_at") or "") >= reopened_at
+            for commit in commits_by_position.get(position, [])
+            if reopened_at
+        )
+        if not replaced:
+            result.append(deepcopy(reopening))
+    result.sort(
+        key=lambda item: (
+            int(item.get("book_number") or 0),
+            int(item.get("chapter_number") or 0),
+            str(item.get("reopened_at") or ""),
+        )
+    )
+    return result
+
+
+def get_upstream_correction_boundary(
+    project_id: str,
+    *,
+    book_number: int,
+    chapter_number: int,
+) -> dict[str, Any] | None:
+    """Return the earliest open correction before the requested position."""
+
+    document = read_approved_continuity_document(project_id)["document"]
+    requested = (int(book_number), int(chapter_number))
+    return next(
+        (
+            deepcopy(item)
+            for item in effective_open_reopenings(document)
+            if (
+                int(item.get("book_number") or 0),
+                int(item.get("chapter_number") or 0),
+            )
+            < requested
+        ),
+        None,
+    )
+
+
 def commit_approved_continuity(
     project_id: str,
     generation_id: str,
@@ -202,6 +303,27 @@ def commit_approved_continuity(
         )
     book = _positive_int(book_number, field="book_number")
     chapter = _positive_int(chapter_number, field="chapter_number")
+    upstream_correction = get_upstream_correction_boundary(
+        project,
+        book_number=book,
+        chapter_number=chapter,
+    )
+    if upstream_correction is not None:
+        raise ApprovedContinuityError(
+            "APPROVED_CONTINUITY_UPSTREAM_CORRECTION_OPEN",
+            (
+                f"Book {int(upstream_correction.get('book_number') or 0)}, "
+                f"Chapter {int(upstream_correction.get('chapter_number') or 0)} "
+                "is open for correction. Recommit that chapter before approving "
+                "continuity for a later chapter."
+            ),
+            details={
+                "requested_book_number": book,
+                "requested_chapter_number": chapter,
+                "correction": deepcopy(upstream_correction),
+                "provider_call_attempted": False,
+            },
+        )
     normalized_established = _normalize_established(
         established or [],
         book_number=book,
@@ -234,6 +356,48 @@ def commit_approved_continuity(
         )
         if existing is not None:
             if str(existing.get("commit_id") or "") == commit_id:
+                reopenings = [
+                    deepcopy(item) for item in document.get("reopenings", [])
+                ]
+                repaired_reopen_ids: set[str] = set()
+                for reopening in reopenings:
+                    if (
+                        str(reopening.get("status") or "") == "open"
+                        and int(reopening.get("book_number") or 0) == book
+                        and int(reopening.get("chapter_number") or 0) == chapter
+                        and str(existing.get("committed_at") or "")
+                        >= str(reopening.get("reopened_at") or "")
+                    ):
+                        reopening["status"] = "recommitted"
+                        reopening["replacement_commit_id"] = str(
+                            existing.get("commit_id") or ""
+                        )
+                        reopening["recommitted_at"] = str(
+                            existing.get("committed_at") or ""
+                        )
+                        repaired_reopen_ids.add(str(reopening.get("reopen_id") or ""))
+                if repaired_reopen_ids:
+                    superseded_commits = [
+                        deepcopy(item)
+                        for item in document.get("superseded_commits", [])
+                    ]
+                    for superseded in superseded_commits:
+                        if str(superseded.get("superseded_by_reopen_id") or "") in repaired_reopen_ids:
+                            superseded["superseded_by_commit_id"] = str(
+                                existing.get("commit_id") or ""
+                            )
+                    repaired = deepcopy(document)
+                    repaired["reopenings"] = reopenings
+                    repaired["superseded_commits"] = superseded_commits
+                    repaired["updated_at"] = _utc_now()
+                    repaired["content_hash"] = _document_hash(repaired)
+                    _write_json_atomic(path, repaired)
+                    document = _load_document(path, project_id=project)
+                    existing = next(
+                        item
+                        for item in document.get("commits", [])
+                        if str(item.get("commit_id") or "") == commit_id
+                    )
                 return {
                     "status": "ok",
                     "service": APPROVED_CONTINUITY_SERVICE_MARKER,
@@ -242,6 +406,7 @@ def commit_approved_continuity(
                     "generation_id": generation,
                     "approved_continuity_committed": True,
                     "idempotent_replay": True,
+                    "reopening_reconciled": bool(repaired_reopen_ids),
                     "commit": deepcopy(existing),
                     "document": deepcopy(document),
                 }
@@ -285,14 +450,45 @@ def commit_approved_continuity(
             {"book_number": book, "chapter_number": chapter},
         )
 
+        superseded_commits = [
+            deepcopy(item) for item in document.get("superseded_commits", [])
+        ]
+        reopenings = [deepcopy(item) for item in document.get("reopenings", [])]
+        matching_reopen_ids: set[str] = set()
+        for reopening in reopenings:
+            if (
+                str(reopening.get("status") or "") == "open"
+                and int(reopening.get("book_number") or 0) == book
+                and int(reopening.get("chapter_number") or 0) == chapter
+            ):
+                reopening["status"] = "recommitted"
+                reopening["replacement_commit_id"] = commit_id
+                reopening["recommitted_at"] = now
+                matching_reopen_ids.add(str(reopening.get("reopen_id") or ""))
+        if matching_reopen_ids:
+            for superseded in superseded_commits:
+                if str(superseded.get("superseded_by_reopen_id") or "") in matching_reopen_ids:
+                    superseded["superseded_by_commit_id"] = commit_id
+
         updated = {
             "schema_version": APPROVED_CONTINUITY_SCHEMA_VERSION,
             "project_id": project,
-            "revision": int(document.get("revision") or 0) + 1,
+            "revision": (
+                len(commits)
+                + len(superseded_commits)
+                + len(reopenings)
+                + sum(
+                    len(item.get("scope_changes") or [])
+                    for item in reopenings
+                    if isinstance(item, dict)
+                )
+            ),
             "updated_at": now,
             "approved_through": approved_through,
             "established": aggregate_established,
             "commits": commits,
+            "superseded_commits": superseded_commits,
+            "reopenings": reopenings,
         }
         updated["content_hash"] = _document_hash(updated)
         _write_json_atomic(path, updated)
@@ -320,6 +516,298 @@ def commit_approved_continuity(
         "approved_continuity_committed": True,
         "idempotent_replay": False,
         "commit": deepcopy(persisted_commit),
+        "document": deepcopy(persisted),
+    }
+
+
+def reopen_latest_approved_continuity(
+    project_id: str,
+    generation_id: str,
+    *,
+    reopen_id: str,
+    reason: str,
+    mode: str,
+) -> dict[str, Any]:
+    """Supersede the latest active commit without deleting its audit evidence."""
+
+    project = str(project_id or "").strip()
+    generation = str(generation_id or "").strip()
+    reopening_identity = str(reopen_id or "").strip()
+    reopening_reason = str(reason or "").strip()
+    reopening_mode = str(mode or "").strip()
+    if not project:
+        raise ApprovedContinuityError(
+            "APPROVED_CONTINUITY_PROJECT_REQUIRED", "project_id is required."
+        )
+    if not generation:
+        raise ApprovedContinuityError(
+            "APPROVED_CONTINUITY_GENERATION_REQUIRED", "generation_id is required."
+        )
+    if not reopening_identity:
+        raise ApprovedContinuityError(
+            "APPROVED_CONTINUITY_REOPEN_ID_REQUIRED", "reopen_id is required."
+        )
+    if len(reopening_reason) < 10 or len(reopening_reason) > 2000:
+        raise ApprovedContinuityError(
+            "APPROVED_CONTINUITY_REOPEN_REASON_INVALID",
+            "Reopen reason must contain between 10 and 2000 characters.",
+        )
+    if reopening_mode not in {"text_correction", "planner_and_text_correction"}:
+        raise ApprovedContinuityError(
+            "APPROVED_CONTINUITY_REOPEN_MODE_INVALID",
+            "Reopen mode must be text_correction or planner_and_text_correction.",
+        )
+
+    path = approved_continuity_path(project)
+    with _write_lock(path):
+        document = _load_document(path, project_id=project)
+        existing_reopening = next(
+            (
+                item
+                for item in document.get("reopenings", [])
+                if str(item.get("reopen_id") or "") == reopening_identity
+            ),
+            None,
+        )
+        if existing_reopening is not None:
+            if (
+                str(existing_reopening.get("generation_id") or "") != generation
+                or str(existing_reopening.get("reason") or "") != reopening_reason
+                or str(existing_reopening.get("mode") or "") != reopening_mode
+            ):
+                raise ApprovedContinuityError(
+                    "APPROVED_CONTINUITY_REOPEN_CONFLICT",
+                    "reopen_id already identifies a different reopening request.",
+                )
+            return {
+                "status": "reopened",
+                "service": APPROVED_CONTINUITY_SERVICE_MARKER,
+                "project_id": project,
+                "generation_id": generation,
+                "idempotent_replay": True,
+                "reopening": deepcopy(existing_reopening),
+                "document": deepcopy(document),
+            }
+
+        commits = [deepcopy(item) for item in document.get("commits", [])]
+        if not commits:
+            raise ApprovedContinuityError(
+                "APPROVED_CONTINUITY_REOPEN_LATEST_REQUIRED",
+                "Only the latest active Approved Continuity chapter may be reopened.",
+            )
+        latest = max(
+            commits,
+            key=lambda item: (
+                int(item.get("book_number") or 0),
+                int(item.get("chapter_number") or 0),
+            ),
+        )
+        if str(latest.get("generation_id") or "") != generation:
+            raise ApprovedContinuityError(
+                "APPROVED_CONTINUITY_REOPEN_LATEST_REQUIRED",
+                "Only the latest active Approved Continuity chapter may be reopened.",
+                details={
+                    "latest_generation_id": str(latest.get("generation_id") or ""),
+                    "requested_generation_id": generation,
+                },
+            )
+
+        now = _utc_now()
+        commits = [
+            item
+            for item in commits
+            if str(item.get("commit_id") or "") != str(latest.get("commit_id") or "")
+        ]
+        superseded = deepcopy(latest)
+        superseded["superseded_at"] = now
+        superseded["superseded_by_reopen_id"] = reopening_identity
+        superseded["supersession_reason"] = reopening_reason
+        superseded["supersession_mode"] = reopening_mode
+        superseded_commits = [
+            deepcopy(item) for item in document.get("superseded_commits", [])
+        ]
+        if not any(
+            str(item.get("commit_id") or "")
+            == str(superseded.get("commit_id") or "")
+            for item in superseded_commits
+        ):
+            superseded_commits.append(superseded)
+        reopening = {
+            "reopen_id": reopening_identity,
+            "project_id": project,
+            "generation_id": generation,
+            "book_number": int(latest.get("book_number") or 0),
+            "chapter_number": int(latest.get("chapter_number") or 0),
+            "superseded_commit_id": str(latest.get("commit_id") or ""),
+            "accepted_version_id": str(latest.get("accepted_version_id") or ""),
+            "accepted_content_sha256": str(
+                latest.get("accepted_content_sha256") or ""
+            ),
+            "reason": reopening_reason,
+            "mode": reopening_mode,
+            "status": "open",
+            "reopened_at": now,
+            "replacement_commit_id": "",
+        }
+        reopenings = [deepcopy(item) for item in document.get("reopenings", [])]
+        reopenings.append(reopening)
+
+        aggregate_established: list[dict[str, Any]] = []
+        approved_through: dict[str, int] | None = None
+        for commit in commits:
+            aggregate_established = _merge_established(
+                aggregate_established,
+                commit.get("established", []),
+            )
+            approved_through = _max_progression(
+                approved_through,
+                {
+                    "book_number": int(commit.get("book_number") or 0),
+                    "chapter_number": int(commit.get("chapter_number") or 0),
+                },
+            )
+
+        updated = {
+            "schema_version": APPROVED_CONTINUITY_SCHEMA_VERSION,
+            "project_id": project,
+            "revision": (
+                len(commits)
+                + len(superseded_commits)
+                + len(reopenings)
+                + sum(
+                    len(item.get("scope_changes") or [])
+                    for item in reopenings
+                    if isinstance(item, dict)
+                )
+            ),
+            "updated_at": now,
+            "approved_through": approved_through,
+            "established": aggregate_established,
+            "commits": commits,
+            "superseded_commits": superseded_commits,
+            "reopenings": reopenings,
+        }
+        updated["content_hash"] = _document_hash(updated)
+        _write_json_atomic(path, updated)
+        persisted = _load_document(path, project_id=project)
+
+    return {
+        "status": "reopened",
+        "service": APPROVED_CONTINUITY_SERVICE_MARKER,
+        "project_id": project,
+        "generation_id": generation,
+        "idempotent_replay": False,
+        "reopening": deepcopy(reopening),
+        "document": deepcopy(persisted),
+    }
+
+
+def expand_open_reopening_scope(
+    project_id: str,
+    generation_id: str,
+    *,
+    reopen_id: str,
+    scope_change_id: str,
+    reason: str,
+    mode: str,
+) -> dict[str, Any]:
+    """Expand an open text-only correction without rewriting its original audit record."""
+
+    project = str(project_id or "").strip()
+    generation = str(generation_id or "").strip()
+    reopen_identity = str(reopen_id or "").strip()
+    change_identity = str(scope_change_id or "").strip()
+    explanation = str(reason or "").strip()
+    target_mode = str(mode or "").strip()
+    if not all((project, generation, reopen_identity, change_identity)):
+        raise ApprovedContinuityError(
+            "APPROVED_CONTINUITY_SCOPE_IDENTITY_REQUIRED",
+            "project_id, generation_id, reopen_id, and scope_change_id are required.",
+        )
+    if len(explanation) < 10 or len(explanation) > 2000:
+        raise ApprovedContinuityError(
+            "APPROVED_CONTINUITY_SCOPE_REASON_INVALID",
+            "Scope-change reason must contain between 10 and 2000 characters.",
+        )
+    if target_mode != "planner_and_text_correction":
+        raise ApprovedContinuityError(
+            "APPROVED_CONTINUITY_SCOPE_MODE_INVALID",
+            "An open correction may only expand to planner_and_text_correction.",
+        )
+
+    path = approved_continuity_path(project)
+    with _write_lock(path):
+        document = _load_document(path, project_id=project)
+        reopenings = [deepcopy(item) for item in document.get("reopenings", [])]
+        reopening = next(
+            (item for item in reopenings if str(item.get("reopen_id") or "") == reopen_identity),
+            None,
+        )
+        if reopening is None or str(reopening.get("generation_id") or "") != generation:
+            raise ApprovedContinuityError(
+                "APPROVED_CONTINUITY_SCOPE_REOPENING_REQUIRED",
+                "The requested open correction cycle was not found.",
+            )
+        if str(reopening.get("status") or "") != "open":
+            raise ApprovedContinuityError(
+                "APPROVED_CONTINUITY_SCOPE_OPEN_REQUIRED",
+                "Only an open correction cycle may change scope.",
+            )
+        changes = [deepcopy(item) for item in reopening.get("scope_changes", [])]
+        existing = next(
+            (item for item in changes if str(item.get("scope_change_id") or "") == change_identity),
+            None,
+        )
+        if existing is not None:
+            if str(existing.get("reason") or "") != explanation or str(existing.get("to_mode") or "") != target_mode:
+                raise ApprovedContinuityError(
+                    "APPROVED_CONTINUITY_SCOPE_CHANGE_CONFLICT",
+                    "scope_change_id already identifies a different scope change.",
+                )
+            return {
+                "status": "scope_expanded",
+                "service": APPROVED_CONTINUITY_SERVICE_MARKER,
+                "idempotent_replay": True,
+                "reopening": deepcopy(reopening),
+                "scope_change": deepcopy(existing),
+                "document": deepcopy(document),
+            }
+        current_mode = str(reopening.get("mode") or "")
+        if current_mode == target_mode:
+            raise ApprovedContinuityError(
+                "APPROVED_CONTINUITY_SCOPE_ALREADY_EXPANDED",
+                "This correction cycle already permits Chapter Plan and text changes.",
+            )
+        if current_mode != "text_correction":
+            raise ApprovedContinuityError(
+                "APPROVED_CONTINUITY_SCOPE_DOWNGRADE_FORBIDDEN",
+                "Correction scope cannot be narrowed or replaced.",
+            )
+        now = _utc_now()
+        change = {
+            "scope_change_id": change_identity,
+            "from_mode": current_mode,
+            "to_mode": target_mode,
+            "reason": explanation,
+            "changed_at": now,
+        }
+        reopening.setdefault("initial_mode", current_mode)
+        reopening["mode"] = target_mode
+        changes.append(change)
+        reopening["scope_changes"] = changes
+        updated = deepcopy(document)
+        updated["reopenings"] = reopenings
+        updated["revision"] = int(document.get("revision") or 0) + 1
+        updated["updated_at"] = now
+        updated["content_hash"] = _document_hash(updated)
+        _write_json_atomic(path, updated)
+        persisted = _load_document(path, project_id=project)
+    return {
+        "status": "scope_expanded",
+        "service": APPROVED_CONTINUITY_SERVICE_MARKER,
+        "idempotent_replay": False,
+        "reopening": deepcopy(reopening),
+        "scope_change": deepcopy(change),
         "document": deepcopy(persisted),
     }
 
@@ -447,6 +935,8 @@ def _load_document(path: Path, *, project_id: str) -> dict[str, Any]:
             "approved_through": None,
             "established": [],
             "commits": [],
+            "superseded_commits": [],
+            "reopenings": [],
             "content_hash": "",
         }
 
@@ -478,13 +968,17 @@ def _load_document(path: Path, *, project_id: str) -> dict[str, Any]:
         )
 
     commits = payload.get("commits", [])
+    superseded_commits = payload.get("superseded_commits", [])
+    reopenings = payload.get("reopenings", [])
     established = payload.get("established", [])
-    if not isinstance(commits, list) or not isinstance(established, list):
+    if not all(isinstance(value, list) for value in (commits, superseded_commits, reopenings, established)):
         raise ApprovedContinuityError(
             "APPROVED_CONTINUITY_DOCUMENT_INVALID",
-            "commits and established must be lists.",
+            "commits, superseded_commits, reopenings, and established must be lists.",
         )
     _validate_existing_commits(commits)
+    _validate_existing_commits(superseded_commits)
+    _validate_reopenings(reopenings)
     _normalize_established_records(established)
 
     stored_hash = str(payload.get("content_hash") or "").strip()
@@ -505,6 +999,8 @@ def _load_document(path: Path, *, project_id: str) -> dict[str, Any]:
             "revision must be a non-negative integer.",
         )
     _validate_document_projection(payload)
+    payload.setdefault("superseded_commits", [])
+    payload.setdefault("reopenings", [])
     return deepcopy(payload)
 
 
@@ -513,12 +1009,18 @@ def _validate_document_projection(payload: dict[str, Any]) -> None:
     """Verify aggregate continuity state is derived only from persisted commits."""
 
     commits = payload.get("commits") or []
+    superseded_commits = payload.get("superseded_commits") or []
+    reopenings = payload.get("reopenings") or []
     revision = int(payload.get("revision") or 0)
-    if revision != len(commits):
+    scope_change_count = sum(
+        len(item.get("scope_changes") or []) for item in reopenings if isinstance(item, dict)
+    )
+    expected_revision = len(commits) + len(superseded_commits) + len(reopenings) + scope_change_count
+    if revision != expected_revision:
         raise ApprovedContinuityError(
             "APPROVED_CONTINUITY_REVISION_MISMATCH",
-            "Approved Continuity revision must equal the number of committed generations.",
-            details={"revision": revision, "commit_count": len(commits)},
+            "Approved Continuity revision must equal active commits, superseded commits, reopening records, and scope changes.",
+            details={"revision": revision, "expected_revision": expected_revision},
         )
 
     expected_established: list[dict[str, Any]] = []
@@ -602,7 +1104,6 @@ def _validate_document_projection(payload: dict[str, Any]) -> None:
 
 def _validate_existing_commits(commits: list[Any]) -> None:
     ids: set[str] = set()
-    generations: set[str] = set()
     for index, item in enumerate(commits):
         if not isinstance(item, dict):
             raise ApprovedContinuityError(
@@ -624,13 +1125,58 @@ def _validate_existing_commits(commits: list[Any]) -> None:
                 "APPROVED_CONTINUITY_COMMIT_HASH_MISMATCH",
                 f"commits[{index}] accepted prose hash is invalid.",
             )
-        if commit_id in ids or generation_id in generations:
+        if commit_id in ids:
             raise ApprovedContinuityError(
                 "APPROVED_CONTINUITY_COMMIT_DUPLICATE",
-                "Approved Continuity contains duplicate commit or generation identity.",
+                "Approved Continuity contains a duplicate commit identity.",
             )
         ids.add(commit_id)
-        generations.add(generation_id)
+
+
+def _validate_reopenings(reopenings: list[Any]) -> None:
+    ids: set[str] = set()
+    for index, item in enumerate(reopenings):
+        if not isinstance(item, dict):
+            raise ApprovedContinuityError(
+                "APPROVED_CONTINUITY_REOPEN_INVALID",
+                f"reopenings[{index}] must be an object.",
+            )
+        reopen_id = str(item.get("reopen_id") or "").strip()
+        if not reopen_id or reopen_id in ids:
+            raise ApprovedContinuityError(
+                "APPROVED_CONTINUITY_REOPEN_INVALID",
+                "Approved Continuity reopening identities must be present and unique.",
+            )
+        if str(item.get("mode") or "") not in {"text_correction", "planner_and_text_correction"}:
+            raise ApprovedContinuityError(
+                "APPROVED_CONTINUITY_REOPEN_INVALID",
+                f"reopenings[{index}].mode is invalid.",
+            )
+        if str(item.get("status") or "") not in {"open", "recommitted"}:
+            raise ApprovedContinuityError(
+                "APPROVED_CONTINUITY_REOPEN_INVALID",
+                f"reopenings[{index}].status is invalid.",
+            )
+        ids.add(reopen_id)
+        scope_change_ids: set[str] = set()
+        for change in item.get("scope_changes") or []:
+            if not isinstance(change, dict):
+                raise ApprovedContinuityIntegrityError(
+                    "APPROVED_CONTINUITY_REOPENING_INVALID",
+                    f"reopenings[{index}].scope_changes entries must be objects.",
+                )
+            change_id = str(change.get("scope_change_id") or "").strip()
+            if not change_id or change_id in scope_change_ids:
+                raise ApprovedContinuityIntegrityError(
+                    "APPROVED_CONTINUITY_REOPENING_INVALID",
+                    "Scope-change identities must be present and unique within a reopening.",
+                )
+            if str(change.get("from_mode") or "") != "text_correction" or str(change.get("to_mode") or "") != "planner_and_text_correction":
+                raise ApprovedContinuityIntegrityError(
+                    "APPROVED_CONTINUITY_REOPENING_INVALID",
+                    "Correction scope may only expand from text correction to Chapter Plan and text correction.",
+                )
+            scope_change_ids.add(change_id)
 
 
 def _normalize_established(

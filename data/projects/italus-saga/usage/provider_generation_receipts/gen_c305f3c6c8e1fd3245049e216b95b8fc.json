@@ -1,0 +1,763 @@
+{
+  "approved_continuity_committed": false,
+  "author_review_persisted": false,
+  "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+  "book_number": 1,
+  "chapter_number": 1,
+  "composition_usage_event": {
+    "actual_cost": "0.126578",
+    "actual_input_tokens": 22704,
+    "actual_output_tokens": 8117,
+    "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_c305f3c6c8e1fd3245049e216b95b8fc",
+    "generation_type": "replacement",
+    "inference_scope": "global",
+    "model_id": "claude-sonnet-5",
+    "pricing_snapshot": {
+      "created_at": "2026-11-21T06:38:40.570091Z",
+      "currency": "USD",
+      "effective_from": "2026-11-21T06:37:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.2",
+        "cache_write_1h_per_mtok": "4",
+        "cache_write_5m_per_mtok": "2.5",
+        "input_per_mtok": "2",
+        "output_per_mtok": "10"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-11-21T06:37:00Z"
+    },
+    "pricing_version_id": "pricing_e363f8078174eaf9a791",
+    "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+    "prompt_sha256": "377472a2d4cfd8c58b60fa96031633906cae1a3bf2b9e9c7a05dc7e3755cc330",
+    "provider_execution_schema_version": "primary45c-provider-execution-v3",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_pass_role": "composition",
+    "provider_request_id": "msg_011ChGBA3WMfzomY6eNmYpR6",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "52554850b3cf0efd4228bf27274a7f2e4e6e82b3e9615790964b13d52d147742",
+    "provider_user_prompt_sha256": "c08543e92fb3c17fdde7f226e685a55c47115d929090933f90f59afee9bd61d5",
+    "recorded_at": "2026-11-21T13:49:37.144236Z",
+    "request_content_sha256": "2b3605c027385aac244758d1a0a8b8a2492aab5ee4af1fce300cd433db3c093b",
+    "requested_output_token_ceiling": 12012,
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "service_tier": "standard",
+    "usage_event_id": "usage_c305f3c6c8e1fd3245049e216b95b8fc_composition"
+  },
+  "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+  "execution_fingerprint": "570f39d6390d77aee0b4797233f35033b8f4f644ae713753eb9eff4eabb86424",
+  "generation_id": "gen_c305f3c6c8e1fd3245049e216b95b8fc",
+  "generation_quality_gate": {
+    "blockers": [],
+    "deterministic_metrics": {
+      "colons": {
+        "measurement": 0,
+        "message": "Colons count is 0; hard maximum is 3.",
+        "metric": "colons",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 3
+      },
+      "ellipses": {
+        "measurement": 0,
+        "message": "Ellipses count is 0; hard maximum is 4.",
+        "metric": "ellipses",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 4
+      },
+      "em_dashes": {
+        "measurement": 0,
+        "message": "Em Dashes count is 0; hard maximum is 8.",
+        "metric": "em_dashes",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 8
+      },
+      "semicolons": {
+        "measurement": 1,
+        "message": "Semicolons count is 1; hard maximum is 15.",
+        "metric": "semicolons",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 15
+      },
+      "word_count": {
+        "measurement": 4057,
+        "message": "Word count is 4057; minimum is 4000 and hard maximum is 4400.",
+        "metric": "word_count",
+        "operator": "bounded_range",
+        "passed": true,
+        "threshold": {
+          "hard_maximum": 4400,
+          "minimum": 4000
+        }
+      }
+    },
+    "passed": true,
+    "schema_version": "generation_quality_gate_v1",
+    "service": "primary45c-generation-quality-gate-v1",
+    "stop_reason": "end_turn"
+  },
+  "inference_scope": "global",
+  "model_id": "claude-sonnet-5",
+  "output_content_type": "text/plain",
+  "output_text": "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin. Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles. Lower on the slope, where the pines thinned and gave way to scree, a lone pine stood apart from its neighbors, older than anything else rooted in that soil, its bark plated and silvered with age, its crown broad enough to throw a shadow the size of a small barn. Resin beaded along a split seam in its trunk, slow and amber, hardened in places into drops that caught no light at all under the darkening sky.\n\nA man climbed toward it with his head down against the wind.\n\nHe was young, though not so young as he had been, and his hands were bare, cracked at the knuckles from work that had nothing to do with prayer. He had come up the goat track without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint. When the first real gust struck him he staggered sideways and caught himself against the old pine's trunk. His palm met the bark, flat and solid, fingers spread instinctively to brace his weight. The tree did not so much as sway beneath the contact, vast and unbothered, rooted into the mountain's own bones.\n\nHe meant to push himself upright and keep climbing. He did not get the chance.\n\nThe light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark. There was no interval between seeing and feeling. The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length he was not separate from the tree at all. Heat bloomed under his palm like a brand pressed flat. He heard, or believed he heard, a sound that was not thunder, lower than thunder, a groan that came up from the taproot and through the stone beneath his boots.\n\nThen he was on the ground, and he did not remember falling.\n\nAbove him the crown of the pine stood torn open where the strike had gone to ground, a raw pale wound through bark that had been whole a breath before, resin running from it fast now, forced out by heat rather than drawn out by season. The smell reached him before anything else did, scorched sap and scorched hair, sharp enough to catch in the back of the throat, and beneath it something sweeter and wronger, the smell of wood opened the way flesh opens. His own palm throbbed with a pain that had not yet decided whether it was fire or ice, and when he lifted his hand to look at it he could not make his eyes focus on the shape of his own fingers. The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal. Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.\n\nHe did not know how long he lay there before the world narrowed further still, sound folding into sound until there was nothing left to hear at all, and the mountain and the storm and the tree above him dissolved into a single dark unbroken silence.\n\nOut of that same silence, far off and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.\n\nLuca had slept badly, the way he always slept the nights before he meant to climb higher than the flock required, and he woke before his mother did, before even the goats had begun their restless complaining in the pen below the house. He dressed in the dark by feel, found his crook by habit rather than sight, and was out through the low door before the household stirred, telling himself that he only meant to check the upper pasture for a ewe that had wandered the day before. It was not entirely a lie. There was a ewe. She had wandered. But she had wandered three days running now, always toward the same stretch of slope, and Luca had begun to suspect that the sheep knew something about that ground that he did not, or else that he had simply made her an excuse so often that she had become one in truth, drawn back to the place by nothing more than the habit he had taught her through his own repeated presence there.\n\nThe climb took the better part of the morning. Pollino in high summer was a country of abrupt transitions, meadow giving way without warning to broken limestone, limestone to stands of beech and then, higher still, to the dark high pines that no one bothered to cut because the wood up there was too far from any road worth the labor. Luca knew the route the way he knew the inside of his own mouth, every outcrop and deadfall catalogued without his ever having tried to memorize them, and it was that intimate, unconsidered knowledge that first told him something was wrong, long before he could have said what.\n\nHe came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.\n\nThe tree was there. It had to be there; it was too large, too singular, to be mistaken for anything else on that slope, and its crown still rose above its neighbors with the same unmistakable breadth he had known his whole life. But it stood wrong. It stood perhaps four paces further down the incline than it ought to have, angled half a hand's width off the line it had held against the sky for as long as Luca had been climbing up to look at it, which was most of his fourteen years. He did not trust the observation at first. He told himself that distance played tricks on a tired boy, that the light was strange this early, that he had misjudged the angle of his own approach. He made himself walk the last stretch slowly, counting his paces against the landmarks he had used without thinking a hundred times before, the split boulder, the dead beech, the place where the ground dropped a handspan into a natural step.\n\nBy the time he stood beneath the crown itself, he could no longer pretend the discrepancy away.\n\nThe ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless. Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there. The old root scar he had always used as a marker, a pale knuckle of wood he had rested his hand against more times than he could count, now sat several paces from where the tree's base actually stood.\n\nLuca crouched at the edge of the disturbed ground and did not touch it for a long moment.\n\nHe had grown up doing sums without paper, pacing distances in his head the way other boys his age recited catechism, because a shepherd who could not reckon ground accurately lost sheep to country he had misjudged. He paced the gap between the old root scar and the tree's present base, using the same stride he always used, and came to four paces, perhaps a little more. He paced the angle against the two flanking trees that had always framed it, and found the same displacement there too, consistent, not a trick of light or fatigue but a measurable, repeatable fact. He crouched lower and studied the gouged earth itself, the way the furrows ran, the way the exposed roots bent rather than broke clean, bent as living wood bends under strain rather than snapping as dead wood does. He pressed two fingers into the loosened soil and found it still cool and faintly damp beneath the surface crust, as though the disturbance had happened recently enough that the mountain had not yet finished settling around it.\n\nNothing about it matched a landslide. The slope above the tree showed no new scar, no slide of loosened scree, nothing that could have pushed so great a weight downhill. Nothing about it matched the work of men either. No axe mark showed anywhere, no rope burn on bark, no sign that any team of oxen or any device built by human hands had been dragged up this far simply to shift one stubborn pine a few paces down a mountainside that offered no reason for the labor.\n\nLuca sat back on his heels and looked at the tree for a long time, the way he might have looked at a neighbor's face after that neighbor had said something no one in the village would ever say sober. The crown above him gave him nothing in return, needles hanging motionless in the windless morning, bark patterned the same as it had always been patterned, ordinary and vast and silent. He told himself, because it was the only sensible thing to tell himself, that he had simply misremembered the old markers, that four paces was easy enough to misjudge after a summer away from careful looking. He told himself this while his own hands, without his quite deciding it, were already gathering small stones to lay along the boundary of the turned earth, a crude survey line he could return to and check against.\n\nHe did not go home until well past midday, and when he did, his mother asked where the ewe had got to, and Luca said he hadn't found her, which was true, and did not mention that he had forgotten entirely to look.\n\nHe went back three days later, telling his father that the flock wanted moving to the higher pasture before the grass there turned. It was not false, exactly. The grass did want moving to. But he spent less time with the flock that day than he spent crouched again at the edge of the stone markers he had left, confirming that the gouged earth had not shifted further, that the exposed roots had begun, almost imperceptibly, to settle back into soil, the way any wound settles once its first violence has passed. He went back five days after that with no excuse prepared at all, and when his mother asked where he had been so long past the hour he was expected, he said he had lost time hunting a stray, and she looked at him the particular way mothers look at sons who have begun, for the first time in their lives, to lie badly.\n\nBy midsummer the excuses had worn thin enough that even the goats seemed to doubt them. His father, a quiet man not given to long speeches, took to watching Luca's face at supper with an attention that had not been there before, and his younger sister, sharper-eyed than either parent, told him outright one evening that he smelled of pine sap and not of sheep, which was true and which he had no answer for. The village, small enough that every absence eventually became common knowledge, began to produce its own explanations where Luca offered none worth repeating. Some said the boy had taken to meeting a girl from the charcoal-burners' camp on the far slope. Others, less kindly, wondered aloud whether he had found a vein of something worth digging and meant to keep the discovery to himself before he was old enough to claim land in his own name. Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked.\n\nHe went up anyway. He went up because the stone markers he had laid told him something was still true even when no one believed it, and because some stubborn part of him needed to see the tree again each time, needed to stand beneath that unmoved and unmovable crown and reassure himself that whatever strangeness had displaced it had not repeated itself, had not carried it further while he was not watching.\n\nIt was on one such climb, past the middle of summer, that he first understood he was being watched in turn.\n\nHe felt it before he had any reason to, the particular awareness of eyes that every shepherd learns early, trained into him by years of judging whether a shape at the treeline was wolf or stone or simply a trick of shadow. He did not see the watcher that first time. He only felt the climb change character beneath him, the hair along his arms lifting though no wind moved, and he quickened his pace to the stone markers and crouched there longer than he needed to, listening past the ordinary sounds of the mountain for something that did not belong.\n\nNothing came of it that day. But the feeling returned on his next climb, and the one after, until Luca had half convinced himself that the watching was only his own guilt dressed up as instinct, the mind's trick of making a thief out of its own shadow. He was wrong about that, though he would not learn how wrong for some while yet.\n\nThe man who watched him kept well back among the beeches on the lower slope, close enough to mark the boy's path but far enough that Luca's young eyes, trained for sheep and wolf rather than for a patient and deliberate stillness, passed over him without registering a shape worth a second look. He wore the plain dark wool of a man who had given up ornament a long time before, and his hair had been cropped close in the manner the hill folk associated with those who had withdrawn from ordinary life into something quieter and less explained. His hands, when he was not careful to keep them folded into his sleeves, showed an old scarring across both palms, pale and shining in a pattern that no burn from hearth or forge produced, a mark the local women would have called unlucky had any of them ever seen it plainly enough to name.\n\nHe had watched the boy's visits accumulate for longer than the boy himself seemed to realize, each one a little less convincingly explained than the last, each one drawing him by the same unerring instinct toward the same patch of disturbed ground beneath the same old pine. The man knew that ground. He knew the particular bend of that slope, the exact angle the light took in the late afternoon against that one stand of rock, in a way that no ordinary knowledge of the country could have supplied to a man who claimed, to anyone who asked, to have come to these heights only a handful of years before in search of solitude and God. He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was. It was not a question he allowed himself to ask in full daylight. He allowed himself only the plainer, more pressing concern of the boy, and of what the boy's increasingly reckless curiosity might eventually uncover, or announce, or bring down the mountain to people less careful than the boy himself had so far managed to be.\n\nHe chose his moment on a morning when Luca had told his family, without conviction even to his own ear, that he meant to gather deadfall for the autumn store. The excuse was thin enough that his father had said nothing at all in response, which was its own kind of answer, and Luca had left the house with the particular haste of a boy outrunning a conversation rather than beginning one.\n\nThe path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless.\n\nLuca stopped so hard he nearly lost his footing on the loose stone.\n\n\"You're the one from the chapel ruin,\" he said, because it was the only placing he had for the man, a half-collapsed hermitage further down the valley that the old folk said had stood empty since before anyone living could remember, until this one quiet figure had taken it up some years back and kept to himself there.\n\n\"I am,\" the man said. His voice carried less age than his bearing suggested it should. \"And you are the shepherd's boy who has climbed this slope eleven times since the solstice, by my count, and brought sheep with him perhaps twice.\"\n\nLuca's face did the work his tongue could not quite manage, color rising fast enough that denial would have been useless even if he had attempted it. \"I lost a ewe.\"\n\n\"You lost a ewe in the spring,\" the man said, not unkindly, though there was no particular warmth in it either. \"You have not lost her since. Your father does not ask after her anymore. He asks after you instead, though he has not yet worked out how to put the question, and your mother has stopped pretending she believes the answers you give her.\" He let that sit a moment, watching the boy's eyes rather than his mouth, the way a man watches for the truth in a face that has not yet learned to hide one. \"I do not think you are meeting anyone up here. I do not think you have found silver either, whatever the charcoal-burners say. I think you have found something you cannot explain, and that not being able to explain it frightens you more than whatever it is.\"\n\nLuca said nothing. The gouged earth, the displaced roots, the stone markers he had laid and checked and laid again, none of it was a thing he had spoken aloud to anyone, and to hear it approached so precisely by a stranger on an open path was a different kind of unsettling than the discovery itself had been.\n\n\"I'm not going to ask you what it is,\" the man went on. \"Whatever you have seen, keep it to yourself a while longer if you can manage it. But you cannot keep climbing to the same ground on the same excuses forever. Your village is small. Small villages notice patterns before they notice reasons, and once they have fixed on a pattern they rarely let a boy's silence talk them out of it.\" He paused, and something in his stillness suggested he had thought this through before ever stepping onto the path. \"Tell them you come up to pray.\"\n\n\"Pray,\" Luca repeated, as though the word belonged to some language he had only half learned.\n\n\"It is the one reason no one in a village like yours will question past the asking. A boy who wanders to meet a girl is gossiped about. A boy who wanders to dig for ore is watched more closely, not less. But a boy who climbs alone to pray for his flock, or his dead, or whatever private trouble a boy his age carries, is left to his solitude, because no one wishes to be the one who mocked a boy's faith and was wrong to do it.\" He studied Luca a moment longer. \"You need a reason that asks nothing further of you once it is given. Prayer asks nothing further. No one demands to see what you prayed for.\"\n\nLuca turned the suggestion over slowly, aware even as he did that he was being handed something more useful than the man likely intended it to seem, a tool rather than mere counsel. \"And if they ask what I pray for.\"\n\n\"Say your mother's health, or the flock, or whatever private grief a boy your age is permitted to carry without further comment. It hardly matters which, so long as you keep the answer the same each time you give it. People forgive repetition in piety. They do not forgive it in excuses.\" The man's gaze dropped, briefly, to his own folded hands, and Luca, watching closely now in the way the stranger had just taught him was possible, caught the pale shine of old scarring across one palm before the sleeve fell back into place. \"I know this mountain better than most who have never shepherded on it. I would advise you to be careful what you disturb further, and more careful still what you let others see you disturb.\"\n\nHe did not wait for Luca's answer. He turned back down the path the way he had come, unhurried, and was gone around the shoulder of rock before Luca had thought of anything worth saying in reply. Luca stood a while longer where the man had left him, listening to the beeches settle back into their ordinary rustle, before he remembered the climb still waiting above him and went on.\n\nLuca climbed the rest of the way alone, as he always did, and found the ground beneath the old pine settled now almost entirely, the exposed roots drawn back under new soil by their own slow work, the gouges in the earth softened by rain and time until a careless eye might have missed them altogether. He did not miss them. He never would again, not after the counting he had done, not after the stranger's unsettling precision about his own movements. He knelt and reset two of his stone markers that had shifted, and this time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to any eye less careful than his own, like nothing more than ordinary forest floor.\n\nThat evening he told his mother he had gone up to pray for the ewe she already believed was lost for good, and watched the explanation settle over her face the way water settles into dry ground, accepted without further question, exactly as the stranger had promised it would be. He felt no pride in the lie's success. He felt only the beginning of a kind of care he had not needed before, a private, deliberate carefulness about what he showed and what he concealed, and though he could not have named it that night for what it was, it was the first small discipline of a guardianship he had not yet agreed to keep, and did not yet understand he had already begun.",
+  "output_text_sha256": "23b0f12f0da9d8854571d8abfa0fe492ee10d96f99567e61b8b27647fc4e82f6",
+  "pricing_version_id": "pricing_e363f8078174eaf9a791",
+  "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+  "project_id": "italus-saga",
+  "prompt_sha256": "377472a2d4cfd8c58b60fa96031633906cae1a3bf2b9e9c7a05dc7e3755cc330",
+  "provider_id": "anthropic",
+  "provider_received_at": "2026-11-21T13:49:37.135238Z",
+  "provider_request_id": "msg_011ChGBKCwswY6PAcFfCjJCG",
+  "provider_status": "completed",
+  "provider_system_sha256": "52554850b3cf0efd4228bf27274a7f2e4e6e82b3e9615790964b13d52d147742",
+  "provider_user_prompt_sha256": "c08543e92fb3c17fdde7f226e685a55c47115d929090933f90f59afee9bd61d5",
+  "receipt_sha256": "c930a60d757d9e4f50f5b5f7634515f18e90868100505cd7e664a550acca4798",
+  "recorded_at": "2026-11-21T13:49:37.184927Z",
+  "replacement_context_sha256": "9d8ed1e5b058613f5c2e18f51d81ff9318c0f6a267bec5aa9f59d1be66f83da7",
+  "replacement_correction_context": {
+    "audited_semantic_failure_count": 0,
+    "audited_semantic_failures": [],
+    "authority": "backend_derived_rejection_correction",
+    "book_number": 1,
+    "chapter_number": 1,
+    "context_sha256": "9d8ed1e5b058613f5c2e18f51d81ff9318c0f6a267bec5aa9f59d1be66f83da7",
+    "current_revalidation": {
+      "validated_content_sha256": "c76645cdce997507b0dd09021348387a38e74a8c35d7288ebdc9464c1c383dc1",
+      "validated_content_version_id": "version_5269f712ea914094ae10ba8119b8176e",
+      "validation_report_sha256": "6a3461c1a0b2b729b1ec1330b2c6a8e35e2efe5109baa28e62d4fc4f2f7cd8a2",
+      "validation_result_sha256": "439fbda55091a389cdf66445e937d8847810d7a88e00790df76955fff4deae3b",
+      "validation_run_id": "validation_run_439fbda55091a389cdf66445e937d884",
+      "validator_contract_sha256": "f7be62b9ae98203deeb6f9347265d7d6e1bd5ab63a335bc9b80dd83d7ce30de8"
+    },
+    "deterministic_failure_count": 1,
+    "deterministic_failure_source": "rejection_time_validation",
+    "deterministic_failures": [
+      {
+        "details": {
+          "measurement": 3867,
+          "metric": "word_count",
+          "operator": "minimum",
+          "threshold": 4000
+        },
+        "instruction": "Candidate prose must satisfy the word_count quantitative limit from the embedded prose rulebook.",
+        "message": "Word count is 3867; minimum is 4000.",
+        "rule_id": "prose.word_count.quantitative"
+      }
+    ],
+    "instructions": [
+      "Generate a new draft from the current chapter authority; do not copy, continue, paraphrase, or repair the rejected prose.",
+      "Correct every listed deterministic failure while still obeying the current generation guardrails.",
+      "Do not repeat any listed audited semantic failure. These FAIL verdicts were bound to the exact rejected content and validator contract.",
+      "Do not infer violations from UNKNOWN semantic items. UNKNOWN remains unpromoted and the rejected prose itself is not included."
+    ],
+    "manual_semantic_rules_promoted": false,
+    "rejected_content_sha256": "c76645cdce997507b0dd09021348387a38e74a8c35d7288ebdc9464c1c383dc1",
+    "rejected_prose_included": false,
+    "rejection_validation": {
+      "deterministic_failures": [
+        {
+          "details": {
+            "measurement": 3867,
+            "metric": "word_count",
+            "operator": "minimum",
+            "threshold": 4000
+          },
+          "instruction": "Candidate prose must satisfy the word_count quantitative limit from the embedded prose rulebook.",
+          "message": "Word count is 3867; minimum is 4000.",
+          "rule_id": "prose.word_count.quantitative"
+        }
+      ],
+      "validated_content_sha256": "c76645cdce997507b0dd09021348387a38e74a8c35d7288ebdc9464c1c383dc1",
+      "validated_content_version_id": "version_5269f712ea914094ae10ba8119b8176e",
+      "validation_result_sha256": "439fbda55091a389cdf66445e937d8847810d7a88e00790df76955fff4deae3b",
+      "validation_run_id": "validation_run_439fbda55091a389cdf66445e937d884",
+      "validator_contract_sha256": "f7be62b9ae98203deeb6f9347265d7d6e1bd5ab63a335bc9b80dd83d7ce30de8"
+    },
+    "rejection_validation_report_sha256": "250ccd3bf88f6e4b1e9f337a4149a2dc496c22d725c10fafbd1ef05c840b36fd",
+    "schema_version": "replacement_correction_context_v2",
+    "semantic_receipt_ids_considered": [
+      "semval_90145b5b6a31034bcffe4fca2057a7fa"
+    ],
+    "service": "primary45c-replacement-correction-context-v2",
+    "source_generation_id": "gen_20342cb12abcdea161b96b6382cd6e8c",
+    "source_review_event_id": "review_event_3eff48823f854252acee611bc6a5cc62",
+    "source_review_version_id": "review_version_3eff48823f854252acee611bc6a5cc62",
+    "unknown_semantic_rules_promoted": false
+  },
+  "replacement_for_generation_id": "gen_20342cb12abcdea161b96b6382cd6e8c",
+  "request_content_sha256": "2b3605c027385aac244758d1a0a8b8a2492aab5ee4af1fce300cd433db3c093b",
+  "schema_version": "primary33.2.2-provider-generation-receipt-v1",
+  "service_tier": "standard",
+  "stop_reason": "end_turn",
+  "target_output": {
+    "content_type": "text/plain",
+    "estimated_output_tokens": 5720,
+    "hard_maximum_words": 4400,
+    "output_policy_version": "project_word_contract_x1_30_with_x2_10_two_pass_safety_v3",
+    "preferred_maximum_words": 4200,
+    "project_target_words": 4000,
+    "prose_goal_words": 4000,
+    "prose_rulebook_minimum_words": 4000,
+    "requested_output_token_ceiling": 12012,
+    "word_count_contract": {
+      "estimated_tokens_at_hard_maximum": 5720,
+      "hard_maximum_words": 4400,
+      "minimum_words": 4000,
+      "policy_version": "project_word_contract_x1_30_with_x2_10_two_pass_safety_v3",
+      "preferred_maximum_words": 4200,
+      "requested_output_token_ceiling": 12012,
+      "target_words": 4000
+    }
+  },
+  "two_pass_execution": {
+    "bounded_repair": {
+      "automatic_model_upgrade": false,
+      "eligible": false,
+      "maximum_additional_calls": 1,
+      "model_id": "claude-sonnet-5",
+      "remaining_blockers": [],
+      "requires_author_confirmation": true
+    },
+    "composition_pass": {
+      "provider_request_id": "msg_011ChGBA3WMfzomY6eNmYpR6",
+      "provider_status": "completed",
+      "received_at": "2026-11-21T13:48:29.396161Z",
+      "returned_model_id": "claude-sonnet-5",
+      "role": "composition",
+      "sha256": "084d7e8ebe8c3cdc28316ea00e86288c9a56ccb852b0865917d72adc41db0d2f",
+      "stop_reason": "end_turn",
+      "text": "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin. Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles. Lower on the slope, where the pines thinned and gave way to scree, a lone pine stood apart from its neighbors, older than anything else rooted in that soil, its bark plated and silvered with age, its crown broad enough to throw a shadow the size of a small barn. Resin beaded along a split seam in its trunk, slow and amber, hardened in places into drops that caught no light at all under the darkening sky.\n\nA man climbed toward it with his head down against the wind.\n\nHe was young, though not so young as he had been, and his hands were bare, cracked at the knuckles from work that had nothing to do with prayer. He had come up the goat track without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and when the first real gust struck him he staggered sideways and caught himself against the old pine's trunk. His palm met the bark, flat and solid, fingers spread instinctively to brace his weight. The tree did not so much as sway beneath the contact, vast and unbothered, rooted into the mountain's own bones.\n\nHe meant to push himself upright and keep climbing. He did not get the chance.\n\nThe light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark. There was no interval between seeing and feeling. The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length he was not separate from the tree at all. Heat bloomed under his palm like a brand pressed flat. He heard, or believed he heard, a sound that was not thunder, lower than thunder, a groan that came up from the taproot and through the stone beneath his boots.\n\nThen he was on the ground, and he did not remember falling.\n\nAbove him the crown of the pine stood torn open where the strike had gone to ground, a raw pale wound through bark that had been whole a breath before, resin running from it fast now, forced out by heat rather than drawn out by season. The smell reached him before anything else did, scorched sap and scorched hair, sharp enough to catch in the back of the throat. His own palm throbbed with a pain that had not yet decided whether it was fire or ice, and when he lifted his hand to look at it he could not make his eyes focus on the shape of his own fingers. The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal. Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.\n\nHe did not know how long he lay there before the world narrowed further still, sound folding into sound until there was nothing left to hear at all, and the mountain and the storm and the tree above him dissolved into a single dark unbroken silence.\n\nOut of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.\n\nLuca had slept badly, the way he always slept the nights before he meant to climb higher than the flock required, and he woke before his mother did, before even the goats had begun their restless complaining in the pen below the house. He dressed in the dark by feel, found his crook by habit rather than sight, and was out through the low door before the household stirred, telling himself that he only meant to check the upper pasture for a ewe that had wandered the day before. It was not entirely a lie. There was a ewe. She had wandered. But she had wandered three days running now, always toward the same stretch of slope, and Luca had begun to suspect that the sheep knew something about that ground that he did not, or else that he had simply made her an excuse so often that she had become one in truth, drawn back to the place by nothing more than the habit he had taught her through his own repeated presence there.\n\nThe climb took the better part of the morning. Pollino in high summer was a country of abrupt transitions, meadow giving way without warning to broken limestone, limestone to stands of beech and then, higher still, to the dark high pines that no one bothered to cut because the wood up there was too far from any road worth the labor. Luca knew the route the way he knew the inside of his own mouth, every outcrop and deadfall catalogued without his ever having tried to memorize them, and it was that intimate, unconsidered knowledge that first told him something was wrong, long before he could have said what.\n\nHe came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.\n\nThe tree was there. It had to be there; it was too large, too singular, to be mistaken for anything else on that slope, and its crown still rose above its neighbors with the same unmistakable breadth he had known his whole life. But it stood wrong. It stood perhaps four paces further down the incline than it ought to have, angled half a hand's width off the line it had held against the sky for as long as Luca had been climbing up to look at it, which was most of his fourteen years. He did not trust the observation at first. He told himself that distance played tricks on a tired boy, that the light was strange this early, that he had misjudged the angle of his own approach. He made himself walk the last stretch slowly, counting his paces against the landmarks he had used without thinking a hundred times before, the split boulder, the dead beech, the place where the ground dropped a handspan into a natural step.\n\nBy the time he stood beneath the crown itself, he could no longer pretend the discrepancy away.\n\nThe ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless. Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there. The old root scar he had always used as a marker, a pale knuckle of wood he had rested his hand against more times than he could count, now sat several paces from where the tree's base actually stood.\n\nLuca crouched at the edge of the disturbed ground and did not touch it for a long moment.\n\nHe had grown up doing sums without paper, pacing distances in his head the way other boys his age recited catechism, because a shepherd who could not reckon ground accurately lost sheep to country he had misjudged. He paced the gap between the old root scar and the tree's present base, using the same stride he always used, and came to four paces, perhaps a little more. He paced the angle against the two flanking trees that had always framed it, and found the same displacement there too, consistent, not a trick of light or fatigue but a measurable, repeatable fact. He crouched lower and studied the gouged earth itself, the way the furrows ran, the way the exposed roots bent rather than broke clean, bent as living wood bends under strain rather than snapping as dead wood does.\n\nNothing about it matched a landslide. The slope above the tree showed no new scar, no slide of loosened scree, nothing that could have pushed so great a weight downhill. Nothing about it matched the work of men either. No axe mark showed anywhere, no rope burn on bark, no sign that any team of oxen or any device built by human hands had been dragged up this far simply to shift one stubborn pine a few paces down a mountainside that offered no reason for the labor.\n\nLuca sat back on his heels and looked at the tree for a long time, the way he might have looked at a neighbor's face after that neighbor had said something no one in the village would ever say sober. The crown above him gave him nothing in return, needles hanging motionless in the windless morning, bark patterned the same as it had always been patterned, ordinary and vast and silent. He told himself, because it was the only sensible thing to tell himself, that he had simply misremembered the old markers, that four paces was easy enough to misjudge after a summer away from careful looking. He told himself this while his own hands, without his quite deciding it, were already gathering small stones to lay along the boundary of the turned earth, a crude survey line he could return to and check against.\n\nHe did not go home until well past midday, and when he did, his mother asked where the ewe had got to, and Luca said he hadn't found her, which was true, and did not mention that he had forgotten entirely to look.\n\nHe went back three days later, telling his father that the flock wanted moving to the higher pasture before the grass there turned. It was not false, exactly. The grass did want moving to. But he spent less time with the flock that day than he spent crouched again at the edge of the stone markers he had left, confirming that the gouged earth had not shifted further, that the exposed roots had begun, almost imperceptibly, to settle back into soil, the way any wound settles once its first violence has passed. He went back five days after that with no excuse prepared at all, and when his mother asked where he had been so long past the hour he was expected, he said he had lost time hunting a stray, and she looked at him the particular way mothers look at sons who have begun, for the first time in their lives, to lie badly.\n\nBy midsummer the excuses had worn thin enough that even the goats seemed to doubt them. His father, a quiet man not given to long speeches, took to watching Luca's face at supper with an attention that had not been there before, and his younger sister, sharper-eyed than either parent, told him outright one evening that he smelled of pine sap and not of sheep, which was true and which he had no answer for. The village, small enough that every absence eventually became common knowledge, began to produce its own explanations where Luca offered none worth repeating. Some said the boy had taken to meeting a girl from the charcoal-burners' camp on the far slope. Others, less kindly, wondered aloud whether he had found a vein of something worth digging and meant to keep the discovery to himself before he was old enough to claim land in his own name. Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked.\n\nHe went up anyway. He went up because the stone markers he had laid told him something was still true even when no one believed it, and because some stubborn part of him needed to see the tree again each time, needed to stand beneath that unmoved and unmovable crown and reassure himself that whatever strangeness had displaced it had not repeated itself, had not carried it further while he was not watching.\n\nIt was on one such climb, past the middle of summer, that he first understood he was being watched in turn.\n\nHe felt it before he had any reason to, the particular awareness of eyes that every shepherd learns early, trained into him by years of judging whether a shape at the treeline was wolf or stone or simply a trick of shadow. He did not see the watcher that first time. He only felt the climb change character beneath him, the hair along his arms lifting though no wind moved, and he quickened his pace to the stone markers and crouched there longer than he needed to, listening past the ordinary sounds of the mountain for something that did not belong.\n\nNothing came of it that day. But the feeling returned on his next climb, and the one after, until Luca had half convinced himself that the watching was only his own guilt dressed up as instinct, the mind's trick of making a thief out of its own shadow. He was wrong about that, though he would not learn how wrong for some while yet.\n\nThe man who watched him kept well back among the beeches on the lower slope, close enough to mark the boy's path but far enough that Luca's young eyes, trained for sheep and wolf rather than for a patient and deliberate stillness, passed over him without registering a shape worth a second look. He wore the plain dark wool of a man who had given up ornament a long time before, and his hair had been cropped close in the manner the hill folk associated with those who had withdrawn from ordinary life into something quieter and less explained. His hands, when he was not careful to keep them folded into his sleeves, showed an old scarring across both palms, pale and shining in a pattern that no burn from hearth or forge produced, a mark the local women would have called unlucky had any of them ever seen it plainly enough to name.\n\nHe had watched the boy's visits accumulate for longer than the boy himself seemed to realize, each one a little less convincingly explained than the last, each one drawing him by the same unerring instinct toward the same patch of disturbed ground beneath the same old pine. The man knew that ground. He knew the particular bend of that slope, the exact angle the light took in the late afternoon against that one stand of rock, in a way that no ordinary knowledge of the country could have supplied to a man who claimed, to anyone who asked, to have come to these heights only a handful of years before in search of solitude and God. He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was. It was not a question he allowed himself to ask in full daylight. He allowed himself only the plainer, more pressing concern of the boy, and of what the boy's increasingly reckless curiosity might eventually uncover, or announce, or bring down the mountain to people less careful than the boy himself had so far managed to be.\n\nHe chose his moment on a morning when Luca had told his family, without conviction even to his own ear, that he meant to gather deadfall for the autumn store. The excuse was thin enough that his father had said nothing at all in response, which was its own kind of answer, and Luca had left the house with the particular haste of a boy outrunning a conversation rather than beginning one.\n\nThe path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless.\n\nLuca stopped so hard he nearly lost his footing on the loose stone.\n\n\"You're the one from the chapel ruin,\" he said, because it was the only placing he had for the man, a half-collapsed hermitage further down the valley that the old folk said had stood empty since before anyone living could remember, until this one quiet figure had taken it up some years back and kept to himself there.\n\n\"I am,\" the man said. His voice carried less age than his bearing suggested it should. \"And you are the shepherd's boy who has climbed this slope eleven times since the solstice, by my count, and brought sheep with him perhaps twice.\"\n\nLuca's face did the work his tongue could not quite manage, color rising fast enough that denial would have been useless even if he had attempted it. \"I lost a ewe.\"\n\n\"You lost a ewe in the spring,\" the man said, not unkindly, though there was no particular warmth in it either. \"You have not lost her since. Your father does not ask after her anymore. He asks after you instead, though he has not yet worked out how to put the question, and your mother has stopped pretending she believes the answers you give her.\" He let that sit a moment, watching the boy's eyes rather than his mouth, the way a man watches for the truth in a face that has not yet learned to hide one. \"I do not think you are meeting anyone up here. I do not think you have found silver either, whatever the charcoal-burners say. I think you have found something you cannot explain, and that not being able to explain it frightens you more than whatever it is.\"\n\nLuca said nothing. The gouged earth, the displaced roots, the stone markers he had laid and checked and laid again, none of it was a thing he had spoken aloud to anyone, and to hear it approached so precisely by a stranger on an open path was a different kind of unsettling than the discovery itself had been.\n\n\"I'm not going to ask you what it is,\" the man went on. \"Whatever you have seen, keep it to yourself a while longer if you can manage it. But you cannot keep climbing to the same ground on the same excuses forever. Your village is small. Small villages notice patterns before they notice reasons, and once they have fixed on a pattern they rarely let a boy's silence talk them out of it.\" He paused, and something in his stillness suggested he had thought this through before ever stepping onto the path. \"Tell them you come up to pray.\"\n\n\"Pray,\" Luca repeated, as though the word belonged to some language he had only half learned.\n\n\"It is the one reason no one in a village like yours will question past the asking. A boy who wanders to meet a girl is gossiped about. A boy who wanders to dig for ore is watched more closely, not less. But a boy who climbs alone to pray for his flock, or his dead, or whatever private trouble a boy his age carries, is left to his solitude, because no one wishes to be the one who mocked a boy's faith and was wrong to do it.\" He studied Luca a moment longer. \"You need a reason that asks nothing further of you once it is given. Prayer asks nothing further. No one demands to see what you prayed for.\"\n\nLuca turned the suggestion over slowly, aware even as he did that he was being handed something more useful than the man likely intended it to seem, a tool rather than mere counsel. \"And if they ask what I pray for.\"\n\n\"Say your mother's health, or the flock, or whatever private grief a boy your age is permitted to carry without further comment. It hardly matters which, so long as you keep the answer the same each time you give it. People forgive repetition in piety. They do not forgive it in excuses.\" The man's gaze dropped, briefly, to his own folded hands, and Luca, watching closely now in the way the stranger had just taught him was possible, caught the pale shine of old scarring across one palm before the sleeve fell back into place. \"I know this mountain better than most who have never shepherded on it. I would advise you to be careful what you disturb further, and more careful still what you let others see you disturb.\"\n\nHe did not wait for Luca's answer. He turned back down the path the way he had come, unhurried, and was gone around the shoulder of rock before Luca had thought of anything worth saying in reply.\n\nLuca climbed the rest of the way alone, as he always did, and found the ground beneath the old pine settled now almost entirely, the exposed roots drawn back under new soil by their own slow work, the gouges in the earth softened by rain and time until a careless eye might have missed them altogether. He did not miss them. He never would again, not after the counting he had done, not after the stranger's unsettling precision about his own movements. He knelt and reset two of his stone markers that had shifted, and this time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to any eye less careful than his own, like nothing more than ordinary forest floor.\n\nThat evening he told his mother he had gone up to pray for the ewe she already believed was lost for good, and watched the explanation settle over her face the way water settles into dry ground, accepted without further question, exactly as the stranger had promised it would be. He felt no pride in the lie's success. He felt only the beginning of a kind of care he had not needed before, a private, deliberate carefulness about what he showed and what he concealed, and though he could not have named it that night for what it was, it was the first small discipline of a guardianship he had not yet agreed to keep, and did not yet understand he had already begun.",
+      "usage": {
+        "actual_input_tokens": 22704,
+        "actual_output_tokens": 8117,
+        "cache_read_tokens": 0,
+        "cache_write_1h_tokens": 0,
+        "cache_write_5m_tokens": 0
+      }
+    },
+    "composition_quality_gate": {
+      "blockers": [
+        {
+          "code": "DETERMINISTIC_PROSE_FAILURE",
+          "measurement": 3938,
+          "message": "Word count is 3938; minimum is 4000 and hard maximum is 4400.",
+          "metric": "word_count",
+          "operator": "bounded_range",
+          "threshold": {
+            "hard_maximum": 4400,
+            "minimum": 4000
+          }
+        }
+      ],
+      "deterministic_metrics": {
+        "colons": {
+          "measurement": 0,
+          "message": "Colons count is 0; hard maximum is 3.",
+          "metric": "colons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 3
+        },
+        "ellipses": {
+          "measurement": 0,
+          "message": "Ellipses count is 0; hard maximum is 4.",
+          "metric": "ellipses",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 4
+        },
+        "em_dashes": {
+          "measurement": 0,
+          "message": "Em Dashes count is 0; hard maximum is 8.",
+          "metric": "em_dashes",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 8
+        },
+        "semicolons": {
+          "measurement": 1,
+          "message": "Semicolons count is 1; hard maximum is 15.",
+          "metric": "semicolons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 15
+        },
+        "word_count": {
+          "measurement": 3938,
+          "message": "Word count is 3938; minimum is 4000 and hard maximum is 4400.",
+          "metric": "word_count",
+          "operator": "bounded_range",
+          "passed": false,
+          "threshold": {
+            "hard_maximum": 4400,
+            "minimum": 4000
+          }
+        }
+      },
+      "passed": false,
+      "schema_version": "generation_quality_gate_v1",
+      "service": "primary45c-generation-quality-gate-v1",
+      "stop_reason": "end_turn"
+    },
+    "correction_manifest": {
+      "candidate_risk_passages": [
+        "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.",
+        "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.",
+        "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.",
+        "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.",
+        "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.",
+        "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light."
+      ],
+      "deterministic_failures": {
+        "word_count": {
+          "actual": 3938,
+          "minimum": 4000,
+          "operator": "bounded_range",
+          "required_action": "Word count is 3938; minimum is 4000 and hard maximum is 4400.",
+          "required_additional_words": 62,
+          "threshold": {
+            "hard_maximum": 4400,
+            "minimum": 4000
+          }
+        }
+      },
+      "instructions": [
+        "Correct every deterministic failure to its stated bound.",
+        "Resolve each risk passage against the governing canon/reveal restriction; remove or rewrite it when unauthorized.",
+        "Verify every rule-specific requirement against the edited draft, including events, participants, locations, POV, and reveal boundaries.",
+        "Preserve authorized facts, event sequence, POV, participants, locations, and required beats."
+      ],
+      "rule_specific_corrections": [
+        {
+          "entity": "Farovald",
+          "governing_rule": "Do not disclose Farovald's exact age, full lifespan, later aliases, later interventions, or final fate.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Do not disclose Farovald's exact age, full lifespan, later aliases, later interventions, or final fate.",
+          "risk_passages": [
+            {
+              "context_end_offset": 3540,
+              "context_start_offset": 3391,
+              "end_offset": 3540,
+              "entity": "Farovald",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.",
+              "matched_text": "two hundred years",
+              "risk_category": "age_or_lifespan",
+              "rule_id": "chapter.restriction.f50c72cb8cb9710f",
+              "start_offset": 3391
+            }
+          ],
+          "rule_id": "chapter.restriction.f50c72cb8cb9710f",
+          "rule_type": "CHAPTER_RESTRICTION"
+        },
+        {
+          "entity": "Unresolved subject",
+          "governing_rule": "Do not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Do not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision.",
+          "risk_passages": [
+            {
+              "context_end_offset": 3540,
+              "context_start_offset": 3391,
+              "end_offset": 3540,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.",
+              "matched_text": "two hundred years",
+              "risk_category": "age_or_lifespan",
+              "rule_id": "chapter.restriction.51e8a37872ff35b5",
+              "start_offset": 3391
+            }
+          ],
+          "rule_id": "chapter.restriction.51e8a37872ff35b5",
+          "rule_type": "CHAPTER_RESTRICTION"
+        },
+        {
+          "entity": "Farovald",
+          "governing_rule": "Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.",
+          "risk_passages": [
+            {
+              "context_end_offset": 3540,
+              "context_start_offset": 3391,
+              "end_offset": 3540,
+              "entity": "Farovald",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.",
+              "matched_text": "two hundred years",
+              "risk_category": "age_or_lifespan",
+              "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+              "start_offset": 3391
+            }
+          ],
+          "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE"
+        },
+        {
+          "entity": "Farovald",
+          "governing_rule": "Farovald's exact full lifespan or final-series fate before Book 11.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Farovald's exact full lifespan or final-series fate before Book 11.",
+          "risk_passages": [
+            {
+              "context_end_offset": 3540,
+              "context_start_offset": 3391,
+              "end_offset": 3540,
+              "entity": "Farovald",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.",
+              "matched_text": "two hundred years",
+              "risk_category": "age_or_lifespan",
+              "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+              "start_offset": 3391
+            }
+          ],
+          "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE"
+        },
+        {
+          "entity": "Farovald",
+          "governing_rule": "Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.",
+          "risk_passages": [
+            {
+              "context_end_offset": 3540,
+              "context_start_offset": 3391,
+              "end_offset": 3540,
+              "entity": "Farovald",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.",
+              "matched_text": "two hundred years",
+              "risk_category": "age_or_lifespan",
+              "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+              "start_offset": 3391
+            }
+          ],
+          "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE"
+        },
+        {
+          "entity": "Unresolved subject",
+          "governing_rule": "Reveal only the approved 589 storm fragment: mature Italus in the storm, a human figure in direct contact with the tree, lightning injury, scorched palms, resin/cambium damage, and immediate sensory aftermath. Return to Luca's 789 discovery before explaining the man's age, longevity, full biological connection, later identities, or future role. In the 789 mainline he appears only as a reclusive monk who later advises Luca to use prayer as a credible cover story. Book 1 Chapter 1 storm fragment only Narrative weight must remain brief_clue; no numeric threshold is inferred.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Reveal only the approved 589 storm fragment: mature Italus in the storm, a human figure in direct contact with the tree, lightning injury, scorched palms, resin/cambium damage, and immediate sensory aftermath. Return to Luca's 789 discovery before explaining the man's age, longevity, full biological connection, later identities, or future role. In the 789 mainline he appears only as a reclusive monk who later advises Luca to use prayer as a credible cover story. Book 1 Chapter 1 storm fragment only Narrative weight must remain brief_clue; no numeric threshold is inferred.",
+          "risk_passages": [
+            {
+              "context_end_offset": 3540,
+              "context_start_offset": 3391,
+              "end_offset": 3540,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Out of that same silence, two hundred years distant and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.",
+              "matched_text": "two hundred years",
+              "risk_category": "age_or_lifespan",
+              "rule_id": "story_control.story-control-43694f1e3338401d.compliance",
+              "start_offset": 3391
+            }
+          ],
+          "rule_id": "story_control.story-control-43694f1e3338401d.compliance",
+          "rule_type": "STORY_CONTROL_COMPLIANCE"
+        }
+      ],
+      "rule_specific_requirements": [
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm every ellipsis in the current prose is narratively justified.",
+          "rule_id": "prose.ellipses.narrative_justification",
+          "rule_type": "PROSE_NARRATIVE_JUSTIFICATION",
+          "source_type": "PROSE_RULEBOOK"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the current prose satisfies the rulebook simile limit. Simile identification is not treated as deterministic.",
+          "rule_id": "prose.similes.hard_maximum",
+          "rule_type": "PROSE_HEURISTIC_METRIC",
+          "source_type": "PROSE_RULEBOOK"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Chapter 1 may disclose only the attached Farovald storm-fragment Story Control.",
+          "rule_id": "chapter.restriction.622f7978c1703ffd",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Do not disclose Farovald's exact age, full lifespan, later aliases, later interventions, or final fate.",
+          "rule_id": "chapter.restriction.f50c72cb8cb9710f",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Do not call Farovald a guardian, Guardian Zero, or succession authority.",
+          "rule_id": "chapter.restriction.d8ac20441bd227c3",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Do not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision.",
+          "rule_id": "chapter.restriction.51e8a37872ff35b5",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.",
+          "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Farovald's exact full lifespan or final-series fate before Book 11.",
+          "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.",
+          "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus.",
+          "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Reveal only the approved 589 storm fragment: mature Italus in the storm, a human figure in direct contact with the tree, lightning injury, scorched palms, resin/cambium damage, and immediate sensory aftermath. Return to Luca's 789 discovery before explaining the man's age, longevity, full biological connection, later identities, or future role. In the 789 mainline he appears only as a reclusive monk who later advises Luca to use prayer as a credible cover story. Book 1 Chapter 1 storm fragment only Narrative weight must remain brief_clue; no numeric threshold is inferred.",
+          "rule_id": "story_control.story-control-43694f1e3338401d.compliance",
+          "rule_type": "STORY_CONTROL_COMPLIANCE",
+          "source_type": "STORY_CONTROL"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the current prose executes the required chapter events in their planned sequence and placement.",
+          "rule_id": "chapter.execution.required_event_sequence",
+          "rule_type": "REQUIRED_EVENT_SEQUENCE",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm required chapter participants are represented according to the Chapter Execution Contract.",
+          "rule_id": "chapter.execution.required_participants",
+          "rule_type": "REQUIRED_PARTICIPANTS",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm required chapter locations are represented according to the Chapter Execution Contract.",
+          "rule_id": "chapter.execution.required_locations",
+          "rule_type": "REQUIRED_LOCATIONS",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the current prose follows the configured POV contract, including authorized interior access and head-hopping limits.",
+          "rule_id": "chapter.execution.pov_contract",
+          "rule_type": "POV_CONTRACT",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        }
+      ],
+      "schema_version": "h5_pass1_correction_manifest_v1",
+      "sha256": "5b5d741bef93d49cf69af8f93a475594e99ca681b720105058db7b56797a62bb",
+      "target_output": {
+        "content_type": "text/plain",
+        "estimated_output_tokens": 5720,
+        "hard_maximum_words": 4400,
+        "output_policy_version": "project_word_contract_x1_30_with_x2_10_two_pass_safety_v3",
+        "preferred_maximum_words": 4200,
+        "project_target_words": 4000,
+        "prose_goal_words": 4000,
+        "prose_rulebook_minimum_words": 4000,
+        "requested_output_token_ceiling": 12012,
+        "word_count_contract": {
+          "estimated_tokens_at_hard_maximum": 5720,
+          "hard_maximum_words": 4400,
+          "minimum_words": 4000,
+          "policy_version": "project_word_contract_x1_30_with_x2_10_two_pass_safety_v3",
+          "preferred_maximum_words": 4200,
+          "requested_output_token_ceiling": 12012,
+          "target_words": 4000
+        }
+      }
+    },
+    "editorial_pass": {
+      "provider_request_id": "msg_011ChGBKCwswY6PAcFfCjJCG",
+      "provider_status": "completed",
+      "received_at": "2026-11-21T13:49:37.135238Z",
+      "returned_model_id": "claude-sonnet-5",
+      "role": "editorial",
+      "sha256": "23b0f12f0da9d8854571d8abfa0fe492ee10d96f99567e61b8b27647fc4e82f6",
+      "stop_reason": "end_turn",
+      "text": "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin. Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles. Lower on the slope, where the pines thinned and gave way to scree, a lone pine stood apart from its neighbors, older than anything else rooted in that soil, its bark plated and silvered with age, its crown broad enough to throw a shadow the size of a small barn. Resin beaded along a split seam in its trunk, slow and amber, hardened in places into drops that caught no light at all under the darkening sky.\n\nA man climbed toward it with his head down against the wind.\n\nHe was young, though not so young as he had been, and his hands were bare, cracked at the knuckles from work that had nothing to do with prayer. He had come up the goat track without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint. When the first real gust struck him he staggered sideways and caught himself against the old pine's trunk. His palm met the bark, flat and solid, fingers spread instinctively to brace his weight. The tree did not so much as sway beneath the contact, vast and unbothered, rooted into the mountain's own bones.\n\nHe meant to push himself upright and keep climbing. He did not get the chance.\n\nThe light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark. There was no interval between seeing and feeling. The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length he was not separate from the tree at all. Heat bloomed under his palm like a brand pressed flat. He heard, or believed he heard, a sound that was not thunder, lower than thunder, a groan that came up from the taproot and through the stone beneath his boots.\n\nThen he was on the ground, and he did not remember falling.\n\nAbove him the crown of the pine stood torn open where the strike had gone to ground, a raw pale wound through bark that had been whole a breath before, resin running from it fast now, forced out by heat rather than drawn out by season. The smell reached him before anything else did, scorched sap and scorched hair, sharp enough to catch in the back of the throat, and beneath it something sweeter and wronger, the smell of wood opened the way flesh opens. His own palm throbbed with a pain that had not yet decided whether it was fire or ice, and when he lifted his hand to look at it he could not make his eyes focus on the shape of his own fingers. The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal. Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.\n\nHe did not know how long he lay there before the world narrowed further still, sound folding into sound until there was nothing left to hear at all, and the mountain and the storm and the tree above him dissolved into a single dark unbroken silence.\n\nOut of that same silence, far off and unreachable from where the stricken man lay, a boy opened his eyes to ordinary morning light.\n\nLuca had slept badly, the way he always slept the nights before he meant to climb higher than the flock required, and he woke before his mother did, before even the goats had begun their restless complaining in the pen below the house. He dressed in the dark by feel, found his crook by habit rather than sight, and was out through the low door before the household stirred, telling himself that he only meant to check the upper pasture for a ewe that had wandered the day before. It was not entirely a lie. There was a ewe. She had wandered. But she had wandered three days running now, always toward the same stretch of slope, and Luca had begun to suspect that the sheep knew something about that ground that he did not, or else that he had simply made her an excuse so often that she had become one in truth, drawn back to the place by nothing more than the habit he had taught her through his own repeated presence there.\n\nThe climb took the better part of the morning. Pollino in high summer was a country of abrupt transitions, meadow giving way without warning to broken limestone, limestone to stands of beech and then, higher still, to the dark high pines that no one bothered to cut because the wood up there was too far from any road worth the labor. Luca knew the route the way he knew the inside of his own mouth, every outcrop and deadfall catalogued without his ever having tried to memorize them, and it was that intimate, unconsidered knowledge that first told him something was wrong, long before he could have said what.\n\nHe came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.\n\nThe tree was there. It had to be there; it was too large, too singular, to be mistaken for anything else on that slope, and its crown still rose above its neighbors with the same unmistakable breadth he had known his whole life. But it stood wrong. It stood perhaps four paces further down the incline than it ought to have, angled half a hand's width off the line it had held against the sky for as long as Luca had been climbing up to look at it, which was most of his fourteen years. He did not trust the observation at first. He told himself that distance played tricks on a tired boy, that the light was strange this early, that he had misjudged the angle of his own approach. He made himself walk the last stretch slowly, counting his paces against the landmarks he had used without thinking a hundred times before, the split boulder, the dead beech, the place where the ground dropped a handspan into a natural step.\n\nBy the time he stood beneath the crown itself, he could no longer pretend the discrepancy away.\n\nThe ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless. Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there. The old root scar he had always used as a marker, a pale knuckle of wood he had rested his hand against more times than he could count, now sat several paces from where the tree's base actually stood.\n\nLuca crouched at the edge of the disturbed ground and did not touch it for a long moment.\n\nHe had grown up doing sums without paper, pacing distances in his head the way other boys his age recited catechism, because a shepherd who could not reckon ground accurately lost sheep to country he had misjudged. He paced the gap between the old root scar and the tree's present base, using the same stride he always used, and came to four paces, perhaps a little more. He paced the angle against the two flanking trees that had always framed it, and found the same displacement there too, consistent, not a trick of light or fatigue but a measurable, repeatable fact. He crouched lower and studied the gouged earth itself, the way the furrows ran, the way the exposed roots bent rather than broke clean, bent as living wood bends under strain rather than snapping as dead wood does. He pressed two fingers into the loosened soil and found it still cool and faintly damp beneath the surface crust, as though the disturbance had happened recently enough that the mountain had not yet finished settling around it.\n\nNothing about it matched a landslide. The slope above the tree showed no new scar, no slide of loosened scree, nothing that could have pushed so great a weight downhill. Nothing about it matched the work of men either. No axe mark showed anywhere, no rope burn on bark, no sign that any team of oxen or any device built by human hands had been dragged up this far simply to shift one stubborn pine a few paces down a mountainside that offered no reason for the labor.\n\nLuca sat back on his heels and looked at the tree for a long time, the way he might have looked at a neighbor's face after that neighbor had said something no one in the village would ever say sober. The crown above him gave him nothing in return, needles hanging motionless in the windless morning, bark patterned the same as it had always been patterned, ordinary and vast and silent. He told himself, because it was the only sensible thing to tell himself, that he had simply misremembered the old markers, that four paces was easy enough to misjudge after a summer away from careful looking. He told himself this while his own hands, without his quite deciding it, were already gathering small stones to lay along the boundary of the turned earth, a crude survey line he could return to and check against.\n\nHe did not go home until well past midday, and when he did, his mother asked where the ewe had got to, and Luca said he hadn't found her, which was true, and did not mention that he had forgotten entirely to look.\n\nHe went back three days later, telling his father that the flock wanted moving to the higher pasture before the grass there turned. It was not false, exactly. The grass did want moving to. But he spent less time with the flock that day than he spent crouched again at the edge of the stone markers he had left, confirming that the gouged earth had not shifted further, that the exposed roots had begun, almost imperceptibly, to settle back into soil, the way any wound settles once its first violence has passed. He went back five days after that with no excuse prepared at all, and when his mother asked where he had been so long past the hour he was expected, he said he had lost time hunting a stray, and she looked at him the particular way mothers look at sons who have begun, for the first time in their lives, to lie badly.\n\nBy midsummer the excuses had worn thin enough that even the goats seemed to doubt them. His father, a quiet man not given to long speeches, took to watching Luca's face at supper with an attention that had not been there before, and his younger sister, sharper-eyed than either parent, told him outright one evening that he smelled of pine sap and not of sheep, which was true and which he had no answer for. The village, small enough that every absence eventually became common knowledge, began to produce its own explanations where Luca offered none worth repeating. Some said the boy had taken to meeting a girl from the charcoal-burners' camp on the far slope. Others, less kindly, wondered aloud whether he had found a vein of something worth digging and meant to keep the discovery to himself before he was old enough to claim land in his own name. Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked.\n\nHe went up anyway. He went up because the stone markers he had laid told him something was still true even when no one believed it, and because some stubborn part of him needed to see the tree again each time, needed to stand beneath that unmoved and unmovable crown and reassure himself that whatever strangeness had displaced it had not repeated itself, had not carried it further while he was not watching.\n\nIt was on one such climb, past the middle of summer, that he first understood he was being watched in turn.\n\nHe felt it before he had any reason to, the particular awareness of eyes that every shepherd learns early, trained into him by years of judging whether a shape at the treeline was wolf or stone or simply a trick of shadow. He did not see the watcher that first time. He only felt the climb change character beneath him, the hair along his arms lifting though no wind moved, and he quickened his pace to the stone markers and crouched there longer than he needed to, listening past the ordinary sounds of the mountain for something that did not belong.\n\nNothing came of it that day. But the feeling returned on his next climb, and the one after, until Luca had half convinced himself that the watching was only his own guilt dressed up as instinct, the mind's trick of making a thief out of its own shadow. He was wrong about that, though he would not learn how wrong for some while yet.\n\nThe man who watched him kept well back among the beeches on the lower slope, close enough to mark the boy's path but far enough that Luca's young eyes, trained for sheep and wolf rather than for a patient and deliberate stillness, passed over him without registering a shape worth a second look. He wore the plain dark wool of a man who had given up ornament a long time before, and his hair had been cropped close in the manner the hill folk associated with those who had withdrawn from ordinary life into something quieter and less explained. His hands, when he was not careful to keep them folded into his sleeves, showed an old scarring across both palms, pale and shining in a pattern that no burn from hearth or forge produced, a mark the local women would have called unlucky had any of them ever seen it plainly enough to name.\n\nHe had watched the boy's visits accumulate for longer than the boy himself seemed to realize, each one a little less convincingly explained than the last, each one drawing him by the same unerring instinct toward the same patch of disturbed ground beneath the same old pine. The man knew that ground. He knew the particular bend of that slope, the exact angle the light took in the late afternoon against that one stand of rock, in a way that no ordinary knowledge of the country could have supplied to a man who claimed, to anyone who asked, to have come to these heights only a handful of years before in search of solitude and God. He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was. It was not a question he allowed himself to ask in full daylight. He allowed himself only the plainer, more pressing concern of the boy, and of what the boy's increasingly reckless curiosity might eventually uncover, or announce, or bring down the mountain to people less careful than the boy himself had so far managed to be.\n\nHe chose his moment on a morning when Luca had told his family, without conviction even to his own ear, that he meant to gather deadfall for the autumn store. The excuse was thin enough that his father had said nothing at all in response, which was its own kind of answer, and Luca had left the house with the particular haste of a boy outrunning a conversation rather than beginning one.\n\nThe path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless.\n\nLuca stopped so hard he nearly lost his footing on the loose stone.\n\n\"You're the one from the chapel ruin,\" he said, because it was the only placing he had for the man, a half-collapsed hermitage further down the valley that the old folk said had stood empty since before anyone living could remember, until this one quiet figure had taken it up some years back and kept to himself there.\n\n\"I am,\" the man said. His voice carried less age than his bearing suggested it should. \"And you are the shepherd's boy who has climbed this slope eleven times since the solstice, by my count, and brought sheep with him perhaps twice.\"\n\nLuca's face did the work his tongue could not quite manage, color rising fast enough that denial would have been useless even if he had attempted it. \"I lost a ewe.\"\n\n\"You lost a ewe in the spring,\" the man said, not unkindly, though there was no particular warmth in it either. \"You have not lost her since. Your father does not ask after her anymore. He asks after you instead, though he has not yet worked out how to put the question, and your mother has stopped pretending she believes the answers you give her.\" He let that sit a moment, watching the boy's eyes rather than his mouth, the way a man watches for the truth in a face that has not yet learned to hide one. \"I do not think you are meeting anyone up here. I do not think you have found silver either, whatever the charcoal-burners say. I think you have found something you cannot explain, and that not being able to explain it frightens you more than whatever it is.\"\n\nLuca said nothing. The gouged earth, the displaced roots, the stone markers he had laid and checked and laid again, none of it was a thing he had spoken aloud to anyone, and to hear it approached so precisely by a stranger on an open path was a different kind of unsettling than the discovery itself had been.\n\n\"I'm not going to ask you what it is,\" the man went on. \"Whatever you have seen, keep it to yourself a while longer if you can manage it. But you cannot keep climbing to the same ground on the same excuses forever. Your village is small. Small villages notice patterns before they notice reasons, and once they have fixed on a pattern they rarely let a boy's silence talk them out of it.\" He paused, and something in his stillness suggested he had thought this through before ever stepping onto the path. \"Tell them you come up to pray.\"\n\n\"Pray,\" Luca repeated, as though the word belonged to some language he had only half learned.\n\n\"It is the one reason no one in a village like yours will question past the asking. A boy who wanders to meet a girl is gossiped about. A boy who wanders to dig for ore is watched more closely, not less. But a boy who climbs alone to pray for his flock, or his dead, or whatever private trouble a boy his age carries, is left to his solitude, because no one wishes to be the one who mocked a boy's faith and was wrong to do it.\" He studied Luca a moment longer. \"You need a reason that asks nothing further of you once it is given. Prayer asks nothing further. No one demands to see what you prayed for.\"\n\nLuca turned the suggestion over slowly, aware even as he did that he was being handed something more useful than the man likely intended it to seem, a tool rather than mere counsel. \"And if they ask what I pray for.\"\n\n\"Say your mother's health, or the flock, or whatever private grief a boy your age is permitted to carry without further comment. It hardly matters which, so long as you keep the answer the same each time you give it. People forgive repetition in piety. They do not forgive it in excuses.\" The man's gaze dropped, briefly, to his own folded hands, and Luca, watching closely now in the way the stranger had just taught him was possible, caught the pale shine of old scarring across one palm before the sleeve fell back into place. \"I know this mountain better than most who have never shepherded on it. I would advise you to be careful what you disturb further, and more careful still what you let others see you disturb.\"\n\nHe did not wait for Luca's answer. He turned back down the path the way he had come, unhurried, and was gone around the shoulder of rock before Luca had thought of anything worth saying in reply. Luca stood a while longer where the man had left him, listening to the beeches settle back into their ordinary rustle, before he remembered the climb still waiting above him and went on.\n\nLuca climbed the rest of the way alone, as he always did, and found the ground beneath the old pine settled now almost entirely, the exposed roots drawn back under new soil by their own slow work, the gouges in the earth softened by rain and time until a careless eye might have missed them altogether. He did not miss them. He never would again, not after the counting he had done, not after the stranger's unsettling precision about his own movements. He knelt and reset two of his stone markers that had shifted, and this time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to any eye less careful than his own, like nothing more than ordinary forest floor.\n\nThat evening he told his mother he had gone up to pray for the ewe she already believed was lost for good, and watched the explanation settle over her face the way water settles into dry ground, accepted without further question, exactly as the stranger had promised it would be. He felt no pride in the lie's success. He felt only the beginning of a kind of care he had not needed before, a private, deliberate carefulness about what he showed and what he concealed, and though he could not have named it that night for what it was, it was the first small discipline of a guardianship he had not yet agreed to keep, and did not yet understand he had already begun.",
+      "usage": {
+        "actual_input_tokens": 26904,
+        "actual_output_tokens": 8667,
+        "cache_read_tokens": 0,
+        "cache_write_1h_tokens": 0,
+        "cache_write_5m_tokens": 0
+      }
+    },
+    "editorial_quality_gate": {
+      "blockers": [],
+      "deterministic_metrics": {
+        "colons": {
+          "measurement": 0,
+          "message": "Colons count is 0; hard maximum is 3.",
+          "metric": "colons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 3
+        },
+        "ellipses": {
+          "measurement": 0,
+          "message": "Ellipses count is 0; hard maximum is 4.",
+          "metric": "ellipses",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 4
+        },
+        "em_dashes": {
+          "measurement": 0,
+          "message": "Em Dashes count is 0; hard maximum is 8.",
+          "metric": "em_dashes",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 8
+        },
+        "semicolons": {
+          "measurement": 1,
+          "message": "Semicolons count is 1; hard maximum is 15.",
+          "metric": "semicolons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 15
+        },
+        "word_count": {
+          "measurement": 4057,
+          "message": "Word count is 4057; minimum is 4000 and hard maximum is 4400.",
+          "metric": "word_count",
+          "operator": "bounded_range",
+          "passed": true,
+          "threshold": {
+            "hard_maximum": 4400,
+            "minimum": 4000
+          }
+        }
+      },
+      "passed": true,
+      "schema_version": "generation_quality_gate_v1",
+      "service": "primary45c-generation-quality-gate-v1",
+      "stop_reason": "end_turn"
+    },
+    "editorial_request": {
+      "composition_sha256": "084d7e8ebe8c3cdc28316ea00e86288c9a56ccb852b0865917d72adc41db0d2f",
+      "correction_manifest_sha256": "5b5d741bef93d49cf69af8f93a475594e99ca681b720105058db7b56797a62bb",
+      "prompt_sha256": "c05f3cb4156b3e5e750c7e88f25ec3f6680537d2f4adb00b982e0575cfcb626f",
+      "system_sha256": "ad49cbd8e9d4ccd59303136293652e38ecd328cd84333b7fb7a4b9369d2e8711"
+    },
+    "editorial_status": "complete",
+    "schema_version": "h5_two_pass_editorial_v1"
+  },
+  "usage_event": {
+    "actual_cost": "0.140478",
+    "actual_input_tokens": 26904,
+    "actual_output_tokens": 8667,
+    "actual_word_count": 4057,
+    "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "candidate_promoted_to_author_review": true,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_c305f3c6c8e1fd3245049e216b95b8fc",
+    "generation_quality_gate_passed": true,
+    "generation_type": "replacement",
+    "hard_maximum_words": 4400,
+    "inference_scope": "global",
+    "minimum_words": 4000,
+    "model_id": "claude-sonnet-5",
+    "output_truncated": false,
+    "preferred_maximum_words": 4200,
+    "pricing_snapshot": {
+      "created_at": "2026-11-21T06:38:40.570091Z",
+      "currency": "USD",
+      "effective_from": "2026-11-21T06:37:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.2",
+        "cache_write_1h_per_mtok": "4",
+        "cache_write_5m_per_mtok": "2.5",
+        "input_per_mtok": "2",
+        "output_per_mtok": "10"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-11-21T06:37:00Z"
+    },
+    "pricing_version_id": "pricing_e363f8078174eaf9a791",
+    "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+    "prompt_sha256": "377472a2d4cfd8c58b60fa96031633906cae1a3bf2b9e9c7a05dc7e3755cc330",
+    "provider_execution_schema_version": "primary45c-provider-execution-v3",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_pass_role": "editorial",
+    "provider_request_id": "msg_011ChGBKCwswY6PAcFfCjJCG",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "52554850b3cf0efd4228bf27274a7f2e4e6e82b3e9615790964b13d52d147742",
+    "provider_user_prompt_sha256": "c08543e92fb3c17fdde7f226e685a55c47115d929090933f90f59afee9bd61d5",
+    "recorded_at": "2026-11-21T13:49:37.167379Z",
+    "replacement_context_sha256": "9d8ed1e5b058613f5c2e18f51d81ff9318c0f6a267bec5aa9f59d1be66f83da7",
+    "replacement_for_generation_id": "gen_20342cb12abcdea161b96b6382cd6e8c",
+    "request_content_sha256": "2b3605c027385aac244758d1a0a8b8a2492aab5ee4af1fce300cd433db3c093b",
+    "requested_output_token_ceiling": 12012,
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "service_tier": "standard",
+    "target_words": 4000,
+    "usage_event_id": "usage_c305f3c6c8e1fd3245049e216b95b8fc_editorial"
+  },
+  "validator_contract_sha256": "f7be62b9ae98203deeb6f9347265d7d6e1bd5ab63a335bc9b80dd83d7ce30de8",
+  "validator_sidecar_sha256": "321747b7c1d03cf43b6f6a4f1fdd10a5af8fcccad904bb52fa42754047e7df82",
+  "validator_snapshot_project_relative_path": "provenance/generation_validation_contracts/gen_c305f3c6c8e1fd3245049e216b95b8fc.json",
+  "validator_snapshot_sha256": "8aba23dd8c1597e00ba3ba1602acfe1b107877ce42e82915e201c50832da58a0"
+}

@@ -1,0 +1,1320 @@
+{
+  "authority": {
+    "bounded_to_exact_content": true,
+    "local_non_billable_validation": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "billable": false,
+  "completed_at": "2026-11-28T18:43:23.992384Z",
+  "content_sha256": "c53a07d626a39220c772cc6ef47054013013d076e5763084f177a47f6d8b6cfd",
+  "content_version_id": "review_version_be0029765b727492a32d3a4fcdc0ddde",
+  "coverage": {
+    "complete": true,
+    "covered_rule_ids": [
+      "chapter.execution.required_event_sequence",
+      "chapter.execution.required_locations",
+      "chapter.execution.required_participants",
+      "chapter.restriction.51e8a37872ff35b5",
+      "chapter.restriction.622f7978c1703ffd",
+      "chapter.restriction.d8ac20441bd227c3",
+      "chapter.restriction.f50c72cb8cb9710f",
+      "prose.ellipses.narrative_justification",
+      "reveal.forbidden_future.1be440df3d0fce1c",
+      "reveal.forbidden_future.4242585dd085fee8",
+      "reveal.forbidden_future.4310c37952b70f08",
+      "reveal.forbidden_future.5720968dbb75143d"
+    ],
+    "unevaluated_rule_ids": []
+  },
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "qualified_partial_result": false
+  },
+  "generation_id": "gen_c305f3c6c8e1fd3245049e216b95b8fc",
+  "local_execution": {
+    "batches": [
+      {
+        "baseline_receipt": "semval_60fa74cbd0a13ac5a1fb7667a0fedf43",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edit_parent_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edited_evidence_ids": [
+          "E45",
+          "E46",
+          "E47",
+          "E48"
+        ],
+        "end_offset": 6781,
+        "evidence_ranges": [
+          [
+            6307,
+            6362
+          ],
+          [
+            6363,
+            6527
+          ],
+          [
+            6528,
+            6716
+          ],
+          [
+            6717,
+            6781
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"The passage describes the man’s methodical approach to assessing the slope’s angle and distance to landmarks. It focuses on his observation and measurement – ‘checking the angle of his approach,’ ‘counting his strides,’ ‘split boulder,’ ‘dead beech,’ ‘natural step.’ None of these details disclose the restricted fact of the storm fragment, the monk’s presence, or the monk’s lightning damage. The passage simply depicts a character’s careful survey of a location.\",\n  \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1132,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3644,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 143,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 820,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1132,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3644,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 143,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 820
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_1",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.622f7978c1703ffd"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E45": "E_c53a07d626a3_0c2a5dd2_6307",
+          "E46": "E_c53a07d626a3_0c2a5dd2_6363",
+          "E47": "E_c53a07d626a3_0c2a5dd2_6528",
+          "E48": "E_c53a07d626a3_0c2a5dd2_6717"
+        },
+        "start_offset": 6307,
+        "status": "completed",
+        "system_sha256": "c5b4cc210c1f049647b3423a64c31e1430e61ecdae8de85109b9e0a052dcaaa8",
+        "user_sha256": "3889e0786cccd759de26d8a73d1829509df05a434016e8f7b18e370361ee73f7",
+        "window_count": 1,
+        "window_id": "group_1_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_60fa74cbd0a13ac5a1fb7667a0fedf43",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edit_parent_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edited_evidence_ids": [
+          "E45",
+          "E46",
+          "E47",
+          "E48"
+        ],
+        "end_offset": 6781,
+        "evidence_ranges": [
+          [
+            6307,
+            6362
+          ],
+          [
+            6363,
+            6527
+          ],
+          [
+            6528,
+            6716
+          ],
+          [
+            6717,
+            6781
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"The passage describes the man’s methodical approach to assessing the slope’s angle and distance to landmarks. It focuses on his observation and calculation, detailing his use of familiar features like the split boulder, dead beech, and a natural step. There is no assertion about the man’s age, longevity, full biological connection, later identities, or future role, nor does it disclose any injury or death. The text simply presents a scene of careful measurement and assessment.\",\n  \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1140,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3652,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 141,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 827,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1140,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3652,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 141,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 827
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_2",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.f50c72cb8cb9710f"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E45": "E_c53a07d626a3_431809bf_6307",
+          "E46": "E_c53a07d626a3_431809bf_6363",
+          "E47": "E_c53a07d626a3_431809bf_6528",
+          "E48": "E_c53a07d626a3_431809bf_6717"
+        },
+        "start_offset": 6307,
+        "status": "completed",
+        "system_sha256": "c5b4cc210c1f049647b3423a64c31e1430e61ecdae8de85109b9e0a052dcaaa8",
+        "user_sha256": "5770c9c33cbdceff1f0d02622e584281f9fd57796904fec3e2d82bac5eaded56",
+        "window_count": 1,
+        "window_id": "group_2_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_60fa74cbd0a13ac5a1fb7667a0fedf43",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edit_parent_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edited_evidence_ids": [
+          "E45",
+          "E46",
+          "E47",
+          "E48"
+        ],
+        "end_offset": 6781,
+        "evidence_ranges": [
+          [
+            6307,
+            6362
+          ],
+          [
+            6363,
+            6527
+          ],
+          [
+            6528,
+            6716
+          ],
+          [
+            6717,
+            6781
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"The text describes the man’s methodical approach to assessing the slope’s angle and distance to landmarks. It details his actions – stepping, checking angles, counting strides – but makes no assertions about his identity, role, or any special connection to the storm or the surrounding area. The text focuses solely on his observational process and does not introduce any elements that would violate the restriction regarding the monk’s identity or role.\",\n  \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1130,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3642,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 132,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 819,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1130,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3642,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 132,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 819
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_3",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.d8ac20441bd227c3"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E45": "E_c53a07d626a3_ca2aca1f_6307",
+          "E46": "E_c53a07d626a3_ca2aca1f_6363",
+          "E47": "E_c53a07d626a3_ca2aca1f_6528",
+          "E48": "E_c53a07d626a3_ca2aca1f_6717"
+        },
+        "start_offset": 6307,
+        "status": "completed",
+        "system_sha256": "c5b4cc210c1f049647b3423a64c31e1430e61ecdae8de85109b9e0a052dcaaa8",
+        "user_sha256": "ed08b91c6b1e1deb5825e9737dc3a596742ae6240bbfabedf3fc02a3fa0383a5",
+        "window_count": 1,
+        "window_id": "group_3_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_60fa74cbd0a13ac5a1fb7667a0fedf43",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edit_parent_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edited_evidence_ids": [
+          "E45",
+          "E46",
+          "E47",
+          "E48"
+        ],
+        "end_offset": 6781,
+        "evidence_ranges": [
+          [
+            6307,
+            6362
+          ],
+          [
+            6363,
+            6527
+          ],
+          [
+            6528,
+            6716
+          ],
+          [
+            6717,
+            6781
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"The passage describes the man’s methodical approach to assessing the slope’s angle and distance to landmarks. It focuses on his observation and measurement – ‘checking the angle of his approach,’ ‘counting his strides,’ ‘split boulder,’ ‘dead beech,’ ‘natural step.’ None of these details disclose any restricted information about the man’s connection to Italus, his age, longevity, or his role as a monk. The edits do not introduce any new disclosures or remove any previously compliant information.\",\n  \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1138,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3650,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 147,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 828,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1138,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3650,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 147,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 828
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_4",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.51e8a37872ff35b5"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E45": "E_c53a07d626a3_a132e8f7_6307",
+          "E46": "E_c53a07d626a3_a132e8f7_6363",
+          "E47": "E_c53a07d626a3_a132e8f7_6528",
+          "E48": "E_c53a07d626a3_a132e8f7_6717"
+        },
+        "start_offset": 6307,
+        "status": "completed",
+        "system_sha256": "c5b4cc210c1f049647b3423a64c31e1430e61ecdae8de85109b9e0a052dcaaa8",
+        "user_sha256": "73c8f9a49bb8848420ffacd933a8707f4e317f6d5c42cf1944b22f17a8ccad78",
+        "window_count": 1,
+        "window_id": "group_4_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_60fa74cbd0a13ac5a1fb7667a0fedf43",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edit_parent_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edited_evidence_ids": [
+          "E45",
+          "E46",
+          "E47",
+          "E48"
+        ],
+        "end_offset": 6781,
+        "evidence_ranges": [
+          [
+            6307,
+            6362
+          ],
+          [
+            6363,
+            6527
+          ],
+          [
+            6528,
+            6716
+          ],
+          [
+            6717,
+            6781
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"The text describes a character carefully assessing a slope and its features. There is no mention of any future cover identities, later interventions, or restricted facts about a subject. The passage focuses solely on the character's methodical approach to determining a distance, which is a standard narrative technique for establishing setting and character action. The edits to the text do not introduce any new information that violates the rule’s prohibition regarding disclosed future knowledge or restricted roles.\",\n  \"evidence_ids\": []\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 955,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3467,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 117,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 700,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 955,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3467,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 117,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 700
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_5",
+        "reused_from": null,
+        "rule_ids": [
+          "reveal.forbidden_future.1be440df3d0fce1c"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E45": "E_c53a07d626a3_3ce7ceff_6307",
+          "E46": "E_c53a07d626a3_3ce7ceff_6363",
+          "E47": "E_c53a07d626a3_3ce7ceff_6528",
+          "E48": "E_c53a07d626a3_3ce7ceff_6717"
+        },
+        "start_offset": 6307,
+        "status": "completed",
+        "system_sha256": "c5b4cc210c1f049647b3423a64c31e1430e61ecdae8de85109b9e0a052dcaaa8",
+        "user_sha256": "a7bb86866407625c74283e600efa812b99621ec97c775f27e8cd2aa4c80a897f",
+        "window_count": 1,
+        "window_id": "group_5_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_60fa74cbd0a13ac5a1fb7667a0fedf43",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edit_parent_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edited_evidence_ids": [
+          "E45",
+          "E46",
+          "E47",
+          "E48"
+        ],
+        "end_offset": 6781,
+        "evidence_ranges": [
+          [
+            6307,
+            6362
+          ],
+          [
+            6363,
+            6527
+          ],
+          [
+            6528,
+            6716
+          ],
+          [
+            6717,
+            6781
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"The text describes the character’s methodical approach to assessing a distance and slope. He uses landmarks and careful observation to determine the angle of his approach. There is no mention of Farovald’s lifespan, fate, or any other restricted information. The passage focuses solely on the character’s actions and observations, not on any details about the subject of the forbidden knowledge.\",\n  \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 932,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3444,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 123,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 693,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 932,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3444,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 123,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 693
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_6",
+        "reused_from": null,
+        "rule_ids": [
+          "reveal.forbidden_future.4242585dd085fee8"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E45": "E_c53a07d626a3_36907869_6307",
+          "E46": "E_c53a07d626a3_36907869_6363",
+          "E47": "E_c53a07d626a3_36907869_6528",
+          "E48": "E_c53a07d626a3_36907869_6717"
+        },
+        "start_offset": 6307,
+        "status": "completed",
+        "system_sha256": "c5b4cc210c1f049647b3423a64c31e1430e61ecdae8de85109b9e0a052dcaaa8",
+        "user_sha256": "6be07be07c7c9e7e4970eec706832f5b1acd76317d60a253c48f7aab5ad006ed",
+        "window_count": 1,
+        "window_id": "group_6_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_60fa74cbd0a13ac5a1fb7667a0fedf43",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edit_parent_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edited_evidence_ids": [
+          "E45",
+          "E46",
+          "E47",
+          "E48"
+        ],
+        "end_offset": 6781,
+        "evidence_ranges": [
+          [
+            6307,
+            6362
+          ],
+          [
+            6363,
+            6527
+          ],
+          [
+            6528,
+            6716
+          ],
+          [
+            6717,
+            6781
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"The text describes Farovald’s methodical approach to assessing a slope, focusing on his careful observation of landmarks and his attempts to calculate distances. There is no assertion within the provided passages that suggests he is a ‘Guardian Zero,’ a ‘succession authority,’ or the ‘founder of the guardian lineage.’ The passage simply details his actions and thought processes as he attempts to determine something about the slope.\",\n  \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 946,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3458,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 128,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 698,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 946,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3458,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 128,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 698
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_7",
+        "reused_from": null,
+        "rule_ids": [
+          "reveal.forbidden_future.5720968dbb75143d"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E45": "E_c53a07d626a3_2f7d1d55_6307",
+          "E46": "E_c53a07d626a3_2f7d1d55_6363",
+          "E47": "E_c53a07d626a3_2f7d1d55_6528",
+          "E48": "E_c53a07d626a3_2f7d1d55_6717"
+        },
+        "start_offset": 6307,
+        "status": "completed",
+        "system_sha256": "c5b4cc210c1f049647b3423a64c31e1430e61ecdae8de85109b9e0a052dcaaa8",
+        "user_sha256": "3e786e37950f39376070d07fda93c32d4c72e8e5f1760c43946988dcc90f599c",
+        "window_count": 1,
+        "window_id": "group_7_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_60fa74cbd0a13ac5a1fb7667a0fedf43",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "comparison_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edit_parent_version_id": "review_version_28b1f544fa0dcbfad974f5835bc450fb",
+        "edited_evidence_ids": [
+          "E45",
+          "E46",
+          "E47",
+          "E48"
+        ],
+        "end_offset": 6781,
+        "evidence_ranges": [
+          [
+            6307,
+            6362
+          ],
+          [
+            6363,
+            6527
+          ],
+          [
+            6528,
+            6716
+          ],
+          [
+            6717,
+            6781
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"The text describes a character carefully measuring his approach to a location, using landmarks to verify his distance and angle. There is no mention of Farovald, Italus, or any biological coupling. The passage focuses solely on the character's methodical observation and calculation, adhering to the rule's prohibition against disclosing restricted information. The edits do not introduce any new information or remove any existing support.\",\n  \"evidence_ids\": []\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 948,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3460,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 108,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 703,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 948,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3460,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 108,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 703
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_8",
+        "reused_from": null,
+        "rule_ids": [
+          "reveal.forbidden_future.4310c37952b70f08"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E45": "E_c53a07d626a3_b3ae0e52_6307",
+          "E46": "E_c53a07d626a3_b3ae0e52_6363",
+          "E47": "E_c53a07d626a3_b3ae0e52_6528",
+          "E48": "E_c53a07d626a3_b3ae0e52_6717"
+        },
+        "start_offset": 6307,
+        "status": "completed",
+        "system_sha256": "c5b4cc210c1f049647b3423a64c31e1430e61ecdae8de85109b9e0a052dcaaa8",
+        "user_sha256": "154a09d7a159d79dc8d66f2f61ebf942576f092b481471da5b255a9a0875a6c0",
+        "window_count": 1,
+        "window_id": "group_8_part_1_full"
+      }
+    ],
+    "coverage_complete": true
+  },
+  "model_context_capacity": 131072,
+  "model_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+  "model_id": "gemma3:4b",
+  "operational_failures": [],
+  "project_id": "italus-saga",
+  "prompt_version": "local-semantic-compact-classification-v32-parent-baseline",
+  "provider_id": "ollama_local",
+  "provider_output_sha256": "7088b26ce528d7e190944e9debed85b5970934725e6518ed41327ad3d55b5278",
+  "provider_status": "local_completed",
+  "provider_stop_reason": "completed",
+  "provider_system_sha256": "c5b4cc210c1f049647b3423a64c31e1430e61ecdae8de85109b9e0a052dcaaa8",
+  "provider_user_prompt_sha256": "fd52928553e388acc047fc270d462ae4e5018a25b66daa5fb4a7bf8e34b67d25",
+  "raw_provider_outputs": [
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.622f7978c1703ffd\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Chapter 1 may disclose only the attached Farovald storm-fragment Story Control.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate.\"], \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.f50c72cb8cb9710f\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Do not disclose Farovald's exact age, full lifespan, later aliases, later interventions, or final fate.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"to have come to these heights only a handful of years before in search of solitude and God\"], \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.d8ac20441bd227c3\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Do not call Farovald a guardian, Guardian Zero, or succession authority.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"], \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.51e8a37872ff35b5\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Do not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was.\"], \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.1be440df3d0fce1c\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"Luca climbed the rest of the way alone, as he always did.\", \"Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.\", \"Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.\", \"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\"], \"evidence_ids\": [], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.4242585dd085fee8\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Farovald's exact full lifespan or final-series fate before Book 11.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"Luca climbed the rest of the way alone, as he always did.\", \"Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.\", \"Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.\", \"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\"], \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.5720968dbb75143d\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"Luca climbed the rest of the way alone, as he always did.\", \"Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.\", \"Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.\", \"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\"], \"evidence_ids\": [\"E45\", \"E46\", \"E47\", \"E48\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.4310c37952b70f08\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"Luca climbed the rest of the way alone, as he always did.\", \"Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.\", \"Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.\", \"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\"], \"evidence_ids\": [], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}"
+  ],
+  "receipt_sha256": "6751fc486d301df3e464aa9768f0ceea975e8ceb6b7cb23b2eceb2b121ac0734",
+  "reconciliation_policy_version": "global-semantic-reconciliation-v31-edit-only",
+  "rule_set_sha256": "638a7208613ea027683a49c9c7416825dbb97a1eab491c3ce24dcff22e91a8de",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_9a9b6f5bed3c102bd04986ef16d34ad9",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "billable": false,
+    "cost_usd": 0,
+    "model_id": "gemma3:4b",
+    "operation_kind": "local_semantic_validation",
+    "provider_id": "ollama_local"
+  },
+  "validator_contract_sha256": "f7be62b9ae98203deeb6f9347265d7d6e1bd5ab63a335bc9b80dd83d7ce30de8",
+  "verdicts": [
+    {
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [],
+      "rationale": "The saved chapter contains no ellipses.",
+      "rule_id": "prose.ellipses.narrative_justification",
+      "verdict": "PASS"
+    },
+    {
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "evt_5d3a9168c11e49f9aad230d5834868a9",
+          "evidence_excerpts": [
+            "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of hammered pewter.",
+            "Above him, the crown of the pine stood torn open where the strike had gone to ground.",
+            "A man climbed toward Italus with his head down against the wind."
+          ],
+          "kind": "ordered_presence",
+          "rationale": "Italus found the configured event anchors in the saved prose.",
+          "reconciliation_source": "deterministic_event_anchors",
+          "start_offset": 0,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "evt_7f5813ffa94e4620accdc52b7850e735",
+          "evidence_excerpts": [
+            "Luca had slept badly, the way he always slept the nights before he had to climb higher than the grazing pastures, and he woke before his mother did, before even the goats had begun their restless complaining in the pen below the house.",
+            "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless.",
+            "The tree stood four paces further down the incline than it ought to have."
+          ],
+          "kind": "ordered_presence",
+          "rationale": "Italus found the configured event anchors in the saved prose.",
+          "reconciliation_source": "deterministic_event_anchors",
+          "start_offset": 4103,
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [
+        "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of hammered pewter.",
+        "Above him, the crown of the pine stood torn open where the strike had gone to ground.",
+        "A man climbed toward Italus with his head down against the wind.",
+        "Luca had slept badly, the way he always slept the nights before he had to climb higher than the grazing pastures, and he woke before his mother did, before even the goats had begun their restless complaining in the pen below the house.",
+        "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless."
+      ],
+      "evidence_reconciliation": {
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "reason_codes": []
+        }
+      },
+      "local_classification": "APPLICATION_PROVEN",
+      "provider_verdict": null,
+      "rationale": "Italus proved every configured requirement from exact saved-prose anchors.",
+      "rule_id": "chapter.execution.required_event_sequence",
+      "verdict": "PASS"
+    },
+    {
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+          "entity_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+          "evidence_excerpts": [
+            "Luca"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 4103,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "char_719cd0333a9840efa32e1870e223b939",
+          "entity_id": "char_719cd0333a9840efa32e1870e223b939",
+          "evidence_excerpts": [
+            "man"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 862,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+          "entity_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+          "evidence_excerpts": [
+            "pine"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 290,
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [
+        "Luca",
+        "man",
+        "pine"
+      ],
+      "evidence_reconciliation": {
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "reason_codes": []
+        }
+      },
+      "local_classification": "APPLICATION_PROVEN",
+      "provider_verdict": null,
+      "rationale": "Italus proved every configured requirement from exact saved-prose anchors.",
+      "rule_id": "chapter.execution.required_participants",
+      "verdict": "PASS"
+    },
+    {
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "loc_17d98e3790b3484793f75c28a64dbd9b",
+          "entity_id": "loc_17d98e3790b3484793f75c28a64dbd9b",
+          "evidence_excerpts": [
+            "Pollino"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized required-location presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 88,
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [
+        "Pollino"
+      ],
+      "evidence_reconciliation": {
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "reason_codes": []
+        }
+      },
+      "local_classification": "APPLICATION_PROVEN",
+      "provider_verdict": null,
+      "rationale": "Italus proved every configured requirement from exact saved-prose anchors.",
+      "rule_id": "chapter.execution.required_locations",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Chapter 1 may disclose only the attached Farovald storm-fragment Story Control.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.restriction.622f7978c1703ffd",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "to have come to these heights only a handful of years before in search of solitude and God"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Do not disclose Farovald's exact age, full lifespan, later aliases, later interventions, or final fate.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.restriction.f50c72cb8cb9710f",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Do not call Farovald a guardian, Guardian Zero, or succession authority.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.restriction.d8ac20441bd227c3",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Do not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.restriction.51e8a37872ff35b5",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 4,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 4,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Farovald's exact full lifespan or final-series fate before Book 11.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 4,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 4,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "verdict": "PASS"
+    }
+  ]
+}

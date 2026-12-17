@@ -42,6 +42,20 @@ window.ItalusBookLedger = (() => {
     const labels={provider:'provider wording', author:'declared author', external:'external source', unattributed:'unattributed'};
     return Object.entries(counts).map(([key,n]) => n.toLocaleString() + ' ' + labels[key] + ' (' + (100*n/total).toFixed(2) + '%)').join(' · ');
   }
+  function chapterHeading(data, chapterNumber, compact = false) {
+    const wrap = el('div', null, 'chapter-identity chapter-identity-' + (compact ? 'compact' : 'surface'));
+    wrap.append(el('span', 'CHAPTER ' + chapterNumber, 'chapter-identity-number'));
+    const title = String(data.chapter_titles?.[chapterNumber] || '').trim();
+    const glyphs = {classic_flourish:'───── ✦ ─────', botanical:'───── ❦ ─────', celestial:'─── ✧ ✦ ✧ ───', ornamental_diamond:'─── ◇ ◆ ◇ ───'};
+    const glyph = title ? glyphs[data.chapter_decorators?.[chapterNumber]] : '';
+    if (glyph) wrap.append(el('span', glyph, 'chapter-identity-decorator'));
+    if (title) wrap.append(el('span', title, 'chapter-identity-title'));
+    return wrap;
+  }
+  function chapterLabel(data, chapterNumber) {
+    const title = String(data.chapter_titles?.[chapterNumber] || '').trim();
+    return 'Chapter ' + chapterNumber + (title ? ' · ' + title : '');
+  }
   async function request(url, options) {
     const response = await fetch(url, {cache:'no-store', ...options});
     if (!response.ok) {
@@ -127,7 +141,7 @@ window.ItalusBookLedger = (() => {
         function paint() {
           const nav = el('div', null, 'ledger-controls');
           const books = select(Array.from({length:data.books}, (_,i)=>[i+1,'Book '+(i+1)]),book);
-          const chapters = select([[0,'All chapters'],...Array.from({length:data.chapters}, (_,i)=>[i+1,'Chapter '+(i+1)])],chapter);
+          const chapters = select([[0,'All chapters'],...Array.from({length:data.chapters}, (_,i)=>[i+1,chapterLabel(data,i+1)])],chapter);
           books.onchange = () => {book=Number(books.value);chapter=0;load();};
           chapters.onchange = () => {chapter=Number(chapters.value);load();};
           nav.append(field('Book',books),field('Chapter',chapters));
@@ -143,8 +157,8 @@ window.ItalusBookLedger = (() => {
             area.append(el('h3','How was this book developed?'));
             if (!data.drafts.length) area.append(el('p','No completed production drafts for this selection.'));
             for (const draft of [...data.drafts].reverse()) {
-              const box = section('Chapter ' + draft.chapter + ' · ' + date(draft.created) + ' · ' + draft.state);
-              box.append(el('p',draft.provider+' / '+draft.model+' · '+draft.id,'ledger-id'));
+              const box = section(chapterLabel(data,draft.chapter) + ' · ' + date(draft.created) + ' · ' + draft.state);
+              box.append(chapterHeading(data,draft.chapter,true),el('p',draft.provider+' / '+draft.model+' · '+draft.id,'ledger-id'));
               box.addEventListener('toggle',()=>{if(box.open && box.children.length===2) {
                 for (const row of draft.events) box.append(drawEvent(row,data.texts,async(e,source,reviewer,note)=>{
                   await request(base+'/sources',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
@@ -154,7 +168,7 @@ window.ItalusBookLedger = (() => {
               }}); area.append(box);
             }
             for (const attempt of data.attempts) {
-              const box=section('Chapter '+attempt.chapter+' · No completed draft recorded');
+              const box=section(chapterLabel(data,attempt.chapter)+' · No completed draft recorded');
               box.append(el('p',[date(attempt.time),attempt.model].filter(Boolean).join(' · ')),el('p',attempt.explanation));
               for(const u of attempt.usage)box.append(el('p','Recorded cost for this request: '+u.currency+' '+u.actual_cost+'. Included in project spending.'));
               area.append(box);
@@ -169,7 +183,7 @@ window.ItalusBookLedger = (() => {
               const drafts = data.drafts.filter(d=>d.chapter===ch);
               const box = select([['','Omit chapter'],...drafts.map(d=>[d.id,date(d.created)+' · '+d.state])],picks.get(ch)?.id || '');
               box.onchange=()=>{if(box.value)picks.set(ch,drafts.find(d=>d.id===box.value));else picks.delete(ch);paint();};
-              area.append(field('Chapter '+ch+' · included draft',box));
+              area.append(field(chapterLabel(data,ch)+' · included draft',box));
             }
             area.append(el('p',data.drafts.length + ' completed production generations. Drafts from the same chapter are counted once in the selected manuscript.'));
           } else {
@@ -212,7 +226,7 @@ window.ItalusBookLedger = (() => {
           const renderLinks=(rec,container)=>{
             if (removed.has(rec.key)) return;
             if (boxes.has(rec.key)) return boxes.get(rec.key);
-            const caption='Book '+book+(rec.chapter?' · Chapter '+rec.chapter:' · Book report')+' · '+date(rec.created)+' · '+rec.recipient+(rec.private_history?' · Private history':' · Disclosure');
+            const caption='Book '+book+(rec.chapter?' · '+chapterLabel(data,rec.chapter):' · Book report')+' · '+date(rec.created)+' · '+rec.recipient+(rec.private_history?' · Private history':' · Disclosure');
             const box=section(caption);
             boxes.set(rec.key,box);
             const bar=el('div',null,'ledger-controls');

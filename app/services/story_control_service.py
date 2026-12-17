@@ -503,6 +503,7 @@ def delete_story_control_for_context(
     if references:
         locations = ", ".join(
             f"Book {item['book_number']} Chapter {item['chapter_number']}"
+            + (f" — {item['chapter_title']}" if item.get("chapter_title") else "")
             for item in references
         )
         raise StoryControlStateConflictError(
@@ -535,13 +536,13 @@ def delete_story_control_for_context(
 def _saved_chapter_plan_references(
     context: ProjectContext,
     control_id: str,
-) -> list[dict[str, int]]:
+) -> list[dict[str, Any]]:
     path = context.project_dir / "chapter_plan.json"
     if not path.exists():
         return []
 
     stored = project_loader.read_json(path)
-    references: list[dict[str, int]] = []
+    references: list[dict[str, Any]] = []
     for book in stored.get("books") or []:
         if not isinstance(book, dict):
             continue
@@ -559,6 +560,7 @@ def _saved_chapter_plan_references(
                     {
                         "book_number": book_number,
                         "chapter_number": int(chapter.get("chapter_number") or 0),
+                        "chapter_title": str(chapter.get("chapter_title") or "").strip(),
                     }
                 )
     return references

@@ -20,6 +20,7 @@ from app.projects import project_loader
 from app.projects.project_context import ProjectContext, build_project_context
 from app.projects.project_manifest import WORKSPACE_READY_STATES
 from app.services import (
+    approved_continuity_service,
     authorship_provenance_service,
     book_knowledge_pack_service,
     book_plan_service,
@@ -378,6 +379,33 @@ def get_generation_control_status_for_context(
     provider_execution_ready = bool(
         PROVIDER_EXECUTION_READY and provider_origin_wiring_ready
     )
+    continuity_status = approved_continuity_service.get_approved_continuity_status(
+        context.project_id
+    )
+    continuity_read = approved_continuity_service.read_approved_continuity_document(
+        context.project_id
+    )
+    continuity_document = dict(continuity_read.get("document") or {})
+    continuity_commit = next(
+        (
+            deepcopy(item)
+            for item in continuity_document.get("commits") or []
+            if int(item.get("book_number") or 0) == int(book_number or 0)
+            and int(item.get("chapter_number") or 0) == int(chapter_number or 0)
+        ),
+        None,
+    )
+    continuity_reopening = next(
+        (
+            deepcopy(item)
+            for item in continuity_document.get("reopenings") or []
+            if int(item.get("book_number") or 0) == int(book_number or 0)
+            and int(item.get("chapter_number") or 0) == int(chapter_number or 0)
+            and str(item.get("status") or "") == "open"
+        ),
+        None,
+    )
+    continuity_unlocked = continuity_commit is None and continuity_reopening is None
 
     canon_records_normalized = bool(
         canon_setup_completed
@@ -386,6 +414,28 @@ def get_generation_control_status_for_context(
     )
 
     checks = [
+        _readiness_check(
+            "approved_continuity_unlocked",
+            continuity_unlocked,
+            "approved_continuity_locked",
+            (
+                "This chapter has not been committed to Approved Continuity."
+                if continuity_unlocked
+                else (
+                    "This chapter is in an Approved Continuity correction cycle. Edit and revalidate the existing accepted draft; new generation remains blocked."
+                    if continuity_reopening is not None
+                    else "This chapter is locked by Approved Continuity. Reopen the latest committed chapter before correcting it."
+                )
+            ),
+            details={
+                "commit_id": str((continuity_commit or {}).get("commit_id") or ""),
+                "generation_id": str((continuity_commit or {}).get("generation_id") or ""),
+                "committed_at": str((continuity_commit or {}).get("committed_at") or ""),
+                "continuity_revision": int(continuity_status.get("revision") or 0),
+                "reopen_id": str((continuity_reopening or {}).get("reopen_id") or ""),
+                "reopen_mode": str((continuity_reopening or {}).get("mode") or ""),
+            },
+        ),
         _readiness_check(
             "project_loaded",
             True,
@@ -516,7 +566,9 @@ def get_generation_control_status_for_context(
             chapter_ready,
             "chapter_plan_not_current_ready",
             (
-                f"Book {book_number}, Chapter {chapter_number} Plan is current and ready."
+                f"Book {book_number}, Chapter {chapter_number}"
+                + (f" — {str(chapter.get('chapter_title') or '').strip()}" if str(chapter.get("chapter_title") or "").strip() else "")
+                + " Plan is current and ready."
                 if chapter_ready
                 else "Requested Chapter Plan must be complete, valid, fresh, and dependency-ready."
             ),

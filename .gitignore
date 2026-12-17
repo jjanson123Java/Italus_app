@@ -39,6 +39,8 @@ data_backups/
 
 # Italus patch artifacts / local archives
 archive/
+!app/rules/archive/
+!app/rules/archive/*.md
 pack updates/
 patch_backup_*/
 *_patch.zip
@@ -68,3 +70,8 @@ tools/rollback_italus_*_patch.ps1
 tools/docs_italus_*_patch.ps1
 desktop.ini
 .morpheus_backups/
+.test_runs/
+.test-artifacts/
+.codex_patch_backups/
+.italus_patch_backups/
+.*_rollback/

@@ -95,6 +95,16 @@ CHAPTER_EVENT_ROLE_VALUES = frozenset(
     }
 )
 
+CHAPTER_DECORATOR_VALUES = frozenset(
+    {
+        "none",
+        "classic_flourish",
+        "botanical",
+        "celestial",
+        "ornamental_diamond",
+    }
+)
+
 _KICKOFF_START_RE = re.compile(r"(?is)\b(?:start|begin|open)\b.{0,180}")
 _AUTHORITY_TOKEN_RE = re.compile(r"[a-z0-9]+", flags=re.IGNORECASE)
 _AUTHORITY_STOPWORDS = frozenset(
@@ -329,6 +339,8 @@ def get_chapter_plan_contract() -> dict[str, Any]:
             "chapter_number",
         ],
         "author_fields": {
+            "chapter_title": "optional single-line presentation title up to 200 characters",
+            "chapter_decorator": "optional presentation decorator; does not affect prose authority",
             "selected_canon_refs": "optional stable Book Canon references",
             "assigned_event_refs": "optional stable event references",
             "event_placements": "optional lightweight placement hints",
@@ -548,6 +560,51 @@ def save_chapter_draft_for_context(
         raise ChapterPlanContractError("Chapter Plan payload must be an object.")
 
     _validate_position(manifest, book_number, chapter_number)
+    # Import locally so the planning service can enforce the continuity boundary
+    # without creating a module-import cycle through validation/author review.
+    from app.services import approved_continuity_service
+
+    continuity = approved_continuity_service.read_approved_continuity_document(
+        context.project_id
+    )["document"]
+    upstream_correction = approved_continuity_service.get_upstream_correction_boundary(
+        context.project_id,
+        book_number=book_number,
+        chapter_number=chapter_number,
+    )
+    if upstream_correction is not None:
+        raise ChapterPlanStateConflictError(
+            (
+                f"Chapter {int(upstream_correction.get('chapter_number') or 0)} "
+                "correction is still open. Finish and recommit that earlier "
+                "chapter before changing this later Chapter Plan."
+            )
+        )
+    active_commit = next(
+        (
+            item for item in continuity.get("commits", [])
+            if int(item.get("book_number") or 0) == book_number
+            and int(item.get("chapter_number") or 0) == chapter_number
+        ),
+        None,
+    )
+    open_reopening = next(
+        (
+            item for item in continuity.get("reopenings", [])
+            if int(item.get("book_number") or 0) == book_number
+            and int(item.get("chapter_number") or 0) == chapter_number
+            and str(item.get("status") or "") == "open"
+        ),
+        None,
+    )
+    if active_commit is not None:
+        raise ChapterPlanStateConflictError(
+            "Approved Continuity locks this Chapter Plan. Reopen the latest chapter with Chapter Plan and text correction scope first."
+        )
+    if open_reopening is not None and str(open_reopening.get("mode") or "") != "planner_and_text_correction":
+        raise ChapterPlanStateConflictError(
+            "This correction cycle permits text changes only. Expand the correction scope before changing the Chapter Plan."
+        )
     dependency = _dependency_snapshot(context, manifest, book_number, chapter_number)
     if dependency["book_scope_reconciliation_required"]:
         raise ChapterPlanStateConflictError(
@@ -625,8 +682,10 @@ def save_chapter_draft_for_context(
                 raise ChapterPlanContractError("Presentation label may not equal a hidden Canon name.")
     generation_kickoff = _clean_text(payload.get("generation_kickoff"))
     assert_planner_authority_integrity(event_placements, generation_kickoff)
+    chapter_title = _normalize_chapter_title(payload.get("chapter_title"))
+    chapter_decorator = _normalize_chapter_decorator(payload.get("chapter_decorator"))
     chapter_objective = _clean_text(payload.get("chapter_objective"))
-    restrictions = _clean_string_list(payload.get("restrictions", []), "restrictions")
+    restrictions = _normalize_restriction_list(payload.get("restrictions", []))
     story_control_refs = _clean_string_list(
         payload.get("story_control_refs", []),
         "story_control_refs",
@@ -675,6 +734,8 @@ def save_chapter_draft_for_context(
         "book_plan_revision": dependency["book_plan_revision"],
         "book_plan_hash": dependency["book_plan_hash"],
         "continuity_revision": dependency["continuity_revision"],
+        "chapter_title": chapter_title,
+        "chapter_decorator": chapter_decorator,
         "selected_canon_refs": selected_canon_refs,
         "assigned_event_refs": assigned_event_refs,
         "event_placements": event_placements,
@@ -946,6 +1007,8 @@ def _empty_chapter(book_number: int, chapter_number: int) -> dict[str, Any]:
         "book_plan_revision": 0,
         "book_plan_hash": "",
         "continuity_revision": "",
+        "chapter_title": "",
+        "chapter_decorator": "none",
         "selected_canon_refs": [],
         "assigned_event_refs": [],
         "event_placements": [],
@@ -1042,6 +1105,12 @@ def _normalize_existing_document(
                     "continuity_revision": str(
                         raw_chapter.get("continuity_revision") or ""
                     ),
+                    "chapter_title": _normalize_chapter_title(
+                        raw_chapter.get("chapter_title", raw_chapter.get("title"))
+                    ),
+                    "chapter_decorator": _normalize_stored_chapter_decorator(
+                        raw_chapter.get("chapter_decorator")
+                    ),
                     "selected_canon_refs": _normalize_stored_refs(
                         raw_chapter.get("selected_canon_refs", [])
                     ),
@@ -1062,9 +1131,8 @@ def _normalize_existing_document(
                     "chapter_objective": _clean_text(
                         raw_chapter.get("chapter_objective")
                     ),
-                    "restrictions": _clean_string_list(
+                    "restrictions": _normalize_restriction_list(
                         raw_chapter.get("restrictions", []),
-                        "restrictions",
                     ),
                     "story_control_refs": _clean_string_list(
                         raw_chapter.get("story_control_refs", []),
@@ -1741,6 +1809,8 @@ def _stored_document(document: dict[str, Any]) -> dict[str, Any]:
                         "book_plan_revision",
                         "book_plan_hash",
                         "continuity_revision",
+                        "chapter_title",
+                        "chapter_decorator",
                         "selected_canon_refs",
                         "assigned_event_refs",
                         "event_placements",
@@ -1828,6 +1898,35 @@ def _clean_text(value: Any) -> str:
     return str(value or "").strip()
 
 
+def _normalize_chapter_title(value: Any) -> str:
+    if value is None:
+        return ""
+    if not isinstance(value, str):
+        raise ChapterPlanContractError("chapter_title must be text.")
+    if "\n" in value or "\r" in value:
+        raise ChapterPlanContractError("chapter_title must be a single line.")
+    title = value.strip()
+    if len(title) > 200:
+        raise ChapterPlanContractError("chapter_title must be 200 characters or fewer.")
+    return title
+
+
+def _normalize_chapter_decorator(value: Any) -> str:
+    decorator = str(value or "none").strip().lower()
+    if decorator not in CHAPTER_DECORATOR_VALUES:
+        raise ChapterPlanContractError(
+            "chapter_decorator must be one of: "
+            + ", ".join(sorted(CHAPTER_DECORATOR_VALUES))
+            + "."
+        )
+    return decorator
+
+
+def _normalize_stored_chapter_decorator(value: Any) -> str:
+    decorator = str(value or "none").strip().lower()
+    return decorator if decorator in CHAPTER_DECORATOR_VALUES else "none"
+
+
 def _clean_string_list(raw: Any, field_name: str) -> list[str]:
     if raw is None:
         return []
@@ -1841,6 +1940,34 @@ def _clean_string_list(raw: Any, field_name: str) -> list[str]:
             values.append(value)
             seen.add(value)
     return values
+
+
+def _normalize_restriction_list(raw: Any) -> list[str]:
+    """Preserve one logical restriction when pasted text contains soft wraps."""
+
+    values = _clean_string_list(raw, "restrictions")
+    physical_lines = [
+        line.strip()
+        for value in values
+        for line in str(value).replace("\r\n", "\n").replace("\r", "\n").split("\n")
+        if line.strip()
+    ]
+    normalized: list[str] = []
+    continuation_tail = re.compile(
+        r"\b(?:a|an|and|as|at|by|for|from|in|into|of|on|or|the|to|with)\s*$",
+        re.I,
+    )
+    for line in physical_lines:
+        previous = normalized[-1] if normalized else ""
+        previous_is_open = bool(previous) and not re.search(r"[.!?;:]\s*$", previous)
+        begins_as_continuation = bool(line[:1].islower())
+        if previous_is_open and (
+            begins_as_continuation or continuation_tail.search(previous)
+        ):
+            normalized[-1] = f"{previous} {line}"
+        else:
+            normalized.append(line)
+    return list(dict.fromkeys(normalized))
 
 
 def _normalize_search(value: Any) -> str:

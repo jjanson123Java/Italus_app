@@ -1,0 +1,1275 @@
+{
+  "approved_continuity_committed": false,
+  "author_review_persisted": false,
+  "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+  "book_number": 1,
+  "chapter_number": 4,
+  "composition_usage_event": {
+    "actual_cost": "0.097854",
+    "actual_input_tokens": 19312,
+    "actual_output_tokens": 5923,
+    "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_98dd50bea0acc9e58b50e1c5a0fdb593",
+    "generation_type": "original",
+    "inference_scope": "global",
+    "model_id": "claude-sonnet-5",
+    "pricing_snapshot": {
+      "created_at": "2026-11-21T06:38:40.570091Z",
+      "currency": "USD",
+      "effective_from": "2026-11-21T06:37:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.2",
+        "cache_write_1h_per_mtok": "4",
+        "cache_write_5m_per_mtok": "2.5",
+        "input_per_mtok": "2",
+        "output_per_mtok": "10"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-11-21T06:37:00Z"
+    },
+    "pricing_version_id": "pricing_e363f8078174eaf9a791",
+    "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+    "prompt_sha256": "8d9a7d0241aa408f8a0cfbbeda14ec4271351fb6d4dd136a0d00b16a76ee4b34",
+    "provider_execution_schema_version": "primary45c-provider-execution-v3",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_pass_role": "composition",
+    "provider_request_id": "msg_011Ci2FEJVjmoq1Fny2RX7ED",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "87bbe5ed23bf3f484e751b8f405d3980515397c0b81a6ec629a6b213b16ddc96",
+    "provider_user_prompt_sha256": "48f9068927c07f5c9d69ef64dc3357d40a5433ff765e259dd5133f1aaa03e1ac",
+    "recorded_at": "2026-12-14T20:28:59.450445Z",
+    "request_content_sha256": "a02a9f53c8036f35d4d204107a58b82395656fe4b623aee70f6b4fe5d1ac63ee",
+    "requested_output_token_ceiling": 12012,
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "service_tier": "standard",
+    "usage_event_id": "usage_98dd50bea0acc9e58b50e1c5a0fdb593_composition"
+  },
+  "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+  "editorial_usage_event": {
+    "actual_cost": "0.118522",
+    "actual_input_tokens": 31746,
+    "actual_output_tokens": 5503,
+    "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_98dd50bea0acc9e58b50e1c5a0fdb593",
+    "generation_type": "original",
+    "inference_scope": "global",
+    "model_id": "claude-sonnet-5",
+    "pricing_snapshot": {
+      "created_at": "2026-11-21T06:38:40.570091Z",
+      "currency": "USD",
+      "effective_from": "2026-11-21T06:37:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.2",
+        "cache_write_1h_per_mtok": "4",
+        "cache_write_5m_per_mtok": "2.5",
+        "input_per_mtok": "2",
+        "output_per_mtok": "10"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-11-21T06:37:00Z"
+    },
+    "pricing_version_id": "pricing_e363f8078174eaf9a791",
+    "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+    "prompt_sha256": "8d9a7d0241aa408f8a0cfbbeda14ec4271351fb6d4dd136a0d00b16a76ee4b34",
+    "provider_execution_schema_version": "primary45c-provider-execution-v3",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_pass_role": "editorial",
+    "provider_request_id": "msg_011Ci2FLuwsAU9iaBbgaTrR7",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "87bbe5ed23bf3f484e751b8f405d3980515397c0b81a6ec629a6b213b16ddc96",
+    "provider_user_prompt_sha256": "48f9068927c07f5c9d69ef64dc3357d40a5433ff765e259dd5133f1aaa03e1ac",
+    "recorded_at": "2026-12-14T20:28:59.515614Z",
+    "request_content_sha256": "a02a9f53c8036f35d4d204107a58b82395656fe4b623aee70f6b4fe5d1ac63ee",
+    "requested_output_token_ceiling": 12012,
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "service_tier": "standard",
+    "usage_event_id": "usage_98dd50bea0acc9e58b50e1c5a0fdb593_editorial"
+  },
+  "execution_fingerprint": "81c79eae8c7aa71d24b6371a1c265e1734f10421af10e8ca6d3f520a6f0a2505",
+  "generation_id": "gen_98dd50bea0acc9e58b50e1c5a0fdb593",
+  "generation_quality_gate": {
+    "blockers": [
+      {
+        "code": "DETERMINISTIC_PROSE_FAILURE",
+        "measurement": 3755,
+        "message": "Word count is 3755; minimum is 4000.",
+        "metric": "word_count",
+        "operator": "minimum",
+        "threshold": 4000
+      }
+    ],
+    "deterministic_metrics": {
+      "colons": {
+        "measurement": 0,
+        "message": "Colons count is 0; hard maximum is 3.",
+        "metric": "colons",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 3
+      },
+      "ellipses": {
+        "measurement": 0,
+        "message": "Ellipses count is 0; hard maximum is 4.",
+        "metric": "ellipses",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 4
+      },
+      "em_dashes": {
+        "measurement": 0,
+        "message": "Em Dashes count is 0; hard maximum is 8.",
+        "metric": "em_dashes",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 8
+      },
+      "semicolons": {
+        "measurement": 0,
+        "message": "Semicolons count is 0; hard maximum is 15.",
+        "metric": "semicolons",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 15
+      },
+      "word_count": {
+        "measurement": 3755,
+        "message": "Word count is 3755; minimum is 4000.",
+        "metric": "word_count",
+        "operator": "minimum",
+        "passed": false,
+        "threshold": 4000
+      }
+    },
+    "passed": false,
+    "schema_version": "generation_quality_gate_v1",
+    "service": "primary45c-generation-quality-gate-v1",
+    "stop_reason": "end_turn"
+  },
+  "inference_scope": "global",
+  "model_id": "claude-sonnet-5",
+  "output_content_type": "text/plain",
+  "output_text": "A detour for the flock began the way most of Luca's mornings began, with the goats already restless before he had finished knotting the strap of his sandal, as though they could smell the direction he meant to take before he had chosen it himself. He let them pick their own pace down through the dooryard and out past the low wall where his mother's mended wool still sat drying in its basket from the day before, and he did not look back to see whether she watched him go. He had learned, these past weeks, that looking back invited questions, and questions were the one thing he could not afford to carry up the mountain with him.\n\nEleven goats that season, counting the two yearlings who had not yet learned to keep from the brambles. Luca moved among them with the ease of a boy who had done this work since he was old enough to walk a straight line. He carried his staff loosely in one hand and a twist of bread in the other, already half eaten, and he whistled low through his teeth to turn the lead nanny away from the terrace wall and up toward the old drover's path that climbed along the eastern shoulder of the ridge.\n\nIt was a longer way than the path his father expected him to take, the one that curved gently behind the Dentis' cistern and brought the goats to graze within easy sight of the lower fields. This path instead rose steadily through a stand of chestnut and scrub oak, switching back twice before it opened onto the high pasture where the grass grew thin and sweet among the limestone outcrops. From there, if a boy knew where to look, the whole shoulder of the ridge lay visible all the way up to the place where the old oak stood at the edge of the abbey ruin. It was simply a wider circuit than usual, the kind any shepherd might choose when the lower grass had been cropped too close, long enough to use up a morning, ordinary enough that no one watching from the house below would think twice about the hour of his return.\n\nHe let the goats browse along the lower switchback for a good while, more time than they needed, because from here the slope above the olive terraces was still in sight of the house, and a boy who vanished too quickly from view was a boy inviting his mother to climb halfway up the mountain after him with a basket on her hip and sharp words ready in her mouth. He crouched on a flat stone and ate the rest of his bread, watching the yearlings butt heads over a patch of clover, and let the morning pass the way mornings were meant to pass, slow and unremarkable, the sun climbing by degrees over the eastern ridge and warming the limestone beneath him until it was almost pleasant to sit still.\n\nWhen the sun had climbed high enough that no one below could reasonably expect to see him, he stood, clicked his tongue twice, and pushed the goats on up the switchback trail toward the higher pasture.\n\nThey went easily enough once they understood the direction, falling into their loose straggling line with the old nanny at the front and the yearlings trailing and darting at the rear, nipping at low branches and startling at nothing in the way young goats did. Luca kept them at a pace that let them graze without lingering, a skill his father had taught him years before without ever naming it as a skill, simply by walking beside him on these same slopes through long afternoons of silence, showing him how a flock could be coaxed along by a shepherd's own unhurried rhythm rather than driven by shout or blow.\n\nThe torn earth on the ridge sat behind his thoughts the whole climb, patient as a stone in his shoe. He had turned it over so many times in the hours since dawn that it had begun to feel smooth from handling, its edges worn soft even as its weight stayed exactly the same. The roots thrust up pale and wet where no roots had business showing themselves. He wanted, more than anything, simply to see the place again. Not to understand it. Understanding felt too large a thing to reach for, and he did not know where he would even begin reaching. He wanted only to stand over the torn ground a second time, in daylight, without the press of villagers behind him or his mother's eyes measuring the hour, and confirm for himself that he had not imagined the freshness of the soil, the particular dampness of it beneath a crust gone dry, as though whatever had disturbed the earth there had done it only hours before he came upon it, not weeks.\n\nThe higher pasture opened before him at last as the trail crested a shoulder of bare rock, and the goats spread out across it with the loose contentment of animals who had found grass worth the climb. Luca set his staff against a boulder and stood a moment, catching his breath. Below him the terraces stepped down in their long familiar lines toward the river. The roofs of the village sat small and gray amid their olive groves. The coast road lay empty now, a pale thread winding off past the fields where, the morning before, a traveling monk had stood before the gathered villagers at the well, his voice rising and cracking as he spoke of a king beyond the mountains and the armies that king moved without asking leave of the lands he crossed.\n\nFrom here the old oak at the edge of the ruined abbey showed as a dark shape against the lighter green of the upper slope, perhaps half a league farther on. Close enough that he could reach it and return before the sun grew too hot for the goats to want to keep climbing. Far enough that the walk itself would use up a good portion of the morning, which was, after all, the entire point of so long a circuit.\n\nHe counted the goats with a glance, out of habit more than worry, and satisfied that none had strayed, he let them settle into their grazing and climbed a little further up the rock shoulder alone, to where he could see the oak more clearly and judge the distance left to cover.\n\nYesterday's light had been thin and gray, the hour before dawn when he first found the torn ground. Today the sun fell full and warm without shadow across slopes that looked, from this height, entirely unremarkable. Olive-skinned stone. Pale grass cropped close by generations of goats. The dark fringe of chestnut trees further down where the soil ran deeper. Nothing in the shape of the land suggested that anything beneath it might be capable of movement. And yet he had seen what he had seen, and no amount of ordinary daylight could unmake that.\n\nHe went back to the flock and set them moving again, working along the contour of the slope rather than straight up it, the way his father had taught him to spare the goats' legs on a long climb. The oak grew larger by degrees against the sky, its canopy still heavy with late summer leaf, its trunk thick and dark, suggesting even from this distance an age that made the business of kings and Franks and distant wars seem suddenly very small and very recent by comparison.\n\nHe had never once asked anyone in the village how old the oak was, or whether anyone could remember a time before it stood where it stood. His grandmother might have known, had she lived long enough to be asked, or old Dentis, who remembered three different lords claiming tribute over this valley in his lifetime and complained about all three with equal bitterness. But it had never seemed a question worth asking, because the oak had always simply been there, a fixed point in a landscape that otherwise shifted constantly with harvests and seasons and the small quiet griefs of a mountain village. It had not occurred to him until the morning before that a thing could be fixed for so long and then, without warning, not be fixed at all.\n\nThe goats grew harder to manage as the slope steepened near the ruin, the yearlings especially, who kept breaking from the line to investigate tumbled blocks of old masonry half sunk into the grass, the remnants of some wall or cistern long since fallen in on itself. Luca whistled them back twice, and the second time he used his staff to turn the smaller of the two yearlings bodily away from a gap in the stones where she seemed determined to wedge herself, earning an aggrieved bleat for his trouble.\n\n\"You'll break a leg in there,\" he told her, not unkindly, \"and then what good will you be to anyone.\" She shook her head and trotted off to rejoin the others, quick and offended, the way she always did when he scolded her, as if the running away had been her own notion the whole time.\n\nHe smiled despite himself, the small foolish private smile of a boy alone on a mountainside with no one to see it, and pushed on toward the oak.\n\nThe abbey ruin looked exactly as it had every other time he had come here to pray. The low broken walls were furred with moss, the apse open to the sky where its roof had fallen in some lifetime before his grandfather's, the old stone font still standing near what had once been the entrance, cracked but upright, holding a shallow pool of rainwater gone green at its edges. He left the goats to graze among the fallen stones, where enough grass grew through the cracks to keep them occupied a good while, and walked past the font toward the tree line where he had found the torn earth.\n\nHe had marked the spot with more care than he usually gave to anything, noting the lean of a stunted pine and the low outcrop of pale rock that ran just beneath it, a hard seam showing through the thin soil like the hidden framework of the slope itself. He found the pine easily enough and followed the outcrop until it brought him to the place, and there it was again, exactly as he had left it.\n\nIf anything it looked worse in full daylight. The torn ground stretched wider than he remembered, a long ragged seam running between two of the largest roots of the oak where the earth had lifted and folded back on itself, exposing a darker soil beneath that had not seen sun in longer than Luca could guess. The roots themselves, thick as a man's arm in places, lay displaced and strange against the ground, bent at angles that roots ought not to bend, the whole mass of them shifted bodily from where they must once have lain, as if some great weight beneath had simply rolled and settled again in a new place.\n\nLuca crouched at the edge of the torn ground and touched the soil with two fingers. Dry now, the dampness of the morning before baked away by a full day's sun, but the freshness of the tear remained all the same. No grass had begun creeping back across the exposed earth. No insects had made their homes yet in the new hollows between the roots. Whatever had happened here had happened recently, and had not happened again since, at least not that he could see, and he was not sure whether that stillness comforted him or deepened the unease sitting low behind his ribs.\n\nHe straightened and walked the length of the tear, perhaps four long paces, studying the pattern of it as he went. It was not the kind of disturbance a boar might make rooting for grubs, too deep and too deliberate for that, nor the work of a landslip, since the ground around it showed none of the slumping or cracking that usually followed heavy rain. It looked, if he let himself say the word even silently to himself, as though the oak itself had shifted its footing, drawn its roots in and set them down again some small distance from where they had rested before, the way a man might shift his weight from one leg to the other after standing too long in one place.\n\nA tree could not do that. Luca knew this as surely as he knew the sun rose each morning out of the eastern sea, a fact so plain it had never once needed explaining to him. And yet here was the evidence laid out before him in dry torn earth and displaced roots thick as a man's arm, patient and ordinary in the full light of morning, offering him no explanation at all beyond its own stubborn existence.\n\nHe stood a long while without moving, the sun warm on the back of his neck, the distant bleating of his goats drifting up from among the fallen stones of the ruin. His fear from the morning before had worn thin with so much carrying, and what remained now was a quieter thing, a plain bewilderment that asked nothing of him but to keep looking.\n\n\"What are you,\" he said quietly, to the oak, feeling foolish even as the words left him, because trees gave no answer, and boys who spoke to trees on empty mountainsides were the kind of boys people in the village already half suspected him of being, strange and solitary and too given to wandering off alone with his thoughts. No one was here to hear him say it, and the oak gave no answer regardless, standing exactly as it had always stood, its canopy stirring faintly in a breeze too slight to reach the ground where he stood, its vast trunk rising dark and unreadable into branches that blotted out a wide swath of sky.\n\nHe let himself laugh, once, a short breath more than a sound, at the strangeness of his own week. A distant king he would never see, and a tree he could touch with his own two hands, and somehow both of them had conspired to teach him the same lesson, that nothing in this world held still simply because a boy needed it to.\n\nThe goats had wandered further than he liked while he stood lost in thought. He roused himself with a small shake, the way a man shakes off sleep, and went to gather two that had strayed toward a stand of brambles at the ruin's far edge. He counted heads again, nudged the yearlings away from a patch of nettles with the flat of his staff, and settled the flock back into a loose grazing cluster nearer the font. The sun had climbed high enough by then that it was time to start down, if he meant to reach home at an hour that would not draw comment.\n\nBefore he turned to go he crouched once more at the margin of the torn earth and studied it a last time, pressing the shape of it into memory the way he might press a seal into wax, hoping the impression would hold even if the meaning of it would not come clear for a long while yet. A boy of fourteen with no letters and no one to ask had few ways of keeping a thing safe except to carry it, whole, inside himself, and trust that carrying it carefully counted for something.\n\nHe thought, crouched there, of what he might have done differently had he found the tear only a day sooner or a day later. Had it come before the monk's visit to the well, he might have run straight down to his father with it and let the whole village crowd around to stare, the way they had crowded around the stranger's talk of armies and kings. Had it come a day later, perhaps the ground would have healed itself by now, grass creeping back across the scar, and he would have walked past it a dozen times without ever knowing what had passed beneath his own feet. Instead the two things had arrived together, within the same handful of days, the distant and the near, the rumor of a king's road through the mountains and the plain fact of roots bent wrong in the earth behind his own house, and he could not decide whether that was simple chance or some crueler kind of timing meant to test how much a boy could hold at once without dropping any of it.\n\nHe thought too of his father at the wall, and of the south stones still unset, and felt a small guilty tug at having spent the morning on a matter he could not explain to anyone, least of all to a man who measured the worth of a day by the stones laid in it. But the wall would still be there in the afternoon. The tear in the earth might not be, not in this same shape, not forever, and some instinct he did not examine too closely told him that of the two, the wall was the thing more easily forgiven if left half a day longer.\n\nHe gathered the flock and began the walk back, choosing a different line down the slope than the one he had climbed, partly from habit, since a shepherd who always took the same path wore a visible track that any curious eye might follow, and partly because the lower route passed near a seep of good water where the goats could drink before the final descent to the terraces. The yearlings, tired now, fell into an easier rhythm, following rather than darting ahead, and the walk down felt plain and good under his feet, the ordinary weight of ordinary ground.\n\nBy the time the terraces came into view below, stepping down in their long stone-walled lines toward the glint of the river, the sun had passed well beyond its peak, though not so far that his absence would seem anything but the natural consequence of a longer grazing circuit. A careful shepherd knew to range further when the lower grass had thinned, and no one watching from the house would think it strange.\n\nHe came down past the Dentis' cistern at an unhurried pace, nodding to old Dentis himself, who sat in the shade of his doorway mending a length of rope with hands gone slow and careful with age, and who lifted his chin in greeting without pausing his work.\n\n\"Long way round today,\" the old man observed, not quite a question, his eyes following the flock as it passed.\n\n\"Grass is thin below.\" It was true enough as far as it went. Old Dentis grunted and returned to his rope, satisfied, or at least unwilling to press further, and Luca walked on with the small relief of a boy who has told no lie and yet said nothing true enough to invite more questions.\n\nHis mother was at the well when he reached the lower lane, drawing water with two other women from the village. She glanced up at his approach with the same measuring look she had given him the morning before, though today it held less sharpness and more plain tiredness, the look of a woman with too many ordinary cares to spend long wondering over one more.\n\n\"You took your time,\" she said, though without heat.\n\n\"The upper pasture had better grass. I thought it worth the walk.\"\n\nShe studied him a moment longer, then seemed to decide that whatever she saw in his face required no further asking, and turned back to her water jar. \"Your father wants the south wall finished before dark. Eat first. There's bread and the last of the cheese.\"\n\n\"Yes, Mamma.\" He went on toward the house with the flock trailing behind him, the goats already turning of their own accord toward the pen where they would be shut in for the evening. He found himself thinking, in the last short stretch of lane, that he had managed the whole of it without once drawing the kind of notice he had spent so many days trying to avoid. A longer circuit, nothing more, a boy ranging further for better grass, exactly the sort of unremarkable thing a shepherd did three times in any given month without anyone troubling to ask why.\n\nHe did not know whether he could manage it again tomorrow, or the day after, or for however many days it took before the tear in the earth either healed itself into ordinariness or showed him some further truth he could not yet imagine. He knew only that he had found a way up the ridge that did not require vanishing twice in a single day from his own dooryard, a way that let him keep watch without surrendering the quiet, careful ordinariness that had, until this week, been the whole shape of his life.\n\nIt would have to be enough, for now. He shut the goats into their pen and latched the gate, and went in to eat his bread and cheese before his father would want him at the wall. The work at the south stones waited for him there, heavy and familiar, the kind of labor that asked nothing of a boy except his hands and his back and left his mind free to wander wherever it liked while the day wore down toward evening. He thought he might welcome that, after a morning so full of things that would not hold still long enough to be understood.\n\nThe torn earth stayed folded away somewhere behind his ribs, alongside the monk's cracked voice at the well and the name of a Frankish king carried down from beyond the mountains, three strange things out of a single week that refused, no matter how he turned them over, to settle into any shape he could yet make sense of. He ate slowly, listening to the goats shift and complain in their pen, and thought that whatever came next would have to come on its own time, the way the tear in the earth had come, without asking whether a boy was ready for it.",
+  "output_text_sha256": "7cee874049c9af93baef7dcaa902f2efd8a58ec4c0fda6b3b65e727d863c18ed",
+  "pricing_version_id": "pricing_e363f8078174eaf9a791",
+  "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+  "project_id": "italus-saga",
+  "prompt_sha256": "8d9a7d0241aa408f8a0cfbbeda14ec4271351fb6d4dd136a0d00b16a76ee4b34",
+  "provider_id": "anthropic",
+  "provider_received_at": "2026-12-14T20:28:59.278297Z",
+  "provider_request_id": "msg_011Ci2FQ3LCcKQSuQeHdYPAh",
+  "provider_status": "completed",
+  "provider_system_sha256": "87bbe5ed23bf3f484e751b8f405d3980515397c0b81a6ec629a6b213b16ddc96",
+  "provider_user_prompt_sha256": "48f9068927c07f5c9d69ef64dc3357d40a5433ff765e259dd5133f1aaa03e1ac",
+  "receipt_sha256": "c0c7cfd6b66bb304d06a9a9f4af17c9c91128e2150400b8e852cd21eece051fc",
+  "recorded_at": "2026-12-14T20:28:59.635495Z",
+  "request_content_sha256": "a02a9f53c8036f35d4d204107a58b82395656fe4b623aee70f6b4fe5d1ac63ee",
+  "schema_version": "primary33.2.2-provider-generation-receipt-v1",
+  "service_tier": "standard",
+  "stop_reason": "end_turn",
+  "target_output": {
+    "content_type": "text/plain",
+    "estimated_output_tokens": 5720,
+    "hard_maximum_words": 0,
+    "output_policy_version": "project_word_minimum_with_preferred_guidance_and_x2_10_safety_v4",
+    "preferred_maximum_words": 4200,
+    "project_target_words": 4000,
+    "prose_goal_words": 4000,
+    "prose_rulebook_minimum_words": 4000,
+    "requested_output_token_ceiling": 12012,
+    "word_count_contract": {
+      "estimated_tokens_at_hard_maximum": 5720,
+      "hard_maximum_words": 0,
+      "minimum_words": 4000,
+      "output_capacity_words": 4400,
+      "policy_version": "project_word_minimum_with_preferred_guidance_and_x2_10_safety_v4",
+      "preferred_maximum_words": 4200,
+      "requested_output_token_ceiling": 12012,
+      "target_words": 4000
+    }
+  },
+  "two_pass_execution": {
+    "bounded_repair": {
+      "additional_calls_made": 1,
+      "automatic_call_started": true,
+      "automatic_model_upgrade": false,
+      "editorial_simile_screen": {
+        "candidate_count": 8,
+        "candidate_passages": [
+          "A detour for the flock began the way most of Luca's mornings began, with the goats already restless before he had finished knotting the strap of his sandal, as though they could smell the direction he meant to take before he had chosen it himself.",
+          "\" She shook her head at him and trotted off to rejoin the others as though the whole exchange had been her idea from the start.",
+          "He had marked the spot with more care than he usually gave to anything, noting the lean of a stunted pine, the way a low outcrop of pale rock ran just beneath it like a spine under the soil.",
+          "The torn ground stretched wider than he remembered, a long ragged seam running between two of the largest roots of the oak where the earth had lifted and folded back on itself like a blanket thrown aside by a sleeper, exposing a darker soil beneath that had not seen sun in longer than Luca could guess.",
+          "The roots themselves, thick as a man's arm in places, lay displaced and strange against the ground, bent at angles that roots ought not to bend, as though something enormous beneath them had simply turned itself over in its sleep and let them fall where they may.",
+          "Luca knew this as surely as he knew his own name, the way a boy knows the sun rises in the east without needing anyone to explain the reason for it.",
+          "The longer he looked at the tear in the earth, the less afraid of it he felt and the more simply bewildered, as though his fear had worn itself thin from so much carrying and left behind only a kind of raw, patient curiosity.",
+          "There was something almost comic, he thought, in standing here troubled in equal measure by a distant king he would never see and a tree he could touch with his own hand, as though the whole world had conspired this week to teach him that nothing, however settled it seemed, could be entirely trusted to stay where it was put."
+        ],
+        "configured": true,
+        "hard_maximum": 12,
+        "screening_role": "Bounded-repair eligibility only. Final semantic validation remains authoritative."
+      },
+      "eligible": false,
+      "maximum_additional_calls": 1,
+      "model_id": "claude-sonnet-5",
+      "remaining_blockers": [
+        {
+          "code": "DETERMINISTIC_PROSE_FAILURE",
+          "measurement": 3755,
+          "message": "Word count is 3755; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "threshold": 4000
+        }
+      ],
+      "repair_reasons": [
+        "word_count"
+      ],
+      "requires_author_confirmation": false
+    },
+    "bounded_repair_pass": {
+      "provider_request_id": "msg_011Ci2FQ3LCcKQSuQeHdYPAh",
+      "provider_status": "completed",
+      "received_at": "2026-12-14T20:28:59.278297Z",
+      "returned_model_id": "claude-sonnet-5",
+      "role": "word_count_repair",
+      "sha256": "7cee874049c9af93baef7dcaa902f2efd8a58ec4c0fda6b3b65e727d863c18ed",
+      "stop_reason": "end_turn",
+      "text": "A detour for the flock began the way most of Luca's mornings began, with the goats already restless before he had finished knotting the strap of his sandal, as though they could smell the direction he meant to take before he had chosen it himself. He let them pick their own pace down through the dooryard and out past the low wall where his mother's mended wool still sat drying in its basket from the day before, and he did not look back to see whether she watched him go. He had learned, these past weeks, that looking back invited questions, and questions were the one thing he could not afford to carry up the mountain with him.\n\nEleven goats that season, counting the two yearlings who had not yet learned to keep from the brambles. Luca moved among them with the ease of a boy who had done this work since he was old enough to walk a straight line. He carried his staff loosely in one hand and a twist of bread in the other, already half eaten, and he whistled low through his teeth to turn the lead nanny away from the terrace wall and up toward the old drover's path that climbed along the eastern shoulder of the ridge.\n\nIt was a longer way than the path his father expected him to take, the one that curved gently behind the Dentis' cistern and brought the goats to graze within easy sight of the lower fields. This path instead rose steadily through a stand of chestnut and scrub oak, switching back twice before it opened onto the high pasture where the grass grew thin and sweet among the limestone outcrops. From there, if a boy knew where to look, the whole shoulder of the ridge lay visible all the way up to the place where the old oak stood at the edge of the abbey ruin. It was simply a wider circuit than usual, the kind any shepherd might choose when the lower grass had been cropped too close, long enough to use up a morning, ordinary enough that no one watching from the house below would think twice about the hour of his return.\n\nHe let the goats browse along the lower switchback for a good while, more time than they needed, because from here the slope above the olive terraces was still in sight of the house, and a boy who vanished too quickly from view was a boy inviting his mother to climb halfway up the mountain after him with a basket on her hip and sharp words ready in her mouth. He crouched on a flat stone and ate the rest of his bread, watching the yearlings butt heads over a patch of clover, and let the morning pass the way mornings were meant to pass, slow and unremarkable, the sun climbing by degrees over the eastern ridge and warming the limestone beneath him until it was almost pleasant to sit still.\n\nWhen the sun had climbed high enough that no one below could reasonably expect to see him, he stood, clicked his tongue twice, and pushed the goats on up the switchback trail toward the higher pasture.\n\nThey went easily enough once they understood the direction, falling into their loose straggling line with the old nanny at the front and the yearlings trailing and darting at the rear, nipping at low branches and startling at nothing in the way young goats did. Luca kept them at a pace that let them graze without lingering, a skill his father had taught him years before without ever naming it as a skill, simply by walking beside him on these same slopes through long afternoons of silence, showing him how a flock could be coaxed along by a shepherd's own unhurried rhythm rather than driven by shout or blow.\n\nThe torn earth on the ridge sat behind his thoughts the whole climb, patient as a stone in his shoe. He had turned it over so many times in the hours since dawn that it had begun to feel smooth from handling, its edges worn soft even as its weight stayed exactly the same. The roots thrust up pale and wet where no roots had business showing themselves. He wanted, more than anything, simply to see the place again. Not to understand it. Understanding felt too large a thing to reach for, and he did not know where he would even begin reaching. He wanted only to stand over the torn ground a second time, in daylight, without the press of villagers behind him or his mother's eyes measuring the hour, and confirm for himself that he had not imagined the freshness of the soil, the particular dampness of it beneath a crust gone dry, as though whatever had disturbed the earth there had done it only hours before he came upon it, not weeks.\n\nThe higher pasture opened before him at last as the trail crested a shoulder of bare rock, and the goats spread out across it with the loose contentment of animals who had found grass worth the climb. Luca set his staff against a boulder and stood a moment, catching his breath. Below him the terraces stepped down in their long familiar lines toward the river. The roofs of the village sat small and gray amid their olive groves. The coast road lay empty now, a pale thread winding off past the fields where, the morning before, a traveling monk had stood before the gathered villagers at the well, his voice rising and cracking as he spoke of a king beyond the mountains and the armies that king moved without asking leave of the lands he crossed.\n\nFrom here the old oak at the edge of the ruined abbey showed as a dark shape against the lighter green of the upper slope, perhaps half a league farther on. Close enough that he could reach it and return before the sun grew too hot for the goats to want to keep climbing. Far enough that the walk itself would use up a good portion of the morning, which was, after all, the entire point of so long a circuit.\n\nHe counted the goats with a glance, out of habit more than worry, and satisfied that none had strayed, he let them settle into their grazing and climbed a little further up the rock shoulder alone, to where he could see the oak more clearly and judge the distance left to cover.\n\nYesterday's light had been thin and gray, the hour before dawn when he first found the torn ground. Today the sun fell full and warm without shadow across slopes that looked, from this height, entirely unremarkable. Olive-skinned stone. Pale grass cropped close by generations of goats. The dark fringe of chestnut trees further down where the soil ran deeper. Nothing in the shape of the land suggested that anything beneath it might be capable of movement. And yet he had seen what he had seen, and no amount of ordinary daylight could unmake that.\n\nHe went back to the flock and set them moving again, working along the contour of the slope rather than straight up it, the way his father had taught him to spare the goats' legs on a long climb. The oak grew larger by degrees against the sky, its canopy still heavy with late summer leaf, its trunk thick and dark, suggesting even from this distance an age that made the business of kings and Franks and distant wars seem suddenly very small and very recent by comparison.\n\nHe had never once asked anyone in the village how old the oak was, or whether anyone could remember a time before it stood where it stood. His grandmother might have known, had she lived long enough to be asked, or old Dentis, who remembered three different lords claiming tribute over this valley in his lifetime and complained about all three with equal bitterness. But it had never seemed a question worth asking, because the oak had always simply been there, a fixed point in a landscape that otherwise shifted constantly with harvests and seasons and the small quiet griefs of a mountain village. It had not occurred to him until the morning before that a thing could be fixed for so long and then, without warning, not be fixed at all.\n\nThe goats grew harder to manage as the slope steepened near the ruin, the yearlings especially, who kept breaking from the line to investigate tumbled blocks of old masonry half sunk into the grass, the remnants of some wall or cistern long since fallen in on itself. Luca whistled them back twice, and the second time he used his staff to turn the smaller of the two yearlings bodily away from a gap in the stones where she seemed determined to wedge herself, earning an aggrieved bleat for his trouble.\n\n\"You'll break a leg in there,\" he told her, not unkindly, \"and then what good will you be to anyone.\" She shook her head and trotted off to rejoin the others, quick and offended, the way she always did when he scolded her, as if the running away had been her own notion the whole time.\n\nHe smiled despite himself, the small foolish private smile of a boy alone on a mountainside with no one to see it, and pushed on toward the oak.\n\nThe abbey ruin looked exactly as it had every other time he had come here to pray. The low broken walls were furred with moss, the apse open to the sky where its roof had fallen in some lifetime before his grandfather's, the old stone font still standing near what had once been the entrance, cracked but upright, holding a shallow pool of rainwater gone green at its edges. He left the goats to graze among the fallen stones, where enough grass grew through the cracks to keep them occupied a good while, and walked past the font toward the tree line where he had found the torn earth.\n\nHe had marked the spot with more care than he usually gave to anything, noting the lean of a stunted pine and the low outcrop of pale rock that ran just beneath it, a hard seam showing through the thin soil like the hidden framework of the slope itself. He found the pine easily enough and followed the outcrop until it brought him to the place, and there it was again, exactly as he had left it.\n\nIf anything it looked worse in full daylight. The torn ground stretched wider than he remembered, a long ragged seam running between two of the largest roots of the oak where the earth had lifted and folded back on itself, exposing a darker soil beneath that had not seen sun in longer than Luca could guess. The roots themselves, thick as a man's arm in places, lay displaced and strange against the ground, bent at angles that roots ought not to bend, the whole mass of them shifted bodily from where they must once have lain, as if some great weight beneath had simply rolled and settled again in a new place.\n\nLuca crouched at the edge of the torn ground and touched the soil with two fingers. Dry now, the dampness of the morning before baked away by a full day's sun, but the freshness of the tear remained all the same. No grass had begun creeping back across the exposed earth. No insects had made their homes yet in the new hollows between the roots. Whatever had happened here had happened recently, and had not happened again since, at least not that he could see, and he was not sure whether that stillness comforted him or deepened the unease sitting low behind his ribs.\n\nHe straightened and walked the length of the tear, perhaps four long paces, studying the pattern of it as he went. It was not the kind of disturbance a boar might make rooting for grubs, too deep and too deliberate for that, nor the work of a landslip, since the ground around it showed none of the slumping or cracking that usually followed heavy rain. It looked, if he let himself say the word even silently to himself, as though the oak itself had shifted its footing, drawn its roots in and set them down again some small distance from where they had rested before, the way a man might shift his weight from one leg to the other after standing too long in one place.\n\nA tree could not do that. Luca knew this as surely as he knew the sun rose each morning out of the eastern sea, a fact so plain it had never once needed explaining to him. And yet here was the evidence laid out before him in dry torn earth and displaced roots thick as a man's arm, patient and ordinary in the full light of morning, offering him no explanation at all beyond its own stubborn existence.\n\nHe stood a long while without moving, the sun warm on the back of his neck, the distant bleating of his goats drifting up from among the fallen stones of the ruin. His fear from the morning before had worn thin with so much carrying, and what remained now was a quieter thing, a plain bewilderment that asked nothing of him but to keep looking.\n\n\"What are you,\" he said quietly, to the oak, feeling foolish even as the words left him, because trees gave no answer, and boys who spoke to trees on empty mountainsides were the kind of boys people in the village already half suspected him of being, strange and solitary and too given to wandering off alone with his thoughts. No one was here to hear him say it, and the oak gave no answer regardless, standing exactly as it had always stood, its canopy stirring faintly in a breeze too slight to reach the ground where he stood, its vast trunk rising dark and unreadable into branches that blotted out a wide swath of sky.\n\nHe let himself laugh, once, a short breath more than a sound, at the strangeness of his own week. A distant king he would never see, and a tree he could touch with his own two hands, and somehow both of them had conspired to teach him the same lesson, that nothing in this world held still simply because a boy needed it to.\n\nThe goats had wandered further than he liked while he stood lost in thought. He roused himself with a small shake, the way a man shakes off sleep, and went to gather two that had strayed toward a stand of brambles at the ruin's far edge. He counted heads again, nudged the yearlings away from a patch of nettles with the flat of his staff, and settled the flock back into a loose grazing cluster nearer the font. The sun had climbed high enough by then that it was time to start down, if he meant to reach home at an hour that would not draw comment.\n\nBefore he turned to go he crouched once more at the margin of the torn earth and studied it a last time, pressing the shape of it into memory the way he might press a seal into wax, hoping the impression would hold even if the meaning of it would not come clear for a long while yet. A boy of fourteen with no letters and no one to ask had few ways of keeping a thing safe except to carry it, whole, inside himself, and trust that carrying it carefully counted for something.\n\nHe thought, crouched there, of what he might have done differently had he found the tear only a day sooner or a day later. Had it come before the monk's visit to the well, he might have run straight down to his father with it and let the whole village crowd around to stare, the way they had crowded around the stranger's talk of armies and kings. Had it come a day later, perhaps the ground would have healed itself by now, grass creeping back across the scar, and he would have walked past it a dozen times without ever knowing what had passed beneath his own feet. Instead the two things had arrived together, within the same handful of days, the distant and the near, the rumor of a king's road through the mountains and the plain fact of roots bent wrong in the earth behind his own house, and he could not decide whether that was simple chance or some crueler kind of timing meant to test how much a boy could hold at once without dropping any of it.\n\nHe thought too of his father at the wall, and of the south stones still unset, and felt a small guilty tug at having spent the morning on a matter he could not explain to anyone, least of all to a man who measured the worth of a day by the stones laid in it. But the wall would still be there in the afternoon. The tear in the earth might not be, not in this same shape, not forever, and some instinct he did not examine too closely told him that of the two, the wall was the thing more easily forgiven if left half a day longer.\n\nHe gathered the flock and began the walk back, choosing a different line down the slope than the one he had climbed, partly from habit, since a shepherd who always took the same path wore a visible track that any curious eye might follow, and partly because the lower route passed near a seep of good water where the goats could drink before the final descent to the terraces. The yearlings, tired now, fell into an easier rhythm, following rather than darting ahead, and the walk down felt plain and good under his feet, the ordinary weight of ordinary ground.\n\nBy the time the terraces came into view below, stepping down in their long stone-walled lines toward the glint of the river, the sun had passed well beyond its peak, though not so far that his absence would seem anything but the natural consequence of a longer grazing circuit. A careful shepherd knew to range further when the lower grass had thinned, and no one watching from the house would think it strange.\n\nHe came down past the Dentis' cistern at an unhurried pace, nodding to old Dentis himself, who sat in the shade of his doorway mending a length of rope with hands gone slow and careful with age, and who lifted his chin in greeting without pausing his work.\n\n\"Long way round today,\" the old man observed, not quite a question, his eyes following the flock as it passed.\n\n\"Grass is thin below.\" It was true enough as far as it went. Old Dentis grunted and returned to his rope, satisfied, or at least unwilling to press further, and Luca walked on with the small relief of a boy who has told no lie and yet said nothing true enough to invite more questions.\n\nHis mother was at the well when he reached the lower lane, drawing water with two other women from the village. She glanced up at his approach with the same measuring look she had given him the morning before, though today it held less sharpness and more plain tiredness, the look of a woman with too many ordinary cares to spend long wondering over one more.\n\n\"You took your time,\" she said, though without heat.\n\n\"The upper pasture had better grass. I thought it worth the walk.\"\n\nShe studied him a moment longer, then seemed to decide that whatever she saw in his face required no further asking, and turned back to her water jar. \"Your father wants the south wall finished before dark. Eat first. There's bread and the last of the cheese.\"\n\n\"Yes, Mamma.\" He went on toward the house with the flock trailing behind him, the goats already turning of their own accord toward the pen where they would be shut in for the evening. He found himself thinking, in the last short stretch of lane, that he had managed the whole of it without once drawing the kind of notice he had spent so many days trying to avoid. A longer circuit, nothing more, a boy ranging further for better grass, exactly the sort of unremarkable thing a shepherd did three times in any given month without anyone troubling to ask why.\n\nHe did not know whether he could manage it again tomorrow, or the day after, or for however many days it took before the tear in the earth either healed itself into ordinariness or showed him some further truth he could not yet imagine. He knew only that he had found a way up the ridge that did not require vanishing twice in a single day from his own dooryard, a way that let him keep watch without surrendering the quiet, careful ordinariness that had, until this week, been the whole shape of his life.\n\nIt would have to be enough, for now. He shut the goats into their pen and latched the gate, and went in to eat his bread and cheese before his father would want him at the wall. The work at the south stones waited for him there, heavy and familiar, the kind of labor that asked nothing of a boy except his hands and his back and left his mind free to wander wherever it liked while the day wore down toward evening. He thought he might welcome that, after a morning so full of things that would not hold still long enough to be understood.\n\nThe torn earth stayed folded away somewhere behind his ribs, alongside the monk's cracked voice at the well and the name of a Frankish king carried down from beyond the mountains, three strange things out of a single week that refused, no matter how he turned them over, to settle into any shape he could yet make sense of. He ate slowly, listening to the goats shift and complain in their pen, and thought that whatever came next would have to come on its own time, the way the tear in the earth had come, without asking whether a boy was ready for it.",
+      "usage": {
+        "actual_input_tokens": 19934,
+        "actual_output_tokens": 6098,
+        "cache_read_tokens": 0,
+        "cache_write_1h_tokens": 0,
+        "cache_write_5m_tokens": 0
+      }
+    },
+    "bounded_repair_quality_gate": {
+      "blockers": [
+        {
+          "code": "DETERMINISTIC_PROSE_FAILURE",
+          "measurement": 3755,
+          "message": "Word count is 3755; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "threshold": 4000
+        }
+      ],
+      "deterministic_metrics": {
+        "colons": {
+          "measurement": 0,
+          "message": "Colons count is 0; hard maximum is 3.",
+          "metric": "colons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 3
+        },
+        "ellipses": {
+          "measurement": 0,
+          "message": "Ellipses count is 0; hard maximum is 4.",
+          "metric": "ellipses",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 4
+        },
+        "em_dashes": {
+          "measurement": 0,
+          "message": "Em Dashes count is 0; hard maximum is 8.",
+          "metric": "em_dashes",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 8
+        },
+        "semicolons": {
+          "measurement": 0,
+          "message": "Semicolons count is 0; hard maximum is 15.",
+          "metric": "semicolons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 15
+        },
+        "word_count": {
+          "measurement": 3755,
+          "message": "Word count is 3755; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "passed": false,
+          "threshold": 4000
+        }
+      },
+      "passed": false,
+      "schema_version": "generation_quality_gate_v1",
+      "service": "primary45c-generation-quality-gate-v1",
+      "simile_screen": {
+        "candidate_count": 5,
+        "candidate_passages": [
+          "A detour for the flock began the way most of Luca's mornings began, with the goats already restless before he had finished knotting the strap of his sandal, as though they could smell the direction he meant to take before he had chosen it himself.",
+          "\" She shook her head and trotted off to rejoin the others, quick and offended, the way she always did when he scolded her, as if the running away had been her own notion the whole time.",
+          "He had marked the spot with more care than he usually gave to anything, noting the lean of a stunted pine and the low outcrop of pale rock that ran just beneath it, a hard seam showing through the thin soil like the hidden framework of the slope itself.",
+          "The roots themselves, thick as a man's arm in places, lay displaced and strange against the ground, bent at angles that roots ought not to bend, the whole mass of them shifted bodily from where they must once have lain, as if some great weight beneath had simply rolled and settled again in a new place.",
+          "Luca knew this as surely as he knew the sun rose each morning out of the eastern sea, a fact so plain it had never once needed explaining to him."
+        ],
+        "configured": true,
+        "hard_maximum": 12,
+        "screening_role": "Bounded-repair eligibility only. Final semantic validation remains authoritative."
+      },
+      "stop_reason": "end_turn"
+    },
+    "bounded_repair_request": {
+      "editorial_sha256": "11573591fae90510b3074cc22dd2fda72c5b13f35446a673da338ffb714097ba",
+      "prompt_sha256": "df8004dd958651b874c99d66d1ac8afa0242bf28fb8ed4d0fbbe008b83234679",
+      "repair_reasons": [
+        "word_count"
+      ],
+      "system_sha256": "08d7632aaf8180a3b76bdbf160e2155bed96f648024c50fb6e8b58d6357359b1"
+    },
+    "composition_pass": {
+      "provider_request_id": "msg_011Ci2FEJVjmoq1Fny2RX7ED",
+      "provider_status": "completed",
+      "received_at": "2026-12-14T20:27:27.970255Z",
+      "returned_model_id": "claude-sonnet-5",
+      "role": "composition",
+      "sha256": "5bdd3476e3fb3ee5c26067273ae9c43c165cb795cb302b63f7ebbb811f54e014",
+      "stop_reason": "end_turn",
+      "text": "A detour for the flock began the way most of Luca's mornings began, with the goats already restless before he had finished knotting the strap of his sandal, as though they could smell the direction he meant to take before he had chosen it himself. He let them pick their own pace down through the dooryard and out past the low wall where his mother's mended wool still sat drying in its basket from the day before, and he did not look back to see whether she watched him go. He had learned, these past weeks, that looking back invited questions, and questions were the one thing he could not afford to carry up the mountain with him.\n\nThe flock numbered eleven that season, counting the two yearlings who had not yet learned to keep from the brambles, and Luca moved among them with the ease of a boy who had done this work since he was old enough to walk a straight line. He carried his staff loosely in one hand and a twist of bread in the other, already half eaten, and he whistled low through his teeth to turn the lead nanny away from the terrace wall and up toward the old drover's path that climbed along the eastern shoulder of the ridge.\n\nIt was a longer way than the path his father expected him to take, the one that curved gently behind the Dentis' cistern and brought the goats to graze within easy sight of the lower fields. This path instead rose steadily through a stand of chestnut and scrub oak, switching back twice before it opened onto the high pasture where the grass grew thin and sweet among the limestone outcrops, and from there, if a boy knew where to look, the whole shoulder of the ridge lay visible all the way up to the place where the old oak stood at the edge of the abbey ruin. Luca had worked out the route three days earlier, pacing it alone in the gray hour before dawn with no flock at all, testing how long it took, how much of it could be seen from the house, how easily a boy might vanish into its folds and reappear again before anyone below had cause to wonder where he had gone.\n\nThe answer, he had decided, was that it could be done, so long as he was patient and did not rush the goats, and so long as he treated the whole business as what it appeared to be from any distance: an ordinary shepherd's circuit, longer than usual perhaps, but nothing that required explaining.\n\nHe let the goats browse along the lower switchback for a good while, more time than they needed, because from here the slope above the olive terraces was still in sight of the house, and a boy who vanished too quickly from view was a boy inviting his mother to climb halfway up the mountain after him with a basket on her hip and sharp words ready in her mouth. He crouched on a flat stone and ate the rest of his bread, watching the yearlings butt heads over a patch of clover, and let the morning pass the way mornings were meant to pass, slow and unremarkable, the sun climbing by degrees over the eastern ridge and warming the limestone beneath him until it was almost pleasant to sit still.\n\nWhen enough time had gone by that no one below could reasonably expect to see him, he rose, whistled the flock into motion again, and pushed on up the switchback trail toward the higher pasture.\n\nThe goats went easily enough once they understood the direction, falling into their loose straggling line with the old nanny at the front and the yearlings trailing and darting at the rear, nipping at low branches and startling at nothing in the way young goats did. Luca kept them moving at a pace that let them graze without lingering, a skill his father had taught him years before without ever naming it as a skill, simply by walking beside him on these same slopes and showing him, through long afternoons of silence, how a flock could be herded without being driven, coaxed along by the shepherd's own unhurried rhythm more than by any shout or blow.\n\nHe thought, as he walked, of the two things that had not left him since the morning before, the monk's voice rising and cracking over the gathered villagers at the well, and the raw torn earth he had found afterward on the ridge, the roots thrust up pale and wet where they had no business showing themselves at all. He had turned both of these things over so many times in the hours since that they had begun to feel like two stones worn smooth from handling, their edges softened by repetition even as their weight remained exactly the same.\n\nWhat he wanted, more than anything, was simply to see the place again. Not to understand it, not yet, because understanding felt too large a thing to reach for and he did not know where he would even begin reaching. He wanted only to stand over the torn ground a second time, in daylight, without the press of villagers behind him or his mother's eyes measuring the hour, and confirm for himself that he had not imagined the freshness of the soil, the particular dampness of it beneath a crust gone dry, as though whatever had disturbed the earth there had done it only hours, not weeks, before he came upon it.\n\nThe higher pasture opened before him at last as the trail crested a shoulder of bare rock, and the goats spread out across it with the loose contentment of animals who had found grass worth the climb. Luca let his staff rest against a boulder and stood for a moment, catching his breath, looking out over the valley below where the terraces stepped down in their long familiar lines toward the river, and the roofs of the village sat small and gray amid their olive groves, and the road where the monk had stood lay empty now, a pale thread winding off toward the coast.\n\nFrom here, the old oak at the edge of the ruined abbey was visible as a dark shape against the lighter green of the upper slope, perhaps half a league farther on, close enough that he could reach it and return before the sun grew too hot for the goats to want to keep climbing, far enough that the walk itself would use up a good portion of the morning, which was, after all, the entire point of choosing so long a circuit.\n\nHe moved among the goats, counting them with a glance the way he always did, out of habit more than worry, and satisfied that none had strayed, he let them settle into their grazing and climbed a little further up the rock shoulder alone, to where he could see the oak more clearly and judge the distance left to cover.\n\nThe ridge looked different in full daylight than it had in the gray hour before dawn when he had first found the torn ground, though Luca could not have said precisely how, only that yesterday's light had been thin and uncertain and today's was full and warm, falling without shadow across slopes that seemed, from this height, entirely unremarkable. Olive-skinned stone, pale grass cropped close by generations of goats, the dark fringe of chestnut trees further down where the soil ran deeper. Nothing in the shape of the land itself suggested that anything beneath it might be capable of movement. And yet he had seen what he had seen, and no amount of ordinary daylight could unmake that.\n\nHe returned to the flock and set them moving again, working his way along the contour of the slope rather than straight up it, the way his father had taught him to spare the goats' legs on a long climb, and the oak grew larger by degrees against the sky, its canopy still heavy with late summer leaf, its trunk thick and dark and somehow, even from this distance, suggesting an age that made the whole business of kings and Franks and distant wars seem suddenly very small and very recent by comparison.\n\nIt occurred to him, as he walked, that he had never once asked anyone in the village how old the oak was, or whether anyone could remember a time before it stood where it stood. His grandmother might have known, had she lived long enough to be asked, or old Dentis, who remembered three different lords claiming tribute over this valley in his lifetime and complained about all three with equal bitterness. But Luca had never thought to ask, because the oak had always simply been there, a fixed point in a landscape that otherwise shifted constantly with harvests and seasons and the small quiet griefs of a mountain village, and it had not occurred to him until yesterday morning that a thing could be fixed for so long and then, without warning, not be fixed at all.\n\nThe goats grew harder to manage as the slope steepened near the ruin, the yearlings especially, who kept breaking from the line to investigate tumbled blocks of old masonry half sunk into the grass, remnants of some wall or cistern long since fallen in on itself. Luca whistled them back twice, and the second time he used his staff to turn the smaller of the two yearlings bodily away from a gap in the stones where she seemed determined to wedge herself, earning a aggrieved bleat for his trouble.\n\n\"You'll break a leg in there,\" he told her, not unkindly, \"and then what good will you be to anyone,\" and she shook her head at him and trotted off to rejoin the others as though the whole exchange had been her idea from the start.\n\nHe smiled despite himself, the small foolish private smile of a boy alone on a mountainside with no one to see it, and pushed on toward the oak.\n\nThe abbey ruin, when he reached it, looked exactly as it had every other time he had come here to pray, the low broken walls furred with moss, the apse open to the sky where its roof had fallen in some lifetime before his grandfather's, the old stone font still standing near what had once been the entrance, cracked but upright, holding a shallow pool of rainwater gone green at its edges. Luca left the goats to graze among the fallen stones, where enough grass grew through the cracks to keep them occupied for a good while, and walked past the font toward the place along the tree line where he had found the torn earth.\n\nHe had marked the spot in his memory with more care than he usually gave to anything, noting the particular lean of a certain stunted pine, the way a long low outcrop of pale rock ran just below it like a spine beneath the soil. He found the pine easily enough and followed the outcrop with his eyes until it brought him to the place, and there it was again, exactly as he had left it the morning before.\n\nIf anything, it looked worse in full daylight. The torn ground stretched wider than he remembered, a long ragged seam running between two of the largest roots of the oak where the earth had lifted and folded back on itself like a blanket thrown aside by a sleeper, exposing a darker soil beneath that had not seen sun in longer than Luca could guess. The roots themselves, thick as a man's arm in places, lay displaced and strange against the ground, bent at angles that roots ought not to bend, as though something enormous beneath them had simply turned itself over in its sleep and let them fall where they may.\n\nLuca crouched at the edge of the torn ground, the way he had crouched yesterday, and touched the soil with two fingers. It was dry now, the dampness of yesterday baked away by a full day's sun, but the freshness of the tear remained unmistakable all the same. No grass had begun to creep back across the exposed earth. No insects had yet made their homes in the new hollows between the roots. Whatever had happened here had happened recently, and had not happened again since, at least not that Luca could see, and he found himself unsure whether that stillness comforted him or deepened the unease sitting low and persistent behind his ribs.\n\nHe straightened and walked the length of the tear, perhaps four long paces, studying the pattern of it as he went. It was not the kind of disturbance a boar might make rooting for grubs, too deep and too deliberate for that, nor the work of a landslip, since the ground around it showed none of the slumping or cracking that usually followed heavy rain. It looked, if he let himself say the word even silently to himself, as though the oak itself had shifted its footing, drawn its roots in and set them down again some small distance from where they had rested before, the way a man might shift his weight from one leg to the other after standing too long in one place.\n\nA tree could not do that. Luca knew this as surely as he knew his own name, had known it his whole life without ever once needing to think about it, the way a boy knows the sun rises in the east without needing anyone to explain the reason for it. And yet here was the evidence laid out before him in dry torn earth and displaced roots thick as a man's arm, patient and ordinary in the full light of an ordinary morning, offering him no explanation at all beyond its own stubborn existence.\n\nHe stood a long while without moving, the sun warm on the back of his neck, the distant bleating of his goats drifting up from among the fallen stones of the ruin, and he found that the longer he looked at the tear in the earth, the less afraid of it he felt and the more simply bewildered, as though his fear had worn itself thin from so much carrying and left only a kind of raw, patient curiosity in its place.\n\n\"What are you,\" he said aloud, very quietly, to the oak, feeling foolish even as the words left him, because trees did not answer, and boys who spoke to trees on empty mountainsides were the kind of boys people in the village already half suspected him of being, strange and solitary and too given to wandering off alone with his thoughts. But no one was here to hear him say it, and the oak gave no answer regardless, standing exactly as it had always stood, its canopy stirring faintly in a breeze too slight to reach the ground where Luca stood, its vast trunk rising dark and unreadable into branches that blotted out a wide swath of the sky.\n\nHe thought of the monk's words from the day before, of a king beyond the mountains who moved his armies without asking leave of the lands he crossed, and he thought that there was something almost comic in standing here, troubled in equal measure by a distant king he would never see and a tree he could touch with his own hand, as though the whole world had conspired this week to teach him that nothing, however settled it seemed, could be entirely trusted to stay where it was put.\n\nThe goats had wandered further than he liked while he stood lost in thought, and he roused himself with a small shake, the way a man shakes off sleep, and went to gather them back from where two had strayed toward a stand of brambles at the ruin's far edge. He worked methodically, counting heads again, nudging the yearlings away from a patch of nettles with the flat of his staff, and by the time he had the flock settled back into a loose grazing cluster nearer the font, the sun had climbed high enough that he judged it time to begin working his way back down, if he meant to reach home again at an hour that would not draw comment.\n\nBefore he turned to go, he allowed himself one last look at the tear in the earth, fixing it in his memory with the same deliberate care he had given it the day before, as though committing it to memory might somehow bring him closer to understanding it, though he knew this was not how understanding worked, not for a boy of fourteen with no one to ask and no book of learning to consult even if he had known how to read one.\n\nHe gathered the flock and began the long walk back, choosing a different line down the slope than the one he had climbed, partly from habit, since a shepherd who always took the same path wore a visible track that any curious eye might follow, and partly because the lower route passed near a seep of good water where the goats could drink before the final descent to the terraces. The yearlings, tired now from the morning's climbing, fell into an easier rhythm, content to follow rather than dart ahead, and Luca let his mind wander loosely as he walked, turning over nothing in particular, simply glad for the ordinary motion of feet on familiar ground after the strangeness of what he had just seen again with his own eyes.\n\nBy the time the terraces came into view below, stepping down in their long stone-walled lines toward the glint of the river, the sun had passed well beyond its peak, though not so far that his absence would seem anything but the natural consequence of a longer grazing circuit, chosen, as far as anyone watching from the house might reasonably suppose, simply because the lower pastures had grown thin from weeks of steady browsing and a careful shepherd knew to range further when the grass demanded it.\n\nHe came down past the Dentis' cistern at an unhurried pace, nodding to old Dentis himself, who sat in the shade of his doorway mending a length of rope with hands gone slow and careful with age, and who lifted his chin in greeting without pausing his work.\n\n\"Long way round today,\" the old man observed, not quite a question, his eyes following the flock as it passed.\n\n\"Grass is thin below,\" Luca answered, which was true enough as far as it went, and old Dentis grunted and returned to his rope, satisfied, or at least unwilling to press further, and Luca walked on with the small relief of a boy who has told no lie and yet said nothing true enough to invite more questions.\n\nHis mother was at the well when he reached the lower lane, drawing water with two other women from the village, and she glanced up at his approach with the same measuring look she had given him the morning before, though today it held less sharpness and more simple tiredness, the look of a woman with too many ordinary cares to spend long wondering over one more.\n\n\"You took your time,\" she said, though without heat.\n\n\"The upper pasture had better grass,\" Luca said. \"I thought it worth the walk.\"\n\nShe studied him a moment longer, then seemed to decide that whatever she saw in his face required no further asking, and turned back to her water jar. \"Your father wants the south wall finished before dark,\" she said. \"Eat first. There's bread and the last of the cheese.\"\n\n\"Yes, Mamma,\" he said, and went on toward the house with the flock trailing behind him, the goats already turning of their own accord toward the pen where they would be shut in for the evening, and Luca found himself thinking, as he walked the last short stretch of lane, that he had managed the whole of it without once drawing the kind of notice he had spent so many days trying to avoid. A longer circuit, nothing more, a boy ranging further for better grass, exactly the sort of unremarkable thing a shepherd did three times in any given month without anyone troubling to ask why.\n\nHe did not know, walking those last few paces toward the pen with the low sun warm against his shoulders, whether he would be able to manage it again tomorrow, or the day after, or for however many days it took before the tear in the earth either healed itself into ordinariness or revealed some further truth he could not yet imagine. He knew only that he had found a way up that did not require vanishing twice in a single day from his own dooryard, a way that let him keep watch over the ridge without surrendering the quiet, careful ordinariness that had, until this week, been the whole shape of his life.\n\nIt would have to be enough, for now. He shut the goats into their pen, latched the gate, and went in to eat his bread and cheese before his father called him to the wall, carrying the image of the torn earth folded away somewhere behind his ribs alongside the monk's voice and the name of a Frankish king, three strange things borrowed from a single week that refused, no matter how he turned them, to settle into any shape he could yet make sense of.",
+      "usage": {
+        "actual_input_tokens": 19312,
+        "actual_output_tokens": 5923,
+        "cache_read_tokens": 0,
+        "cache_write_1h_tokens": 0,
+        "cache_write_5m_tokens": 0
+      }
+    },
+    "composition_quality_gate": {
+      "blockers": [
+        {
+          "code": "DETERMINISTIC_PROSE_FAILURE",
+          "measurement": 3619,
+          "message": "Word count is 3619; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "threshold": 4000
+        }
+      ],
+      "deterministic_metrics": {
+        "colons": {
+          "measurement": 1,
+          "message": "Colons count is 1; hard maximum is 3.",
+          "metric": "colons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 3
+        },
+        "ellipses": {
+          "measurement": 0,
+          "message": "Ellipses count is 0; hard maximum is 4.",
+          "metric": "ellipses",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 4
+        },
+        "em_dashes": {
+          "measurement": 0,
+          "message": "Em Dashes count is 0; hard maximum is 8.",
+          "metric": "em_dashes",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 8
+        },
+        "semicolons": {
+          "measurement": 0,
+          "message": "Semicolons count is 0; hard maximum is 15.",
+          "metric": "semicolons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 15
+        },
+        "word_count": {
+          "measurement": 3619,
+          "message": "Word count is 3619; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "passed": false,
+          "threshold": 4000
+        }
+      },
+      "passed": false,
+      "schema_version": "generation_quality_gate_v1",
+      "service": "primary45c-generation-quality-gate-v1",
+      "stop_reason": "end_turn"
+    },
+    "correction_manifest": {
+      "candidate_risk_passages": [
+        "Luca let his staff rest against a boulder and stood for a moment, catching his breath, looking out over the valley below where the terraces stepped down in their long familiar lines toward the river, and the roofs of the village sat small and gray amid their olive groves, and the road where the monk had stood lay empty now, a pale thread winding off toward the coast.",
+        "The ridge looked different in full daylight than it had in the gray hour before dawn when he had first found the torn ground, though Luca could not have said precisely how, only that yesterday's light had been thin and uncertain and today's was full and warm, falling without shadow across slopes that seemed, from this height, entirely unremarkable.",
+        "He thought, as he walked, of the two things that had not left him since the morning before, the monk's voice rising and cracking over the gathered villagers at the well, and the raw torn earth he had found afterward on the ridge, the roots thrust up pale and wet where they had no business showing themselves at all.",
+        "\"Grass is thin below,\" Luca answered, which was true enough as far as it went, and old Dentis grunted and returned to his rope, satisfied, or at least unwilling to press further, and Luca walked on with the small relief of a boy who has told no lie and yet said nothing true enough to invite more questions.",
+        "\"The upper pasture had better grass,\" Luca said.",
+        "\"Your father wants the south wall finished before dark,\" she said.",
+        "He shut the goats into their pen, latched the gate, and went in to eat his bread and cheese before his father called him to the wall, carrying the image of the torn earth folded away somewhere behind his ribs alongside the monk's voice and the name of a Frankish king, three strange things borrowed from a single week that refused, no matter how he turned them, to settle into any shape he could yet make sense of.",
+        "The ridge looked different in full daylight than it had in the gray hour before dawn when he had first found the torn ground, though Luca could not have said precisely how, only that yesterday's light had been thin and uncertain and today's was full and warm, falling without shadow across slopes that seemed, from this height, entirely unremarkable.",
+        "It occurred to him, as he walked, that he had never once asked anyone in the village how old the oak was, or whether anyone could remember a time before it stood where it stood.",
+        "His grandmother might have known, had she lived long enough to be asked, or old Dentis, who remembered three different lords claiming tribute over this valley in his lifetime and complained about all three with equal bitterness.",
+        "Luca had worked out the route three days earlier, pacing it alone in the gray hour before dawn with no flock at all, testing how long it took, how much of it could be seen from the house, how easily a boy might vanish into its folds and reappear again before anyone below had cause to wonder where he had gone.",
+        "When enough time had gone by that no one below could reasonably expect to see him, he rose, whistled the flock into motion again, and pushed on up the switchback trail toward the higher pasture.",
+        "He returned to the flock and set them moving again, working his way along the contour of the slope rather than straight up it, the way his father had taught him to spare the goats' legs on a long climb, and the oak grew larger by degrees against the sky, its canopy still heavy with late summer leaf, its trunk thick and dark and somehow, even from this distance, suggesting an age that made the whole business of kings and Franks and distant wars seem suddenly very small and very recent by comparison.",
+        "He worked methodically, counting heads again, nudging the yearlings away from a patch of nettles with the flat of his staff, and by the time he had the flock settled back into a loose grazing cluster nearer the font, the sun had climbed high enough that he judged it time to begin working his way back down, if he meant to reach home again at an hour that would not draw comment.",
+        "The yearlings, tired now from the morning's climbing, fell into an easier rhythm, content to follow rather than dart ahead, and Luca let his mind wander loosely as he walked, turning over nothing in particular, simply glad for the ordinary motion of feet on familiar ground after the strangeness of what he had just seen again with his own eyes.",
+        "A detour for the flock began the way most of Luca's mornings began, with the goats already restless before he had finished knotting the strap of his sandal, as though they could smell the direction he meant to take before he had chosen it himself.",
+        "The flock numbered eleven that season, counting the two yearlings who had not yet learned to keep from the brambles, and Luca moved among them with the ease of a boy who had done this work since he was old enough to walk a straight line.",
+        "The answer, he had decided, was that it could be done, so long as he was patient and did not rush the goats, and so long as he treated the whole business as what it appeared to be from any distance: an ordinary shepherd's circuit, longer than usual perhaps, but nothing that required explaining.",
+        "He worked methodically, counting heads again, nudging the yearlings away from a patch of nettles with the flat of his staff, and by the time he had the flock settled back into a loose grazing cluster nearer the font, the sun had climbed high enough that he judged it time to begin working his way back down, if he meant to reach home again at an hour that would not draw comment.",
+        "The yearlings, tired now from the morning's climbing, fell into an easier rhythm, content to follow rather than dart ahead, and Luca let his mind wander loosely as he walked, turning over nothing in particular, simply glad for the ordinary motion of feet on familiar ground after the strangeness of what he had just seen again with his own eyes.",
+        "The flock numbered eleven that season, counting the two yearlings who had not yet learned to keep from the brambles, and Luca moved among them with the ease of a boy who had done this work since he was old enough to walk a straight line.",
+        "The answer, he had decided, was that it could be done, so long as he was patient and did not rush the goats, and so long as he treated the whole business as what it appeared to be from any distance: an ordinary shepherd's circuit, longer than usual perhaps, but nothing that required explaining.",
+        "Luca kept them moving at a pace that let them graze without lingering, a skill his father had taught him years before without ever naming it as a skill, simply by walking beside him on these same slopes and showing him, through long afternoons of silence, how a flock could be herded without being driven, coaxed along by the shepherd's own unhurried rhythm more than by any shout or blow.",
+        "From here, the old oak at the edge of the ruined abbey was visible as a dark shape against the lighter green of the upper slope, perhaps half a league farther on, close enough that he could reach it and return before the sun grew too hot for the goats to want to keep climbing, far enough that the walk itself would use up a good portion of the morning, which was, after all, the entire point of choosing so long a circuit."
+      ],
+      "deterministic_failures": {
+        "word_count": {
+          "actual": 3619,
+          "minimum": 4000,
+          "operator": "minimum",
+          "required_action": "Word count is 3619; minimum is 4000.",
+          "required_additional_words": 381,
+          "threshold": 4000
+        }
+      },
+      "instructions": [
+        "Correct every deterministic failure to its stated bound.",
+        "Do not introduce a new failure in any passing_deterministic_metrics entry; preserve every stated passing bound.",
+        "Resolve each risk passage against the governing canon/reveal restriction; remove or rewrite it when unauthorized.",
+        "Verify every rule-specific requirement against the edited draft, including events, participants, locations, POV, and reveal boundaries.",
+        "Treat every provider-safe constraint as a hard current-chapter requirement, including instructions that prior beats are already established.",
+        "Do not satisfy word-count repairs by recapping, replaying, or re-explaining established material.",
+        "Preserve authorized facts, event sequence, POV, participants, locations, and required beats."
+      ],
+      "passing_deterministic_metrics": {
+        "colons": {
+          "actual": 1,
+          "operator": "hard_maximum",
+          "required_action": "Colons already passes and must remain within its passing bound after editing.",
+          "threshold": 3
+        },
+        "ellipses": {
+          "actual": 0,
+          "operator": "hard_maximum",
+          "required_action": "Ellipses already passes and must remain within its passing bound after editing.",
+          "threshold": 4
+        },
+        "em_dashes": {
+          "actual": 0,
+          "operator": "hard_maximum",
+          "required_action": "Em Dashes already passes and must remain within its passing bound after editing.",
+          "threshold": 8
+        },
+        "semicolons": {
+          "actual": 0,
+          "operator": "hard_maximum",
+          "required_action": "Semicolons already passes and must remain within its passing bound after editing.",
+          "threshold": 15
+        }
+      },
+      "rule_specific_corrections": [
+        {
+          "entity": "Luca",
+          "governing_rule": "Keep Luca the first guardian. Until the pact use the monk’s public appearance. Preserve the Book 1 disclosure sequence.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Keep Luca the first guardian. Until the pact use the monk’s public appearance. Preserve the Book 1 disclosure sequence.",
+          "risk_passages": [
+            {
+              "context_end_offset": 5600,
+              "context_start_offset": 5231,
+              "deterministic_violation": false,
+              "end_offset": 5600,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Luca let his staff rest against a boulder and stood for a moment, catching his breath, looking out over the valley below where the terraces stepped down in their long familiar lines toward the river, and the roofs of the village sat small and gray amid their olive groves, and the road where the monk had stood lay empty now, a pale thread winding off toward the coast.",
+              "matched_text": "luca monk",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.restriction.3483c7976fca6980",
+              "start_offset": 5231
+            },
+            {
+              "context_end_offset": 6698,
+              "context_start_offset": 6348,
+              "deterministic_violation": false,
+              "end_offset": 6698,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "The ridge looked different in full daylight than it had in the gray hour before dawn when he had first found the torn ground, though Luca could not have said precisely how, only that yesterday's light had been thin and uncertain and today's was full and warm, falling without shadow across slopes that seemed, from this height, entirely unremarkable.",
+              "matched_text": "first luca",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.restriction.3483c7976fca6980",
+              "start_offset": 6348
+            }
+          ],
+          "rule_id": "chapter.restriction.3483c7976fca6980",
+          "rule_type": "CHAPTER_RESTRICTION"
+        },
+        {
+          "entity": "Unresolved subject",
+          "governing_rule": "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+          "risk_passages": [
+            {
+              "context_end_offset": 4188,
+              "context_start_offset": 3872,
+              "deterministic_violation": true,
+              "end_offset": 4188,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "He thought, as he walked, of the two things that had not left him since the morning before, the monk's voice rising and cracking over the gathered villagers at the well, and the raw torn earth he had found afterward on the ridge, the roots thrust up pale and wet where they had no business showing themselves at all.",
+              "matched_text": "",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 3872
+            },
+            {
+              "context_end_offset": 17182,
+              "context_start_offset": 16875,
+              "deterministic_violation": true,
+              "end_offset": 17182,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "\"Grass is thin below,\" Luca answered, which was true enough as far as it went, and old Dentis grunted and returned to his rope, satisfied, or at least unwilling to press further, and Luca walked on with the small relief of a boy who has told no lie and yet said nothing true enough to invite more questions.",
+              "matched_text": "answered",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 16875
+            },
+            {
+              "context_end_offset": 17652,
+              "context_start_offset": 17604,
+              "deterministic_violation": true,
+              "end_offset": 17652,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "\"The upper pasture had better grass,\" Luca said.",
+              "matched_text": "said",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 17604
+            },
+            {
+              "context_end_offset": 17902,
+              "context_start_offset": 17836,
+              "deterministic_violation": true,
+              "end_offset": 17902,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "\"Your father wants the south wall finished before dark,\" she said.",
+              "matched_text": "said",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 17836
+            },
+            {
+              "context_end_offset": 19608,
+              "context_start_offset": 19194,
+              "deterministic_violation": true,
+              "end_offset": 19608,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "He shut the goats into their pen, latched the gate, and went in to eat his bread and cheese before his father called him to the wall, carrying the image of the torn earth folded away somewhere behind his ribs alongside the monk's voice and the name of a Frankish king, three strange things borrowed from a single week that refused, no matter how he turned them, to settle into any shape he could yet make sense of.",
+              "matched_text": "called",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 19194
+            },
+            {
+              "context_end_offset": 6698,
+              "context_start_offset": 6348,
+              "deterministic_violation": false,
+              "end_offset": 6698,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "The ridge looked different in full daylight than it had in the gray hour before dawn when he had first found the torn ground, though Luca could not have said precisely how, only that yesterday's light had been thin and uncertain and today's was full and warm, falling without shadow across slopes that seemed, from this height, entirely unremarkable.",
+              "matched_text": "said",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 6348
+            },
+            {
+              "context_end_offset": 7724,
+              "context_start_offset": 7547,
+              "deterministic_violation": false,
+              "end_offset": 7724,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "It occurred to him, as he walked, that he had never once asked anyone in the village how old the oak was, or whether anyone could remember a time before it stood where it stood.",
+              "matched_text": "asked",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 7547
+            },
+            {
+              "context_end_offset": 7953,
+              "context_start_offset": 7725,
+              "deterministic_violation": false,
+              "end_offset": 7953,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "His grandmother might have known, had she lived long enough to be asked, or old Dentis, who remembered three different lords claiming tribute over this valley in his lifetime and complained about all three with equal bitterness.",
+              "matched_text": "asked",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 7725
+            }
+          ],
+          "rule_id": "chapter.restriction.a76d9acf97a832f5",
+          "rule_type": "CHAPTER_RESTRICTION"
+        },
+        {
+          "entity": "Luca",
+          "governing_rule": "Open with 'A detour for the flock' as an immediate scene. Luca walks a longer ordinary grazing\ncircuit; he can reach the slope without repeatedly disappearing from home. Keep the opening in the\nactive guardian's present experience and move into explanation only after a concrete action,\nobservation, or interruption.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Open with 'A detour for the flock' as an immediate scene. Luca walks a longer ordinary grazing\ncircuit; he can reach the slope without repeatedly disappearing from home. Keep the opening in the\nactive guardian's present experience and move into explanation only after a concrete action,\nobservation, or interruption.",
+          "risk_passages": [
+            {
+              "context_end_offset": 2022,
+              "context_start_offset": 1712,
+              "deterministic_violation": true,
+              "end_offset": 2022,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Luca had worked out the route three days earlier, pacing it alone in the gray hour before dawn with no flock at all, testing how long it took, how much of it could be seen from the house, how easily a boy might vanish into its folds and reappear again before anyone below had cause to wonder where he had gone.",
+              "matched_text": "flock into luca",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.967bc382421b0ac8",
+              "start_offset": 1712
+            },
+            {
+              "context_end_offset": 3212,
+              "context_start_offset": 3018,
+              "deterministic_violation": true,
+              "end_offset": 3212,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "When enough time had gone by that no one below could reasonably expect to see him, he rose, whistled the flock into motion again, and pushed on up the switchback trail toward the higher pasture.",
+              "matched_text": "flock into",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.967bc382421b0ac8",
+              "start_offset": 3018
+            },
+            {
+              "context_end_offset": 7545,
+              "context_start_offset": 7042,
+              "deterministic_violation": true,
+              "end_offset": 7545,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "He returned to the flock and set them moving again, working his way along the contour of the slope rather than straight up it, the way his father had taught him to spare the goats' legs on a long climb, and the oak grew larger by degrees against the sky, its canopy still heavy with late summer leaf, its trunk thick and dark and somehow, even from this distance, suggesting an age that made the whole business of kings and Franks and distant wars seem suddenly very small and very recent by comparison.",
+              "matched_text": "flock slope",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.967bc382421b0ac8",
+              "start_offset": 7042
+            },
+            {
+              "context_end_offset": 14840,
+              "context_start_offset": 14461,
+              "deterministic_violation": true,
+              "end_offset": 14840,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "He worked methodically, counting heads again, nudging the yearlings away from a patch of nettles with the flat of his staff, and by the time he had the flock settled back into a loose grazing cluster nearer the font, the sun had climbed high enough that he judged it time to begin working his way back down, if he meant to reach home again at an hour that would not draw comment.",
+              "matched_text": "flock grazing home into reach",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.967bc382421b0ac8",
+              "start_offset": 14461
+            },
+            {
+              "context_end_offset": 15997,
+              "context_start_offset": 15652,
+              "deterministic_violation": true,
+              "end_offset": 15997,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "The yearlings, tired now from the morning's climbing, fell into an easier rhythm, content to follow rather than dart ahead, and Luca let his mind wander loosely as he walked, turning over nothing in particular, simply glad for the ordinary motion of feet on familiar ground after the strangeness of what he had just seen again with his own eyes.",
+              "matched_text": "after into luca ordinary",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.967bc382421b0ac8",
+              "start_offset": 15652
+            },
+            {
+              "context_end_offset": 247,
+              "context_start_offset": 0,
+              "deterministic_violation": false,
+              "end_offset": 247,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "A detour for the flock began the way most of Luca's mornings began, with the goats already restless before he had finished knotting the strap of his sandal, as though they could smell the direction he meant to take before he had chosen it himself.",
+              "matched_text": "detour flock luca",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.967bc382421b0ac8",
+              "start_offset": 0
+            },
+            {
+              "context_end_offset": 872,
+              "context_start_offset": 635,
+              "deterministic_violation": false,
+              "end_offset": 872,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "The flock numbered eleven that season, counting the two yearlings who had not yet learned to keep from the brambles, and Luca moved among them with the ease of a boy who had done this work since he was old enough to walk a straight line.",
+              "matched_text": "flock luca walk",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.967bc382421b0ac8",
+              "start_offset": 635
+            },
+            {
+              "context_end_offset": 2319,
+              "context_start_offset": 2024,
+              "deterministic_violation": false,
+              "end_offset": 2319,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "The answer, he had decided, was that it could be done, so long as he was patient and did not rush the goats, and so long as he treated the whole business as what it appeared to be from any distance: an ordinary shepherd's circuit, longer than usual perhaps, but nothing that required explaining.",
+              "matched_text": "circuit longer ordinary",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.967bc382421b0ac8",
+              "start_offset": 2024
+            }
+          ],
+          "rule_id": "chapter.kickoff.967bc382421b0ac8",
+          "rule_type": "CHAPTER_KICKOFF_REQUIREMENT"
+        },
+        {
+          "entity": "Luca",
+          "governing_rule": "Luca walks a longer ordinary grazing circuit; he can reach the slope without repeatedly\ndisappearing from home.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Luca walks a longer ordinary grazing circuit; he can reach the slope without repeatedly\ndisappearing from home.",
+          "risk_passages": [
+            {
+              "context_end_offset": 14840,
+              "context_start_offset": 14461,
+              "deterministic_violation": true,
+              "end_offset": 14840,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "He worked methodically, counting heads again, nudging the yearlings away from a patch of nettles with the flat of his staff, and by the time he had the flock settled back into a loose grazing cluster nearer the font, the sun had climbed high enough that he judged it time to begin working his way back down, if he meant to reach home again at an hour that would not draw comment.",
+              "matched_text": "grazing home reach",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.bae068569020da99",
+              "start_offset": 14461
+            },
+            {
+              "context_end_offset": 15997,
+              "context_start_offset": 15652,
+              "deterministic_violation": true,
+              "end_offset": 15997,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "The yearlings, tired now from the morning's climbing, fell into an easier rhythm, content to follow rather than dart ahead, and Luca let his mind wander loosely as he walked, turning over nothing in particular, simply glad for the ordinary motion of feet on familiar ground after the strangeness of what he had just seen again with his own eyes.",
+              "matched_text": "luca ordinary",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.bae068569020da99",
+              "start_offset": 15652
+            },
+            {
+              "context_end_offset": 872,
+              "context_start_offset": 635,
+              "deterministic_violation": false,
+              "end_offset": 872,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "The flock numbered eleven that season, counting the two yearlings who had not yet learned to keep from the brambles, and Luca moved among them with the ease of a boy who had done this work since he was old enough to walk a straight line.",
+              "matched_text": "luca walk",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.bae068569020da99",
+              "start_offset": 635
+            },
+            {
+              "context_end_offset": 2319,
+              "context_start_offset": 2024,
+              "deterministic_violation": false,
+              "end_offset": 2319,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "The answer, he had decided, was that it could be done, so long as he was patient and did not rush the goats, and so long as he treated the whole business as what it appeared to be from any distance: an ordinary shepherd's circuit, longer than usual perhaps, but nothing that required explaining.",
+              "matched_text": "circuit longer ordinary",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.bae068569020da99",
+              "start_offset": 2024
+            },
+            {
+              "context_end_offset": 3870,
+              "context_start_offset": 3481,
+              "deterministic_violation": false,
+              "end_offset": 3870,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Luca kept them moving at a pace that let them graze without lingering, a skill his father had taught him years before without ever naming it as a skill, simply by walking beside him on these same slopes and showing him, through long afternoons of silence, how a flock could be herded without being driven, coaxed along by the shepherd's own unhurried rhythm more than by any shout or blow.",
+              "matched_text": "luca slope without",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.bae068569020da99",
+              "start_offset": 3481
+            },
+            {
+              "context_end_offset": 6025,
+              "context_start_offset": 5602,
+              "deterministic_violation": false,
+              "end_offset": 6025,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "From here, the old oak at the edge of the ruined abbey was visible as a dark shape against the lighter green of the upper slope, perhaps half a league farther on, close enough that he could reach it and return before the sun grew too hot for the goats to want to keep climbing, far enough that the walk itself would use up a good portion of the morning, which was, after all, the entire point of choosing so long a circuit.",
+              "matched_text": "circuit reach slope walk",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.bae068569020da99",
+              "start_offset": 5602
+            },
+            {
+              "context_end_offset": 6698,
+              "context_start_offset": 6348,
+              "deterministic_violation": false,
+              "end_offset": 6698,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "The ridge looked different in full daylight than it had in the gray hour before dawn when he had first found the torn ground, though Luca could not have said precisely how, only that yesterday's light had been thin and uncertain and today's was full and warm, falling without shadow across slopes that seemed, from this height, entirely unremarkable.",
+              "matched_text": "luca slope without",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.bae068569020da99",
+              "start_offset": 6348
+            },
+            {
+              "context_end_offset": 8316,
+              "context_start_offset": 7954,
+              "deterministic_violation": false,
+              "end_offset": 8316,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "But Luca had never thought to ask, because the oak had always simply been there, a fixed point in a landscape that otherwise shifted constantly with harvests and seasons and the small quiet griefs of a mountain village, and it had not occurred to him until yesterday morning that a thing could be fixed for so long and then, without warning, not be fixed at all.",
+              "matched_text": "luca without",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.bae068569020da99",
+              "start_offset": 7954
+            }
+          ],
+          "rule_id": "chapter.objective.bae068569020da99",
+          "rule_type": "CHAPTER_OBJECTIVE_REQUIREMENT"
+        }
+      ],
+      "rule_specific_requirements": [
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm every ellipsis in the current prose is narratively justified.",
+          "rule_id": "prose.ellipses.narrative_justification",
+          "rule_type": "PROSE_NARRATIVE_JUSTIFICATION",
+          "source_type": "PROSE_RULEBOOK"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the current prose satisfies the rulebook simile limit. Simile identification is not treated as deterministic.",
+          "rule_id": "prose.similes.hard_maximum",
+          "rule_type": "PROSE_HEURISTIC_METRIC",
+          "source_type": "PROSE_RULEBOOK"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Keep Luca the first guardian. Until the pact use the monk’s public appearance. Preserve the Book 1 disclosure sequence.",
+          "rule_id": "chapter.restriction.3483c7976fca6980",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Do not advance the next scheduled reveal or introduce a different protected disclosure.",
+          "rule_id": "chapter.restriction.24ab65ef234c85f2",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Do not present inherited knowledge as a new discovery.",
+          "rule_id": "chapter.restriction.96b444dc73b8228a",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+          "rule_id": "chapter.restriction.a76d9acf97a832f5",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Preserve fixed historical outcomes and give characters only knowledge available through the selected scene.",
+          "rule_id": "chapter.restriction.deef82ec3e2f42f6",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Open with 'A detour for the flock' as an immediate scene. Luca walks a longer ordinary grazing\ncircuit; he can reach the slope without repeatedly disappearing from home. Keep the opening in the\nactive guardian's present experience and move into explanation only after a concrete action,\nobservation, or interruption.",
+          "rule_id": "chapter.kickoff.967bc382421b0ac8",
+          "rule_type": "CHAPTER_KICKOFF_REQUIREMENT",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Luca walks a longer ordinary grazing circuit; he can reach the slope without repeatedly\ndisappearing from home.",
+          "rule_id": "chapter.objective.bae068569020da99",
+          "rule_type": "CHAPTER_OBJECTIVE_REQUIREMENT",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.",
+          "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Farovald's exact full lifespan or final-series fate before Book 11.",
+          "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.",
+          "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus.",
+          "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm required chapter participants are represented according to the Chapter Execution Contract.",
+          "rule_id": "chapter.execution.required_participants",
+          "rule_type": "REQUIRED_PARTICIPANTS",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the chapter remains within the selected parent location; surrounding settings inherit that parent unless the prose explicitly moves elsewhere.",
+          "rule_id": "chapter.execution.required_locations",
+          "rule_type": "REQUIRED_LOCATIONS",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the current prose follows the configured POV contract, including authorized interior access and head-hopping limits.",
+          "rule_id": "chapter.execution.pov_contract",
+          "rule_type": "POV_CONTRACT",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        }
+      ],
+      "schema_version": "h5_pass1_correction_manifest_v1",
+      "sha256": "343b3dd499cd35ccf7335d8bc9704c577b28feb0de3e24ec7a812d333eeac9ff",
+      "target_output": {
+        "content_type": "text/plain",
+        "estimated_output_tokens": 5720,
+        "hard_maximum_words": 0,
+        "output_policy_version": "project_word_minimum_with_preferred_guidance_and_x2_10_safety_v4",
+        "preferred_maximum_words": 4200,
+        "project_target_words": 4000,
+        "prose_goal_words": 4000,
+        "prose_rulebook_minimum_words": 4000,
+        "requested_output_token_ceiling": 12012,
+        "word_count_contract": {
+          "estimated_tokens_at_hard_maximum": 5720,
+          "hard_maximum_words": 0,
+          "minimum_words": 4000,
+          "output_capacity_words": 4400,
+          "policy_version": "project_word_minimum_with_preferred_guidance_and_x2_10_safety_v4",
+          "preferred_maximum_words": 4200,
+          "requested_output_token_ceiling": 12012,
+          "target_words": 4000
+        }
+      }
+    },
+    "editorial_pass": {
+      "provider_request_id": "msg_011Ci2FLuwsAU9iaBbgaTrR7",
+      "provider_status": "completed",
+      "received_at": "2026-12-14T20:28:10.386639Z",
+      "returned_model_id": "claude-sonnet-5",
+      "role": "editorial",
+      "sha256": "11573591fae90510b3074cc22dd2fda72c5b13f35446a673da338ffb714097ba",
+      "stop_reason": "end_turn",
+      "text": "A detour for the flock began the way most of Luca's mornings began, with the goats already restless before he had finished knotting the strap of his sandal, as though they could smell the direction he meant to take before he had chosen it himself. He let them pick their own pace down through the dooryard and out past the low wall where his mother's mended wool still sat drying in its basket from the day before, and he did not look back to see whether she watched him go. He had learned, these past weeks, that looking back invited questions, and questions were the one thing he could not afford to carry up the mountain with him.\n\nEleven goats that season, counting the two yearlings who had not yet learned to keep from the brambles. Luca moved among them with the ease of a boy who had done this work since he was old enough to walk a straight line. He carried his staff loosely in one hand and a twist of bread in the other, already half eaten, and he whistled low through his teeth to turn the lead nanny away from the terrace wall and up toward the old drover's path that climbed along the eastern shoulder of the ridge.\n\nIt was a longer way than the path his father expected him to take, the one that curved gently behind the Dentis' cistern and brought the goats to graze within easy sight of the lower fields. This path instead rose steadily through a stand of chestnut and scrub oak, switching back twice before it opened onto the high pasture where the grass grew thin and sweet among the limestone outcrops. From there, if a boy knew where to look, the whole shoulder of the ridge lay visible all the way up to the place where the old oak stood at the edge of the abbey ruin. It was simply a wider circuit than usual, the kind any shepherd might choose when the lower grass had been cropped too close, long enough to use up a morning, ordinary enough that no one watching from the house below would think twice about the hour of his return.\n\nHe let the goats browse along the lower switchback for a good while, more time than they needed, because from here the slope above the olive terraces was still in sight of the house, and a boy who vanished too quickly from view was a boy inviting his mother to climb halfway up the mountain after him with a basket on her hip and sharp words ready in her mouth. He crouched on a flat stone and ate the rest of his bread, watching the yearlings butt heads over a patch of clover, and let the morning pass the way mornings were meant to pass, slow and unremarkable, the sun climbing by degrees over the eastern ridge and warming the limestone beneath him until it was almost pleasant to sit still.\n\nWhen the sun had climbed high enough that no one below could reasonably expect to see him, he stood, clicked his tongue twice, and pushed the goats on up the switchback trail toward the higher pasture.\n\nThey went easily enough once they understood the direction, falling into their loose straggling line with the old nanny at the front and the yearlings trailing and darting at the rear, nipping at low branches and startling at nothing in the way young goats did. Luca kept them at a pace that let them graze without lingering, a skill his father had taught him years before without ever naming it as a skill, simply by walking beside him on these same slopes through long afternoons of silence, showing him how a flock could be coaxed along by a shepherd's own unhurried rhythm rather than driven by shout or blow.\n\nThe torn earth on the ridge sat behind his thoughts the whole climb, patient as a stone in his shoe. He had turned it over so many times in the hours since dawn that it had begun to feel smooth from handling, its edges worn soft even as its weight stayed exactly the same. The roots thrust up pale and wet where no roots had business showing themselves. He wanted, more than anything, simply to see the place again. Not to understand it. Understanding felt too large a thing to reach for, and he did not know where he would even begin reaching. He wanted only to stand over the torn ground a second time, in daylight, without the press of villagers behind him or his mother's eyes measuring the hour, and confirm for himself that he had not imagined the freshness of the soil, the particular dampness of it beneath a crust gone dry, as though whatever had disturbed the earth there had done it only hours before he came upon it, not weeks.\n\nThe higher pasture opened before him at last as the trail crested a shoulder of bare rock, and the goats spread out across it with the loose contentment of animals who had found grass worth the climb. Luca set his staff against a boulder and stood a moment, catching his breath. Below him the terraces stepped down in their long familiar lines toward the river. The roofs of the village sat small and gray amid their olive groves. The coast road lay empty now, a pale thread winding off past the fields where, the morning before, a traveling monk had stood before the gathered villagers at the well, his voice rising and cracking as he spoke of a king beyond the mountains and the armies that king moved without asking leave of the lands he crossed.\n\nFrom here the old oak at the edge of the ruined abbey showed as a dark shape against the lighter green of the upper slope, perhaps half a league farther on. Close enough that he could reach it and return before the sun grew too hot for the goats to want to keep climbing. Far enough that the walk itself would use up a good portion of the morning, which was, after all, the entire point of so long a circuit.\n\nHe counted the goats with a glance, out of habit more than worry, and satisfied that none had strayed, he let them settle into their grazing and climbed a little further up the rock shoulder alone, to where he could see the oak more clearly and judge the distance left to cover.\n\nYesterday's light had been thin and gray, the hour before dawn when he first found the torn ground. Today the sun fell full and warm without shadow across slopes that looked, from this height, entirely unremarkable. Olive-skinned stone. Pale grass cropped close by generations of goats. The dark fringe of chestnut trees further down where the soil ran deeper. Nothing in the shape of the land suggested that anything beneath it might be capable of movement. And yet he had seen what he had seen, and no amount of ordinary daylight could unmake that.\n\nHe went back to the flock and set them moving again, working along the contour of the slope rather than straight up it, the way his father had taught him to spare the goats' legs on a long climb. The oak grew larger by degrees against the sky, its canopy still heavy with late summer leaf, its trunk thick and dark, suggesting even from this distance an age that made the business of kings and Franks and distant wars seem suddenly very small and very recent by comparison.\n\nHe had never once asked anyone in the village how old the oak was, or whether anyone could remember a time before it stood where it stood. His grandmother might have known, had she lived long enough to be asked, or old Dentis, who remembered three different lords claiming tribute over this valley in his lifetime and complained about all three with equal bitterness. But it had never seemed a question worth asking, because the oak had always simply been there, a fixed point in a landscape that otherwise shifted constantly with harvests and seasons and the small quiet griefs of a mountain village. It had not occurred to him until the morning before that a thing could be fixed for so long and then, without warning, not be fixed at all.\n\nThe goats grew harder to manage as the slope steepened near the ruin, the yearlings especially, who kept breaking from the line to investigate tumbled blocks of old masonry half sunk into the grass, the remnants of some wall or cistern long since fallen in on itself. Luca whistled them back twice, and the second time he used his staff to turn the smaller of the two yearlings bodily away from a gap in the stones where she seemed determined to wedge herself, earning an aggrieved bleat for his trouble.\n\n\"You'll break a leg in there,\" he told her, not unkindly, \"and then what good will you be to anyone.\" She shook her head at him and trotted off to rejoin the others as though the whole exchange had been her idea from the start.\n\nHe smiled despite himself, the small foolish private smile of a boy alone on a mountainside with no one to see it, and pushed on toward the oak.\n\nThe abbey ruin looked exactly as it had every other time he had come here to pray. The low broken walls were furred with moss, the apse open to the sky where its roof had fallen in some lifetime before his grandfather's, the old stone font still standing near what had once been the entrance, cracked but upright, holding a shallow pool of rainwater gone green at its edges. He left the goats to graze among the fallen stones, where enough grass grew through the cracks to keep them occupied a good while, and walked past the font toward the tree line where he had found the torn earth.\n\nHe had marked the spot with more care than he usually gave to anything, noting the lean of a stunted pine, the way a low outcrop of pale rock ran just beneath it like a spine under the soil. He found the pine easily enough and followed the outcrop until it brought him to the place, and there it was again, exactly as he had left it.\n\nIf anything it looked worse in full daylight. The torn ground stretched wider than he remembered, a long ragged seam running between two of the largest roots of the oak where the earth had lifted and folded back on itself like a blanket thrown aside by a sleeper, exposing a darker soil beneath that had not seen sun in longer than Luca could guess. The roots themselves, thick as a man's arm in places, lay displaced and strange against the ground, bent at angles that roots ought not to bend, as though something enormous beneath them had simply turned itself over in its sleep and let them fall where they may.\n\nLuca crouched at the edge of the torn ground and touched the soil with two fingers. Dry now, the dampness of the morning before baked away by a full day's sun, but the freshness of the tear remained all the same. No grass had begun creeping back across the exposed earth. No insects had made their homes yet in the new hollows between the roots. Whatever had happened here had happened recently, and had not happened again since, at least not that he could see, and he was not sure whether that stillness comforted him or deepened the unease sitting low behind his ribs.\n\nHe straightened and walked the length of the tear, perhaps four long paces, studying the pattern of it as he went. It was not the kind of disturbance a boar might make rooting for grubs, too deep and too deliberate for that, nor the work of a landslip, since the ground around it showed none of the slumping or cracking that usually followed heavy rain. It looked, if he let himself say the word even silently to himself, as though the oak itself had shifted its footing, drawn its roots in and set them down again some small distance from where they had rested before, the way a man might shift his weight from one leg to the other after standing too long in one place.\n\nA tree could not do that. Luca knew this as surely as he knew his own name, the way a boy knows the sun rises in the east without needing anyone to explain the reason for it. And yet here was the evidence laid out before him in dry torn earth and displaced roots thick as a man's arm, patient and ordinary in the full light of morning, offering him no explanation at all beyond its own stubborn existence.\n\nHe stood a long while without moving, the sun warm on the back of his neck, the distant bleating of his goats drifting up from among the fallen stones of the ruin. The longer he looked at the tear in the earth, the less afraid of it he felt and the more simply bewildered, as though his fear had worn itself thin from so much carrying and left behind only a kind of raw, patient curiosity.\n\n\"What are you,\" he said quietly, to the oak, feeling foolish even as the words left him, because trees gave no answer, and boys who spoke to trees on empty mountainsides were the kind of boys people in the village already half suspected him of being, strange and solitary and too given to wandering off alone with his thoughts. No one was here to hear him say it, and the oak gave no answer regardless, standing exactly as it had always stood, its canopy stirring faintly in a breeze too slight to reach the ground where he stood, its vast trunk rising dark and unreadable into branches that blotted out a wide swath of sky.\n\nThere was something almost comic, he thought, in standing here troubled in equal measure by a distant king he would never see and a tree he could touch with his own hand, as though the whole world had conspired this week to teach him that nothing, however settled it seemed, could be entirely trusted to stay where it was put.\n\nThe goats had wandered further than he liked while he stood lost in thought. He roused himself with a small shake, the way a man shakes off sleep, and went to gather two that had strayed toward a stand of brambles at the ruin's far edge. He counted heads again, nudged the yearlings away from a patch of nettles with the flat of his staff, and settled the flock back into a loose grazing cluster nearer the font. The sun had climbed high enough by then that it was time to start down, if he meant to reach home at an hour that would not draw comment.\n\nBefore he turned to go he let himself have one last look at the tear in the earth, fixing it in memory with the same deliberate care he had given it the morning before, though he knew that committing a thing to memory was not the same as understanding it, not for a boy of fourteen with no one to ask and no book of learning to consult even had he known how to read one.\n\nHe gathered the flock and began the walk back, choosing a different line down the slope than the one he had climbed, partly from habit, since a shepherd who always took the same path wore a visible track that any curious eye might follow, and partly because the lower route passed near a seep of good water where the goats could drink before the final descent to the terraces. The yearlings, tired now, fell into an easier rhythm, following rather than darting ahead, and the walk down felt plain and good under his feet, the ordinary weight of ordinary ground.\n\nBy the time the terraces came into view below, stepping down in their long stone-walled lines toward the glint of the river, the sun had passed well beyond its peak, though not so far that his absence would seem anything but the natural consequence of a longer grazing circuit. A careful shepherd knew to range further when the lower grass had thinned, and no one watching from the house would think it strange.\n\nHe came down past the Dentis' cistern at an unhurried pace, nodding to old Dentis himself, who sat in the shade of his doorway mending a length of rope with hands gone slow and careful with age, and who lifted his chin in greeting without pausing his work.\n\n\"Long way round today,\" the old man observed, not quite a question, his eyes following the flock as it passed.\n\n\"Grass is thin below.\" It was true enough as far as it went. Old Dentis grunted and returned to his rope, satisfied, or at least unwilling to press further, and Luca walked on with the small relief of a boy who has told no lie and yet said nothing true enough to invite more questions.\n\nHis mother was at the well when he reached the lower lane, drawing water with two other women from the village. She glanced up at his approach with the same measuring look she had given him the morning before, though today it held less sharpness and more plain tiredness, the look of a woman with too many ordinary cares to spend long wondering over one more.\n\n\"You took your time,\" she said, though without heat.\n\n\"The upper pasture had better grass. I thought it worth the walk.\"\n\nShe studied him a moment longer, then seemed to decide that whatever she saw in his face required no further asking, and turned back to her water jar. \"Your father wants the south wall finished before dark. Eat first. There's bread and the last of the cheese.\"\n\n\"Yes, Mamma.\" He went on toward the house with the flock trailing behind him, the goats already turning of their own accord toward the pen where they would be shut in for the evening. He found himself thinking, in the last short stretch of lane, that he had managed the whole of it without once drawing the kind of notice he had spent so many days trying to avoid. A longer circuit, nothing more, a boy ranging further for better grass, exactly the sort of unremarkable thing a shepherd did three times in any given month without anyone troubling to ask why.\n\nHe did not know whether he could manage it again tomorrow, or the day after, or for however many days it took before the tear in the earth either healed itself into ordinariness or showed him some further truth he could not yet imagine. He knew only that he had found a way up the ridge that did not require vanishing twice in a single day from his own dooryard, a way that let him keep watch without surrendering the quiet, careful ordinariness that had, until this week, been the whole shape of his life.\n\nIt would have to be enough, for now. He shut the goats into their pen and latched the gate, and went in to eat his bread and cheese before his father would want him at the wall. The torn earth stayed folded away somewhere behind his ribs, alongside the monk's cracked voice at the well and the name of a Frankish king carried down from beyond the mountains, three strange things out of a single week that refused, no matter how he turned them over, to settle into any shape he could yet make sense of. He ate slowly, listening to the goats shift and complain in their pen, and thought that whatever came next would have to come on its own time, the way the tear in the earth had come, without asking whether a boy was ready for it.",
+      "usage": {
+        "actual_input_tokens": 31746,
+        "actual_output_tokens": 5503,
+        "cache_read_tokens": 0,
+        "cache_write_1h_tokens": 0,
+        "cache_write_5m_tokens": 0
+      }
+    },
+    "editorial_quality_gate": {
+      "blockers": [
+        {
+          "code": "DETERMINISTIC_PROSE_FAILURE",
+          "measurement": 3363,
+          "message": "Word count is 3363; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "threshold": 4000
+        }
+      ],
+      "deterministic_metrics": {
+        "colons": {
+          "measurement": 0,
+          "message": "Colons count is 0; hard maximum is 3.",
+          "metric": "colons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 3
+        },
+        "ellipses": {
+          "measurement": 0,
+          "message": "Ellipses count is 0; hard maximum is 4.",
+          "metric": "ellipses",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 4
+        },
+        "em_dashes": {
+          "measurement": 0,
+          "message": "Em Dashes count is 0; hard maximum is 8.",
+          "metric": "em_dashes",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 8
+        },
+        "semicolons": {
+          "measurement": 0,
+          "message": "Semicolons count is 0; hard maximum is 15.",
+          "metric": "semicolons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 15
+        },
+        "word_count": {
+          "measurement": 3363,
+          "message": "Word count is 3363; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "passed": false,
+          "threshold": 4000
+        }
+      },
+      "passed": false,
+      "schema_version": "generation_quality_gate_v1",
+      "service": "primary45c-generation-quality-gate-v1",
+      "stop_reason": "end_turn"
+    },
+    "editorial_request": {
+      "composition_sha256": "5bdd3476e3fb3ee5c26067273ae9c43c165cb795cb302b63f7ebbb811f54e014",
+      "correction_manifest_sha256": "343b3dd499cd35ccf7335d8bc9704c577b28feb0de3e24ec7a812d333eeac9ff",
+      "prompt_sha256": "427e3da58013e2dd20a4f511e6dc843798dc3ef6e7a31ccf3bcf1a5d2c720a8a",
+      "system_sha256": "492bfb7b208559ccf6b1652603790b6f214891892635d638822c84d9fad9ffe5"
+    },
+    "editorial_status": "incomplete",
+    "final_selection": {
+      "additional_provider_call_started": true,
+      "reason": "word_count_repair_exhausted",
+      "selected_pass": "word_count_repair"
+    },
+    "schema_version": "h5_two_pass_editorial_v1",
+    "word_count_repair_pass": {
+      "provider_request_id": "msg_011Ci2FQ3LCcKQSuQeHdYPAh",
+      "provider_status": "completed",
+      "received_at": "2026-12-14T20:28:59.278297Z",
+      "returned_model_id": "claude-sonnet-5",
+      "role": "word_count_repair",
+      "sha256": "7cee874049c9af93baef7dcaa902f2efd8a58ec4c0fda6b3b65e727d863c18ed",
+      "stop_reason": "end_turn",
+      "text": "A detour for the flock began the way most of Luca's mornings began, with the goats already restless before he had finished knotting the strap of his sandal, as though they could smell the direction he meant to take before he had chosen it himself. He let them pick their own pace down through the dooryard and out past the low wall where his mother's mended wool still sat drying in its basket from the day before, and he did not look back to see whether she watched him go. He had learned, these past weeks, that looking back invited questions, and questions were the one thing he could not afford to carry up the mountain with him.\n\nEleven goats that season, counting the two yearlings who had not yet learned to keep from the brambles. Luca moved among them with the ease of a boy who had done this work since he was old enough to walk a straight line. He carried his staff loosely in one hand and a twist of bread in the other, already half eaten, and he whistled low through his teeth to turn the lead nanny away from the terrace wall and up toward the old drover's path that climbed along the eastern shoulder of the ridge.\n\nIt was a longer way than the path his father expected him to take, the one that curved gently behind the Dentis' cistern and brought the goats to graze within easy sight of the lower fields. This path instead rose steadily through a stand of chestnut and scrub oak, switching back twice before it opened onto the high pasture where the grass grew thin and sweet among the limestone outcrops. From there, if a boy knew where to look, the whole shoulder of the ridge lay visible all the way up to the place where the old oak stood at the edge of the abbey ruin. It was simply a wider circuit than usual, the kind any shepherd might choose when the lower grass had been cropped too close, long enough to use up a morning, ordinary enough that no one watching from the house below would think twice about the hour of his return.\n\nHe let the goats browse along the lower switchback for a good while, more time than they needed, because from here the slope above the olive terraces was still in sight of the house, and a boy who vanished too quickly from view was a boy inviting his mother to climb halfway up the mountain after him with a basket on her hip and sharp words ready in her mouth. He crouched on a flat stone and ate the rest of his bread, watching the yearlings butt heads over a patch of clover, and let the morning pass the way mornings were meant to pass, slow and unremarkable, the sun climbing by degrees over the eastern ridge and warming the limestone beneath him until it was almost pleasant to sit still.\n\nWhen the sun had climbed high enough that no one below could reasonably expect to see him, he stood, clicked his tongue twice, and pushed the goats on up the switchback trail toward the higher pasture.\n\nThey went easily enough once they understood the direction, falling into their loose straggling line with the old nanny at the front and the yearlings trailing and darting at the rear, nipping at low branches and startling at nothing in the way young goats did. Luca kept them at a pace that let them graze without lingering, a skill his father had taught him years before without ever naming it as a skill, simply by walking beside him on these same slopes through long afternoons of silence, showing him how a flock could be coaxed along by a shepherd's own unhurried rhythm rather than driven by shout or blow.\n\nThe torn earth on the ridge sat behind his thoughts the whole climb, patient as a stone in his shoe. He had turned it over so many times in the hours since dawn that it had begun to feel smooth from handling, its edges worn soft even as its weight stayed exactly the same. The roots thrust up pale and wet where no roots had business showing themselves. He wanted, more than anything, simply to see the place again. Not to understand it. Understanding felt too large a thing to reach for, and he did not know where he would even begin reaching. He wanted only to stand over the torn ground a second time, in daylight, without the press of villagers behind him or his mother's eyes measuring the hour, and confirm for himself that he had not imagined the freshness of the soil, the particular dampness of it beneath a crust gone dry, as though whatever had disturbed the earth there had done it only hours before he came upon it, not weeks.\n\nThe higher pasture opened before him at last as the trail crested a shoulder of bare rock, and the goats spread out across it with the loose contentment of animals who had found grass worth the climb. Luca set his staff against a boulder and stood a moment, catching his breath. Below him the terraces stepped down in their long familiar lines toward the river. The roofs of the village sat small and gray amid their olive groves. The coast road lay empty now, a pale thread winding off past the fields where, the morning before, a traveling monk had stood before the gathered villagers at the well, his voice rising and cracking as he spoke of a king beyond the mountains and the armies that king moved without asking leave of the lands he crossed.\n\nFrom here the old oak at the edge of the ruined abbey showed as a dark shape against the lighter green of the upper slope, perhaps half a league farther on. Close enough that he could reach it and return before the sun grew too hot for the goats to want to keep climbing. Far enough that the walk itself would use up a good portion of the morning, which was, after all, the entire point of so long a circuit.\n\nHe counted the goats with a glance, out of habit more than worry, and satisfied that none had strayed, he let them settle into their grazing and climbed a little further up the rock shoulder alone, to where he could see the oak more clearly and judge the distance left to cover.\n\nYesterday's light had been thin and gray, the hour before dawn when he first found the torn ground. Today the sun fell full and warm without shadow across slopes that looked, from this height, entirely unremarkable. Olive-skinned stone. Pale grass cropped close by generations of goats. The dark fringe of chestnut trees further down where the soil ran deeper. Nothing in the shape of the land suggested that anything beneath it might be capable of movement. And yet he had seen what he had seen, and no amount of ordinary daylight could unmake that.\n\nHe went back to the flock and set them moving again, working along the contour of the slope rather than straight up it, the way his father had taught him to spare the goats' legs on a long climb. The oak grew larger by degrees against the sky, its canopy still heavy with late summer leaf, its trunk thick and dark, suggesting even from this distance an age that made the business of kings and Franks and distant wars seem suddenly very small and very recent by comparison.\n\nHe had never once asked anyone in the village how old the oak was, or whether anyone could remember a time before it stood where it stood. His grandmother might have known, had she lived long enough to be asked, or old Dentis, who remembered three different lords claiming tribute over this valley in his lifetime and complained about all three with equal bitterness. But it had never seemed a question worth asking, because the oak had always simply been there, a fixed point in a landscape that otherwise shifted constantly with harvests and seasons and the small quiet griefs of a mountain village. It had not occurred to him until the morning before that a thing could be fixed for so long and then, without warning, not be fixed at all.\n\nThe goats grew harder to manage as the slope steepened near the ruin, the yearlings especially, who kept breaking from the line to investigate tumbled blocks of old masonry half sunk into the grass, the remnants of some wall or cistern long since fallen in on itself. Luca whistled them back twice, and the second time he used his staff to turn the smaller of the two yearlings bodily away from a gap in the stones where she seemed determined to wedge herself, earning an aggrieved bleat for his trouble.\n\n\"You'll break a leg in there,\" he told her, not unkindly, \"and then what good will you be to anyone.\" She shook her head and trotted off to rejoin the others, quick and offended, the way she always did when he scolded her, as if the running away had been her own notion the whole time.\n\nHe smiled despite himself, the small foolish private smile of a boy alone on a mountainside with no one to see it, and pushed on toward the oak.\n\nThe abbey ruin looked exactly as it had every other time he had come here to pray. The low broken walls were furred with moss, the apse open to the sky where its roof had fallen in some lifetime before his grandfather's, the old stone font still standing near what had once been the entrance, cracked but upright, holding a shallow pool of rainwater gone green at its edges. He left the goats to graze among the fallen stones, where enough grass grew through the cracks to keep them occupied a good while, and walked past the font toward the tree line where he had found the torn earth.\n\nHe had marked the spot with more care than he usually gave to anything, noting the lean of a stunted pine and the low outcrop of pale rock that ran just beneath it, a hard seam showing through the thin soil like the hidden framework of the slope itself. He found the pine easily enough and followed the outcrop until it brought him to the place, and there it was again, exactly as he had left it.\n\nIf anything it looked worse in full daylight. The torn ground stretched wider than he remembered, a long ragged seam running between two of the largest roots of the oak where the earth had lifted and folded back on itself, exposing a darker soil beneath that had not seen sun in longer than Luca could guess. The roots themselves, thick as a man's arm in places, lay displaced and strange against the ground, bent at angles that roots ought not to bend, the whole mass of them shifted bodily from where they must once have lain, as if some great weight beneath had simply rolled and settled again in a new place.\n\nLuca crouched at the edge of the torn ground and touched the soil with two fingers. Dry now, the dampness of the morning before baked away by a full day's sun, but the freshness of the tear remained all the same. No grass had begun creeping back across the exposed earth. No insects had made their homes yet in the new hollows between the roots. Whatever had happened here had happened recently, and had not happened again since, at least not that he could see, and he was not sure whether that stillness comforted him or deepened the unease sitting low behind his ribs.\n\nHe straightened and walked the length of the tear, perhaps four long paces, studying the pattern of it as he went. It was not the kind of disturbance a boar might make rooting for grubs, too deep and too deliberate for that, nor the work of a landslip, since the ground around it showed none of the slumping or cracking that usually followed heavy rain. It looked, if he let himself say the word even silently to himself, as though the oak itself had shifted its footing, drawn its roots in and set them down again some small distance from where they had rested before, the way a man might shift his weight from one leg to the other after standing too long in one place.\n\nA tree could not do that. Luca knew this as surely as he knew the sun rose each morning out of the eastern sea, a fact so plain it had never once needed explaining to him. And yet here was the evidence laid out before him in dry torn earth and displaced roots thick as a man's arm, patient and ordinary in the full light of morning, offering him no explanation at all beyond its own stubborn existence.\n\nHe stood a long while without moving, the sun warm on the back of his neck, the distant bleating of his goats drifting up from among the fallen stones of the ruin. His fear from the morning before had worn thin with so much carrying, and what remained now was a quieter thing, a plain bewilderment that asked nothing of him but to keep looking.\n\n\"What are you,\" he said quietly, to the oak, feeling foolish even as the words left him, because trees gave no answer, and boys who spoke to trees on empty mountainsides were the kind of boys people in the village already half suspected him of being, strange and solitary and too given to wandering off alone with his thoughts. No one was here to hear him say it, and the oak gave no answer regardless, standing exactly as it had always stood, its canopy stirring faintly in a breeze too slight to reach the ground where he stood, its vast trunk rising dark and unreadable into branches that blotted out a wide swath of sky.\n\nHe let himself laugh, once, a short breath more than a sound, at the strangeness of his own week. A distant king he would never see, and a tree he could touch with his own two hands, and somehow both of them had conspired to teach him the same lesson, that nothing in this world held still simply because a boy needed it to.\n\nThe goats had wandered further than he liked while he stood lost in thought. He roused himself with a small shake, the way a man shakes off sleep, and went to gather two that had strayed toward a stand of brambles at the ruin's far edge. He counted heads again, nudged the yearlings away from a patch of nettles with the flat of his staff, and settled the flock back into a loose grazing cluster nearer the font. The sun had climbed high enough by then that it was time to start down, if he meant to reach home at an hour that would not draw comment.\n\nBefore he turned to go he crouched once more at the margin of the torn earth and studied it a last time, pressing the shape of it into memory the way he might press a seal into wax, hoping the impression would hold even if the meaning of it would not come clear for a long while yet. A boy of fourteen with no letters and no one to ask had few ways of keeping a thing safe except to carry it, whole, inside himself, and trust that carrying it carefully counted for something.\n\nHe thought, crouched there, of what he might have done differently had he found the tear only a day sooner or a day later. Had it come before the monk's visit to the well, he might have run straight down to his father with it and let the whole village crowd around to stare, the way they had crowded around the stranger's talk of armies and kings. Had it come a day later, perhaps the ground would have healed itself by now, grass creeping back across the scar, and he would have walked past it a dozen times without ever knowing what had passed beneath his own feet. Instead the two things had arrived together, within the same handful of days, the distant and the near, the rumor of a king's road through the mountains and the plain fact of roots bent wrong in the earth behind his own house, and he could not decide whether that was simple chance or some crueler kind of timing meant to test how much a boy could hold at once without dropping any of it.\n\nHe thought too of his father at the wall, and of the south stones still unset, and felt a small guilty tug at having spent the morning on a matter he could not explain to anyone, least of all to a man who measured the worth of a day by the stones laid in it. But the wall would still be there in the afternoon. The tear in the earth might not be, not in this same shape, not forever, and some instinct he did not examine too closely told him that of the two, the wall was the thing more easily forgiven if left half a day longer.\n\nHe gathered the flock and began the walk back, choosing a different line down the slope than the one he had climbed, partly from habit, since a shepherd who always took the same path wore a visible track that any curious eye might follow, and partly because the lower route passed near a seep of good water where the goats could drink before the final descent to the terraces. The yearlings, tired now, fell into an easier rhythm, following rather than darting ahead, and the walk down felt plain and good under his feet, the ordinary weight of ordinary ground.\n\nBy the time the terraces came into view below, stepping down in their long stone-walled lines toward the glint of the river, the sun had passed well beyond its peak, though not so far that his absence would seem anything but the natural consequence of a longer grazing circuit. A careful shepherd knew to range further when the lower grass had thinned, and no one watching from the house would think it strange.\n\nHe came down past the Dentis' cistern at an unhurried pace, nodding to old Dentis himself, who sat in the shade of his doorway mending a length of rope with hands gone slow and careful with age, and who lifted his chin in greeting without pausing his work.\n\n\"Long way round today,\" the old man observed, not quite a question, his eyes following the flock as it passed.\n\n\"Grass is thin below.\" It was true enough as far as it went. Old Dentis grunted and returned to his rope, satisfied, or at least unwilling to press further, and Luca walked on with the small relief of a boy who has told no lie and yet said nothing true enough to invite more questions.\n\nHis mother was at the well when he reached the lower lane, drawing water with two other women from the village. She glanced up at his approach with the same measuring look she had given him the morning before, though today it held less sharpness and more plain tiredness, the look of a woman with too many ordinary cares to spend long wondering over one more.\n\n\"You took your time,\" she said, though without heat.\n\n\"The upper pasture had better grass. I thought it worth the walk.\"\n\nShe studied him a moment longer, then seemed to decide that whatever she saw in his face required no further asking, and turned back to her water jar. \"Your father wants the south wall finished before dark. Eat first. There's bread and the last of the cheese.\"\n\n\"Yes, Mamma.\" He went on toward the house with the flock trailing behind him, the goats already turning of their own accord toward the pen where they would be shut in for the evening. He found himself thinking, in the last short stretch of lane, that he had managed the whole of it without once drawing the kind of notice he had spent so many days trying to avoid. A longer circuit, nothing more, a boy ranging further for better grass, exactly the sort of unremarkable thing a shepherd did three times in any given month without anyone troubling to ask why.\n\nHe did not know whether he could manage it again tomorrow, or the day after, or for however many days it took before the tear in the earth either healed itself into ordinariness or showed him some further truth he could not yet imagine. He knew only that he had found a way up the ridge that did not require vanishing twice in a single day from his own dooryard, a way that let him keep watch without surrendering the quiet, careful ordinariness that had, until this week, been the whole shape of his life.\n\nIt would have to be enough, for now. He shut the goats into their pen and latched the gate, and went in to eat his bread and cheese before his father would want him at the wall. The work at the south stones waited for him there, heavy and familiar, the kind of labor that asked nothing of a boy except his hands and his back and left his mind free to wander wherever it liked while the day wore down toward evening. He thought he might welcome that, after a morning so full of things that would not hold still long enough to be understood.\n\nThe torn earth stayed folded away somewhere behind his ribs, alongside the monk's cracked voice at the well and the name of a Frankish king carried down from beyond the mountains, three strange things out of a single week that refused, no matter how he turned them over, to settle into any shape he could yet make sense of. He ate slowly, listening to the goats shift and complain in their pen, and thought that whatever came next would have to come on its own time, the way the tear in the earth had come, without asking whether a boy was ready for it.",
+      "usage": {
+        "actual_input_tokens": 19934,
+        "actual_output_tokens": 6098,
+        "cache_read_tokens": 0,
+        "cache_write_1h_tokens": 0,
+        "cache_write_5m_tokens": 0
+      }
+    },
+    "word_count_repair_quality_gate": {
+      "blockers": [
+        {
+          "code": "DETERMINISTIC_PROSE_FAILURE",
+          "measurement": 3755,
+          "message": "Word count is 3755; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "threshold": 4000
+        }
+      ],
+      "deterministic_metrics": {
+        "colons": {
+          "measurement": 0,
+          "message": "Colons count is 0; hard maximum is 3.",
+          "metric": "colons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 3
+        },
+        "ellipses": {
+          "measurement": 0,
+          "message": "Ellipses count is 0; hard maximum is 4.",
+          "metric": "ellipses",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 4
+        },
+        "em_dashes": {
+          "measurement": 0,
+          "message": "Em Dashes count is 0; hard maximum is 8.",
+          "metric": "em_dashes",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 8
+        },
+        "semicolons": {
+          "measurement": 0,
+          "message": "Semicolons count is 0; hard maximum is 15.",
+          "metric": "semicolons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 15
+        },
+        "word_count": {
+          "measurement": 3755,
+          "message": "Word count is 3755; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "passed": false,
+          "threshold": 4000
+        }
+      },
+      "passed": false,
+      "schema_version": "generation_quality_gate_v1",
+      "service": "primary45c-generation-quality-gate-v1",
+      "simile_screen": {
+        "candidate_count": 5,
+        "candidate_passages": [
+          "A detour for the flock began the way most of Luca's mornings began, with the goats already restless before he had finished knotting the strap of his sandal, as though they could smell the direction he meant to take before he had chosen it himself.",
+          "\" She shook her head and trotted off to rejoin the others, quick and offended, the way she always did when he scolded her, as if the running away had been her own notion the whole time.",
+          "He had marked the spot with more care than he usually gave to anything, noting the lean of a stunted pine and the low outcrop of pale rock that ran just beneath it, a hard seam showing through the thin soil like the hidden framework of the slope itself.",
+          "The roots themselves, thick as a man's arm in places, lay displaced and strange against the ground, bent at angles that roots ought not to bend, the whole mass of them shifted bodily from where they must once have lain, as if some great weight beneath had simply rolled and settled again in a new place.",
+          "Luca knew this as surely as he knew the sun rose each morning out of the eastern sea, a fact so plain it had never once needed explaining to him."
+        ],
+        "configured": true,
+        "hard_maximum": 12,
+        "screening_role": "Bounded-repair eligibility only. Final semantic validation remains authoritative."
+      },
+      "stop_reason": "end_turn"
+    },
+    "word_count_repair_request": {
+      "editorial_sha256": "11573591fae90510b3074cc22dd2fda72c5b13f35446a673da338ffb714097ba",
+      "prompt_sha256": "df8004dd958651b874c99d66d1ac8afa0242bf28fb8ed4d0fbbe008b83234679",
+      "system_sha256": "08d7632aaf8180a3b76bdbf160e2155bed96f648024c50fb6e8b58d6357359b1"
+    }
+  },
+  "usage_event": {
+    "actual_cost": "0.100848",
+    "actual_input_tokens": 19934,
+    "actual_output_tokens": 6098,
+    "actual_word_count": 3755,
+    "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "candidate_promoted_to_author_review": true,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_98dd50bea0acc9e58b50e1c5a0fdb593",
+    "generation_quality_gate_passed": false,
+    "generation_type": "original",
+    "hard_maximum_words": 0,
+    "inference_scope": "global",
+    "minimum_words": 4000,
+    "model_id": "claude-sonnet-5",
+    "output_truncated": false,
+    "preferred_maximum_words": 4200,
+    "pricing_snapshot": {
+      "created_at": "2026-11-21T06:38:40.570091Z",
+      "currency": "USD",
+      "effective_from": "2026-11-21T06:37:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.2",
+        "cache_write_1h_per_mtok": "4",
+        "cache_write_5m_per_mtok": "2.5",
+        "input_per_mtok": "2",
+        "output_per_mtok": "10"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-11-21T06:37:00Z"
+    },
+    "pricing_version_id": "pricing_e363f8078174eaf9a791",
+    "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+    "prompt_sha256": "8d9a7d0241aa408f8a0cfbbeda14ec4271351fb6d4dd136a0d00b16a76ee4b34",
+    "provider_execution_schema_version": "primary45c-provider-execution-v3",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_pass_role": "word_count_repair",
+    "provider_request_id": "msg_011Ci2FQ3LCcKQSuQeHdYPAh",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "87bbe5ed23bf3f484e751b8f405d3980515397c0b81a6ec629a6b213b16ddc96",
+    "provider_user_prompt_sha256": "48f9068927c07f5c9d69ef64dc3357d40a5433ff765e259dd5133f1aaa03e1ac",
+    "recorded_at": "2026-12-14T20:28:59.556510Z",
+    "request_content_sha256": "a02a9f53c8036f35d4d204107a58b82395656fe4b623aee70f6b4fe5d1ac63ee",
+    "requested_output_token_ceiling": 12012,
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "service_tier": "standard",
+    "target_words": 4000,
+    "usage_event_id": "usage_98dd50bea0acc9e58b50e1c5a0fdb593_word_count_repair"
+  },
+  "validator_contract_sha256": "c82968c4aca59d35f6a5f503e79fee358414eead26bd5fe76258cd308d774511",
+  "validator_sidecar_sha256": "82b24a81840305ddeece449c0228fc77910a6be04978834eaf4eb3ac8f593c58",
+  "validator_snapshot_project_relative_path": "provenance/generation_validation_contracts/gen_98dd50bea0acc9e58b50e1c5a0fdb593.json",
+  "validator_snapshot_sha256": "f7375d4ab2e35bf4a701b2e878fa997f09e251e3b41dc79ff0352ea963c09659"
+}

@@ -1,0 +1,505 @@
+{
+  "authority": {
+    "bounded_to_exact_content": true,
+    "local_non_billable_validation": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "billable": false,
+  "completed_at": "2026-11-21T06:05:27.810832Z",
+  "content_sha256": "d65cee4b482c595605a7567c9ff4896f9b21d07f6dad182d4d27d97f47eb6769",
+  "content_version_id": "version_63c0d414baec49659254a8177ec48fc6",
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "qualified_partial_result": true
+  },
+  "generation_id": "gen_2151379343ccf1c6640e5f1e22d303f3",
+  "local_execution": {
+    "batches": [
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 6826,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 10240,
+              "required_context_tokens": 9338,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "model": "qwen2.5:7b-instruct",
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_1",
+        "rule_ids": [
+          "prose.ellipses.narrative_justification",
+          "prose.similes.hard_maximum"
+        ],
+        "status": "completed",
+        "window_count": 1,
+        "window_id": "group_1_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 9248,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 12288,
+              "required_context_tokens": 11760,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "model": "qwen2.5:7b-instruct",
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_2",
+        "rule_ids": [
+          "chapter.restriction.622f7978c1703ffd",
+          "chapter.restriction.f50c72cb8cb9710f",
+          "chapter.restriction.d8ac20441bd227c3",
+          "chapter.restriction.51e8a37872ff35b5",
+          "reveal.forbidden_future.1be440df3d0fce1c",
+          "reveal.forbidden_future.4242585dd085fee8",
+          "reveal.forbidden_future.5720968dbb75143d",
+          "reveal.forbidden_future.4310c37952b70f08"
+        ],
+        "status": "completed",
+        "window_count": 1,
+        "window_id": "group_2_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 9066,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 12288,
+              "required_context_tokens": 11578,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "model": "qwen2.5:7b-instruct",
+            "provider": "ollama_local",
+            "transport_attempts": 1
+          }
+        ],
+        "merge_key": "group_3",
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "status": "completed",
+        "window_count": 1,
+        "window_id": "group_3_full"
+      },
+      {
+        "billable": false,
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "error": "timed out",
+                "status": "failed"
+              },
+              {
+                "attempt": 2,
+                "status": "completed"
+              }
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 8553,
+              "maximum_context_tokens": 32768,
+              "requested_context_tokens": 11264,
+              "required_context_tokens": 11065,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "model": "qwen2.5:7b-instruct",
+            "provider": "ollama_local",
+            "transport_attempts": 2
+          }
+        ],
+        "merge_key": "group_4",
+        "rule_ids": [
+          "chapter.execution.required_event_sequence",
+          "chapter.execution.required_participants",
+          "chapter.execution.required_locations",
+          "chapter.execution.pov_contract"
+        ],
+        "status": "completed",
+        "window_count": 1,
+        "window_id": "group_4_full"
+      }
+    ],
+    "coverage_complete": true
+  },
+  "model_context_capacity": 32768,
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "model_id": "qwen2.5:7b-instruct",
+  "project_id": "italus-saga",
+  "provider_id": "ollama_local",
+  "provider_output_sha256": "5acd7c166c96ad0ae5c8dbd316564640a86bdd6388624f6485b7cb37460c22e8",
+  "provider_status": "local_completed",
+  "provider_stop_reason": "completed",
+  "provider_system_sha256": "bc114b95d7fb4e4017ce9e1ad692dae0195c2dce9b3f4c9e2dfa5cc9d7f56f29",
+  "provider_user_prompt_sha256": "0d7614d7eab53b9a09cb28eed0a8e68d4988baaba7a1169353605633b31fcffe",
+  "receipt_sha256": "49c8b74d2307fae9029e5004b6560457f967af4d57fc8d903ea0f38a70f803c2",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_31b997bb8b6df352828954adf6b3cfa4",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "billable": false,
+    "cost_usd": 0,
+    "model_id": "qwen2.5:7b-instruct",
+    "operation_kind": "local_semantic_validation",
+    "provider_id": "ollama_local"
+  },
+  "validator_contract_sha256": "179d4bb35b2830da290b745c477128effd6e81b94090a93743e99df304ad1a01",
+  "verdicts": [
+    {
+      "evidence_excerpts": [
+        "\"You come here often,\" the man said. It was not quite a question.\n\nLuca straightened. He assessed the distance between himself and the stranger and made a calculation about whether he could run if needed. The man did not look threatening. He looked tired, and observant, and somewhat amused, as though he found Luca's crouched position beside the tree mildly entertaining."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The ellipsis usage in the text is narratively justified, indicating pauses or breaks in dialogue or thought processes that are consistent with the narrative style and context.",
+      "rule_id": "prose.ellipses.narrative_justification",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text does not contain any similes that would violate the hard maximum limit, and the heuristic metric for similes is satisfied without exceeding the threshold.",
+      "rule_id": "prose.similes.hard_maximum",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text does not disclose Farovald's exact age, full lifespan, later aliases, or final fate.",
+      "rule_id": "chapter.restriction.622f7978c1703ffd",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [
+          "Two hundred years would pass before Luca would walk this same mountain slope."
+        ],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": true,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Provider proposed PASS despite exact candidate risk evidence; the application downgraded this rule to UNKNOWN for author review. The text does not call Farovald a guardian, Guardian Zero, or succession authority.",
+      "rule_id": "chapter.restriction.f50c72cb8cb9710f",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [
+          "He was learning to become a guardian.",
+          "But the work of guardianship, in its earliest and most practical form, began in those quiet hours on the Pollino ridge, with his hand on the scarred bark of a tree that had survived something that trees, according to everything Luca understood, could not survive."
+        ],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": true,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Provider proposed PASS despite exact candidate risk evidence; the application downgraded this rule to UNKNOWN for author review. The text does not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision.",
+      "rule_id": "chapter.restriction.d8ac20441bd227c3",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [
+          "Two hundred years would pass before Luca would walk this same mountain slope."
+        ],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": true,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Provider proposed PASS despite exact candidate risk evidence; the application downgraded this rule to UNKNOWN for author review. The text does not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision.",
+      "rule_id": "chapter.restriction.51e8a37872ff35b5",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [
+          "Two hundred years would pass before Luca would walk this same mountain slope."
+        ],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": true,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Provider proposed PASS despite exact candidate risk evidence; the application downgraded this rule to UNKNOWN for author review. The text does not reveal Farovald's later cover identities or future interventions.",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [
+          "Two hundred years would pass before Luca would walk this same mountain slope."
+        ],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": true,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Provider proposed PASS despite exact candidate risk evidence; the application downgraded this rule to UNKNOWN for author review. The text does not reveal Farovald's exact full lifespan or final-series fate.",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [
+          "Two hundred years would pass before Luca would walk this same mountain slope.",
+          "He was learning to become a guardian.",
+          "But the work of guardianship, in its earliest and most practical form, began in those quiet hours on the Pollino ridge, with his hand on the scarred bark of a tree that had survived something that trees, according to everything Luca understood, could not survive."
+        ],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": true,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Provider proposed PASS despite exact candidate risk evidence; the application downgraded this rule to UNKNOWN for author review. The text does not state that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "submitted_excerpt_count": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text does not interpret Farovald's biological coupling to Italus as telepathic, linguistic, prophetic, or remote-vision.",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [
+          "Two hundred years would pass before Luca would walk this same mountain slope."
+        ],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": true,
+        "rejected_non_exact_excerpt_count": 1,
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "Provider proposed PASS despite exact candidate risk evidence; the application downgraded this rule to UNKNOWN for author review. The text adheres to the rule by focusing on the approved 589 storm fragment, including mature Italus in the storm, a human figure (Luca) in direct contact with the tree, lightning injury, scorched palms, resin/cambium damage, and immediate sensory aftermath. The narrative then returns to Luca's 789 discovery without revealing the man's age, longevity, full biological connection, later identities, or future role.",
+      "rule_id": "story_control.story-control-43694f1e3338401d.compliance",
+      "verdict": "UNKNOWN"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text follows the required event sequence, starting with Luca discovering physical evidence of Italus's movement and including an external analepsis to the 589 storm that altered Farovald and Italus.",
+      "rule_id": "chapter.execution.required_event_sequence",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text includes all required participants: Luca, Farovald, and Italus. Farovald is mentioned in the 589 analepsis, and his observations of Luca's repeated visits are included.",
+      "rule_id": "chapter.execution.required_participants",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text is set on the Pollino ridge in Southern Italy, which matches the required location.",
+      "rule_id": "chapter.execution.required_locations",
+      "verdict": "PASS"
+    },
+    {
+      "evidence_excerpts": [],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 0,
+        "candidate_risk_evidence": [],
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 1,
+        "submitted_excerpt_count": 1,
+        "verdict_downgraded_to_unknown": false
+      },
+      "provider_verdict": "PASS",
+      "rationale": "The text follows the POV contract by maintaining a third-person omniscient perspective and only revealing information that Luca can know at his current position in the story. The narrative does not switch rapidly between minds, adhering to the restrained omniscience style.",
+      "rule_id": "chapter.execution.pov_contract",
+      "verdict": "PASS"
+    }
+  ]
+}

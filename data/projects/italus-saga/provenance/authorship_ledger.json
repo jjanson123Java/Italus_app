@@ -1,0 +1,501 @@
+{
+  "authority": {
+    "aggregates_book_wide_provenance": true,
+    "calls_provider": false,
+    "derives_manuscript_hashes": true,
+    "implements_gate_38a": false,
+    "makes_legal_authorship_determination": false,
+    "mutates_canon": false,
+    "mutates_model_origin": false,
+    "mutates_provider_binding": false,
+    "mutates_provider_receipt": false,
+    "mutates_runtime_story_state": false,
+    "mutates_usage_or_pricing": false,
+    "records_internal_classification_evidence": true,
+    "updates_author_voice": false,
+    "writes_approved_continuity": false,
+    "writes_authorship_ledger": true
+  },
+  "book_count": 1,
+  "books": [
+    {
+      "book_number": 1,
+      "chapter_numbers": [
+        1,
+        2,
+        3
+      ],
+      "classification_summary": {
+        "awarded_level_counts": {
+          "1": 1,
+          "2": 2
+        },
+        "classified_entry_count": 3,
+        "final_segment_state_counts": {
+          "AI_GENERATED_MODERATELY_REVISED": 2,
+          "AI_GENERATED_UNMODIFIED": 1
+        },
+        "hccs_aggregation": "none; per-entry HCCS retained as internal provenance evidence"
+      },
+      "entry_count": 3,
+      "manuscript_sha256": "3e22ddf5fbbc4df823c7c93ebd61ad702f923b0845975e7c6c2f74996386bb3c"
+    }
+  ],
+  "classification_summary": {
+    "awarded_level_counts": {
+      "1": 1,
+      "2": 2
+    },
+    "classified_entry_count": 3,
+    "final_segment_state_counts": {
+      "AI_GENERATED_MODERATELY_REVISED": 2,
+      "AI_GENERATED_UNMODIFIED": 1
+    },
+    "hccs_aggregation": "none; per-entry HCCS retained as internal provenance evidence"
+  },
+  "content_hash": "cd4c3f9e94333a42e6feccc24ff96164f75d6e07abeeed1ee79388ad197f4b91",
+  "disclaimer": "This ledger records Italus provenance evidence and internal classification controls. It is not a legal determination of authorship, copyright ownership, copyrightability, or publisher/marketplace policy compliance.",
+  "entries": [
+    {
+      "accepted_character_count": 24624,
+      "accepted_content_sha256": "7e982c4a68eaeb48ae2411f11d40a7202000ce80aac67b0453d7b09effb72f4f",
+      "accepted_version_id": "review_version_d2fa3dffc4792aa251e3bb3a72fd259c",
+      "author_accept_event_id": "review_event_d2fa3dffc4792aa251e3bb3a72fd259c",
+      "book_number": 1,
+      "chapter_number": 1,
+      "classification": {
+        "accepted_content_sha256": "7e982c4a68eaeb48ae2411f11d40a7202000ce80aac67b0453d7b09effb72f4f",
+        "accepted_version_id": "review_version_d2fa3dffc4792aa251e3bb3a72fd259c",
+        "assessment_status": "classified",
+        "awarded_level": {
+          "label": "AI Generated",
+          "level": 1
+        },
+        "evidence_confidence": {
+          "author_attestation_is_observation_equivalent": false,
+          "complete_observed_lineage": true,
+          "external_revision_observed_outside_italus": false,
+          "level": "HIGH",
+          "missing_recoverable_content_event_ids": [],
+          "separate_from_hccs": true,
+          "source_hash_integrity_checked": true
+        },
+        "final_segment_state": "AI_GENERATED_UNMODIFIED",
+        "hccs": 5.0,
+        "schema_version": "primary35_provenance_classification_v1",
+        "service": "primary35-provenance-classification-v1"
+      },
+      "classification_evidence_sha256": "c636ec4928840f5a3589e7f71dd1546e90e2b73f73d9ced61ff9ed01f53129a9",
+      "continuity_commit_id": "ac_0563ceecd8eb71f2994fd4da9b4200b438972388",
+      "continuity_index": 0,
+      "entry_id": "ledger_entry_dac66f3bcdd75bd47064ec67a07870d9a70dc3e0",
+      "generation_id": "gen_e108d8915847000382b7567a3a6dc704",
+      "lineage_event_count": 1,
+      "lineage_events": [
+        {
+          "actor": "AUTHOR",
+          "after_hash": "7e982c4a68eaeb48ae2411f11d40a7202000ce80aac67b0453d7b09effb72f4f",
+          "before_hash": "7e982c4a68eaeb48ae2411f11d40a7202000ce80aac67b0453d7b09effb72f4f",
+          "event_id": "review_event_d2fa3dffc4792aa251e3bb3a72fd259c",
+          "operation": "AUTHOR_ACCEPT",
+          "parent_version_ids": [
+            "version_b9ff4f4e0e5d488684050290e76a496a"
+          ],
+          "source_generation_id": "gen_e108d8915847000382b7567a3a6dc704",
+          "version_id": "review_version_d2fa3dffc4792aa251e3bb3a72fd259c"
+        }
+      ],
+      "lineage_evidence_sha256": "3a37093ac6963a26651649d8a701cafca843fe470b21cecce0e04b8ce2db96c4",
+      "origin_evidence": {
+        "content_hash": "7e982c4a68eaeb48ae2411f11d40a7202000ce80aac67b0453d7b09effb72f4f",
+        "immutable": true,
+        "origin_actor": "MODEL",
+        "origin_id": "origin_628de335633240bd91960706890aba82",
+        "provider": "anthropic",
+        "provider_model": "claude-sonnet-5",
+        "version_id": "version_b9ff4f4e0e5d488684050290e76a496a"
+      },
+      "segment_id": "segment_gen_e108d8915847000382b7567a3a6dc704"
+    },
+    {
+      "accepted_character_count": 24655,
+      "accepted_content_sha256": "1ba9b4bfe45f00013efbc5dfb519621acde4374286adde2f7e50512d201cfadc",
+      "accepted_version_id": "review_version_509e72481e1a85e2bcbdd53e80435e3e",
+      "author_accept_event_id": "review_event_509e72481e1a85e2bcbdd53e80435e3e",
+      "book_number": 1,
+      "chapter_number": 2,
+      "classification": {
+        "accepted_content_sha256": "1ba9b4bfe45f00013efbc5dfb519621acde4374286adde2f7e50512d201cfadc",
+        "accepted_version_id": "review_version_509e72481e1a85e2bcbdd53e80435e3e",
+        "assessment_status": "classified",
+        "awarded_level": {
+          "label": "AI Generated - Human Directed",
+          "level": 2
+        },
+        "evidence_confidence": {
+          "author_attestation_is_observation_equivalent": false,
+          "complete_observed_lineage": true,
+          "external_revision_observed_outside_italus": false,
+          "level": "HIGH",
+          "missing_recoverable_content_event_ids": [],
+          "separate_from_hccs": true,
+          "source_hash_integrity_checked": true
+        },
+        "final_segment_state": "AI_GENERATED_MODERATELY_REVISED",
+        "hccs": 40.54,
+        "schema_version": "primary35_provenance_classification_v1",
+        "service": "primary35-provenance-classification-v1"
+      },
+      "classification_evidence_sha256": "8f50641dce138779766e6c1d58790ed6ef081fa6772353038c05aab20f9a0d6c",
+      "continuity_commit_id": "ac_01cff5562a6f6044118d40080f14eb8643798571",
+      "continuity_index": 1,
+      "entry_id": "ledger_entry_2b518c017ebd82cf5f4c4c7127a1f7f1749b64dc",
+      "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+      "lineage_event_count": 13,
+      "lineage_events": [
+        {
+          "actor": "AUTHOR",
+          "after_hash": "e0004625022469e222b376827cd98feb676b914fb15b0abd302b14f11de78c5f",
+          "before_hash": "68e40e42f8df9bd702c56feaf33f3f219d86a8cf388e374c8fd9980dd0c00610",
+          "event_id": "review_event_a801b2e882f4ad886f2b9d24f0ed7a24",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "version_3b1854b814fd492a92fc69f58ef607ac"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_a801b2e882f4ad886f2b9d24f0ed7a24"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "acba083fead77b80bde2e806abe25c457f8d003380e5f854a6919d9d9ab2d346",
+          "before_hash": "e0004625022469e222b376827cd98feb676b914fb15b0abd302b14f11de78c5f",
+          "event_id": "review_event_e66c7ba6a959fbaefff3703e2bef17a5",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_a801b2e882f4ad886f2b9d24f0ed7a24"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_e66c7ba6a959fbaefff3703e2bef17a5"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "57a3e9692083f2c1deb8f7c6f08dcacb5234bb1c896972b0639f736a1b2b33bf",
+          "before_hash": "acba083fead77b80bde2e806abe25c457f8d003380e5f854a6919d9d9ab2d346",
+          "event_id": "review_event_15e3b1b92215366d87baed1a5a152de5",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_e66c7ba6a959fbaefff3703e2bef17a5"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_15e3b1b92215366d87baed1a5a152de5"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "87787f6c908dd5fa2eabd653cc88254cd60fef71712d0b3038463ecb12f34aff",
+          "before_hash": "57a3e9692083f2c1deb8f7c6f08dcacb5234bb1c896972b0639f736a1b2b33bf",
+          "event_id": "review_event_aa0bf7ff27a41eaffd8c8dfc816e1d6a",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_15e3b1b92215366d87baed1a5a152de5"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_aa0bf7ff27a41eaffd8c8dfc816e1d6a"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "f3b7c965efc0d137a29e54253bf7f8935a47c4e361951e3817ea7183650b8d24",
+          "before_hash": "87787f6c908dd5fa2eabd653cc88254cd60fef71712d0b3038463ecb12f34aff",
+          "event_id": "review_event_a86bb18ad407bc2a2a53fc9eb7571e47",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_aa0bf7ff27a41eaffd8c8dfc816e1d6a"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_a86bb18ad407bc2a2a53fc9eb7571e47"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "cf018bcce136d8d3f7122cb94ed7bd031c6cbba67061777aa6433854b8b3f732",
+          "before_hash": "f3b7c965efc0d137a29e54253bf7f8935a47c4e361951e3817ea7183650b8d24",
+          "event_id": "review_event_e744f33ed7635317b225e9f524b1a85e",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_a86bb18ad407bc2a2a53fc9eb7571e47"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_e744f33ed7635317b225e9f524b1a85e"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "eb5e2b5a1b8a0ae9b2dd9cd531b59a35a3b60c1eb90c4bedb4627d90e7ccd544",
+          "before_hash": "cf018bcce136d8d3f7122cb94ed7bd031c6cbba67061777aa6433854b8b3f732",
+          "event_id": "review_event_8ddf0f63c53cf6df3e30f8668c8975a6",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_e744f33ed7635317b225e9f524b1a85e"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_8ddf0f63c53cf6df3e30f8668c8975a6"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "6cbb3843b2eb678cef64ebb4031b37db0edca92987efb43a8298d614efbe3c8c",
+          "before_hash": "eb5e2b5a1b8a0ae9b2dd9cd531b59a35a3b60c1eb90c4bedb4627d90e7ccd544",
+          "event_id": "review_event_9fc32973132cf1f0654c02e8de5a6cab",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_8ddf0f63c53cf6df3e30f8668c8975a6"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_9fc32973132cf1f0654c02e8de5a6cab"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "6220e98e88731131e1951ffdae33779baf52a604e0d4044d93da405fcbdbcd65",
+          "before_hash": "6cbb3843b2eb678cef64ebb4031b37db0edca92987efb43a8298d614efbe3c8c",
+          "event_id": "review_event_295a37fbe3f9336f03a91172545eb5f4",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_9fc32973132cf1f0654c02e8de5a6cab"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_295a37fbe3f9336f03a91172545eb5f4"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "0f269f6fa347d890bc74cd85032f486acd726b07c017f50b326c407783bab2f1",
+          "before_hash": "6220e98e88731131e1951ffdae33779baf52a604e0d4044d93da405fcbdbcd65",
+          "event_id": "review_event_94ed7eb985e346fb13e937cf63dfd573",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_295a37fbe3f9336f03a91172545eb5f4"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_94ed7eb985e346fb13e937cf63dfd573"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "4a85f5094ef8d12a1af3924725f12f8059f0ceaf4d19f28ebd9027d551c4876a",
+          "before_hash": "0f269f6fa347d890bc74cd85032f486acd726b07c017f50b326c407783bab2f1",
+          "event_id": "review_event_907595f89e89bd8ba50e442311a9d343",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_94ed7eb985e346fb13e937cf63dfd573"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_907595f89e89bd8ba50e442311a9d343"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "1ba9b4bfe45f00013efbc5dfb519621acde4374286adde2f7e50512d201cfadc",
+          "before_hash": "4a85f5094ef8d12a1af3924725f12f8059f0ceaf4d19f28ebd9027d551c4876a",
+          "event_id": "review_event_b88b48bcb4d476a9af535347f3aedf80",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_907595f89e89bd8ba50e442311a9d343"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_b88b48bcb4d476a9af535347f3aedf80"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "1ba9b4bfe45f00013efbc5dfb519621acde4374286adde2f7e50512d201cfadc",
+          "before_hash": "1ba9b4bfe45f00013efbc5dfb519621acde4374286adde2f7e50512d201cfadc",
+          "event_id": "review_event_509e72481e1a85e2bcbdd53e80435e3e",
+          "operation": "AUTHOR_ACCEPT",
+          "parent_version_ids": [
+            "review_version_b88b48bcb4d476a9af535347f3aedf80"
+          ],
+          "source_generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+          "version_id": "review_version_509e72481e1a85e2bcbdd53e80435e3e"
+        }
+      ],
+      "lineage_evidence_sha256": "1f105e5a38a5ef092ae68db6f406380307b00c96a8ffdb1eac37bd630cb7ebfe",
+      "origin_evidence": {
+        "content_hash": "68e40e42f8df9bd702c56feaf33f3f219d86a8cf388e374c8fd9980dd0c00610",
+        "immutable": true,
+        "origin_actor": "MODEL",
+        "origin_id": "origin_d9c3cb52adfa4aeb93c0b7948a19902a",
+        "provider": "anthropic",
+        "provider_model": "claude-sonnet-5",
+        "version_id": "version_3b1854b814fd492a92fc69f58ef607ac"
+      },
+      "segment_id": "segment_gen_34e2af5c80634ac152ab98ab8de8d16c"
+    },
+    {
+      "accepted_character_count": 27594,
+      "accepted_content_sha256": "f114e60a73e19163f07d88a6d0936890079e8c2410677513c6dbd1ed32c9d004",
+      "accepted_version_id": "review_version_7b3e1047df4036d65723bd421588d74f",
+      "author_accept_event_id": "review_event_7b3e1047df4036d65723bd421588d74f",
+      "book_number": 1,
+      "chapter_number": 3,
+      "classification": {
+        "accepted_content_sha256": "f114e60a73e19163f07d88a6d0936890079e8c2410677513c6dbd1ed32c9d004",
+        "accepted_version_id": "review_version_7b3e1047df4036d65723bd421588d74f",
+        "assessment_status": "classified",
+        "awarded_level": {
+          "label": "AI Generated - Human Directed",
+          "level": 2
+        },
+        "evidence_confidence": {
+          "author_attestation_is_observation_equivalent": false,
+          "complete_observed_lineage": true,
+          "external_revision_observed_outside_italus": false,
+          "level": "HIGH",
+          "missing_recoverable_content_event_ids": [],
+          "separate_from_hccs": true,
+          "source_hash_integrity_checked": true
+        },
+        "final_segment_state": "AI_GENERATED_MODERATELY_REVISED",
+        "hccs": 35.53,
+        "schema_version": "primary35_provenance_classification_v1",
+        "service": "primary35-provenance-classification-v1"
+      },
+      "classification_evidence_sha256": "9db8ff4e34f253f27aa3eb179dc65e4166c421c3accf398f1c8cc3d9358a993d",
+      "continuity_commit_id": "ac_b8553f6d5cd64a6a88a9af5f100484be5f0f3e4c",
+      "continuity_index": 2,
+      "entry_id": "ledger_entry_53817db733be095346dcee7c75cdc5f63305570e",
+      "generation_id": "gen_94c4a21699c9a419706b5a23b802a5bb",
+      "lineage_event_count": 9,
+      "lineage_events": [
+        {
+          "actor": "AUTHOR",
+          "after_hash": "537f35f75c0798d5af7e91e13457820c0c879c9d2c0748fa58dbb0885da65aab",
+          "before_hash": "d2542246b345c82c096c8ce977d8e41186a6ff771811ab52117c63e2385b102f",
+          "event_id": "review_event_5c8db2148c0ea2158eceda9e0d40ddb5",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "version_805b9a02253f4957bd32c0f0f8f23530"
+          ],
+          "source_generation_id": "gen_94c4a21699c9a419706b5a23b802a5bb",
+          "version_id": "review_version_5c8db2148c0ea2158eceda9e0d40ddb5"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "53b076379a451d0cf8653fc7e4d9870b63b973e1b5ec2c2b9f8271459e91fd21",
+          "before_hash": "537f35f75c0798d5af7e91e13457820c0c879c9d2c0748fa58dbb0885da65aab",
+          "event_id": "review_event_2bccf40686aa82addf99bdb7928441d6",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_5c8db2148c0ea2158eceda9e0d40ddb5"
+          ],
+          "source_generation_id": "gen_94c4a21699c9a419706b5a23b802a5bb",
+          "version_id": "review_version_2bccf40686aa82addf99bdb7928441d6"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "1f00b42fb64dbe34825c07e3fa53ecca1803175841a15c7cc02aa3ad3ae9390d",
+          "before_hash": "53b076379a451d0cf8653fc7e4d9870b63b973e1b5ec2c2b9f8271459e91fd21",
+          "event_id": "review_event_176174de95893c14d423cd4abec5d837",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_2bccf40686aa82addf99bdb7928441d6"
+          ],
+          "source_generation_id": "gen_94c4a21699c9a419706b5a23b802a5bb",
+          "version_id": "review_version_176174de95893c14d423cd4abec5d837"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "ba3f384b5e6e9159ca095e9d5c6bab5db91a76fca342b8ef2da67b5ea2d730e0",
+          "before_hash": "1f00b42fb64dbe34825c07e3fa53ecca1803175841a15c7cc02aa3ad3ae9390d",
+          "event_id": "review_event_b784f6e4ce78fb03f32240e77d29fcf7",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_176174de95893c14d423cd4abec5d837"
+          ],
+          "source_generation_id": "gen_94c4a21699c9a419706b5a23b802a5bb",
+          "version_id": "review_version_b784f6e4ce78fb03f32240e77d29fcf7"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "cafe2b3ddfee207cbda58a4a5ba527ac640cfe1079d8e960976f1664c7e14c38",
+          "before_hash": "ba3f384b5e6e9159ca095e9d5c6bab5db91a76fca342b8ef2da67b5ea2d730e0",
+          "event_id": "review_event_6c467e10bb2d6070d4e86d6723959ec6",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_b784f6e4ce78fb03f32240e77d29fcf7"
+          ],
+          "source_generation_id": "gen_94c4a21699c9a419706b5a23b802a5bb",
+          "version_id": "review_version_6c467e10bb2d6070d4e86d6723959ec6"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "58ee52862b4bb233e7534852723e2717583d5e4086453508bdf8e9068390b50c",
+          "before_hash": "cafe2b3ddfee207cbda58a4a5ba527ac640cfe1079d8e960976f1664c7e14c38",
+          "event_id": "review_event_398d402b7f9e630168ee1ffdf0b7a702",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_6c467e10bb2d6070d4e86d6723959ec6"
+          ],
+          "source_generation_id": "gen_94c4a21699c9a419706b5a23b802a5bb",
+          "version_id": "review_version_398d402b7f9e630168ee1ffdf0b7a702"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "fe862ee7ff136468dfd852540cfe4b35e82226f69b82d435797ac4adbf537aac",
+          "before_hash": "58ee52862b4bb233e7534852723e2717583d5e4086453508bdf8e9068390b50c",
+          "event_id": "review_event_5e39300795cf0b9fa6503ed8834f2fef",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_398d402b7f9e630168ee1ffdf0b7a702"
+          ],
+          "source_generation_id": "gen_94c4a21699c9a419706b5a23b802a5bb",
+          "version_id": "review_version_5e39300795cf0b9fa6503ed8834f2fef"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "f114e60a73e19163f07d88a6d0936890079e8c2410677513c6dbd1ed32c9d004",
+          "before_hash": "fe862ee7ff136468dfd852540cfe4b35e82226f69b82d435797ac4adbf537aac",
+          "event_id": "review_event_ded9b81dbcce893d690976806e55e13b",
+          "operation": "AUTHOR_EDIT",
+          "parent_version_ids": [
+            "review_version_5e39300795cf0b9fa6503ed8834f2fef"
+          ],
+          "source_generation_id": "gen_94c4a21699c9a419706b5a23b802a5bb",
+          "version_id": "review_version_ded9b81dbcce893d690976806e55e13b"
+        },
+        {
+          "actor": "AUTHOR",
+          "after_hash": "f114e60a73e19163f07d88a6d0936890079e8c2410677513c6dbd1ed32c9d004",
+          "before_hash": "f114e60a73e19163f07d88a6d0936890079e8c2410677513c6dbd1ed32c9d004",
+          "event_id": "review_event_7b3e1047df4036d65723bd421588d74f",
+          "operation": "AUTHOR_ACCEPT",
+          "parent_version_ids": [
+            "review_version_ded9b81dbcce893d690976806e55e13b"
+          ],
+          "source_generation_id": "gen_94c4a21699c9a419706b5a23b802a5bb",
+          "version_id": "review_version_7b3e1047df4036d65723bd421588d74f"
+        }
+      ],
+      "lineage_evidence_sha256": "172c6baaf7483b05d605beb43c1fdcdea8f5162c7f9d35050d311b21a292fbf4",
+      "origin_evidence": {
+        "content_hash": "d2542246b345c82c096c8ce977d8e41186a6ff771811ab52117c63e2385b102f",
+        "immutable": true,
+        "origin_actor": "MODEL",
+        "origin_id": "origin_3be9e1296bf046a39274547800d807ae",
+        "provider": "anthropic",
+        "provider_model": "claude-sonnet-5",
+        "version_id": "version_805b9a02253f4957bd32c0f0f8f23530"
+      },
+      "segment_id": "segment_gen_94c4a21699c9a419706b5a23b802a5bb"
+    }
+  ],
+  "entry_count": 3,
+  "entry_scope": "approved_continuity_commits_only",
+  "generated_at": "2026-12-14T18:57:49.222936Z",
+  "ledger_revision": 14,
+  "manuscript_hash_algorithm": "sha256:canonical_json:[book_number,chapter_number,accepted_content]:utf8_v1",
+  "manuscript_sha256": "3e22ddf5fbbc4df823c7c93ebd61ad702f923b0845975e7c6c2f74996386bb3c",
+  "previous_ledger_content_hash": "92710c98b436d6b4dc5028794531b577517189da795279cb29326c7e8ecaf89f",
+  "project_id": "italus-saga",
+  "schema_version": "primary38_authorship_provenance_ledger_v1",
+  "service": "primary38-authorship-provenance-ledger-v1",
+  "source_approved_continuity": {
+    "commit_count": 3,
+    "content_hash": "0b16e88337d928dd5b7488717dde582e814779c6fdc923f8843220bc9c4b2867",
+    "revision": 8,
+    "schema_version": "approved_continuity_v1",
+    "service": "primary36a-approved-continuity-core-v1"
+  },
+  "source_fingerprint": "3452e4244bd33aec68444fdc981cbf2ddb9da468defba7370e52daf9383efba5"
+}

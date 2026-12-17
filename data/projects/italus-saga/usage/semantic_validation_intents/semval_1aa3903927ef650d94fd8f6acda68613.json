@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-12-02T13:39:56.029253Z",
+  "failed_at": "2026-12-02T13:39:58.090376Z",
+  "failure": {
+    "code": "LOCAL_MODEL_PREFLIGHT_FAILED",
+    "message": "Local Ollama semantic validator preflight failed: ollama_service_unreachable: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+    "reconciliation_required": false
+  },
+  "identity": {
+    "billable": false,
+    "content_sha256": "acba083fead77b80bde2e806abe25c457f8d003380e5f854a6919d9d9ab2d346",
+    "content_version_id": "review_version_e66c7ba6a959fbaefff3703e2bef17a5",
+    "generation_id": "gen_34e2af5c80634ac152ab98ab8de8d16c",
+    "model_context_capacity": null,
+    "model_digest": null,
+    "model_id": "gemma3:4b",
+    "project_id": "italus-saga",
+    "prompt_version": "local-semantic-typed-classification-v45",
+    "provider_id": "ollama_local",
+    "provider_system_sha256": "469836dfa9bcf065fb8087db0cb19dd63236ffa3c52aea6100ace4baa1e6d9b4",
+    "provider_user_prompt_sha256": "933a686fc30b6d4c7d3717f1b47c8e4c34b9faddecf0eb9254a402a3f4b96567",
+    "reconciliation_policy_version": "global-semantic-reconciliation-v45-entity-bound-retry",
+    "rule_set_sha256": "4cd33fa35c8cd4b44b4d39a102e5c91d8ea9f21de87025585aa4d9535b99da0e",
+    "schema_version": "candidate_local_semantic_validation_v1",
+    "semantic_validation_id": "semval_1aa3903927ef650d94fd8f6acda68613",
+    "validator_contract_sha256": "dfec9d68b55fd2757b522e4d762af358af200afeda60d23ef88311b6c1de1806"
+  },
+  "identity_sha256": "b41bc6f9bae766cbe040a6f5506ba8ec925ae33e4f3c981a2183167c20a65314",
+  "progress": {
+    "author_message": "Italus is checking the local validation engine.",
+    "batch_current": 0,
+    "batch_total": 0,
+    "cards_completed": 0,
+    "cards_total": 0,
+    "context_tokens": 0,
+    "current_card_titles": [],
+    "model_id": "gemma3:4b",
+    "phase": "checking_engine",
+    "phase_index": 1,
+    "phase_total": 8,
+    "updated_at": "2026-12-02T13:39:56.044256Z"
+  },
+  "project_id": "italus-saga",
+  "schema_version": "candidate_semantic_validation_intent_v1",
+  "semantic_validation_id": "semval_1aa3903927ef650d94fd8f6acda68613",
+  "service": "primary45-semantic-validation-store-v1",
+  "status": "failed"
+}

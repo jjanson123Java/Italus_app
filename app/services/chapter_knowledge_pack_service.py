@@ -11,8 +11,7 @@ Chapter 1:
 
 Chapter N > 1:
     Book Canon boundary + Approved Continuity through N-1 + current chapter
-    selections/event placements + optional bounded previous-ending context +
-    kickoff.
+    selections/event placements + the accepted prior-chapter ending + kickoff.
 
 Unlock Requirement decisions are delegated to Story Eligibility. Audited
 progression overrides may authorize position-specific early use, but they never
@@ -27,6 +26,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import time
 from typing import Any
 
@@ -48,8 +48,8 @@ from app.services import (
 )
 
 
-CHAPTER_KNOWLEDGE_PACK_SERVICE_MARKER = "project-chapter-knowledge-pack-v3-pov-rulebook-20260823"
-CHAPTER_KNOWLEDGE_PACK_SCHEMA_VERSION = "chapter_knowledge_pack_v3_pov_rulebook"
+CHAPTER_KNOWLEDGE_PACK_SERVICE_MARKER = "project-chapter-knowledge-pack-v7-canonical-provenance-20261202"
+CHAPTER_KNOWLEDGE_PACK_SCHEMA_VERSION = "chapter_knowledge_pack_v7_canonical_provenance"
 CHAPTER_KNOWLEDGE_PACK_DIRECTORY = "chapter_knowledge_pack"
 AUTHOR_CANON_RELATIVE_PATH = Path("canon") / "author_canon.json"
 
@@ -84,7 +84,7 @@ class ChapterKnowledgePackSourceMissingError(ChapterKnowledgePackError):
     """Raised when a required project-local source artifact is unavailable."""
 
 
-VALIDATOR_RULES_SCHEMA_VERSION = "candidate_validator_rules_v1"
+VALIDATOR_RULES_SCHEMA_VERSION = "candidate_validator_rules_v3_canonical_provenance"
 VALIDATION_MODE_DETERMINISTIC = "DETERMINISTIC"
 VALIDATION_MODE_MANUAL = "MANUAL"
 VALIDATION_MODE_SEMANTIC = "SEMANTIC"
@@ -211,7 +211,9 @@ def build_candidate_validation_rules(
             }
         )
 
-    for restriction in validator_sidecar.get("chapter_restrictions") or []:
+    for source_ordinal, restriction in enumerate(
+        validator_sidecar.get("chapter_restrictions") or [], start=1
+    ):
         text = str(restriction or "").strip()
         if not text:
             continue
@@ -220,15 +222,64 @@ def build_candidate_validation_rules(
                 "rule_id": _validator_rule_id("chapter.restriction", text),
                 "rule_type": "CHAPTER_RESTRICTION",
                 "source_type": "CHAPTER_PLAN",
-                "source_ref": "chapter_restrictions",
+                "source_ref": f"chapter_plan.restrictions[{source_ordinal - 1}]",
                 "severity": VALIDATION_SEVERITY_BLOCKER,
                 "evaluation_mode": VALIDATION_MODE_MANUAL,
                 "instruction": text,
                 "parameters": {},
+                "provenance": {
+                    "canonical": True,
+                    "source_field": "chapter_plan.restrictions",
+                    "source_ordinal": source_ordinal,
+                    "source_text_sha256": _text_hash(text),
+                },
             }
         )
 
-    for forbidden in validator_sidecar.get("forbidden_future_knowledge") or []:
+    narrative_source = validator_sidecar.get("chapter_narrative_source")
+    narrative_source = narrative_source if isinstance(narrative_source, dict) else {}
+    narrative_rule_specs = (
+        (
+            "generation_kickoff",
+            "CHAPTER_KICKOFF_REQUIREMENT",
+            "chapter.kickoff",
+        ),
+        (
+            "chapter_objective",
+            "CHAPTER_OBJECTIVE_REQUIREMENT",
+            "chapter.objective",
+        ),
+    )
+    for source_field, rule_type, rule_prefix in narrative_rule_specs:
+        text = str(narrative_source.get(source_field) or "").strip()
+        if not text:
+            continue
+        rules.append(
+            {
+                "rule_id": _validator_rule_id(rule_prefix, text),
+                "rule_type": rule_type,
+                "source_type": "CHAPTER_PLAN",
+                "source_ref": f"chapter_plan.{source_field}",
+                "severity": VALIDATION_SEVERITY_BLOCKER,
+                "evaluation_mode": VALIDATION_MODE_MANUAL,
+                "instruction": text,
+                "parameters": {},
+                "provenance": {
+                    "canonical": True,
+                    "source_field": f"chapter_plan.{source_field}",
+                    "source_text_sha256": _text_hash(text),
+                },
+            }
+        )
+
+    # Provider-safe constraints are derived generation guidance. They remain in
+    # the pack for prompt construction, but are never promoted into validator
+    # cards. Only the author's canonical Chapter Plan restrictions can create a
+    # CHAPTER_RESTRICTION rule.
+
+    for source_ordinal, forbidden in enumerate(
+        validator_sidecar.get("forbidden_future_knowledge") or [], start=1
+    ):
         text = str(forbidden or "").strip()
         if not text:
             continue
@@ -237,18 +288,31 @@ def build_candidate_validation_rules(
                 "rule_id": _validator_rule_id("reveal.forbidden_future", text),
                 "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
                 "source_type": "BOOK_REVEAL_BOUNDARY",
-                "source_ref": "forbidden_future_knowledge",
+                "source_ref": f"book_plan.forbidden_future_knowledge[{source_ordinal - 1}]",
                 "severity": VALIDATION_SEVERITY_BLOCKER,
                 "evaluation_mode": VALIDATION_MODE_MANUAL,
                 "instruction": text,
                 "parameters": {},
+                "provenance": {
+                    "canonical": True,
+                    "source_field": "book_plan.forbidden_future_knowledge",
+                    "source_ordinal": source_ordinal,
+                    "source_text_sha256": _text_hash(text),
+                },
             }
         )
 
+    selected_story_control_ids = {
+        str(value or "").strip()
+        for value in validator_sidecar.get("story_control_refs") or []
+        if str(value or "").strip()
+    }
     for control in validator_sidecar.get("story_controls") or []:
         if not isinstance(control, dict):
             continue
         control_id = str(control.get("control_id") or "").strip()
+        if not control_id or control_id not in selected_story_control_ids:
+            continue
         source_ref = control_id or _validator_rule_id("story.control.ref", control)
         instruction = str(control.get("instruction") or "").strip()
         knowledge_ceiling = str(control.get("knowledge_ceiling") or "").strip()
@@ -332,6 +396,17 @@ def build_candidate_validation_rules(
 
     required_locations = execution.get("required_location_refs")
     if isinstance(required_locations, list) and required_locations:
+        location_scope_policy = {
+            "mode": (
+                "single_parent_inherited_sublocations"
+                if len(required_locations) == 1
+                else "multiple_parent_presence_without_inferred_order"
+            ),
+            "selected_parent_count": len(required_locations),
+            "inherit_unnamed_sublocations": len(required_locations) == 1,
+            "explicit_parent_anchors_required": False,
+            "transition_evidence_required": False,
+        }
         rules.append(
             {
                 "rule_id": "chapter.execution.required_locations",
@@ -341,11 +416,16 @@ def build_candidate_validation_rules(
                 "severity": VALIDATION_SEVERITY_BLOCKER,
                 "evaluation_mode": VALIDATION_MODE_MANUAL,
                 "instruction": (
-                    "Confirm required chapter locations are represented according "
-                    "to the Chapter Execution Contract."
+                    "Confirm the chapter remains within the selected parent location; "
+                    "surrounding settings inherit that parent unless the prose explicitly moves elsewhere."
+                    if len(required_locations) == 1
+                    else
+                    "Confirm every selected parent location is represented where the chapter uses it. "
+                    "Selection order does not create a travel sequence or require a transition."
                 ),
                 "parameters": {
-                    "required_location_refs": deepcopy(required_locations)
+                    "required_location_refs": deepcopy(required_locations),
+                    "location_scope_policy": location_scope_policy,
                 },
             }
         )
@@ -507,6 +587,37 @@ def get_chapter_knowledge_pack_status_for_context(
             }
         )
 
+    safe_facts_path = (
+        context.project_dir / "chapter_authorizations" / "chapter_safe_generation_facts.json"
+    )
+    try:
+        author_path = context.project_dir / AUTHOR_CANON_RELATIVE_PATH
+        if not author_path.exists():
+            raise ChapterKnowledgePackSourceMissingError(
+                "Project-local Author Canon is missing."
+            )
+        status_records = _author_record_map(project_loader.read_json(author_path))
+        authorization_document = (
+            project_loader.read_json(safe_facts_path)
+            if safe_facts_path.exists()
+            else None
+        )
+        typed_authorized_fact_service.resolve_chapter_authorization(
+            chapter_plan=chapter,
+            authorization_document=authorization_document,
+            available_record_ids=set(status_records),
+            book_number=book_number,
+            chapter_number=chapter_number,
+        )
+    except (
+        ChapterKnowledgePackSourceMissingError,
+        typed_authorized_fact_service.TypedAuthorizedFactError,
+    ) as exc:
+        blockers.append({
+            "code": "typed_authorized_facts_invalid",
+            "message": str(exc),
+        })
+
     control_validation = story_control_service.validate_story_control_refs(
         context.project_id,
         book_number=book_number,
@@ -532,13 +643,46 @@ def get_chapter_knowledge_pack_status_for_context(
             }
         )
     if chapter_number > 1:
+        upstream_correction = approved_continuity_service.get_upstream_correction_boundary(
+            context.project_id,
+            book_number=book_number,
+            chapter_number=chapter_number,
+        )
+        if upstream_correction is not None:
+            blockers.append(
+                {
+                    "code": "upstream_continuity_correction_open",
+                    "message": (
+                        f"Book {int(upstream_correction.get('book_number') or 0)}, "
+                        f"Chapter {int(upstream_correction.get('chapter_number') or 0)} "
+                        "is open for correction. Finish and recommit it before "
+                        "preparing this later chapter."
+                    ),
+                    "correction": deepcopy(upstream_correction),
+                }
+            )
+        prior_chapter = chapter_plan_service.get_chapter_for_context(
+            context,
+            manifest,
+            book_number=book_number,
+            chapter_number=chapter_number - 1,
+        )["chapter"]
+        current_label = f"Chapter {chapter_number}" + (
+            f" — {str(chapter.get('chapter_title') or '').strip()}"
+            if str(chapter.get("chapter_title") or "").strip()
+            else ""
+        )
+        prior_label = f"Chapter {chapter_number - 1}" + (
+            f" — {str(prior_chapter.get('chapter_title') or '').strip()}"
+            if str(prior_chapter.get("chapter_title") or "").strip()
+            else ""
+        )
         if not continuity["present"]:
             blockers.append(
                 {
                     "code": "approved_continuity_missing",
                     "message": (
-                        f"Chapter {chapter_number} requires Approved Continuity through Chapter "
-                        f"{chapter_number - 1}."
+                        f"{current_label} requires Approved Continuity through {prior_label}."
                     ),
                 }
             )
@@ -552,7 +696,7 @@ def get_chapter_knowledge_pack_status_for_context(
                     "code": "approved_continuity_coverage_incomplete",
                     "message": (
                         f"Approved Continuity must explicitly cover through Book {book_number}, "
-                        f"Chapter {chapter_number - 1}."
+                        f"{prior_label}."
                     ),
                     "approved_through": deepcopy(continuity.get("approved_through")),
                 }
@@ -626,6 +770,13 @@ def get_chapter_knowledge_pack_status_for_context(
             else ""
         ),
     }
+    if chapter_number == 1:
+        # Chapter 1 consumes no prior-chapter continuity. Its own later
+        # acceptance/recommit must not invalidate the exact Knowledge Pack that
+        # produced the accepted chapter.
+        source["approved_continuity_revision"] = ""
+        source["approved_continuity_sha256"] = ""
+        source["approved_continuity_through"] = None
     dependency_hash = _json_hash(source)
 
     pack_path = chapter_knowledge_pack_path_for_context(
@@ -640,13 +791,20 @@ def get_chapter_knowledge_pack_status_for_context(
     )
     exists = pack_path.exists() and sidecar_path.exists()
     sidecar = _read_sidecar(sidecar_path) if sidecar_path.exists() else {}
+    stored_dependency_hash = str(sidecar.get("dependency_set_sha256") or "")
+    if chapter_number == 1 and isinstance(sidecar.get("source"), dict):
+        stored_source = deepcopy(sidecar["source"])
+        stored_source["approved_continuity_revision"] = ""
+        stored_source["approved_continuity_sha256"] = ""
+        stored_source["approved_continuity_through"] = None
+        stored_dependency_hash = _json_hash(stored_source)
     current = bool(
         exists
         and sidecar.get("schema_version") == CHAPTER_KNOWLEDGE_PACK_SCHEMA_VERSION
         and sidecar.get("project_id") == context.project_id
         and int(sidecar.get("book_number") or 0) == book_number
         and int(sidecar.get("chapter_number") or 0) == chapter_number
-        and sidecar.get("dependency_set_sha256") == dependency_hash
+        and stored_dependency_hash == dependency_hash
         and str(sidecar.get("pack_sha256") or "") == _sha256_file(pack_path)
     )
 
@@ -811,78 +969,23 @@ def compile_chapter_knowledge_pack_for_context(
     safe_facts_path = (
         context.project_dir / "chapter_authorizations" / "chapter_safe_generation_facts.json"
     )
-    chapter_safe_facts: list[dict[str, Any]] = []
-    if safe_facts_path.exists():
-        safe_document = project_loader.read_json(safe_facts_path)
-        if not isinstance(safe_document, dict) or safe_document.get("schema_version") != 2:
-            raise ChapterKnowledgePackNotReadyError(
-                "Chapter-safe Canon permissions have an invalid schema."
-            )
-        entries = safe_document.get("chapter_permissions")
-        if not isinstance(entries, list):
-            raise ChapterKnowledgePackNotReadyError(
-                "Chapter-safe Canon permissions must be a list."
-            )
-        selected_ref_map = {
-            str(ref.get("record_id") or ""): str(ref.get("record_type") or "")
-            for ref in (chapter.get("selected_canon_refs") or [])
-            + (chapter.get("assigned_event_refs") or [])
-            if isinstance(ref, dict)
-        }
-        active_control_ids = set(chapter.get("story_control_refs") or [])
-        seen_safe_ids: set[str] = set()
-        for item in entries:
-            if not isinstance(item, dict):
-                raise ChapterKnowledgePackNotReadyError(
-                    "Chapter-safe permission entry is invalid."
-                )
-            if (item.get("book_number"), item.get("chapter_number")) != (
-                int(book_number), int(chapter_number)
-            ):
-                continue
-            record_id = str(item.get("record_id") or "")
-            record_type = str(item.get("record_type") or "")
-            control_id = str(item.get("selected_story_control_id") or "")
-            facts = item.get("approved_facts")
-            if (
-                not record_id or record_id in seen_safe_ids
-                or selected_ref_map.get(record_id) != record_type
-                or record_id not in records_by_id
-                or (control_id and control_id not in active_control_ids)
-                or not isinstance(facts, list) or not facts or len(facts) > 20
-                or any(
-                    not isinstance(fact, str) or not fact.strip()
-                    or len(fact) > 400 for fact in facts
-                )
-            ):
-                raise ChapterKnowledgePackNotReadyError(
-                    "Chapter-safe Canon facts are not authorized by current selections."
-                )
-            seen_safe_ids.add(record_id)
-            chapter_safe_facts.append({
-                "record_id": record_id,
-                "record_type": record_type,
-                "selected_story_control_id": control_id,
-                "approved_facts": list(facts),
-            })
-        typed_contracts = safe_document.get("typed_chapter_contracts")
-        if not isinstance(typed_contracts, list):
-            raise ChapterKnowledgePackNotReadyError("Typed chapter contracts must be a list.")
-        matching_typed = [item for item in typed_contracts if isinstance(item, dict) and (item.get("book_number"), item.get("chapter_number")) == (int(book_number), int(chapter_number))]
-        if len(matching_typed) != 1:
-            raise ChapterKnowledgePackNotReadyError("Exactly one typed authorized-fact contract is required for the chapter.")
-        selected_record_ids = set(selected_ref_map)
-        try:
-            typed_authorized_facts = typed_authorized_fact_service.validate_contract(
-                matching_typed[0].get("contract"),
-                selected_record_ids=selected_record_ids,
-                book_number=book_number,
-                chapter_number=chapter_number,
-            )
-        except typed_authorized_fact_service.TypedAuthorizedFactError as exc:
-            raise ChapterKnowledgePackNotReadyError(str(exc)) from exc
-    else:
-        raise ChapterKnowledgePackNotReadyError("Typed chapter authorization source is required.")
+    try:
+        authorization = typed_authorized_fact_service.resolve_chapter_authorization(
+            chapter_plan=chapter,
+            authorization_document=(
+                project_loader.read_json(safe_facts_path)
+                if safe_facts_path.exists()
+                else None
+            ),
+            available_record_ids=set(records_by_id),
+            book_number=book_number,
+            chapter_number=chapter_number,
+        )
+    except typed_authorized_fact_service.TypedAuthorizedFactError as exc:
+        raise ChapterKnowledgePackNotReadyError(str(exc)) from exc
+    chapter_safe_facts = authorization["chapter_safe_canon_facts"]
+    typed_authorized_facts = authorization["typed_authorized_facts"]
+    provider_safe_constraints = authorization["provider_safe_constraints"]
     chapter_execution_contract = _build_chapter_execution_contract(chapter)
     prose_rulebook = prose_rulebook_service.get_effective_prose_rulebook_contract(
         manifest.get("target_words_per_chapter")
@@ -1053,6 +1156,7 @@ def compile_chapter_knowledge_pack_for_context(
         "event_placements": deepcopy(chapter.get("event_placements") or []),
         "chapter_event_sequence": deepcopy(chapter.get("event_placements") or []),
         "chapter_safe_canon_facts": deepcopy(chapter_safe_facts),
+        "provider_safe_constraints": deepcopy(provider_safe_constraints),
         "typed_authorized_facts": deepcopy(typed_authorized_facts),
         "chapter_execution_contract": deepcopy(chapter_execution_contract),
         "chapter_narrative_source": {
@@ -1117,12 +1221,20 @@ def compile_chapter_knowledge_pack_for_context(
                 ),
             },
             "event_placements": deepcopy(chapter.get("event_placements") or []),
+            "chapter_narrative_source": {
+                "chapter_objective": str(chapter.get("chapter_objective") or "").strip(),
+                "generation_kickoff": str(chapter.get("generation_kickoff") or "").strip(),
+                "chapter_plan_sha256": str(status["source"].get("chapter_plan_sha256") or ""),
+                "chapter_plan_revision": status["source"].get("chapter_plan_revision") or 0,
+            },
             "chapter_restrictions": deepcopy(chapter.get("restrictions") or []),
+            "provider_safe_constraints": deepcopy(provider_safe_constraints),
             "allowed_reveals": deepcopy(book.get("allowed_reveals") or []),
             "forbidden_future_knowledge": deepcopy(
                 book.get("forbidden_future_knowledge") or []
             ),
             "story_controls": deepcopy(controls),
+            "story_control_refs": list(chapter.get("story_control_refs") or []),
             "unlock_evaluations": unlock_evaluations,
             "approved_continuity_source_revision": str(
                 continuity.get("revision") or ""
@@ -1570,12 +1682,13 @@ def _build_chapter_execution_contract(chapter: dict[str, Any]) -> dict[str, Any]
                 ).strip(),
                 "anchor_event_ref": anchor_ref,
                 "objective": str(placement.get("objective") or "").strip(),
+                "placement_explicit": True,
             }
         )
 
     # Assigned events remain required chapter beats even if the author has not yet
-    # supplied a placement row. They follow explicitly placed events in assignment
-    # order and are marked unplaced so Prompt Builder can preserve the obligation.
+    # supplied a placement row. Assignment order is not narrative chronology;
+    # unplaced events remain required without inventing an order or position.
     next_ordinal = len(placed_events) + 1
     for event_ref in assigned_event_refs:
         if event_ref["record_id"] in placed_ids:
@@ -1590,6 +1703,7 @@ def _build_chapter_execution_contract(chapter: dict[str, Any]) -> dict[str, Any]
                 "relationship_to_anchor": "",
                 "anchor_event_ref": {},
                 "objective": "",
+                "placement_explicit": False,
             }
         )
         next_ordinal += 1

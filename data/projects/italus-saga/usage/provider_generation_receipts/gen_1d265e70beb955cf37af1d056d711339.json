@@ -1,0 +1,1086 @@
+{
+  "approved_continuity_committed": false,
+  "author_review_persisted": false,
+  "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+  "book_number": 1,
+  "chapter_number": 3,
+  "composition_usage_event": {
+    "actual_cost": "0.098414",
+    "actual_input_tokens": 19862,
+    "actual_output_tokens": 5869,
+    "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_1d265e70beb955cf37af1d056d711339",
+    "generation_type": "original",
+    "inference_scope": "global",
+    "model_id": "claude-sonnet-5",
+    "pricing_snapshot": {
+      "created_at": "2026-11-21T06:38:40.570091Z",
+      "currency": "USD",
+      "effective_from": "2026-11-21T06:37:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.2",
+        "cache_write_1h_per_mtok": "4",
+        "cache_write_5m_per_mtok": "2.5",
+        "input_per_mtok": "2",
+        "output_per_mtok": "10"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-11-21T06:37:00Z"
+    },
+    "pricing_version_id": "pricing_e363f8078174eaf9a791",
+    "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+    "prompt_sha256": "b454a27e2c24e2593b9cb97fa6baa5c967e167ff0092f88d9d39cdf59fee13cf",
+    "provider_execution_schema_version": "primary45c-provider-execution-v3",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_pass_role": "composition",
+    "provider_request_id": "msg_011ChrxHVtQx3YUVgWX1BVGg",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "2c2d4c24d4dd7986ef09082b4be327083553b3bb192f5e7da09ec13e49a82d0f",
+    "provider_user_prompt_sha256": "5cddd908d1169b919c7a41fb9a7c1be06b482f1de5c0df0cf12b24f1290f72bc",
+    "recorded_at": "2026-12-09T22:40:40.848989Z",
+    "request_content_sha256": "496f520c54547979dc25135e0a18925c831b8446ff0bb73ae0b86b2249b0f636",
+    "requested_output_token_ceiling": 12012,
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "service_tier": "standard",
+    "usage_event_id": "usage_1d265e70beb955cf37af1d056d711339_composition"
+  },
+  "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+  "execution_fingerprint": "bf43cd62e7dadf485d2eae88bf84045bce9a908dee12d1bc4afbfd2a18422e89",
+  "generation_id": "gen_1d265e70beb955cf37af1d056d711339",
+  "generation_quality_gate": {
+    "blockers": [
+      {
+        "code": "DETERMINISTIC_PROSE_FAILURE",
+        "measurement": 3535,
+        "message": "Word count is 3535; minimum is 4000.",
+        "metric": "word_count",
+        "operator": "minimum",
+        "threshold": 4000
+      }
+    ],
+    "deterministic_metrics": {
+      "colons": {
+        "measurement": 0,
+        "message": "Colons count is 0; hard maximum is 3.",
+        "metric": "colons",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 3
+      },
+      "ellipses": {
+        "measurement": 1,
+        "message": "Ellipses count is 1; hard maximum is 4.",
+        "metric": "ellipses",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 4
+      },
+      "em_dashes": {
+        "measurement": 0,
+        "message": "Em Dashes count is 0; hard maximum is 8.",
+        "metric": "em_dashes",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 8
+      },
+      "semicolons": {
+        "measurement": 0,
+        "message": "Semicolons count is 0; hard maximum is 15.",
+        "metric": "semicolons",
+        "operator": "hard_maximum",
+        "passed": true,
+        "threshold": 15
+      },
+      "word_count": {
+        "measurement": 3535,
+        "message": "Word count is 3535; minimum is 4000.",
+        "metric": "word_count",
+        "operator": "minimum",
+        "passed": false,
+        "threshold": 4000
+      }
+    },
+    "passed": false,
+    "schema_version": "generation_quality_gate_v1",
+    "service": "primary45c-generation-quality-gate-v1",
+    "stop_reason": "end_turn"
+  },
+  "inference_scope": "global",
+  "model_id": "claude-sonnet-5",
+  "output_content_type": "text/plain",
+  "output_text": "Roadside news reached him before he saw its source, a rising murmur of voices that did not belong to the ordinary hour of the lower road.\n\nLuca came down off the limestone shoulder with his thoughts still half in the grove, still turning over the brushed-smooth dirt and the footsteps he had fled without ever learning whose they were. The noise struck him almost as an intrusion, something loud and foreign laid over the quiet he had carried down from the ridge. At the last switchback above the terraces, the path widened and joined the worn track that ran along the valley floor toward the village. From there he saw them. A cluster of perhaps a dozen people stood gathered around a man in a travel-stained habit, their backs angled toward Luca, their attention fixed on the stranger who stood among them with one hand lifted, as if asking the crowd to wait for the rest of his sentence.\n\nThe monk was not young. Luca could tell that much even from a distance, from the stooped set of his shoulders and the slow, deliberate way he used his hands when he talked, a man long practiced at making small gestures carry weight. His habit had once been the color of unbleached wool but had gone the gray-brown of a garment that had slept in too many ditches and forded too many streams. A leather satchel hung crosswise over his chest, worn soft at the strap where years of travel had polished it. A staff, taller than the monk himself, stood planted in the dust beside him, and he leaned on it now and again as he talked, not from frailty so much as from the habit of a man who had walked more miles than he had years left to walk them in.\n\n\"...beyond the mountains,\" the monk was saying as Luca drew near enough to hear whole words rather than fragments, \"and beyond the mountains after that. I have walked through lands where the king's own capitularies are read aloud in the market square before the bread is even unloaded from the carts, and I tell you, there is no corner of the west now where his name does not travel faster than any man can walk.\"\n\nA woman near the front, whom Luca recognized after a moment as Berta, who kept goats on the terrace above the mill, shifted her weight and asked something too low for him to catch. The monk answered with the patient rhythm of a man who had given this same answer, or one very like it, in a dozen other villages along a road that clearly stretched far behind him and farther ahead.\n\n\"Charles,\" the monk told them, and let the name sit a moment before continuing, as if testing whether the mountain air itself might carry it onward. \"Carolus, some call him in the old tongue of letters, though the Franks say Karl among themselves and the priests write Carolus Magnus when they wish to honor him on parchment. A king, yes, but more than a king now, if the reports from the north are to be trusted. He has broken the Saxons in a dozen campaigns and seen what remained of them baptized by the thousand at the edge of a river, and he has humbled the Lombards in Italy itself, taken their iron crown for his own brow, and still his armies march. There are men in his court, I am told, who keep count of the peoples he has brought beneath his hand the way a shepherd keeps count of lambs.\"\n\nLuca stopped some yards off, at the edge of where the gathered villagers thinned into stragglers, and did not immediately push forward to join the knot of bodies pressed close around the stranger. He knew perhaps half the faces from the village below, farmers and a few of the older women who came up this high only rarely, drawn now by whatever word had run ahead of the monk's own feet to summon them. He knew too, with a small private unease, that he had abandoned the clearing and the stranger's footsteps there without any plan beyond putting distance between himself and whoever had climbed the ridge, and that the crowd gathered here on the lower road was, in its own way, exactly the kind of attention he had spent the morning trying to avoid.\n\nHe edged closer anyway. The monk's voice carried low and steady in the way of a man accustomed to being heard across distances, and it was not easily resisted even by a boy with reasons of his own to stay unseen.\n\n\"They say he keeps scholars at his table the way other kings keep hounds,\" the monk went on, and something almost like pleasure crept into his voice now, the pleasure of a man speaking of things he loved even when the subject at hand was armies and crowns rather than learning. \"Men from Northumbria and from the old Lombard schools, set to copying what manuscripts can still be found, correcting the errors that a hundred careless hands have let creep into Scripture over the centuries. It is said he cannot write his own name with any ease, yet he will sit of an evening with wax tablets under his pillow, practicing his letters like a child, because he has decided that a king who cannot read his own laws is only half a king.\"\n\n\"And what is that to us,\" said a man Luca did not know by name, broad through the shoulders, with the look of someone who had walked up from the lower terraces expressly to hear this and had already decided to be unimpressed. \"Saxons and Lombards. Northumbria. These are northern names for northern troubles. What business has a Frankish king with Calabria?\"\n\nThe monk did not answer at once. He shifted his staff a few inches in the dust, giving himself a moment to choose which part of a very large answer to offer a man who wanted the whole of it compressed into something that would fit between one sentence and the next.\n\n\"None yet,\" he admitted. \"Not directly, not here, where the mountains stand between you and every army that has ever marched through Italy. But I have come from Rome, and before Rome from farther north still, and what I can tell you is that the word of this king now runs ahead of his soldiers by a hundred miles in either direction. Bishops write to him. Petitioners travel months to stand before him. Lombard dukes who once ruled half of Italy in their own right now send their sons to his court as hostages, and those who come back at all speak of him the way a man speaks of weather too large to argue with. I do not say he will come here. I say only that there is no longer any corner of the west so small that his shadow does not eventually fall across it, in one fashion or another.\"\n\nA ripple went through the gathered villagers at that, not quite alarm, not quite excitement, something closer to the restless shifting of people confronted with a fact too large to hold comfortably and too interesting to set down. Luca watched Berta exchange a glance with the woman beside her. He watched the broad-shouldered skeptic cross his arms and look unconvinced, and yet the man did not move from where he stood, which told its own story.\n\nLuca thought, watching from the edge of the crowd with the particular clarity that sometimes came to him when he was tired and his guard was down, that it was a strange thing to see a rumor take hold of people this way, water finding a dry streambed that had forgotten it was ever a channel for anything. These were people who rose before light to milk goats and salt cheese and argue over boundary stones between one terraced field and the next. Their whole visible world was bounded by the ridge where he had just left the old pine standing silent in its ring of disturbed earth. And yet here they stood, abandoning the morning's work, letting their bread go unbaked and their goats go untended on some upper slope, because a stranger in a travel-worn habit had carried a name to them from four hundred miles away and told them the world was larger and more urgent than the valley allowed them to imagine most days.\n\nHe thought, too, with the private, half-guilty clarity of a boy carrying his own hidden ridge and his own hidden mystery, that this crowd on the lower road was itself a kind of answer to the problem that had chased him down the mountain that morning. Whoever had climbed toward the grove, whoever's footsteps had sent him scrambling for the northern boulders with his heart hammering, that person's business on the ridge would draw far less notice today than it might have on any ordinary morning. Today the valley's attention had found a far larger subject to chew on. A stranger climbing quietly toward an old stand of pines was nothing beside a king who had broken the Saxons and crowned himself with Lombard iron.\n\nThe thought steadied him more than he expected, and he let himself drift a few steps nearer still, close enough now to see the deep sun-creases around the monk's eyes and the chip missing from one of his front teeth.\n\n\"You said Rome,\" put in an older man near the front, one of the few Luca could place by name, Maffeo, who had lost two fingers to a mill wheel years before and wore the injury now as a kind of badge of long survival. \"You've come all that way on foot.\"\n\n\"On foot and by what boats would carry me, and on the back of one very patient mule for three days outside Capua,\" the monk answered, and something in his face eased for the first time, a glimpse of the ordinary tiredness of travel beneath the performance of his speech. \"I am bound for the abbey at Taranto with letters, though the roads south of here have not always made that an easy promise to keep. I had heard there was a community of some faith farther along this valley and thought to beg a meal and a roof before the next stretch, and instead I find myself telling half the parish about a king they will likely never see.\"\n\n\"Will he come,\" Berta asked, and her voice held none of the broad-shouldered man's skepticism, only a kind of plain, searching curiosity, the question of a woman trying to work out whether a distant fact ought to change anything about how she went about her own week. \"This Charles. Will his armies come down through Calabria the way they went into Lombardy?\"\n\n\"I cannot say,\" the monk told her, and for once there was no practiced cadence in it, only the plain limit of what a traveling man actually knew. \"I have heard nothing of it spoken of as settled, only spoken of as possible, the way men speak of weather that has not yet decided which valley it means to fall into. The south has its own dukes and its own quarrels, Beneventan lords who have not bent the knee to any Frank yet and may find reasons enough to resist if the question is ever put to them plainly. But I will tell you this much from what I have seen with my own eyes between here and the northern passes. Power of this kind does not often stay patient at its own borders for very long. It finds reasons. It finds petitioners who invite it in, or rivals who give it cause, or simply its own appetite, which grows the more it is fed.\"\n\nA silence settled over the gathered villagers at that, the kind that comes not from having nothing to say but from having been handed more to think about than can be managed standing in the dust of a mountain road with the morning's chores still waiting undone. Luca felt it too, a small cold weight settling somewhere beneath his ribs that had nothing to do with the stranger he had fled on the ridge and everything to do with the sudden, dizzying sense of how very large the world beyond the valley must be, how many kings and bishops and marching armies existed entirely outside the boundary of the limestone ridges that had always seemed, until this exact morning, to be the whole of what mattered.\n\nLuca thought of the old pine standing silent and enormous above them all on its high shelf of rock. It had stood there longer than any king had worn a crown, and he wondered, in the loose, half-formed way a tired boy wonders about things too large for him to settle, whether anything spoken here on the road below it would ever reach so far up the mountain, or whether the tree simply went on rooting itself deeper into the ridge regardless of what kings did with their long lives, indifferent in the plain, patient way that rocks and old wood are indifferent to the weather that passes over them.\n\n\"Is it true,\" asked a boy near Luca's own age, one of the miller's sons, pushing forward now that the monk's silence had opened a gap for a less weighty question, \"that he keeps a bear chained at his table?\"\n\nA ripple of laughter went through the crowd at that, welcome after the heaviness of a moment before, and the monk's face eased into something more easily read as warmth.\n\n\"I have not seen the inside of his hall myself, boy, so I cannot swear to any bear,\" he said. \"But I will tell you what is certainly true, which is stranger in its own way than any bear chained to a table. It is said he keeps an elephant, a gift sent to him across the whole breadth of the world from some caliph in the east, a beast larger than any ox you have ever seen, gray as old stone, with a nose like a great gray serpent that it uses to lift its own food to its mouth. Men who have seen the beast with their own eyes say it stands taller than the door of a church.\"\n\nThis produced a greater stir than even the news of the king's victories had managed, a mixture of frank disbelief and the particular delight people take in being told something too strange to be anything but true. Luca found himself, despite the cold weight still settled beneath his ribs, smiling faintly at the image of some creature the size of a hillside standing in a northern king's courtyard like a monument that had somehow learned to eat.\n\nIt was in that small loosening of attention, while the crowd traded exclamations about elephants and bears and the general unlikeliness of kings, that Luca heard his mother calling his name from somewhere behind him on the upper path. Her voice carried the particular sharpness she used when his absence had stretched a little too close to the edge of what the morning's errand could explain.\n\nHe turned and saw her coming down from the terraces with a basket of washing balanced against her hip, her face caught between relief at finding him and the beginning of the question she would surely ask once they were alone, about where exactly his prayers at the chapel ruin had kept him for so long a morning. He raised a hand to show he had heard her and began working his way back out through the edge of the crowd, past Maffeo's missing fingers and Berta's goats-and-mill worry and the broad-shouldered skeptic who still had his arms crossed though he had not moved an inch from where he stood listening.\n\nAs he went, the monk's voice rose once more behind him, answering some new question whose shape Luca did not catch, something about letters or law or the strange new weights and measures the Franks were said to be laying on markets wherever their reach extended. Luca glanced back once over his shoulder at the villagers standing fixed in place around the staff and the satchel and thought that this was what a king's power looked like from four hundred miles off and twenty years into a reign. Not armies. Not iron crowns. Only a tired man in a travel-stained habit, walking from village to village with a satchel of letters, and a crowd of farmers and goatherds standing still in the middle of a working morning because a name had reached them that was larger than anything they had ever needed to hold in their heads before.\n\nHe found his mother waiting at the place where the upper path split from the lower road, her basket set down now against her hip, and she looked at him with an expression that was not quite suspicion and not quite relief but something caught uneasily between the two.\n\n\"You were a long while at your prayers,\" she said, not quite a question, watching his face the way she always did when she suspected there was more to a story than the words of it offered.\n\n\"The monk,\" Luca said, which was true enough, and nodded back toward the crowd still gathered around the stranger's staff and satchel. \"Everyone stopped to hear him. I stopped too.\"\n\nShe glanced past him toward the knot of villagers, her face softening slightly at whatever she read there, some confirmation perhaps that the pull keeping half the valley rooted to the road this morning was large enough to have delayed even a boy meant home an hour before.\n\n\"A Frankish king,\" she said, half to herself, testing the shape of the words. \"What would a Frankish king want with us.\"\n\n\"He didn't say we'd see him,\" Luca offered, falling into step beside her as she turned back up toward the terraces and the washing still waiting to be spread on the stones above the mill. \"Only that his name travels faster than any man walks.\"\n\n\"Names travel cheap,\" his mother said, with the flat, unimpressed practicality of a woman who had buried a husband's brother to fever and watched two winters take the better half of a flock, and who had long since stopped being much moved by news that could not be weighed or eaten. \"Let the Franks keep their king. We've sheep to shear before the week turns, and your father will want to know whether the yearling's been found.\"\n\nLuca said nothing to that, though the mention of the yearling sent a small private current through him, back toward the grove and the footsteps and the roundabout western path he had used to cover his retreat. He walked beside his mother in silence for a while, the monk's voice fading behind them into an indistinct murmur swallowed by distance and the shuffle of the crowd's own restless movement, and found that the cold weight beneath his ribs had not entirely lifted even now, with the road climbing familiar and ordinary beneath his boots and the terraces opening ahead exactly as they always did.\n\nIt was not fear exactly, what sat in him now. It was closer to the sensation of having glimpsed, for the first time in his fourteen years, the true edges of the world he had always assumed began and ended with the ridge above the village, and finding those edges very much farther off than he had ever troubled himself to imagine. He walked on, slowly, uncertainly, with no way yet to guess what any of it might someday mean for so small and steep and forgotten a stretch of country as this.\n\nHe glanced back once more before the path bent and the lower road passed from view, and saw that the crowd around the monk had not thinned at all. If anything it had grown, drawing in stragglers from farther down the valley who had heard the murmur of gathered voices and come to see what news could possibly be large enough to hold so many people still on a working morning. The old pine on its high shelf of rock was invisible from here, hidden behind ridgelines and stands of oak, holding whatever lay in its disturbed roots without the smallest awareness, so far as Luca could tell, of kings or elephants or armies or any of the vast moving weight of the world the monk had just set loose upon the road below it.\n\nLuca turned back to the climbing path and to his mother's basket and to the ordinary waiting shape of the rest of his day, and found that some part of his attention stayed anyway on the ridge behind him, on the footsteps he had fled without a name to put to them, and on the strange, sudden sense that the valley he had always known as whole and sufficient unto itself had been, this morning, quietly and irreversibly widened.",
+  "output_text_sha256": "8d3bf20826bf868f8f076ffc6fd3d78d640e614225429ea45bb53892ee9cb3c5",
+  "pricing_version_id": "pricing_e363f8078174eaf9a791",
+  "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+  "project_id": "italus-saga",
+  "prompt_sha256": "b454a27e2c24e2593b9cb97fa6baa5c967e167ff0092f88d9d39cdf59fee13cf",
+  "provider_id": "anthropic",
+  "provider_received_at": "2026-12-09T22:40:40.786919Z",
+  "provider_request_id": "msg_011ChrxQNHDKWpa5WwqNRCso",
+  "provider_status": "completed",
+  "provider_system_sha256": "2c2d4c24d4dd7986ef09082b4be327083553b3bb192f5e7da09ec13e49a82d0f",
+  "provider_user_prompt_sha256": "5cddd908d1169b919c7a41fb9a7c1be06b482f1de5c0df0cf12b24f1290f72bc",
+  "receipt_sha256": "883009ecafb1f858798c604098a09b1c580f13362c5a26ca28e95ec325ba4611",
+  "recorded_at": "2026-12-09T22:40:40.982078Z",
+  "request_content_sha256": "496f520c54547979dc25135e0a18925c831b8446ff0bb73ae0b86b2249b0f636",
+  "schema_version": "primary33.2.2-provider-generation-receipt-v1",
+  "service_tier": "standard",
+  "stop_reason": "end_turn",
+  "target_output": {
+    "content_type": "text/plain",
+    "estimated_output_tokens": 5720,
+    "hard_maximum_words": 0,
+    "output_policy_version": "project_word_minimum_with_preferred_guidance_and_x2_10_safety_v4",
+    "preferred_maximum_words": 4200,
+    "project_target_words": 4000,
+    "prose_goal_words": 4000,
+    "prose_rulebook_minimum_words": 4000,
+    "requested_output_token_ceiling": 12012,
+    "word_count_contract": {
+      "estimated_tokens_at_hard_maximum": 5720,
+      "hard_maximum_words": 0,
+      "minimum_words": 4000,
+      "output_capacity_words": 4400,
+      "policy_version": "project_word_minimum_with_preferred_guidance_and_x2_10_safety_v4",
+      "preferred_maximum_words": 4200,
+      "requested_output_token_ceiling": 12012,
+      "target_words": 4000
+    }
+  },
+  "two_pass_execution": {
+    "bounded_repair": {
+      "additional_calls_made": 0,
+      "automatic_call_started": false,
+      "automatic_model_upgrade": false,
+      "eligible": true,
+      "maximum_additional_calls": 1,
+      "model_id": "claude-sonnet-5",
+      "remaining_blockers": [
+        {
+          "code": "DETERMINISTIC_PROSE_FAILURE",
+          "measurement": 3535,
+          "message": "Word count is 3535; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "threshold": 4000
+        }
+      ],
+      "requires_author_confirmation": true
+    },
+    "composition_pass": {
+      "provider_request_id": "msg_011ChrxHVtQx3YUVgWX1BVGg",
+      "provider_status": "completed",
+      "received_at": "2026-12-09T22:39:58.542944Z",
+      "returned_model_id": "claude-sonnet-5",
+      "role": "composition",
+      "sha256": "b64460e89f3a856d7497bade4c68b9e0a95e5a08a19b5256b78426060e6beedb",
+      "stop_reason": "end_turn",
+      "text": "Roadside news reached him before he saw its source, a rising murmur of voices that did not belong to the ordinary hour of the lower road.\n\nLuca came down off the limestone shoulder with his thoughts still half in the grove, still turning over the brushed-smooth dirt and the stranger's footsteps he had fled without ever learning whose they were, and so the noise struck him almost as an intrusion, something loud and foreign laid over the quiet he had carried down from the ridge. He slowed at the last switchback above the terraces, where the path widened and joined the worn track that ran along the valley floor toward the village, and from there he could see them: a cluster of perhaps a dozen people gathered around a figure in a travel-stained habit, their backs angled toward him, their attention fixed entirely on the man who stood among them with one hand raised as though to steady the air itself.\n\nThe monk was not young. Luca could tell that much even from a distance, from the stooped set of his shoulders and the deliberate, economical way he moved his hands when he spoke, like a man long practiced at making small gestures carry weight. His habit had once been the color of unbleached wool but had gone the gray-brown of a garment that had slept in too many ditches and forded too many streams, and a leather satchel hung crosswise over his chest, worn soft at the strap where years of travel had polished it. A staff, taller than the monk himself, stood planted in the dust beside him, and he leaned on it now and again as he spoke, not from frailty so much as from the habit of a man who had walked more miles than he had years left to walk them in.\n\n\"...beyond the mountains,\" the monk was saying as Luca drew near enough to hear whole words rather than fragments, \"and beyond the mountains after that. I have walked through lands where the king's own capitularies are read aloud in the market square before the bread is even unloaded from the carts, and I tell you, there is no corner of the west now where his name does not travel faster than any man can walk.\"\n\nA woman near the front, whom Luca recognized after a moment as Berta, who kept goats on the terrace above the mill, shifted her weight and asked something too low for him to catch. The monk answered with the patient cadence of a man who had given this same answer, or one very like it, in a dozen other villages along a road that clearly stretched far behind him and farther ahead.\n\n\"Charles,\" the monk said, and let the name sit a moment before continuing, as though testing whether the mountain air itself might carry it onward. \"Carolus, some call him in the old tongue of letters, though the Franks say Karl among themselves and the priests write Carolus Magnus when they wish to honor him on parchment. A king, yes, but more than a king now, if the reports from the north are to be trusted. He has broken the Saxons in a dozen campaigns and baptized what remained of them by the thousand at the edge of a river, and he has humbled the Lombards in Italy itself, taken their iron crown for his own brow, and still his armies march. There are men in his court, I am told, who keep count of the peoples he has brought beneath his hand the way a shepherd keeps count of lambs.\"\n\nLuca stopped some yards off, at the edge of where the gathered villagers thinned into stragglers, and did not immediately push forward to join the knot of bodies pressed close around the stranger. He recognized perhaps half the faces from the village below, farmers and a few of the older women who came up this high only rarely, drawn now by whatever word had run ahead of the monk's own feet to summon them. He recognized too, with a small private unease, that he had abandoned the clearing and the stranger's footsteps there without any plan beyond putting distance between himself and whoever climbed the ridge, and that the crowd gathered here on the lower road was, in its own way, exactly the kind of attention he had spent the morning trying to avoid.\n\nHe edged closer anyway. The pull of the monk's voice, low and carrying in the way of a man accustomed to being heard over distances, was not easily resisted even by a boy with reasons of his own to stay unseen.\n\n\"They say he keeps scholars at his table the way other kings keep hounds,\" the monk went on, and here something almost like pleasure crept into his voice, the pleasure of a man speaking of things he loved even when the subject at hand was armies and crowns rather than learning. \"Men from Northumbria and from the old Lombard schools, set to copying what manuscripts can still be found, correcting the errors that a hundred careless hands have let creep into Scripture over the centuries. It is said he cannot write his own name with any ease, yet he will sit of an evening with wax tablets under his pillow, practicing his letters like a child, because he has decided that a king who cannot read his own laws is only half a king.\"\n\n\"And what is that to us,\" said a man Luca did not know by name, broad through the shoulders, with the look of someone who had walked up from the lower terraces expressly to hear this and had already decided to be unimpressed. \"Saxons and Lombards. Northumbria. These are northern names for northern troubles. What business has a Frankish king with Calabria?\"\n\nThe monk did not answer at once. He shifted his staff a few inches in the dust, as though giving himself a moment to choose which part of a very large answer to offer a man who wanted the whole of it compressed into something that would fit between one sentence and the next.\n\n\"None yet,\" he admitted. \"Not directly, not here, where the mountains stand between you and every army that has ever marched through Italy. But I have come from Rome, and before Rome from farther north still, and what I can tell you is that the word of this king now runs ahead of his soldiers by a hundred miles in either direction. Bishops write to him. Petitioners travel months to stand before him. Lombard dukes who once ruled half of Italy in their own right now send their sons to his court as hostages and come back, those who come back at all, speaking of him the way a man speaks of weather too large to argue with. I do not say he will come here. I say only that there is no longer any corner of the west so small that his shadow does not eventually fall across it, in one fashion or another.\"\n\nA ripple went through the gathered villagers at that, not quite alarm, not quite excitement, something closer to the restless shifting of people confronted with a fact too large to hold comfortably and too interesting to set down. Luca watched Berta exchange a glance with the woman beside her. He watched the broad-shouldered skeptic cross his arms and look unconvinced and yet remain exactly where he stood, which told its own story.\n\nIt was, Luca thought, watching from the edge of the crowd with the particular clarity that sometimes came to him when he was tired and his guard was down, a strange thing to see a rumor take hold of people this way, the way floodwater takes hold of a dry streambed that has forgotten it was ever a channel for anything. These were people who rose before light to milk goats and salt cheese and argue over boundary stones between one terraced field and the next, people whose whole visible world was bounded by the ridge where he had just left Italus standing silent in its ring of disturbed earth. And yet here they stood, abandoning the morning's work, letting their bread go unbaked and their goats go untended on some upper slope, because a stranger in a travel-worn habit had brought them a name from four hundred miles away and told them the world was larger and more urgent than the valley allowed them to imagine most days.\n\nHe thought, too, with the private, half-guilty clarity of a boy carrying his own hidden ridge and his own hidden mystery, that this crowd gathered on the lower road was itself a kind of answer to the problem that had chased him down the mountain that morning. Whoever had climbed toward the grove, whoever's footsteps had sent him scrambling for the northern boulders with his heart hammering, that person's business on the ridge would draw far less notice today than it might have on any ordinary morning, because today the valley's attention had found a far larger subject to chew on. A stranger climbing quietly toward an old stand of pines was nothing beside a king who had broken the Saxons and crowned himself with Lombard iron.\n\nThe thought steadied him more than he expected, and he let himself drift a few steps nearer still, close enough now to see the deep sun-creases around the monk's eyes and the chip missing from one of his front teeth.\n\n\"You said Rome,\" said an older man near the front, one of the few Luca could place by name, Maffeo, who had lost two fingers to a mill wheel years before and wore the injury now as a kind of badge of long survival. \"You've come all that way on foot.\"\n\n\"On foot and by what boats would carry me, and on the back of one very patient mule for three days outside Capua,\" the monk said, and something in his face eased for the first time, a glimpse of the ordinary tiredness of travel beneath the performance of his speech. \"I am bound for the abbey at Taranto with letters, though the roads south of here have not always made that an easy promise to keep. I had heard there was a community of some faith farther along this valley and thought to beg a meal and a roof before the next stretch, and instead I find myself telling half the parish about a king they will likely never see.\"\n\n\"Will he come,\" Berta asked, and her voice held none of the broad-shouldered man's skepticism, only a kind of plain, searching curiosity, the question of a woman trying to work out whether a distant fact ought to change anything about how she went about her own week. \"This Charles. Will his armies come down through Calabria the way they went into Lombardy?\"\n\n\"I cannot say,\" the monk answered, and for once there was no practiced cadence in it, only the honest limit of a traveling man's knowledge. \"I have heard nothing of it spoken of as settled, only spoken of as possible, the way men speak of weather that has not yet decided which valley it means to fall into. The south has its own dukes and its own quarrels, Beneventan lords who have not bent the knee to any Frank yet and may find reasons enough to resist if the question is ever put to them plainly. But I will tell you this much from what I have seen with my own eyes between here and the northern passes. Power of this kind does not often stay patient at its own borders for very long. It finds reasons. It finds petitioners who invite it in, or rivals who give it cause, or simply its own appetite, which grows the more it is fed.\"\n\nA silence settled over the gathered villagers at that, the kind of silence that comes not from having nothing to say but from having been handed more to think about than can be managed standing in the dust of a mountain road with the morning's chores still waiting undone. Luca felt it too, a small cold weight settling somewhere beneath his ribs that had nothing to do with the stranger he had fled on the ridge and everything to do with the sudden, dizzying sense of how very large the world beyond the valley must be, how many kings and bishops and marching armies existed entirely outside the boundary of the limestone ridges that had always seemed, until this exact moment, to be the whole of what mattered.\n\nHe thought of Italus, standing silent and enormous above them all on its high shelf of rock, older by far than any king's whole reign, and wondered whether such a tree, if it could be made to understand the words being spoken here on the road below it, would find a Frankish king's widening power a matter of any consequence at all, or whether four hundred years of one man's conquests would register on so old a thing as less than the turning of a single season.\n\n\"Is it true,\" asked a boy near Luca's own age, one of the miller's sons, pushing forward now that the monk's silence had opened a gap for a less weighty question, \"that he keeps a bear chained at his table?\"\n\nA ripple of laughter went through the crowd at that, welcome after the heaviness of a moment before, and the monk's face creased into something more easily recognized as warmth.\n\n\"I have not seen the inside of his hall myself, boy, so I cannot swear to any bear,\" he said. \"But I will tell you what is certainly true, which is stranger in its own way than any bear chained to a table. It is said he keeps an elephant, a gift sent to him across the whole breadth of the world from some caliph in the east, a beast larger than any ox you have ever seen, gray as old stone and with a nose like a great gray serpent that it uses to lift its own food to its mouth. Men who have seen the beast with their own eyes say it stands taller than the door of a church.\"\n\nThis produced a greater stir than even the news of the king's victories had managed, a mixture of frank disbelief and the particular delight people take in being told something too strange to be anything but true. Luca found himself, despite the cold weight still settled beneath his ribs, smiling faintly at the image, an animal the size of a hillside creature standing in some northern king's courtyard like a monument that had somehow learned to eat.\n\nIt was in that small loosening of attention, while the crowd traded exclamations about elephants and bears and the general unlikeliness of kings, that Luca became aware of his mother's voice calling his name from somewhere behind him on the upper path, sharp with the particular note she used when his absence had stretched a little too close to the edge of what the morning's errand could explain.\n\nHe turned, and saw her coming down from the terraces with a basket of washing balanced against her hip and an expression that mixed relief at finding him with the beginning of the question she would surely ask once they were alone, about where exactly his prayers at the chapel ruin had kept him for so long a morning. He raised a hand to show he had heard her, and began working his way back out through the edge of the crowd, past Maffeo's missing fingers and Berta's goats-and-mill worry and the broad-shouldered skeptic who still had his arms crossed though he had not moved an inch from where he stood listening.\n\nAs he went, the monk's voice rose once more behind him, answering some new question Luca did not catch the shape of, something about letters or law or the strange new weights and measures the Franks were said to be imposing on markets wherever their reach extended, and Luca thought, glancing back once over his shoulder at the gathered villagers who stood fixed in place as though the monk's staff itself had rooted them to the dust of the road, that this was what a king's power looked like from four hundred miles off and twenty years into a reign. Not armies. Not iron crowns. Only a tired man in a travel-stained habit, walking from village to village with a satchel of letters, and a crowd of farmers and goatherds standing still in the middle of a working morning because a name had reached them that was larger than anything they had ever needed to hold in their heads before.\n\nHe found his mother waiting at the place where the upper path split from the lower road, her basket set down now against her hip, and she looked at him with an expression that was not quite suspicion and not quite relief but something caught uneasily between the two.\n\n\"You were a long while at your prayers,\" she said, not quite a question, watching his face the way she always did when she suspected there was more to a story than the words of it offered.\n\n\"The monk,\" Luca said, which was true enough, and nodded back toward the crowd still gathered around the stranger's staff and satchel. \"Everyone stopped to hear him. I stopped too.\"\n\nShe glanced past him toward the knot of villagers, her face softening slightly at whatever she read there, some confirmation perhaps that the pull keeping half the valley rooted to the road this morning was large enough to have delayed even a boy meant home an hour before.\n\n\"A Frankish king,\" she said, half to herself, testing the shape of the words. \"What would a Frankish king want with us.\"\n\n\"He didn't say we'd see him,\" Luca offered, falling into step beside her as she turned back up toward the terraces and the washing still waiting to be spread on the stones above the mill. \"Only that his name travels faster than any man walks.\"\n\n\"Names travel cheap,\" his mother said, with the flat, unimpressed practicality of a woman who had buried a husband's brother to fever and watched two winters take the better half of a flock and had long since stopped being much moved by news that could not be weighed or eaten. \"Let the Franks keep their king. We've sheep to shear before the week turns, and your father will want to know whether the yearling's been found.\"\n\nLuca said nothing to that, though the mention of the yearling sent a small private current through him, back toward the grove and the stranger's footsteps and the roundabout western path he had used to cover his retreat. He walked beside his mother in silence for a while, the monk's voice fading behind them into an indistinct murmur swallowed by distance and the shuffle of the crowd's own restless movement, and found that the cold weight beneath his ribs had not entirely lifted even now, with the road climbing familiar and ordinary beneath his boots and the terraces opening ahead exactly as they always did.\n\nIt was not fear exactly, what sat in him now. It was closer to the sensation of having glimpsed, for the first time in his fourteen years, the true edges of the world he had always assumed began and ended with the ridge above the village, and finding those edges very much farther off than he had ever troubled himself to imagine, and moving, however slowly, however uncertainly, in a direction that might, someday, for reasons no shepherd boy could yet guess at, bring a king's widening shadow down even into so small and steep and forgotten a stretch of country as this.\n\nHe glanced back once more before the path bent and the lower road passed from view, and saw that the crowd around the monk had not thinned at all. If anything it had grown, drawing in stragglers from farther down the valley who had heard the murmur of gathered voices and come to see what news could possibly be large enough to hold so many people still on a working morning. The old pine on its high shelf of rock was invisible from here, hidden behind ridgelines and stands of oak, holding whatever secret it held in its disturbed roots without the smallest awareness, so far as Luca could tell, of kings or elephants or armies or any of the vast moving weight of the world the monk had just set loose upon the road below it.\n\nLuca turned back to the climbing path and to his mother's basket and to the ordinary waiting shape of the rest of his day, and found that some part of his attention remained anyway on the ridge behind him, on the footsteps he had fled without a name to put to them, and on the strange, sudden sense that the valley he had always known as whole and sufficient unto itself had been, this morning, quietly and irreversibly widened.",
+      "usage": {
+        "actual_input_tokens": 19862,
+        "actual_output_tokens": 5869,
+        "cache_read_tokens": 0,
+        "cache_write_1h_tokens": 0,
+        "cache_write_5m_tokens": 0
+      }
+    },
+    "composition_quality_gate": {
+      "blockers": [
+        {
+          "code": "DETERMINISTIC_PROSE_FAILURE",
+          "measurement": 3542,
+          "message": "Word count is 3542; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "threshold": 4000
+        }
+      ],
+      "deterministic_metrics": {
+        "colons": {
+          "measurement": 1,
+          "message": "Colons count is 1; hard maximum is 3.",
+          "metric": "colons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 3
+        },
+        "ellipses": {
+          "measurement": 1,
+          "message": "Ellipses count is 1; hard maximum is 4.",
+          "metric": "ellipses",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 4
+        },
+        "em_dashes": {
+          "measurement": 0,
+          "message": "Em Dashes count is 0; hard maximum is 8.",
+          "metric": "em_dashes",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 8
+        },
+        "semicolons": {
+          "measurement": 0,
+          "message": "Semicolons count is 0; hard maximum is 15.",
+          "metric": "semicolons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 15
+        },
+        "word_count": {
+          "measurement": 3542,
+          "message": "Word count is 3542; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "passed": false,
+          "threshold": 4000
+        }
+      },
+      "passed": false,
+      "schema_version": "generation_quality_gate_v1",
+      "service": "primary45c-generation-quality-gate-v1",
+      "stop_reason": "end_turn"
+    },
+    "correction_manifest": {
+      "candidate_risk_passages": [
+        "He slowed at the last switchback above the terraces, where the path widened and joined the worn track that ran along the valley floor toward the village, and from there he could see them: a cluster of perhaps a dozen people gathered around a figure in a travel-stained habit, their backs angled toward him, their attention fixed entirely on the man who stood among them with one hand raised as though to steady the air itself.",
+        "He thought of Italus, standing silent and enormous above them all on its high shelf of rock, older by far than any king's whole reign, and wondered whether such a tree, if it could be made to understand the words being spoken here on the road below it, would find a Frankish king's widening power a matter of any consequence at all, or whether four hundred years of one man's conquests would register on so old a thing as less than the turning of a single season.",
+        "As he went, the monk's voice rose once more behind him, answering some new question Luca did not catch the shape of, something about letters or law or the strange new weights and measures the Franks were said to be imposing on markets wherever their reach extended, and Luca thought, glancing back once over his shoulder at the gathered villagers who stood fixed in place as though the monk's staff itself had rooted them to the dust of the road, that this was what a king's power looked like from four hundred miles off and twenty years into a reign.",
+        "Luca could tell that much even from a distance, from the stooped set of his shoulders and the deliberate, economical way he moved his hands when he spoke, like a man long practiced at making small gestures carry weight.",
+        "A staff, taller than the monk himself, stood planted in the dust beside him, and he leaned on it now and again as he spoke, not from frailty so much as from the habit of a man who had walked more miles than he had years left to walk them in.",
+        "\"Charles,\" the monk said, and let the name sit a moment before continuing, as though testing whether the mountain air itself might carry it onward.",
+        "The pull of the monk's voice, low and carrying in the way of a man accustomed to being heard over distances, was not easily resisted even by a boy with reasons of his own to stay unseen.",
+        "\"They say he keeps scholars at his table the way other kings keep hounds,\" the monk went on, and here something almost like pleasure crept into his voice, the pleasure of a man speaking of things he loved even when the subject at hand was armies and crowns rather than learning.",
+        "Lombard dukes who once ruled half of Italy in their own right now send their sons to his court as hostages and come back, those who come back at all, speaking of him the way a man speaks of weather too large to argue with.",
+        "\"You said Rome,\" said an older man near the front, one of the few Luca could place by name, Maffeo, who had lost two fingers to a mill wheel years before and wore the injury now as a kind of badge of long survival.",
+        "\"You've come all that way on foot.\"\n\n\"On foot and by what boats would carry me, and on the back of one very patient mule for three days outside Capua,\" the monk said, and something in his face eased for the first time, a glimpse of the ordinary tiredness of travel beneath the performance of his speech.",
+        "Will his armies come down through Calabria the way they went into Lombardy?\"\n\n\"I cannot say,\" the monk answered, and for once there was no practiced cadence in it, only the honest limit of a traveling man's knowledge.",
+        "Roadside news reached him before he saw its source, a rising murmur of voices that did not belong to the ordinary hour of the lower road.",
+        "Luca came down off the limestone shoulder with his thoughts still half in the grove, still turning over the brushed-smooth dirt and the stranger's footsteps he had fled without ever learning whose they were, and so the noise struck him almost as an intrusion, something loud and foreign laid over the quiet he had carried down from the ridge.",
+        "He slowed at the last switchback above the terraces, where the path widened and joined the worn track that ran along the valley floor toward the village, and from there he could see them: a cluster of perhaps a dozen people gathered around a figure in a travel-stained habit, their backs angled toward him, their attention fixed entirely on the man who stood among them with one hand raised as though to steady the air itself.",
+        "\"...beyond the mountains,\" the monk was saying as Luca drew near enough to hear whole words rather than fragments, \"and beyond the mountains after that.",
+        "I have walked through lands where the king's own capitularies are read aloud in the market square before the bread is even unloaded from the carts, and I tell you, there is no corner of the west now where his name does not travel faster than any man can walk.\"\n\nA woman near the front, whom Luca recognized after a moment as Berta, who kept goats on the terrace above the mill, shifted her weight and asked something too low for him to catch.",
+        "The monk answered with the patient cadence of a man who had given this same answer, or one very like it, in a dozen other villages along a road that clearly stretched far behind him and farther ahead.",
+        "\"Charles,\" the monk said, and let the name sit a moment before continuing, as though testing whether the mountain air itself might carry it onward.",
+        "There are men in his court, I am told, who keep count of the peoples he has brought beneath his hand the way a shepherd keeps count of lambs.\"\n\nLuca stopped some yards off, at the edge of where the gathered villagers thinned into stragglers, and did not immediately push forward to join the knot of bodies pressed close around the stranger.",
+        "He slowed at the last switchback above the terraces, where the path widened and joined the worn track that ran along the valley floor toward the village, and from there he could see them: a cluster of perhaps a dozen people gathered around a figure in a travel-stained habit, their backs angled toward him, their attention fixed entirely on the man who stood among them with one hand raised as though to steady the air itself.",
+        "There are men in his court, I am told, who keep count of the peoples he has brought beneath his hand the way a shepherd keeps count of lambs.\"\n\nLuca stopped some yards off, at the edge of where the gathered villagers thinned into stragglers, and did not immediately push forward to join the knot of bodies pressed close around the stranger.",
+        "It was, Luca thought, watching from the edge of the crowd with the particular clarity that sometimes came to him when he was tired and his guard was down, a strange thing to see a rumor take hold of people this way, the way floodwater takes hold of a dry streambed that has forgotten it was ever a channel for anything.",
+        "These were people who rose before light to milk goats and salt cheese and argue over boundary stones between one terraced field and the next, people whose whole visible world was bounded by the ridge where he had just left Italus standing silent in its ring of disturbed earth."
+      ],
+      "deterministic_failures": {
+        "word_count": {
+          "actual": 3542,
+          "minimum": 4000,
+          "operator": "minimum",
+          "required_action": "Word count is 3542; minimum is 4000.",
+          "required_additional_words": 458,
+          "threshold": 4000
+        }
+      },
+      "instructions": [
+        "Correct every deterministic failure to its stated bound.",
+        "Do not introduce a new failure in any passing_deterministic_metrics entry; preserve every stated passing bound.",
+        "Resolve each risk passage against the governing canon/reveal restriction; remove or rewrite it when unauthorized.",
+        "Verify every rule-specific requirement against the edited draft, including events, participants, locations, POV, and reveal boundaries.",
+        "Treat every provider-safe constraint as a hard current-chapter requirement, including instructions that prior beats are already established.",
+        "Do not satisfy word-count repairs by recapping, replaying, or re-explaining established material.",
+        "Preserve authorized facts, event sequence, POV, participants, locations, and required beats."
+      ],
+      "passing_deterministic_metrics": {
+        "colons": {
+          "actual": 1,
+          "operator": "hard_maximum",
+          "required_action": "Colons already passes and must remain within its passing bound after editing.",
+          "threshold": 3
+        },
+        "ellipses": {
+          "actual": 1,
+          "operator": "hard_maximum",
+          "required_action": "Ellipses already passes and must remain within its passing bound after editing.",
+          "threshold": 4
+        },
+        "em_dashes": {
+          "actual": 0,
+          "operator": "hard_maximum",
+          "required_action": "Em Dashes already passes and must remain within its passing bound after editing.",
+          "threshold": 8
+        },
+        "semicolons": {
+          "actual": 0,
+          "operator": "hard_maximum",
+          "required_action": "Semicolons already passes and must remain within its passing bound after editing.",
+          "threshold": 15
+        }
+      },
+      "rule_specific_corrections": [
+        {
+          "entity": "Unresolved subject",
+          "governing_rule": "Keep the date and public outcome fixed. Give the on-page witnesses only information that could reach them by the",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Keep the date and public outcome fixed. Give the on-page witnesses only information that could reach them by the",
+          "risk_passages": [
+            {
+              "context_end_offset": 908,
+              "context_start_offset": 482,
+              "deterministic_violation": false,
+              "end_offset": 908,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "He slowed at the last switchback above the terraces, where the path widened and joined the worn track that ran along the valley floor toward the village, and from there he could see them: a cluster of perhaps a dozen people gathered around a figure in a travel-stained habit, their backs angled toward him, their attention fixed entirely on the man who stood among them with one hand raised as though to steady the air itself.",
+              "matched_text": "could fixed that them",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.restriction.6e9002a7abefcead",
+              "start_offset": 482
+            },
+            {
+              "context_end_offset": 11993,
+              "context_start_offset": 11530,
+              "deterministic_violation": false,
+              "end_offset": 11993,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "He thought of Italus, standing silent and enormous above them all on its high shelf of rock, older by far than any king's whole reign, and wondered whether such a tree, if it could be made to understand the words being spoken here on the road below it, would find a Frankish king's widening power a matter of any consequence at all, or whether four hundred years of one man's conquests would register on so old a thing as less than the turning of a single season.",
+              "matched_text": "could them",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.restriction.6e9002a7abefcead",
+              "start_offset": 11530
+            },
+            {
+              "context_end_offset": 14987,
+              "context_start_offset": 14436,
+              "deterministic_violation": false,
+              "end_offset": 14987,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "As he went, the monk's voice rose once more behind him, answering some new question Luca did not catch the shape of, something about letters or law or the strange new weights and measures the Franks were said to be imposing on markets wherever their reach extended, and Luca thought, glancing back once over his shoulder at the gathered villagers who stood fixed in place as though the monk's staff itself had rooted them to the dust of the road, that this was what a king's power looked like from four hundred miles off and twenty years into a reign.",
+              "matched_text": "fixed reach that them",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.restriction.6e9002a7abefcead",
+              "start_offset": 14436
+            }
+          ],
+          "rule_id": "chapter.restriction.6e9002a7abefcead",
+          "rule_type": "CHAPTER_RESTRICTION"
+        },
+        {
+          "entity": "Unresolved subject",
+          "governing_rule": "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+          "risk_passages": [
+            {
+              "context_end_offset": 1153,
+              "context_start_offset": 934,
+              "deterministic_violation": true,
+              "end_offset": 1153,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Luca could tell that much even from a distance, from the stooped set of his shoulders and the deliberate, economical way he moved his hands when he spoke, like a man long practiced at making small gestures carry weight.",
+              "matched_text": "spoke",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 934
+            },
+            {
+              "context_end_offset": 1668,
+              "context_start_offset": 1427,
+              "deterministic_violation": true,
+              "end_offset": 1668,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "A staff, taller than the monk himself, stood planted in the dust beside him, and he leaned on it now and again as he spoke, not from frailty so much as from the habit of a man who had walked more miles than he had years left to walk them in.",
+              "matched_text": "spoke",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 1427
+            },
+            {
+              "context_end_offset": 2615,
+              "context_start_offset": 2468,
+              "deterministic_violation": true,
+              "end_offset": 2615,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "\"Charles,\" the monk said, and let the name sit a moment before continuing, as though testing whether the mountain air itself might carry it onward.",
+              "matched_text": "said",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 2468
+            },
+            {
+              "context_end_offset": 4235,
+              "context_start_offset": 4049,
+              "deterministic_violation": true,
+              "end_offset": 4235,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "The pull of the monk's voice, low and carrying in the way of a man accustomed to being heard over distances, was not easily resisted even by a boy with reasons of his own to stay unseen.",
+              "matched_text": "",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 4049
+            },
+            {
+              "context_end_offset": 4515,
+              "context_start_offset": 4237,
+              "deterministic_violation": true,
+              "end_offset": 4515,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "\"They say he keeps scholars at his table the way other kings keep hounds,\" the monk went on, and here something almost like pleasure crept into his voice, the pleasure of a man speaking of things he loved even when the subject at hand was armies and crowns rather than learning.",
+              "matched_text": "",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 4237
+            },
+            {
+              "context_end_offset": 6232,
+              "context_start_offset": 6010,
+              "deterministic_violation": true,
+              "end_offset": 6232,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Lombard dukes who once ruled half of Italy in their own right now send their sons to his court as hostages and come back, those who come back at all, speaking of him the way a man speaks of weather too large to argue with.",
+              "matched_text": "",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 6010
+            },
+            {
+              "context_end_offset": 8950,
+              "context_start_offset": 8736,
+              "deterministic_violation": true,
+              "end_offset": 8950,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "\"You said Rome,\" said an older man near the front, one of the few Luca could place by name, Maffeo, who had lost two fingers to a mill wheel years before and wore the injury now as a kind of badge of long survival.",
+              "matched_text": "said",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 8736
+            },
+            {
+              "context_end_offset": 9254,
+              "context_start_offset": 8951,
+              "deterministic_violation": true,
+              "end_offset": 9254,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "\"You've come all that way on foot.\"\n\n\"On foot and by what boats would carry me, and on the back of one very patient mule for three days outside Capua,\" the monk said, and something in his face eased for the first time, a glimpse of the ordinary tiredness of travel beneath the performance of his speech.",
+              "matched_text": "said",
+              "risk_category": "prohibited_speech",
+              "rule_id": "chapter.restriction.a76d9acf97a832f5",
+              "start_offset": 8951
+            }
+          ],
+          "rule_id": "chapter.restriction.a76d9acf97a832f5",
+          "rule_type": "CHAPTER_RESTRICTION"
+        },
+        {
+          "entity": "Unresolved subject",
+          "governing_rule": "Preserve fixed historical outcomes and give characters only knowledge available through the selected scene.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Preserve fixed historical outcomes and give characters only knowledge available through the selected scene.",
+          "risk_passages": [
+            {
+              "context_end_offset": 10117,
+              "context_start_offset": 9900,
+              "deterministic_violation": false,
+              "end_offset": 10117,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Will his armies come down through Calabria the way they went into Lombardy?\"\n\n\"I cannot say,\" the monk answered, and for once there was no practiced cadence in it, only the honest limit of a traveling man's knowledge.",
+              "matched_text": "knowledge only through",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.restriction.deef82ec3e2f42f6",
+              "start_offset": 9900
+            }
+          ],
+          "rule_id": "chapter.restriction.deef82ec3e2f42f6",
+          "rule_type": "CHAPTER_RESTRICTION"
+        },
+        {
+          "entity": "Luca",
+          "governing_rule": "Open with “Roadside news” as an immediate scene. A monk on the road speaks of a Frankish king whose power keeps widening beyond the mountains. Let the rumour of Frankish power draw people onto the path Luca has just lost. Keep the opening in Luca’s present experience and move into explanation only after a concrete action, observation, or interruption.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Open with “Roadside news” as an immediate scene. A monk on the road speaks of a Frankish king whose power keeps widening beyond the mountains. Let the rumour of Frankish power draw people onto the path Luca has just lost. Keep the opening in Luca’s present experience and move into explanation only after a concrete action, observation, or interruption.",
+          "risk_passages": [
+            {
+              "context_end_offset": 137,
+              "context_start_offset": 0,
+              "deterministic_violation": false,
+              "end_offset": 137,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Roadside news reached him before he saw its source, a rising murmur of voices that did not belong to the ordinary hour of the lower road.",
+              "matched_text": "new news road roadside",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.4e2c2cfaaf52e449",
+              "start_offset": 0
+            },
+            {
+              "context_end_offset": 481,
+              "context_start_offset": 139,
+              "deterministic_violation": false,
+              "end_offset": 481,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "Luca came down off the limestone shoulder with his thoughts still half in the grove, still turning over the brushed-smooth dirt and the stranger's footsteps he had fled without ever learning whose they were, and so the noise struck him almost as an intrusion, something loud and foreign laid over the quiet he had carried down from the ridge.",
+              "matched_text": "luca whose",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.4e2c2cfaaf52e449",
+              "start_offset": 139
+            },
+            {
+              "context_end_offset": 908,
+              "context_start_offset": 482,
+              "deterministic_violation": false,
+              "end_offset": 908,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "He slowed at the last switchback above the terraces, where the path widened and joined the worn track that ran along the valley floor toward the village, and from there he could see them: a cluster of perhaps a dozen people gathered around a figure in a travel-stained habit, their backs angled toward him, their attention fixed entirely on the man who stood among them with one hand raised as though to steady the air itself.",
+              "matched_text": "path people",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.4e2c2cfaaf52e449",
+              "start_offset": 482
+            },
+            {
+              "context_end_offset": 1822,
+              "context_start_offset": 1670,
+              "deterministic_violation": false,
+              "end_offset": 1822,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "\"...beyond the mountains,\" the monk was saying as Luca drew near enough to hear whole words rather than fragments, \"and beyond the mountains after that.",
+              "matched_text": "after beyond luca monk mountain mountains",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.4e2c2cfaaf52e449",
+              "start_offset": 1670
+            },
+            {
+              "context_end_offset": 2265,
+              "context_start_offset": 1823,
+              "deterministic_violation": false,
+              "end_offset": 2265,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "I have walked through lands where the king's own capitularies are read aloud in the market square before the bread is even unloaded from the carts, and I tell you, there is no corner of the west now where his name does not travel faster than any man can walk.\"\n\nA woman near the front, whom Luca recognized after a moment as Berta, who kept goats on the terrace above the mill, shifted her weight and asked something too low for him to catch.",
+              "matched_text": "after king luca",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.4e2c2cfaaf52e449",
+              "start_offset": 1823
+            },
+            {
+              "context_end_offset": 2466,
+              "context_start_offset": 2266,
+              "deterministic_violation": false,
+              "end_offset": 2466,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "The monk answered with the patient cadence of a man who had given this same answer, or one very like it, in a dozen other villages along a road that clearly stretched far behind him and farther ahead.",
+              "matched_text": "monk road",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.4e2c2cfaaf52e449",
+              "start_offset": 2266
+            },
+            {
+              "context_end_offset": 2615,
+              "context_start_offset": 2468,
+              "deterministic_violation": false,
+              "end_offset": 2615,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "\"Charles,\" the monk said, and let the name sit a moment before continuing, as though testing whether the mountain air itself might carry it onward.",
+              "matched_text": "let monk mountain",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.4e2c2cfaaf52e449",
+              "start_offset": 2468
+            },
+            {
+              "context_end_offset": 3460,
+              "context_start_offset": 3120,
+              "deterministic_violation": false,
+              "end_offset": 3460,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "There are men in his court, I am told, who keep count of the peoples he has brought beneath his hand the way a shepherd keeps count of lambs.\"\n\nLuca stopped some yards off, at the edge of where the gathered villagers thinned into stragglers, and did not immediately push forward to join the knot of bodies pressed close around the stranger.",
+              "matched_text": "has into keep keeps luca people",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.kickoff.4e2c2cfaaf52e449",
+              "start_offset": 3120
+            }
+          ],
+          "rule_id": "chapter.kickoff.4e2c2cfaaf52e449",
+          "rule_type": "CHAPTER_KICKOFF_REQUIREMENT"
+        },
+        {
+          "entity": "Luca",
+          "governing_rule": "Let the rumour of Frankish power draw people onto the path Luca has just lost.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Let the rumour of Frankish power draw people onto the path Luca has just lost.",
+          "risk_passages": [
+            {
+              "context_end_offset": 908,
+              "context_start_offset": 482,
+              "deterministic_violation": false,
+              "end_offset": 908,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "He slowed at the last switchback above the terraces, where the path widened and joined the worn track that ran along the valley floor toward the village, and from there he could see them: a cluster of perhaps a dozen people gathered around a figure in a travel-stained habit, their backs angled toward him, their attention fixed entirely on the man who stood among them with one hand raised as though to steady the air itself.",
+              "matched_text": "path people",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.1da94ad36935a4ea",
+              "start_offset": 482
+            },
+            {
+              "context_end_offset": 3460,
+              "context_start_offset": 3120,
+              "deterministic_violation": false,
+              "end_offset": 3460,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "There are men in his court, I am told, who keep count of the peoples he has brought beneath his hand the way a shepherd keeps count of lambs.\"\n\nLuca stopped some yards off, at the edge of where the gathered villagers thinned into stragglers, and did not immediately push forward to join the knot of bodies pressed close around the stranger.",
+              "matched_text": "has luca people",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.1da94ad36935a4ea",
+              "start_offset": 3120
+            },
+            {
+              "context_end_offset": 7169,
+              "context_start_offset": 6850,
+              "deterministic_violation": false,
+              "end_offset": 7169,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "It was, Luca thought, watching from the edge of the crowd with the particular clarity that sometimes came to him when he was tired and his guard was down, a strange thing to see a rumor take hold of people this way, the way floodwater takes hold of a dry streambed that has forgotten it was ever a channel for anything.",
+              "matched_text": "has luca people",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.1da94ad36935a4ea",
+              "start_offset": 6850
+            },
+            {
+              "context_end_offset": 7447,
+              "context_start_offset": 7170,
+              "deterministic_violation": false,
+              "end_offset": 7447,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "These were people who rose before light to milk goats and salt cheese and argue over boundary stones between one terraced field and the next, people whose whole visible world was bounded by the ridge where he had just left Italus standing silent in its ring of disturbed earth.",
+              "matched_text": "just people",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.1da94ad36935a4ea",
+              "start_offset": 7170
+            },
+            {
+              "context_end_offset": 8950,
+              "context_start_offset": 8736,
+              "deterministic_violation": false,
+              "end_offset": 8950,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "\"You said Rome,\" said an older man near the front, one of the few Luca could place by name, Maffeo, who had lost two fingers to a mill wheel years before and wore the injury now as a kind of badge of long survival.",
+              "matched_text": "lost luca",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.1da94ad36935a4ea",
+              "start_offset": 8736
+            },
+            {
+              "context_end_offset": 11993,
+              "context_start_offset": 11530,
+              "deterministic_violation": false,
+              "end_offset": 11993,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "He thought of Italus, standing silent and enormous above them all on its high shelf of rock, older by far than any king's whole reign, and wondered whether such a tree, if it could be made to understand the words being spoken here on the road below it, would find a Frankish king's widening power a matter of any consequence at all, or whether four hundred years of one man's conquests would register on so old a thing as less than the turning of a single season.",
+              "matched_text": "frankish power",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.1da94ad36935a4ea",
+              "start_offset": 11530
+            },
+            {
+              "context_end_offset": 13815,
+              "context_start_offset": 13417,
+              "deterministic_violation": false,
+              "end_offset": 13815,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "It was in that small loosening of attention, while the crowd traded exclamations about elephants and bears and the general unlikeliness of kings, that Luca became aware of his mother's voice calling his name from somewhere behind him on the upper path, sharp with the particular note she used when his absence had stretched a little too close to the edge of what the morning's errand could explain.",
+              "matched_text": "luca path",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.1da94ad36935a4ea",
+              "start_offset": 13417
+            },
+            {
+              "context_end_offset": 14987,
+              "context_start_offset": 14436,
+              "deterministic_violation": false,
+              "end_offset": 14987,
+              "entity": "Luca",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "As he went, the monk's voice rose once more behind him, answering some new question Luca did not catch the shape of, something about letters or law or the strange new weights and measures the Franks were said to be imposing on markets wherever their reach extended, and Luca thought, glancing back once over his shoulder at the gathered villagers who stood fixed in place as though the monk's staff itself had rooted them to the dust of the road, that this was what a king's power looked like from four hundred miles off and twenty years into a reign.",
+              "matched_text": "luca power",
+              "risk_category": "configured_restriction",
+              "rule_id": "chapter.objective.1da94ad36935a4ea",
+              "start_offset": 14436
+            }
+          ],
+          "rule_id": "chapter.objective.1da94ad36935a4ea",
+          "rule_type": "CHAPTER_OBJECTIVE_REQUIREMENT"
+        },
+        {
+          "entity": "Unresolved subject",
+          "governing_rule": "Farovald's exact full lifespan or final-series fate before Book 11.",
+          "preserve_authorized_story_facts": true,
+          "required_correction": "Farovald's exact full lifespan or final-series fate before Book 11.",
+          "risk_passages": [
+            {
+              "context_end_offset": 11993,
+              "context_start_offset": 11530,
+              "deterministic_violation": false,
+              "end_offset": 11993,
+              "entity": "Unresolved subject",
+              "evidence_type": "entity_aware_candidate_risk",
+              "excerpt": "He thought of Italus, standing silent and enormous above them all on its high shelf of rock, older by far than any king's whole reign, and wondered whether such a tree, if it could be made to understand the words being spoken here on the road below it, would find a Frankish king's widening power a matter of any consequence at all, or whether four hundred years of one man's conquests would register on so old a thing as less than the turning of a single season.",
+              "matched_text": "four hundred years",
+              "risk_category": "age_or_lifespan",
+              "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+              "start_offset": 11530
+            }
+          ],
+          "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE"
+        }
+      ],
+      "rule_specific_requirements": [
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm every ellipsis in the current prose is narratively justified.",
+          "rule_id": "prose.ellipses.narrative_justification",
+          "rule_type": "PROSE_NARRATIVE_JUSTIFICATION",
+          "source_type": "PROSE_RULEBOOK"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the current prose satisfies the rulebook simile limit. Simile identification is not treated as deterministic.",
+          "rule_id": "prose.similes.hard_maximum",
+          "rule_type": "PROSE_HEURISTIC_METRIC",
+          "source_type": "PROSE_RULEBOOK"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Keep the date and public outcome fixed. Give the on-page witnesses only information that could reach them by the",
+          "rule_id": "chapter.restriction.6e9002a7abefcead",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "chosen scene.",
+          "rule_id": "chapter.restriction.745495ecf15c8d8f",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Do not advance the next scheduled reveal or introduce a different protected disclosure.",
+          "rule_id": "chapter.restriction.24ab65ef234c85f2",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Do not present inherited knowledge as a new discovery.",
+          "rule_id": "chapter.restriction.96b444dc73b8228a",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Keep Italus's behavior biological and non-linguistic. No speech, telepathy, prophecy, or remote vision.",
+          "rule_id": "chapter.restriction.a76d9acf97a832f5",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Preserve fixed historical outcomes and give characters only knowledge available through the selected scene.",
+          "rule_id": "chapter.restriction.deef82ec3e2f42f6",
+          "rule_type": "CHAPTER_RESTRICTION",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Open with “Roadside news” as an immediate scene. A monk on the road speaks of a Frankish king whose power keeps widening beyond the mountains. Let the rumour of Frankish power draw people onto the path Luca has just lost. Keep the opening in Luca’s present experience and move into explanation only after a concrete action, observation, or interruption.",
+          "rule_id": "chapter.kickoff.4e2c2cfaaf52e449",
+          "rule_type": "CHAPTER_KICKOFF_REQUIREMENT",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Let the rumour of Frankish power draw people onto the path Luca has just lost.",
+          "rule_id": "chapter.objective.1da94ad36935a4ea",
+          "rule_type": "CHAPTER_OBJECTIVE_REQUIREMENT",
+          "source_type": "CHAPTER_PLAN"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.",
+          "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Farovald's exact full lifespan or final-series fate before Book 11.",
+          "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.",
+          "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus.",
+          "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+          "rule_type": "FORBIDDEN_FUTURE_KNOWLEDGE",
+          "source_type": "BOOK_REVEAL_BOUNDARY"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the current prose executes the required chapter events in their planned sequence and placement.",
+          "rule_id": "chapter.execution.required_event_sequence",
+          "rule_type": "REQUIRED_EVENT_SEQUENCE",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm required chapter participants are represented according to the Chapter Execution Contract.",
+          "rule_id": "chapter.execution.required_participants",
+          "rule_type": "REQUIRED_PARTICIPANTS",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the chapter remains within the selected parent location; surrounding settings inherit that parent unless the prose explicitly moves elsewhere.",
+          "rule_id": "chapter.execution.required_locations",
+          "rule_type": "REQUIRED_LOCATIONS",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        },
+        {
+          "required_action": "Verify the edited draft satisfies this exact requirement; correct it if it does not.",
+          "requirement": "Confirm the current prose follows the configured POV contract, including authorized interior access and head-hopping limits.",
+          "rule_id": "chapter.execution.pov_contract",
+          "rule_type": "POV_CONTRACT",
+          "source_type": "CHAPTER_EXECUTION_CONTRACT"
+        }
+      ],
+      "schema_version": "h5_pass1_correction_manifest_v1",
+      "sha256": "746ec05a84fce94861fd5a28ca5e0684eecb3fb79abc558c3720095d2fd2d7d5",
+      "target_output": {
+        "content_type": "text/plain",
+        "estimated_output_tokens": 5720,
+        "hard_maximum_words": 0,
+        "output_policy_version": "project_word_minimum_with_preferred_guidance_and_x2_10_safety_v4",
+        "preferred_maximum_words": 4200,
+        "project_target_words": 4000,
+        "prose_goal_words": 4000,
+        "prose_rulebook_minimum_words": 4000,
+        "requested_output_token_ceiling": 12012,
+        "word_count_contract": {
+          "estimated_tokens_at_hard_maximum": 5720,
+          "hard_maximum_words": 0,
+          "minimum_words": 4000,
+          "output_capacity_words": 4400,
+          "policy_version": "project_word_minimum_with_preferred_guidance_and_x2_10_safety_v4",
+          "preferred_maximum_words": 4200,
+          "requested_output_token_ceiling": 12012,
+          "target_words": 4000
+        }
+      }
+    },
+    "editorial_pass": {
+      "provider_request_id": "msg_011ChrxQNHDKWpa5WwqNRCso",
+      "provider_status": "completed",
+      "received_at": "2026-12-09T22:40:40.786919Z",
+      "returned_model_id": "claude-sonnet-5",
+      "role": "editorial",
+      "sha256": "8d3bf20826bf868f8f076ffc6fd3d78d640e614225429ea45bb53892ee9cb3c5",
+      "stop_reason": "end_turn",
+      "text": "Roadside news reached him before he saw its source, a rising murmur of voices that did not belong to the ordinary hour of the lower road.\n\nLuca came down off the limestone shoulder with his thoughts still half in the grove, still turning over the brushed-smooth dirt and the footsteps he had fled without ever learning whose they were. The noise struck him almost as an intrusion, something loud and foreign laid over the quiet he had carried down from the ridge. At the last switchback above the terraces, the path widened and joined the worn track that ran along the valley floor toward the village. From there he saw them. A cluster of perhaps a dozen people stood gathered around a man in a travel-stained habit, their backs angled toward Luca, their attention fixed on the stranger who stood among them with one hand lifted, as if asking the crowd to wait for the rest of his sentence.\n\nThe monk was not young. Luca could tell that much even from a distance, from the stooped set of his shoulders and the slow, deliberate way he used his hands when he talked, a man long practiced at making small gestures carry weight. His habit had once been the color of unbleached wool but had gone the gray-brown of a garment that had slept in too many ditches and forded too many streams. A leather satchel hung crosswise over his chest, worn soft at the strap where years of travel had polished it. A staff, taller than the monk himself, stood planted in the dust beside him, and he leaned on it now and again as he talked, not from frailty so much as from the habit of a man who had walked more miles than he had years left to walk them in.\n\n\"...beyond the mountains,\" the monk was saying as Luca drew near enough to hear whole words rather than fragments, \"and beyond the mountains after that. I have walked through lands where the king's own capitularies are read aloud in the market square before the bread is even unloaded from the carts, and I tell you, there is no corner of the west now where his name does not travel faster than any man can walk.\"\n\nA woman near the front, whom Luca recognized after a moment as Berta, who kept goats on the terrace above the mill, shifted her weight and asked something too low for him to catch. The monk answered with the patient rhythm of a man who had given this same answer, or one very like it, in a dozen other villages along a road that clearly stretched far behind him and farther ahead.\n\n\"Charles,\" the monk told them, and let the name sit a moment before continuing, as if testing whether the mountain air itself might carry it onward. \"Carolus, some call him in the old tongue of letters, though the Franks say Karl among themselves and the priests write Carolus Magnus when they wish to honor him on parchment. A king, yes, but more than a king now, if the reports from the north are to be trusted. He has broken the Saxons in a dozen campaigns and seen what remained of them baptized by the thousand at the edge of a river, and he has humbled the Lombards in Italy itself, taken their iron crown for his own brow, and still his armies march. There are men in his court, I am told, who keep count of the peoples he has brought beneath his hand the way a shepherd keeps count of lambs.\"\n\nLuca stopped some yards off, at the edge of where the gathered villagers thinned into stragglers, and did not immediately push forward to join the knot of bodies pressed close around the stranger. He knew perhaps half the faces from the village below, farmers and a few of the older women who came up this high only rarely, drawn now by whatever word had run ahead of the monk's own feet to summon them. He knew too, with a small private unease, that he had abandoned the clearing and the stranger's footsteps there without any plan beyond putting distance between himself and whoever had climbed the ridge, and that the crowd gathered here on the lower road was, in its own way, exactly the kind of attention he had spent the morning trying to avoid.\n\nHe edged closer anyway. The monk's voice carried low and steady in the way of a man accustomed to being heard across distances, and it was not easily resisted even by a boy with reasons of his own to stay unseen.\n\n\"They say he keeps scholars at his table the way other kings keep hounds,\" the monk went on, and something almost like pleasure crept into his voice now, the pleasure of a man speaking of things he loved even when the subject at hand was armies and crowns rather than learning. \"Men from Northumbria and from the old Lombard schools, set to copying what manuscripts can still be found, correcting the errors that a hundred careless hands have let creep into Scripture over the centuries. It is said he cannot write his own name with any ease, yet he will sit of an evening with wax tablets under his pillow, practicing his letters like a child, because he has decided that a king who cannot read his own laws is only half a king.\"\n\n\"And what is that to us,\" said a man Luca did not know by name, broad through the shoulders, with the look of someone who had walked up from the lower terraces expressly to hear this and had already decided to be unimpressed. \"Saxons and Lombards. Northumbria. These are northern names for northern troubles. What business has a Frankish king with Calabria?\"\n\nThe monk did not answer at once. He shifted his staff a few inches in the dust, giving himself a moment to choose which part of a very large answer to offer a man who wanted the whole of it compressed into something that would fit between one sentence and the next.\n\n\"None yet,\" he admitted. \"Not directly, not here, where the mountains stand between you and every army that has ever marched through Italy. But I have come from Rome, and before Rome from farther north still, and what I can tell you is that the word of this king now runs ahead of his soldiers by a hundred miles in either direction. Bishops write to him. Petitioners travel months to stand before him. Lombard dukes who once ruled half of Italy in their own right now send their sons to his court as hostages, and those who come back at all speak of him the way a man speaks of weather too large to argue with. I do not say he will come here. I say only that there is no longer any corner of the west so small that his shadow does not eventually fall across it, in one fashion or another.\"\n\nA ripple went through the gathered villagers at that, not quite alarm, not quite excitement, something closer to the restless shifting of people confronted with a fact too large to hold comfortably and too interesting to set down. Luca watched Berta exchange a glance with the woman beside her. He watched the broad-shouldered skeptic cross his arms and look unconvinced, and yet the man did not move from where he stood, which told its own story.\n\nLuca thought, watching from the edge of the crowd with the particular clarity that sometimes came to him when he was tired and his guard was down, that it was a strange thing to see a rumor take hold of people this way, water finding a dry streambed that had forgotten it was ever a channel for anything. These were people who rose before light to milk goats and salt cheese and argue over boundary stones between one terraced field and the next. Their whole visible world was bounded by the ridge where he had just left the old pine standing silent in its ring of disturbed earth. And yet here they stood, abandoning the morning's work, letting their bread go unbaked and their goats go untended on some upper slope, because a stranger in a travel-worn habit had carried a name to them from four hundred miles away and told them the world was larger and more urgent than the valley allowed them to imagine most days.\n\nHe thought, too, with the private, half-guilty clarity of a boy carrying his own hidden ridge and his own hidden mystery, that this crowd on the lower road was itself a kind of answer to the problem that had chased him down the mountain that morning. Whoever had climbed toward the grove, whoever's footsteps had sent him scrambling for the northern boulders with his heart hammering, that person's business on the ridge would draw far less notice today than it might have on any ordinary morning. Today the valley's attention had found a far larger subject to chew on. A stranger climbing quietly toward an old stand of pines was nothing beside a king who had broken the Saxons and crowned himself with Lombard iron.\n\nThe thought steadied him more than he expected, and he let himself drift a few steps nearer still, close enough now to see the deep sun-creases around the monk's eyes and the chip missing from one of his front teeth.\n\n\"You said Rome,\" put in an older man near the front, one of the few Luca could place by name, Maffeo, who had lost two fingers to a mill wheel years before and wore the injury now as a kind of badge of long survival. \"You've come all that way on foot.\"\n\n\"On foot and by what boats would carry me, and on the back of one very patient mule for three days outside Capua,\" the monk answered, and something in his face eased for the first time, a glimpse of the ordinary tiredness of travel beneath the performance of his speech. \"I am bound for the abbey at Taranto with letters, though the roads south of here have not always made that an easy promise to keep. I had heard there was a community of some faith farther along this valley and thought to beg a meal and a roof before the next stretch, and instead I find myself telling half the parish about a king they will likely never see.\"\n\n\"Will he come,\" Berta asked, and her voice held none of the broad-shouldered man's skepticism, only a kind of plain, searching curiosity, the question of a woman trying to work out whether a distant fact ought to change anything about how she went about her own week. \"This Charles. Will his armies come down through Calabria the way they went into Lombardy?\"\n\n\"I cannot say,\" the monk told her, and for once there was no practiced cadence in it, only the plain limit of what a traveling man actually knew. \"I have heard nothing of it spoken of as settled, only spoken of as possible, the way men speak of weather that has not yet decided which valley it means to fall into. The south has its own dukes and its own quarrels, Beneventan lords who have not bent the knee to any Frank yet and may find reasons enough to resist if the question is ever put to them plainly. But I will tell you this much from what I have seen with my own eyes between here and the northern passes. Power of this kind does not often stay patient at its own borders for very long. It finds reasons. It finds petitioners who invite it in, or rivals who give it cause, or simply its own appetite, which grows the more it is fed.\"\n\nA silence settled over the gathered villagers at that, the kind that comes not from having nothing to say but from having been handed more to think about than can be managed standing in the dust of a mountain road with the morning's chores still waiting undone. Luca felt it too, a small cold weight settling somewhere beneath his ribs that had nothing to do with the stranger he had fled on the ridge and everything to do with the sudden, dizzying sense of how very large the world beyond the valley must be, how many kings and bishops and marching armies existed entirely outside the boundary of the limestone ridges that had always seemed, until this exact morning, to be the whole of what mattered.\n\nLuca thought of the old pine standing silent and enormous above them all on its high shelf of rock. It had stood there longer than any king had worn a crown, and he wondered, in the loose, half-formed way a tired boy wonders about things too large for him to settle, whether anything spoken here on the road below it would ever reach so far up the mountain, or whether the tree simply went on rooting itself deeper into the ridge regardless of what kings did with their long lives, indifferent in the plain, patient way that rocks and old wood are indifferent to the weather that passes over them.\n\n\"Is it true,\" asked a boy near Luca's own age, one of the miller's sons, pushing forward now that the monk's silence had opened a gap for a less weighty question, \"that he keeps a bear chained at his table?\"\n\nA ripple of laughter went through the crowd at that, welcome after the heaviness of a moment before, and the monk's face eased into something more easily read as warmth.\n\n\"I have not seen the inside of his hall myself, boy, so I cannot swear to any bear,\" he said. \"But I will tell you what is certainly true, which is stranger in its own way than any bear chained to a table. It is said he keeps an elephant, a gift sent to him across the whole breadth of the world from some caliph in the east, a beast larger than any ox you have ever seen, gray as old stone, with a nose like a great gray serpent that it uses to lift its own food to its mouth. Men who have seen the beast with their own eyes say it stands taller than the door of a church.\"\n\nThis produced a greater stir than even the news of the king's victories had managed, a mixture of frank disbelief and the particular delight people take in being told something too strange to be anything but true. Luca found himself, despite the cold weight still settled beneath his ribs, smiling faintly at the image of some creature the size of a hillside standing in a northern king's courtyard like a monument that had somehow learned to eat.\n\nIt was in that small loosening of attention, while the crowd traded exclamations about elephants and bears and the general unlikeliness of kings, that Luca heard his mother calling his name from somewhere behind him on the upper path. Her voice carried the particular sharpness she used when his absence had stretched a little too close to the edge of what the morning's errand could explain.\n\nHe turned and saw her coming down from the terraces with a basket of washing balanced against her hip, her face caught between relief at finding him and the beginning of the question she would surely ask once they were alone, about where exactly his prayers at the chapel ruin had kept him for so long a morning. He raised a hand to show he had heard her and began working his way back out through the edge of the crowd, past Maffeo's missing fingers and Berta's goats-and-mill worry and the broad-shouldered skeptic who still had his arms crossed though he had not moved an inch from where he stood listening.\n\nAs he went, the monk's voice rose once more behind him, answering some new question whose shape Luca did not catch, something about letters or law or the strange new weights and measures the Franks were said to be laying on markets wherever their reach extended. Luca glanced back once over his shoulder at the villagers standing fixed in place around the staff and the satchel and thought that this was what a king's power looked like from four hundred miles off and twenty years into a reign. Not armies. Not iron crowns. Only a tired man in a travel-stained habit, walking from village to village with a satchel of letters, and a crowd of farmers and goatherds standing still in the middle of a working morning because a name had reached them that was larger than anything they had ever needed to hold in their heads before.\n\nHe found his mother waiting at the place where the upper path split from the lower road, her basket set down now against her hip, and she looked at him with an expression that was not quite suspicion and not quite relief but something caught uneasily between the two.\n\n\"You were a long while at your prayers,\" she said, not quite a question, watching his face the way she always did when she suspected there was more to a story than the words of it offered.\n\n\"The monk,\" Luca said, which was true enough, and nodded back toward the crowd still gathered around the stranger's staff and satchel. \"Everyone stopped to hear him. I stopped too.\"\n\nShe glanced past him toward the knot of villagers, her face softening slightly at whatever she read there, some confirmation perhaps that the pull keeping half the valley rooted to the road this morning was large enough to have delayed even a boy meant home an hour before.\n\n\"A Frankish king,\" she said, half to herself, testing the shape of the words. \"What would a Frankish king want with us.\"\n\n\"He didn't say we'd see him,\" Luca offered, falling into step beside her as she turned back up toward the terraces and the washing still waiting to be spread on the stones above the mill. \"Only that his name travels faster than any man walks.\"\n\n\"Names travel cheap,\" his mother said, with the flat, unimpressed practicality of a woman who had buried a husband's brother to fever and watched two winters take the better half of a flock, and who had long since stopped being much moved by news that could not be weighed or eaten. \"Let the Franks keep their king. We've sheep to shear before the week turns, and your father will want to know whether the yearling's been found.\"\n\nLuca said nothing to that, though the mention of the yearling sent a small private current through him, back toward the grove and the footsteps and the roundabout western path he had used to cover his retreat. He walked beside his mother in silence for a while, the monk's voice fading behind them into an indistinct murmur swallowed by distance and the shuffle of the crowd's own restless movement, and found that the cold weight beneath his ribs had not entirely lifted even now, with the road climbing familiar and ordinary beneath his boots and the terraces opening ahead exactly as they always did.\n\nIt was not fear exactly, what sat in him now. It was closer to the sensation of having glimpsed, for the first time in his fourteen years, the true edges of the world he had always assumed began and ended with the ridge above the village, and finding those edges very much farther off than he had ever troubled himself to imagine. He walked on, slowly, uncertainly, with no way yet to guess what any of it might someday mean for so small and steep and forgotten a stretch of country as this.\n\nHe glanced back once more before the path bent and the lower road passed from view, and saw that the crowd around the monk had not thinned at all. If anything it had grown, drawing in stragglers from farther down the valley who had heard the murmur of gathered voices and come to see what news could possibly be large enough to hold so many people still on a working morning. The old pine on its high shelf of rock was invisible from here, hidden behind ridgelines and stands of oak, holding whatever lay in its disturbed roots without the smallest awareness, so far as Luca could tell, of kings or elephants or armies or any of the vast moving weight of the world the monk had just set loose upon the road below it.\n\nLuca turned back to the climbing path and to his mother's basket and to the ordinary waiting shape of the rest of his day, and found that some part of his attention stayed anyway on the ridge behind him, on the footsteps he had fled without a name to put to them, and on the strange, sudden sense that the valley he had always known as whole and sufficient unto itself had been, this morning, quietly and irreversibly widened.",
+      "usage": {
+        "actual_input_tokens": 33300,
+        "actual_output_tokens": 5848,
+        "cache_read_tokens": 0,
+        "cache_write_1h_tokens": 0,
+        "cache_write_5m_tokens": 0
+      }
+    },
+    "editorial_quality_gate": {
+      "blockers": [
+        {
+          "code": "DETERMINISTIC_PROSE_FAILURE",
+          "measurement": 3535,
+          "message": "Word count is 3535; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "threshold": 4000
+        }
+      ],
+      "deterministic_metrics": {
+        "colons": {
+          "measurement": 0,
+          "message": "Colons count is 0; hard maximum is 3.",
+          "metric": "colons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 3
+        },
+        "ellipses": {
+          "measurement": 1,
+          "message": "Ellipses count is 1; hard maximum is 4.",
+          "metric": "ellipses",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 4
+        },
+        "em_dashes": {
+          "measurement": 0,
+          "message": "Em Dashes count is 0; hard maximum is 8.",
+          "metric": "em_dashes",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 8
+        },
+        "semicolons": {
+          "measurement": 0,
+          "message": "Semicolons count is 0; hard maximum is 15.",
+          "metric": "semicolons",
+          "operator": "hard_maximum",
+          "passed": true,
+          "threshold": 15
+        },
+        "word_count": {
+          "measurement": 3535,
+          "message": "Word count is 3535; minimum is 4000.",
+          "metric": "word_count",
+          "operator": "minimum",
+          "passed": false,
+          "threshold": 4000
+        }
+      },
+      "passed": false,
+      "schema_version": "generation_quality_gate_v1",
+      "service": "primary45c-generation-quality-gate-v1",
+      "stop_reason": "end_turn"
+    },
+    "editorial_request": {
+      "composition_sha256": "b64460e89f3a856d7497bade4c68b9e0a95e5a08a19b5256b78426060e6beedb",
+      "correction_manifest_sha256": "746ec05a84fce94861fd5a28ca5e0684eecb3fb79abc558c3720095d2fd2d7d5",
+      "prompt_sha256": "f68095c99f95c072a5a3141bf99317a4c587b0d2af676675397b1ec8fcf5570c",
+      "system_sha256": "a5679c8aed6c3633e719b12d23ccd8e53c12729f2466e9ee3e74ff8134e374e8"
+    },
+    "editorial_status": "incomplete",
+    "final_selection": {
+      "additional_provider_call_started": false,
+      "reason": "no_compliant_pass_available",
+      "selected_pass": "editorial"
+    },
+    "schema_version": "h5_two_pass_editorial_v1",
+    "word_count_repair_pass": null,
+    "word_count_repair_quality_gate": null,
+    "word_count_repair_request": null
+  },
+  "usage_event": {
+    "actual_cost": "0.12508",
+    "actual_input_tokens": 33300,
+    "actual_output_tokens": 5848,
+    "actual_word_count": 3535,
+    "binding_instance_id": "bind_85ef8cfa8e474161b487d8cc1cd52088",
+    "cache_read_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "cache_write_5m_tokens": 0,
+    "cache_write_tokens": 0,
+    "candidate_promoted_to_author_review": true,
+    "cost_basis": "immutable_pricing_snapshot_calculation",
+    "credential_instance_id": "cred_43606086c4b6478298339177c5ed92c9",
+    "currency": "USD",
+    "generation_id": "gen_1d265e70beb955cf37af1d056d711339",
+    "generation_quality_gate_passed": false,
+    "generation_type": "original",
+    "hard_maximum_words": 0,
+    "inference_scope": "global",
+    "minimum_words": 4000,
+    "model_id": "claude-sonnet-5",
+    "output_truncated": false,
+    "preferred_maximum_words": 4200,
+    "pricing_snapshot": {
+      "created_at": "2026-11-21T06:38:40.570091Z",
+      "currency": "USD",
+      "effective_from": "2026-11-21T06:37:00Z",
+      "immutable": true,
+      "inference_scope": "global",
+      "model_id": "claude-sonnet-5",
+      "notes": "Curated Primary 33.2.1A reference. Anthropic standard synchronous list pricing checked 2026-09-03. The supplied reference states the previously scheduled 2026-09-01 price increase was cancelled.",
+      "pricing_version_id": "pricing_e363f8078174eaf9a791",
+      "provider_id": "anthropic",
+      "rates_per_mtok": {
+        "cache_read_per_mtok": "0.2",
+        "cache_write_1h_per_mtok": "4",
+        "cache_write_5m_per_mtok": "2.5",
+        "input_per_mtok": "2",
+        "output_per_mtok": "10"
+      },
+      "schema_version": "primary33.1-provider-pricing-v1",
+      "service_tier": "standard",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_at": "2026-11-21T06:37:00Z"
+    },
+    "pricing_version_id": "pricing_e363f8078174eaf9a791",
+    "pricing_version_sha256": "1b79b0681e223c943cc225b22696a381cf9e658c885acde700b933887c145cd7",
+    "prompt_sha256": "b454a27e2c24e2593b9cb97fa6baa5c967e167ff0092f88d9d39cdf59fee13cf",
+    "provider_execution_schema_version": "primary45c-provider-execution-v3",
+    "provider_id": "anthropic",
+    "provider_invoice_reconciled": false,
+    "provider_pass_role": "editorial",
+    "provider_request_id": "msg_011ChrxQNHDKWpa5WwqNRCso",
+    "provider_status": "completed",
+    "provider_stop_reason": "end_turn",
+    "provider_system_sha256": "2c2d4c24d4dd7986ef09082b4be327083553b3bb192f5e7da09ec13e49a82d0f",
+    "provider_user_prompt_sha256": "5cddd908d1169b919c7a41fb9a7c1be06b482f1de5c0df0cf12b24f1290f72bc",
+    "recorded_at": "2026-12-09T22:40:40.908096Z",
+    "request_content_sha256": "496f520c54547979dc25135e0a18925c831b8446ff0bb73ae0b86b2249b0f636",
+    "requested_output_token_ceiling": 12012,
+    "schema_version": "primary33.1-provider-usage-event-v2",
+    "service_tier": "standard",
+    "target_words": 4000,
+    "usage_event_id": "usage_1d265e70beb955cf37af1d056d711339_editorial"
+  },
+  "validator_contract_sha256": "a6c5b8753ef0a70b1a2e4ade27957b8fdcf0d2c464394bef6f18b044df9a5c06",
+  "validator_sidecar_sha256": "6d5732a3905b4ef3912a63a0d26260d7b2851dd906ed4d34cff534933abdd37d",
+  "validator_snapshot_project_relative_path": "provenance/generation_validation_contracts/gen_1d265e70beb955cf37af1d056d711339.json",
+  "validator_snapshot_sha256": "5b87e60a177a4782a5064d5b4784d796565ebadb6e6870d690c12006d32ade4d"
+}

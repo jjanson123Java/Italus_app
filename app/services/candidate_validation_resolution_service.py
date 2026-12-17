@@ -76,20 +76,20 @@ def is_author_editorial_resolution_eligible(rule: dict[str, Any]) -> bool:
     if (
         mode not in {"MANUAL", "SEMANTIC"}
         or details.get("operationally_unevaluated") is True
+        or details.get("deterministic_application_verdict") is True
         or rule_type not in EDITORIAL_RULE_TYPES
     ):
         return False
-    if status == "UNKNOWN":
+    if status in {"UNKNOWN", "REVIEW"}:
         return (
             details.get("author_resolution_eligible") is True
             and str(details.get("local_classification") or "").upper() == "REVIEW"
         )
     return (
         status == "FAIL"
-        and rule_type == "PROSE_HEURISTIC_METRIC"
-        and str(parameters.get("metric") or "").lower() == "similes"
         and details.get("semantic_verdict_produced") is True
         and str(details.get("semantic_verdict") or "").upper() == "FAIL"
+        and bool(str(details.get("provider_id") or "").strip())
     )
 
 

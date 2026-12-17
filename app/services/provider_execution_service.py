@@ -5,10 +5,12 @@ import json
 import logging
 import os
 import re
+from datetime import datetime, timezone
 from typing import Any, Callable
 
 from app import prompt_builder
 from app.services import (
+    approved_continuity_service,
     authorship_provenance_service,
     candidate_validation_contract_service,
     generation_service,
@@ -595,6 +597,70 @@ def execute_provider_generation(
             "REPAIR_REPLACEMENT_MODE_CONFLICT",
             "A generation cannot be both an author-rejected replacement and a mechanical repair.",
         )
+    continuity_read = approved_continuity_service.read_approved_continuity_document(project_id)
+    continuity_document = dict(continuity_read.get("document") or {})
+    upstream_correction = approved_continuity_service.get_upstream_correction_boundary(
+        project_id,
+        book_number=book_number,
+        chapter_number=chapter_number,
+    )
+    if upstream_correction is not None:
+        raise ProviderExecutionError(
+            "UPSTREAM_CONTINUITY_CORRECTION_OPEN",
+            (
+                f"Chapter {int(upstream_correction.get('chapter_number') or 0)} "
+                "is open for correction. Finish and recommit it before generating "
+                "a later chapter."
+            ),
+            details={
+                "correction": dict(upstream_correction),
+                "provider_called": False,
+            },
+        )
+    continuity_commit = next(
+        (
+            item
+            for item in continuity_document.get("commits") or []
+            if int(item.get("book_number") or 0) == int(book_number)
+            and int(item.get("chapter_number") or 0) == int(chapter_number)
+        ),
+        None,
+    )
+    continuity_reopening = next(
+        (
+            item
+            for item in continuity_document.get("reopenings") or []
+            if int(item.get("book_number") or 0) == int(book_number)
+            and int(item.get("chapter_number") or 0) == int(chapter_number)
+            and str(item.get("status") or "") == "open"
+        ),
+        None,
+    )
+    if continuity_commit is not None:
+        raise ProviderExecutionError(
+            "APPROVED_CONTINUITY_LOCKED",
+            "This chapter is already committed to Approved Continuity. Provider generation is blocked until an explicit chapter-reopen workflow exists and is completed.",
+            details={
+                "book_number": int(book_number),
+                "chapter_number": int(chapter_number),
+                "commit_id": str(continuity_commit.get("commit_id") or ""),
+                "generation_id": str(continuity_commit.get("generation_id") or ""),
+                "committed_at": str(continuity_commit.get("committed_at") or ""),
+                "provider_called": False,
+            },
+        )
+    if continuity_reopening is not None:
+        raise ProviderExecutionError(
+            "APPROVED_CONTINUITY_REOPEN_IN_PROGRESS",
+            "This chapter is reopened for correction. Edit and revalidate the existing draft; provider generation remains blocked until the chapter is accepted and recommitted.",
+            details={
+                "book_number": int(book_number),
+                "chapter_number": int(chapter_number),
+                "reopen_id": str(continuity_reopening.get("reopen_id") or ""),
+                "reopen_mode": str(continuity_reopening.get("mode") or ""),
+                "provider_called": False,
+            },
+        )
     if repair_source:
         # Stable, server-derived identity: one repair transaction per source.
         # Never trust a caller-provided key for repair uniqueness.
@@ -669,10 +735,6 @@ def execute_provider_generation(
     generation_guardrails = (
         generation_guardrails if isinstance(generation_guardrails, dict) else {}
     )
-    hard_prose_metrics = generation_guardrails.get("hard_prose_metrics")
-    hard_prose_metrics = (
-        hard_prose_metrics if isinstance(hard_prose_metrics, dict) else {}
-    )
     prompt_sha256 = _required_text(prompt, "prompt_sha256", "PROMPT_IDENTITY_MISSING")
     provider_system_sha256 = _required_text(
         prompt,
@@ -717,6 +779,15 @@ def execute_provider_generation(
 
     target_output = envelope.get("target_output")
     target_output = target_output if isinstance(target_output, dict) else {}
+    hard_prose_metrics = target_output.get("validation_hard_prose_metrics")
+    hard_prose_metrics = (
+        hard_prose_metrics if isinstance(hard_prose_metrics, dict) else {}
+    )
+    if not hard_prose_metrics:
+        raise ProviderExecutionError(
+            "VALIDATION_PROSE_METRICS_MISSING",
+            "Internal prose validation metrics are missing from the generation request.",
+        )
     try:
         max_output_tokens = int(target_output.get("requested_output_token_ceiling"))
     except (TypeError, ValueError) as exc:
@@ -824,6 +895,9 @@ def execute_provider_generation(
             )
         try:
             provider_usage_service.append_usage_event(project_id, composition_usage_event)
+            editorial_usage_event = existing_receipt.get("editorial_usage_event")
+            if isinstance(editorial_usage_event, dict):
+                provider_usage_service.append_usage_event(project_id, editorial_usage_event)
             provider_usage_service.append_usage_event(project_id, usage_event)
         except provider_usage_service.ProviderUsageError as exc:
             raise ProviderExecutionError(
@@ -978,6 +1052,9 @@ def execute_provider_generation(
             )
         try:
             provider_usage_service.append_usage_event(project_id, composition_usage_event)
+            editorial_usage_event = receipt.get("editorial_usage_event")
+            if isinstance(editorial_usage_event, dict):
+                provider_usage_service.append_usage_event(project_id, editorial_usage_event)
             provider_usage_service.append_usage_event(project_id, usage_event)
         except provider_usage_service.ProviderUsageError as exc:
             raise ProviderExecutionError(
@@ -997,14 +1074,76 @@ def execute_provider_generation(
         )
 
     if started.get("status") != "started":
+        prior_intent = dict(started.get("intent") or {})
+        prior_reconciliation = dict(prior_intent.get("reconciliation") or {})
+        prior_code = str(prior_reconciliation.get("code") or "").strip()
+        prior_status = str(prior_intent.get("status") or "").strip()
+        pending_expired = False
+        if prior_status == "provider_call_pending":
+            try:
+                created_at = datetime.fromisoformat(
+                    str(prior_intent.get("created_at") or "").replace("Z", "+00:00")
+                )
+                if created_at.tzinfo is None:
+                    created_at = created_at.replace(tzinfo=timezone.utc)
+                pending_expired = (
+                    datetime.now(timezone.utc) - created_at
+                ).total_seconds() > float(timeout_seconds) + 30.0
+            except (TypeError, ValueError):
+                pending_expired = True
+            if pending_expired:
+                prior_intent = provider_generation_receipt_service.mark_reconciliation_required(
+                    project_id,
+                    generation_id,
+                    fingerprint=fingerprint,
+                    code="PROVIDER_CALL_ORPHANED",
+                    message=(
+                        "The provider attempt exceeded its execution window without "
+                        "recording an immutable response. The original identity will not "
+                        "be replayed. A separately confirmed attempt may use a new identity."
+                    ),
+                )
+                prior_reconciliation = dict(prior_intent.get("reconciliation") or {})
+                prior_code = "PROVIDER_CALL_ORPHANED"
+        prior_terminal = prior_code in {
+            "H5_COMPOSITION_TRUNCATED",
+            "H5_COMPOSITION_EMPTY",
+        }
+        new_attempt_allowed = (
+            prior_terminal
+            or pending_expired
+            or prior_status == "reconciliation_required"
+        )
         raise ProviderExecutionError(
-            "EXECUTION_RECONCILIATION_REQUIRED",
+            prior_code if prior_terminal else "EXECUTION_RECONCILIATION_REQUIRED",
             (
-                "A prior provider execution attempt with this idempotency key has "
-                "no complete immutable receipt. Automatic provider replay is blocked."
+                (
+                    str(prior_reconciliation.get("message") or prior_code)
+                    + " The failed provider attempt and its usage are already recorded. "
+                    "A newly confirmed generation may use a new execution identity; "
+                    "the failed call will not be replayed."
+                )
+                if prior_terminal
+                else ((
+                    str(prior_reconciliation.get("message") or prior_code)
+                    + " The original provider identity remains preserved for audit and "
+                    "will not be replayed. A newly confirmed generation may create a "
+                    "separate billable provider attempt."
+                ) if new_attempt_allowed else (
+                    "This generation request is already running. Italus will not start "
+                    "a duplicate provider call with the same identity. Wait for the "
+                    "active request to finish; its completed receipt will remain the "
+                    "authoritative result."
+                ))
             ),
-            details={"intent": started.get("intent")},
-            reconciliation_required=True,
+            details={
+                "intent": prior_intent,
+                "new_attempt_allowed": new_attempt_allowed,
+                "prior_attempt_recorded": prior_terminal,
+                "fresh_confirmation_required": new_attempt_allowed,
+                "possible_prior_charge": new_attempt_allowed and not prior_terminal,
+            },
+            reconciliation_required=(not prior_terminal and new_attempt_allowed),
         )
 
     try:
@@ -1051,6 +1190,61 @@ def execute_provider_generation(
         "typed_authorized_facts": dict(validator_sidecar.get("typed_authorized_facts") or {}),
         "chapter_execution_contract": dict(validator_sidecar.get("chapter_execution_contract") or {}),
     }
+    provider_label = str(lineage["provider_id"] or "Provider").replace("_", " ").title()
+    progress_phases = {
+        "composition_started": (
+            2,
+            f"{provider_label} is drafting composition pass 1 using the current chapter plan, Canon, prose rules, and author voice projection.",
+        ),
+        "composition_completed": (
+            3,
+            "Composition pass 1 returned. Italus is measuring hard writing rules and preparing targeted editorial corrections.",
+        ),
+        "editorial_started": (
+            4,
+            f"{provider_label} is revising editorial pass 2 against the correction manifest and the same governing authority.",
+        ),
+        "editorial_completed": (
+            5,
+            "Editorial pass 2 returned. Italus is measuring the final prose and deciding whether the single bounded word-count repair is required.",
+        ),
+        "word_count_repair_started": (
+            6,
+            f"{provider_label} is expanding the exact Pass 2 prose to meet the minimum word count while preserving every passing constraint.",
+        ),
+        "word_count_repair_completed": (
+            7,
+            "The bounded word-count repair returned. Italus is verifying the complete prose and preparing immutable receipts.",
+        ),
+        "bounded_repair_started": (
+            6,
+            f"{provider_label} is performing the single bounded repair for word count, excess similes, or both while preserving the chapter's governing authority.",
+        ),
+        "bounded_repair_completed": (
+            7,
+            "The bounded prose repair returned. Italus is rechecking hard metrics and the simile screen before local validation.",
+        ),
+    }
+
+    def publish_two_pass_progress(event: dict[str, Any]) -> None:
+        phase = str(event.get("phase") or "")
+        index, message = progress_phases.get(phase, (1, "Provider generation is progressing."))
+        try:
+            provider_generation_receipt_service.update_execution_progress(
+                project_id,
+                generation_id,
+                phase=phase,
+                phase_index=index,
+                phase_total=8,
+                pass_current=int(event.get("pass_number") or 0),
+                pass_total=int(event.get("pass_total") or 2),
+                author_message=message,
+            )
+        except provider_generation_receipt_service.ProviderGenerationReceiptError:
+            _GENERATION_DIAGNOSTICS_LOG.warning(
+                "Could not publish provider generation progress for %s", generation_id,
+                exc_info=True,
+            )
     try:
         two_pass_result = two_pass_editorial_service.execute_two_pass(
             executor=executor,
@@ -1065,29 +1259,79 @@ def execute_provider_generation(
             target_output=target_output,
             validation_rules=validation_rules,
             semantic_authority=semantic_authority,
+            provider_safe_constraints=[
+                str(item).strip()
+                for item in list(generation_guardrails.get("provider_safe_constraints") or [])
+                if str(item).strip()
+            ],
+            progress_callback=publish_two_pass_progress,
         )
         provider_result = dict(two_pass_result["final_result"])
+        try:
+            provider_generation_receipt_service.update_execution_progress(
+                project_id,
+                generation_id,
+                phase="committing_provider_receipt",
+                phase_index=8,
+                phase_total=8,
+                pass_current=3 if two_pass_result.get("bounded_repair_pass") else 2,
+                pass_total=3 if two_pass_result.get("bounded_repair_pass") else 2,
+                author_message=(
+                    "Italus accepted the completed provider workflow and is committing usage, provenance, "
+                    "the final draft receipt, and validation handoff."
+                ),
+            )
+        except provider_generation_receipt_service.ProviderGenerationReceiptError:
+            _GENERATION_DIAGNOSTICS_LOG.warning(
+                "Could not publish provider receipt progress for %s", generation_id,
+                exc_info=True,
+            )
     except two_pass_editorial_service.TwoPassEditorialError as exc:
         pass_record = dict(exc.pass_result or {})
-        usage_event = _h5_pass_usage_event(
-            generation_id=generation_id, pass_role="composition", pass_record=pass_record,
-            lineage=lineage, request_content_sha256=request_content_sha256,
-            prompt_sha256=prompt_sha256, provider_system_sha256=provider_system_sha256,
-            provider_user_prompt_sha256=provider_user_prompt_sha256,
-            generation_type="replacement" if replacement_enabled else ("repair" if repair_source else "original"),
-            max_output_tokens=max_output_tokens,
-        )
-        try:
-            provider_usage_service.append_usage_event(project_id, usage_event)
-        except provider_usage_service.ProviderUsageError:
-            pass
+        completed_passes = list(exc.completed_passes or ([pass_record] if pass_record else []))
+        for completed_pass in completed_passes:
+            pass_role = str(completed_pass.get("role") or "completed_pass")
+            usage_event = _h5_pass_usage_event(
+                generation_id=generation_id, pass_role=pass_role, pass_record=completed_pass,
+                lineage=lineage, request_content_sha256=request_content_sha256,
+                prompt_sha256=prompt_sha256, provider_system_sha256=provider_system_sha256,
+                provider_user_prompt_sha256=provider_user_prompt_sha256,
+                generation_type="replacement" if replacement_enabled else ("repair" if repair_source else "original"),
+                max_output_tokens=max_output_tokens,
+            )
+            try:
+                provider_usage_service.append_usage_event(project_id, usage_event)
+            except provider_usage_service.ProviderUsageError:
+                pass
         provider_generation_receipt_service.mark_reconciliation_required(
             project_id, generation_id, fingerprint=fingerprint, code=exc.code,
             message=str(exc), provider_request_id=pass_record.get("provider_request_id"),
         )
+        terminal_failure = exc.code in {
+            "H5_COMPOSITION_TRUNCATED",
+            "H5_COMPOSITION_EMPTY",
+        }
+        new_attempt_allowed = terminal_failure or exc.code in {
+            "H5_EDITORIAL_PROVIDER_FAILED", "H5_WORD_COUNT_REPAIR_PROVIDER_FAILED",
+        }
+        failure_details = {
+            "completed_pass": pass_record,
+            "completed_passes": completed_passes,
+            "new_attempt_allowed": terminal_failure,
+            "prior_attempt_recorded": True,
+            "fresh_confirmation_required": new_attempt_allowed,
+            "possible_prior_charge": exc.code in {
+                "H5_EDITORIAL_PROVIDER_FAILED", "H5_WORD_COUNT_REPAIR_PROVIDER_FAILED",
+            },
+            "generation_id": generation_id,
+        }
+        if new_attempt_allowed:
+            failure_details["new_attempt_allowed"] = True
         raise ProviderExecutionError(
-            exc.code, str(exc), details={"completed_pass": pass_record},
-            reconciliation_required=True,
+            exc.code,
+            str(exc),
+            details=failure_details,
+            reconciliation_required=not terminal_failure,
         ) from exc
     except provider_direct_generation_service.ProviderDirectGenerationError as exc:
         if exc.reconciliation_required:
@@ -1108,8 +1352,42 @@ def execute_provider_generation(
         raise ProviderExecutionError(
             exc.code,
             str(exc),
-            details=exc.to_safe_dict(),
+            details={
+                **exc.to_safe_dict(),
+                "new_attempt_allowed": exc.reconciliation_required,
+                "fresh_confirmation_required": exc.reconciliation_required,
+                "possible_prior_charge": exc.reconciliation_required,
+                "generation_id": generation_id,
+            },
             reconciliation_required=exc.reconciliation_required,
+        ) from exc
+    except Exception as exc:
+        _GENERATION_DIAGNOSTICS_LOG.exception(
+            "Unexpected provider execution failure for generation %s", generation_id
+        )
+        provider_generation_receipt_service.mark_reconciliation_required(
+            project_id,
+            generation_id,
+            fingerprint=fingerprint,
+            code="PROVIDER_EXECUTION_UNEXPECTED",
+            message=(
+                "The provider attempt ended before Italus could commit an immutable "
+                "receipt. The original identity will not be replayed."
+            ),
+        )
+        raise ProviderExecutionError(
+            "PROVIDER_EXECUTION_UNEXPECTED",
+            (
+                "The provider attempt ended before Italus could commit an immutable "
+                "receipt. A separately confirmed generation may use a new identity."
+            ),
+            details={
+                "new_attempt_allowed": True,
+                "fresh_confirmation_required": True,
+                "possible_prior_charge": True,
+                "generation_id": generation_id,
+            },
+            reconciliation_required=True,
         ) from exc
     finally:
         # Never retain the provider credential in an application result structure.
@@ -1149,6 +1427,21 @@ def execute_provider_generation(
         raise ProviderExecutionError(
             "MODEL_IDENTITY_MISMATCH",
             "The composition pass returned a different model identity than the project binding.",
+            reconciliation_required=True,
+        )
+
+    editorial_pass = dict(two_pass_result.get("editorial_pass") or {})
+    editorial_model = str(editorial_pass.get("returned_model_id") or "").strip()
+    if editorial_model and editorial_model != lineage["model_id"]:
+        provider_generation_receipt_service.mark_reconciliation_required(
+            project_id, generation_id, fingerprint=fingerprint,
+            code="MODEL_IDENTITY_MISMATCH",
+            message="The editorial pass returned a different model identity than the project binding.",
+            provider_request_id=editorial_pass.get("provider_request_id"),
+        )
+        raise ProviderExecutionError(
+            "MODEL_IDENTITY_MISMATCH",
+            "The editorial pass returned a different model identity than the project binding.",
             reconciliation_required=True,
         )
 
@@ -1200,6 +1493,47 @@ def execute_provider_generation(
             reconciliation_required=True,
         )
 
+    repair_pass = dict(
+        two_pass_result.get("bounded_repair_pass")
+        or two_pass_result.get("word_count_repair_pass")
+        or {}
+    )
+    committed_editorial_usage = None
+    if repair_pass:
+        editorial_usage_event = _h5_pass_usage_event(
+            generation_id=generation_id,
+            pass_role="editorial",
+            pass_record=editorial_pass,
+            lineage=lineage,
+            request_content_sha256=request_content_sha256,
+            prompt_sha256=prompt_sha256,
+            provider_system_sha256=provider_system_sha256,
+            provider_user_prompt_sha256=provider_user_prompt_sha256,
+            generation_type="replacement" if replacement_enabled else ("repair" if repair_source else "original"),
+            max_output_tokens=max_output_tokens,
+        )
+        try:
+            editorial_usage_result = provider_usage_service.append_usage_event(
+                project_id, editorial_usage_event
+            )
+        except provider_usage_service.ProviderUsageError as exc:
+            provider_generation_receipt_service.mark_reconciliation_required(
+                project_id, generation_id, fingerprint=fingerprint,
+                code="EDITORIAL_USAGE_LEDGER_COMMIT_FAILED",
+                message="Editorial usage could not be committed before the bounded repair receipt.",
+                provider_request_id=editorial_pass.get("provider_request_id"),
+            )
+            raise ProviderExecutionError(
+                "EDITORIAL_USAGE_LEDGER_COMMIT_FAILED", str(exc), reconciliation_required=True
+            ) from exc
+        committed_editorial_usage = editorial_usage_result.get("event")
+        if not isinstance(committed_editorial_usage, dict):
+            raise ProviderExecutionError(
+                "EDITORIAL_USAGE_LEDGER_COMMIT_INVALID",
+                "The usage ledger did not return the committed editorial usage event.",
+                reconciliation_required=True,
+            )
+
     output_text = str(provider_result.get("output_text") or "")
     try:
         quality_gate_report = generation_quality_gate_service.evaluate_output(
@@ -1217,7 +1551,8 @@ def execute_provider_generation(
 
     usage = provider_result.get("usage")
     usage = usage if isinstance(usage, dict) else {}
-    usage_event_id = f"usage_{generation_id[4:]}_editorial"
+    final_pass_role = str(repair_pass.get("role") or "editorial") if repair_pass else "editorial"
+    usage_event_id = f"usage_{generation_id[4:]}_{final_pass_role}"
     usage_event = {
         "usage_event_id": usage_event_id,
         "generation_id": generation_id,
@@ -1260,7 +1595,7 @@ def execute_provider_generation(
                 for blocker in quality_gate_report.get("blockers") or []
             )
         ),
-        "provider_pass_role": "editorial",
+        "provider_pass_role": final_pass_role,
     }
     if replacement_enabled:
         usage_event["replacement_for_generation_id"] = (
@@ -1370,6 +1705,10 @@ def execute_provider_generation(
         "target_output": dict(target_output),
         "usage_event": committed_event,
         "composition_usage_event": committed_composition_usage,
+        **(
+            {"editorial_usage_event": committed_editorial_usage}
+            if committed_editorial_usage else {}
+        ),
         "two_pass_execution": {
             "schema_version": two_pass_result.get("schema_version"),
             "composition_pass": two_pass_result.get("composition_pass"),
@@ -1379,7 +1718,14 @@ def execute_provider_generation(
             "editorial_request": two_pass_result.get("editorial_request"),
             "editorial_quality_gate": two_pass_result.get("editorial_quality_gate"),
             "editorial_status": two_pass_result.get("editorial_status"),
+            "final_selection": two_pass_result.get("final_selection"),
             "bounded_repair": two_pass_result.get("bounded_repair"),
+            "bounded_repair_pass": two_pass_result.get("bounded_repair_pass"),
+            "bounded_repair_request": two_pass_result.get("bounded_repair_request"),
+            "bounded_repair_quality_gate": two_pass_result.get("bounded_repair_quality_gate"),
+            "word_count_repair_pass": two_pass_result.get("word_count_repair_pass"),
+            "word_count_repair_request": two_pass_result.get("word_count_repair_request"),
+            "word_count_repair_quality_gate": two_pass_result.get("word_count_repair_quality_gate"),
         },
         "author_review_persisted": False,
         "approved_continuity_committed": False,

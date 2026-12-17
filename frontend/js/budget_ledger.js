@@ -21,6 +21,17 @@ window.ItalusBudgetLedger = (() => {
     return new Date(stamp).toLocaleString();
   }
 
+  function callLocation(call) {
+    const node = element('span', null, 'budget-call-location');
+    if (call.book_number && call.chapter_number) {
+      node.append(element('span', 'Book ' + call.book_number + ', Chapter ' + call.chapter_number));
+      if (call.chapter_title) node.append(element('span', call.chapter_title, 'budget-call-chapter-title'));
+    } else {
+      node.textContent = call.location;
+    }
+    return node;
+  }
+
   async function request(url, method = 'GET') {
     const response = await fetch(url, {method, cache: 'no-store'});
     if (!response.ok) {
@@ -105,7 +116,17 @@ window.ItalusBudgetLedger = (() => {
         controls.append(field);
       }
       selector('Book', 'Entire project', 'Book', data.books, book, n => mount(panel, projectId, n, 0));
-      if (book) selector('Chapter', 'All chapters', 'Chapter', data.chapters, chapter, n => mount(panel, projectId, book, n));
+      if (book) {
+        const chapterLabel = n => 'Chapter ' + n + (data.chapter_titles?.[String(n)] ? ' · ' + data.chapter_titles[String(n)] : '');
+        const field = element('label', null, 'ledger-field');
+        const select = element('select');
+        select.add(new Option('All chapters', '0'));
+        for (let n = 1; n <= data.chapters; n++) select.add(new Option(chapterLabel(n), String(n)));
+        select.value = String(chapter);
+        select.onchange = () => mount(panel, projectId, book, Number(select.value));
+        field.append(element('span', 'Chapter'), select);
+        controls.append(field);
+      }
       const save = button('Save budget report', async () => {
         save.disabled = true;
         try {
@@ -146,8 +167,10 @@ window.ItalusBudgetLedger = (() => {
         for (const call of next) {
           const line = element('details', null, 'ledger-fold');
           const unit = call.currency + ' ';
-          line.append(element('summary', call.location + ' · ' + call.operation + ' · ' + unit + call.actual_cost +
+          const summary = element('summary');
+          summary.append(callLocation(call), document.createTextNode(' · ' + call.operation + ' · ' + unit + call.actual_cost +
             ' · Project total ' + unit + call.running_cost + ' · ' + date(call.recorded_at)));
+          line.append(summary);
           line.append(element('p', 'Provider and model · ' + call.provider_id + ' / ' + call.model_id));
           for (const sentence of call.explanation) line.append(element('p', sentence));
           const refs = element('details', null, 'ledger-fold');

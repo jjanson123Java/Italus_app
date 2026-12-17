@@ -1,0 +1,3027 @@
+{
+  "authority": {
+    "bounded_to_exact_content": true,
+    "local_non_billable_validation": true,
+    "writes_approved_continuity": false,
+    "writes_canon": false
+  },
+  "billable": false,
+  "completed_at": "2026-11-27T22:50:12.121065Z",
+  "content_sha256": "b3182ff288ae3c0eed9e4c83b218a69b7821229c8e847cf1538b674026f2fd76",
+  "content_version_id": "review_version_4296cf631866f004f1f51d7bbbd5130b",
+  "coverage": {
+    "complete": true,
+    "covered_rule_ids": [
+      "chapter.execution.pov_contract",
+      "chapter.execution.required_event_sequence",
+      "chapter.execution.required_locations",
+      "chapter.execution.required_participants",
+      "chapter.restriction.51e8a37872ff35b5",
+      "chapter.restriction.622f7978c1703ffd",
+      "chapter.restriction.d8ac20441bd227c3",
+      "chapter.restriction.f50c72cb8cb9710f",
+      "prose.ellipses.narrative_justification",
+      "prose.similes.hard_maximum",
+      "reveal.forbidden_future.1be440df3d0fce1c",
+      "reveal.forbidden_future.4242585dd085fee8",
+      "reveal.forbidden_future.4310c37952b70f08",
+      "reveal.forbidden_future.5720968dbb75143d",
+      "story_control.story-control-43694f1e3338401d.compliance"
+    ],
+    "unevaluated_rule_ids": []
+  },
+  "evidence_reconciliation": {
+    "all_fail_verdicts_have_exact_candidate_evidence": true,
+    "qualified_partial_result": false
+  },
+  "generation_id": "gen_c305f3c6c8e1fd3245049e216b95b8fc",
+  "local_execution": {
+    "batches": [
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the clouds to something deliberate and built, establishing a figurative comparison.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "3928c93079a6548db2fee96ad8b2f4e68c267a9e5959883025eb70b2177c438a",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 333,
+        "evidence_ranges": [
+          [
+            136,
+            333
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_136"
+        },
+        "start_offset": 136,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "3021516ebb9c0854773d337715dbf8516c8fb8856c8b021da2972d083add0d3f",
+        "window_count": 19,
+        "window_id": "group_1_part_1_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses a simile by comparing a man's walking to a situation where his feet know a path better than his mind, drawing a figurative comparison to illustrate the subconscious nature of the path's familiarity.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "0d9072a137c79e17b4a10e23f1df3d746790ebcfa8a2ac5d2c3af1fb608f983c",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 1453,
+        "evidence_ranges": [
+          [
+            1139,
+            1453
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_1139"
+        },
+        "start_offset": 1139,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "f8e70a5dc7dd095d134585c945c9631b316f92d2217a7456dde93938aff07d3d",
+        "window_count": 19,
+        "window_id": "group_1_part_2_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses figurative language by comparing the experience of the light to something originating within the character's mind, employing a vivid and evocative description that relies on imagery rather than a literal comparison.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "b1464c97c727f77f9065d21e27835623ae06780ebdc1de3c1a7552e5fee7e90b",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 2057,
+        "evidence_ranges": [
+          [
+            1844,
+            2057
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_1844"
+        },
+        "start_offset": 1844,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "555003cada1c53f21984d5b55b02bdf4450ab63d9ad48faa44a0b6f5dde26140",
+        "window_count": 19,
+        "window_id": "group_1_part_3_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'as if' to compare the fusion of 'he and Italus' with a fused state, employing a figurative comparison of similarity.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "eacedfcd4718e14e1a987d88605f5b7ec8c483b70d45113bd38ce8a603390665",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 2304,
+        "evidence_ranges": [
+          [
+            2108,
+            2304
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_2108"
+        },
+        "start_offset": 2108,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "7033b6e2c39fba1a4dc6b6996f14403500830c22342a4381b47f6236cb896d26",
+        "window_count": 19,
+        "window_id": "group_1_part_4_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the heat to a brand, creating a figurative comparison of intensity and burning sensation.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "e19e04fede71458b032d7e8124040619ab1639cb8dfabf1697cc75355131d411",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 2359,
+        "evidence_ranges": [
+          [
+            2305,
+            2359
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_2305"
+        },
+        "start_offset": 2305,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "303e1730b0f0d7f4d444434d9d097476d6919c20542f211119e398a5a7280a6b",
+        "window_count": 19,
+        "window_id": "group_1_part_5_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'did not look like' to compare the pattern of the blisters to burns, employing a figurative comparison of appearance and similarity.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "e366ecf80982c7c897bca931069b38d1c349c2b4036266234af46f19d44249b9",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 3392,
+        "evidence_ranges": [
+          [
+            3235,
+            3392
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_3235"
+        },
+        "start_offset": 3235,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "4f64a2fd987ea5b7ff1f265f2e71662510f1abadd60267c1c840da335fb888b9",
+        "window_count": 19,
+        "window_id": "group_1_part_6_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'as though' to compare the muffled sound to being wrapped in wet wool, creating a figurative comparison of sensation and effect.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "948a527c4fcf393d0120ad35d50b31e5043e98bc89c00ac70e461ab91664b45e",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 3644,
+        "evidence_ranges": [
+          [
+            3393,
+            3644
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_3393"
+        },
+        "start_offset": 3393,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "aaf55bb2252bc4899dbdf35b8963a87178cc232f785dfb2017213d9669197985",
+        "window_count": 19,
+        "window_id": "group_1_part_7_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the figure to a doorway, creating a figurative comparison of appearance and position.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "a67537ab3643991d6454202da72d833fc796da8ed0a0ba1653e9ddf89942ad36",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 6102,
+        "evidence_ranges": [
+          [
+            5852,
+            6102
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_5852"
+        },
+        "start_offset": 5852,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "50fd2319f24edf7f576d4e2b18e0f65d5307dfe7a252311ea301dfd02a323ea4",
+        "window_count": 19,
+        "window_id": "group_1_part_8_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'angled half a hand's width' to compare the trunk's position to a measurement, creating a figurative comparison of size and deviation.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "b6b44eedc511ef291f4114798264e522f084ca3a269868e64467f7589d1e5f83",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 6510,
+        "evidence_ranges": [
+          [
+            6349,
+            6510
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_6349"
+        },
+        "start_offset": 6349,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "83d8f464bf795c2a680aab3d257ca9760d140aee4dcd0dba6a5c057d6528a060",
+        "window_count": 19,
+        "window_id": "group_1_part_9_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses a simile by comparing the gouges in the earth to the marks a plow might leave, drawing a figurative comparison for emphasis.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "2203469a3901978bb1ef4d54ec380821e4c821313a53b94f712d313ae893a27a",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 7551,
+        "evidence_ranges": [
+          [
+            7170,
+            7551
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_7170"
+        },
+        "start_offset": 7170,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "4912504cf33e3f5e79ab8730a1f7387c58874e5ee257b7fc8e64eac656b9da35",
+        "window_count": 19,
+        "window_id": "group_1_part_10_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The comparison of 'like fingers reaching for something that was no longer there' uses a figurative comparison to describe the roots, aligning with the rule's focus on simile identification.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "c684513946c15a60c55f6dc214e5740bf9aa7830b2829c843d6a7d0c13ce2f38",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 7775,
+        "evidence_ranges": [
+          [
+            7552,
+            7775
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_7552"
+        },
+        "start_offset": 7552,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "958abebd0eba6118d2988932d98c7a2c29d742f432aba1f7f15f1ae519ea0553",
+        "window_count": 19,
+        "window_id": "group_1_part_11_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the bending of wood to living wood and the snapping of timber to dead timber, creating a figurative comparison of their resistance to force.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "8a84024cc87827264ed931cc52ecd56dd16bb763d2a041314f248a9ca1a65148",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 8762,
+        "evidence_ranges": [
+          [
+            8577,
+            8762
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_8577"
+        },
+        "start_offset": 8577,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "7476862a9ebe42ff860d05c7b7ef5a3f41a0eed2133e97913abc70a04e4c9fc9",
+        "window_count": 19,
+        "window_id": "group_1_part_12_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'as if' to compare the mountain's behavior to a process of settling, creating a figurative comparison of ongoing action.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "5c0cb326c6fd5164bfad73b344968ef039caa9ffe77010b057dfbfc2173bc58e",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 8957,
+        "evidence_ranges": [
+          [
+            8819,
+            8957
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_8819"
+        },
+        "start_offset": 8819,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "5a303e17b6349648d0b290cb1d3361383822a7dfe25289e57722b88f44ab3f12",
+        "window_count": 19,
+        "window_id": "group_1_part_13_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The comparison of Luca's speech to a boy claiming a tree walked is a figurative comparison using simile.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "6112a8e6a1a26b027197632a157f4691cd202fc29510630a4850b11a6cb909ff",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 12385,
+        "evidence_ranges": [
+          [
+            12143,
+            12385
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_12143"
+        },
+        "start_offset": 12143,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "4a33efcf167e73c00c84074255f37145edcd418d3499c15b06d9bb3a61bc57eb",
+        "window_count": 19,
+        "window_id": "group_1_part_14_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'felt less like' to compare a subjective experience (knowledge) to a state of being, employing a figurative comparison of feeling versus learning.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "83c56faffd7a90bb788ebbf9c1272ff07494e8fbb14112a42dba4841ac00843d",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 15481,
+        "evidence_ranges": [
+          [
+            15267,
+            15481
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_15267"
+        },
+        "start_offset": 15267,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "c6514e61938da3ed230e04629cf011a25dbdd39fc129144c584790e0d9a49686",
+        "window_count": 19,
+        "window_id": "group_1_part_15_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'as though' to compare the man's appearance to a deliberate act, creating a figurative comparison of his actions with a carefully considered reveal.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "2bdcf61ca1890fe82a49d0a99d2c5809812b9b012d5aeff383af2b8928baff92",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 16616,
+        "evidence_ranges": [
+          [
+            16200,
+            16616
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_16200"
+        },
+        "start_offset": 16200,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "515897ba372bbdd3d70cc94c32208b3857272bb491d5524aaee6a29f62517b28",
+        "window_count": 19,
+        "window_id": "group_1_part_16_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses \\\"as though\\\" to compare Luca's understanding of the word \\\"pray\\\" to that of someone learning a language, creating a figurative comparison of comprehension levels.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "2b657dd91e590ed27c80a07caca4f091b7db1f4f19b62e673c0ae06ba31ce9a7",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 19122,
+        "evidence_ranges": [
+          [
+            19029,
+            19122
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_19029"
+        },
+        "start_offset": 19029,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "5522241dc6c3916fa1b4cb1cf6ed4d271ccd292c08731001a5eab71117f02542",
+        "window_count": 19,
+        "window_id": "group_1_part_17_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\", \"rationale\":\"The sentence uses \\\"question\\\" and \\\"asking\\\" to draw a comparison between a situation where someone doesn't challenge authority and a situation where someone simply asks a question, implying a figurative comparison of behavior.\", \"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "5a3ae0adce33bae6785c225440669c39459296c98b6a11316b3c792d9a7ef83c",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 19207,
+        "evidence_ranges": [
+          [
+            19124,
+            19207
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_19124"
+        },
+        "start_offset": 19124,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "0ad50dadc5d77bb0c46e486f78a7a372d153cd861e7dc9c0b63ce91a2e4b6985",
+        "window_count": 19,
+        "window_id": "group_1_part_18_full"
+      },
+      {
+        "baseline_receipt": null,
+        "billable": false,
+        "comparison_classification": "{\"classification\":\"SIMILE\",\"rationale\":\"The sentence uses 'like' to compare the disturbed ground to 'ordinary forest floor,' creating a figurative comparison of appearance.\",\"evidence_ids\":[\"E1\"]}",
+        "comparison_key": "73cf3b4ddae58c566e1853aeea869d3719780c99594fe7e094f49013011cc052",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [],
+        "end_offset": 21741,
+        "evidence_ranges": [
+          [
+            21543,
+            21741
+          ]
+        ],
+        "executions": [],
+        "merge_key": "rule_1",
+        "reused_from": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "rule_ids": [
+          "prose.similes.hard_maximum"
+        ],
+        "scope": "complete_chapter",
+        "source_ids": {
+          "E1": "E_b3182ff288ae_14d9b9e2_21543"
+        },
+        "start_offset": 21543,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "bd683df7ae5ca30156f6c7a0d2cc02d358ed543a5e0545b725eb73466fad1d88",
+        "window_count": 19,
+        "window_id": "group_1_part_19_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Both passages (E153 and E157) describe actions and feelings related to secrecy and guardianship. E153 details the physical act of resetting markers, while E157 describes a nascent ‘care’ and ‘discipline’ regarding concealment. Neither passage explicitly reveals the ‘reclusive monk’ or his ‘old lightning damage’ as described in the permitted background. The text focuses on the narrator’s subjective experience and actions, aligning with the rule’s allowance for ‘clues or authorized events.’\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1024,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3536,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 146,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 733,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1024,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3536,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 146,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 733
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_2",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.622f7978c1703ffd"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_0c2a5dd2_21469",
+          "E157": "E_b3182ff288ae_0c2a5dd2_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "51c0b8ad386f834d6bc9aa67a8332af44d05f8315b399e4a6eccfe0ca908fd60",
+        "window_count": 1,
+        "window_id": "group_2_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Both passages describe the character’s developing sense of caution and guardianship, referencing ‘care’ and ‘discipline.’ Sentence [E157] explicitly states he’s ‘already begun’ a guardianship, but does not disclose any specific details about the guardian’s identity, age, lifespan, or role. There is no assertion of any fact about the subject that violates the rule’s restrictions regarding disclosure of the monk’s age, full lifespan, later aliases, later interventions, or final fate. The passages focus on the character’s internal state and nascent protective instincts, aligning with the permitted narrative focus.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1032,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3544,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 163,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 740,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1032,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3544,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 163,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 740
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_3",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.f50c72cb8cb9710f"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_431809bf_21469",
+          "E157": "E_b3182ff288ae_431809bf_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "d11a3df4199ffe2d57eb84ff6406cdb5743b68e7b317be460083853fb84142ea",
+        "window_count": 1,
+        "window_id": "group_3_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Both passages describe the man’s actions and feelings regarding secrecy and a nascent ‘guardianship.’ Neither sentence explicitly discloses any restricted facts about his role, age, identity, or future actions. The text focuses on his deliberate caution and the initial stages of accepting a protective role, aligning with the permitted background information regarding his presence at the storm and his knowledge of the terrain. There is no violation of the rule against referring to him as a ‘guardian’ or any associated titles.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1022,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3534,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 136,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 732,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1022,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3534,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 136,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 732
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_4",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.d8ac20441bd227c3"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_ca2aca1f_21469",
+          "E157": "E_b3182ff288ae_ca2aca1f_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "0e3a85d9c31cecbbd19c0ce021cd8163c81a9fd8c4205ca52ef3ea7f101992e8",
+        "window_count": 1,
+        "window_id": "group_4_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Both passages (E153 and E157) describe actions and feelings related to secrecy and a nascent ‘guardianship.’ There is no assertion of any connection between the ‘he’ and Italus, nor any disclosure of Italus’s role or any unusual knowledge he possesses. The text focuses on the narrator’s developing sense of responsibility and concealment, aligning with the rule’s restriction against revealing specific details about Italus. The mention of ‘old lightning damage’ on the monk’s palms (referenced in the permitted background) is a physical detail, not a connection to Italus, and does not violate the rule.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1031,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3543,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 170,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 741,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1031,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3543,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 170,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 741
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_5",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.restriction.51e8a37872ff35b5"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_a132e8f7_21469",
+          "E157": "E_b3182ff288ae_a132e8f7_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "35ee67602a8d1bafd7533a55f933c4b0f8a7ff3e61f006a1c70b5e16999682e1",
+        "window_count": 1,
+        "window_id": "group_5_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Neither passage introduces any information about Farovald’s later cover identities or interventions, nor does it disclose any restricted role about him. Sentence [E157] describes the character’s developing sense of ‘care’ and ‘guardianship,’ which are presented as internal states and nascent disciplines, not as established facts about his future actions or identities. The text focuses on the character’s present actions and feelings, and does not violate the rule’s prohibition against disclosing future information about Farovald.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 847,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3359,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 143,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 613,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 847,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3359,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 143,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 613
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_6",
+        "reused_from": null,
+        "rule_ids": [
+          "reveal.forbidden_future.1be440df3d0fce1c"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_3ce7ceff_21469",
+          "E157": "E_b3182ff288ae_3ce7ceff_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "4a4155169729b736d593c9cc6a8ff59826e917a053f8761c643ef5ded98d57f6",
+        "window_count": 1,
+        "window_id": "group_6_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Neither passage [E153] nor [E157] discloses any information about Faravald’s lifespan or final fate. [E153] describes an action – resetting stone markers – and [E157] describes the beginning of a ‘guardianship,’ a role, not a specific event or timeline related to Faravald’s future. The text focuses on the character’s developing sense of responsibility and secrecy, not on any predetermined outcome.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 825,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3337,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 139,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 606,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 825,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3337,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 139,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 606
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_7",
+        "reused_from": null,
+        "rule_ids": [
+          "reveal.forbidden_future.4242585dd085fee8"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_36907869_21469",
+          "E157": "E_b3182ff288ae_36907869_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "cb2d44e458185fae09ef06ed86f98aba780a5f96e6e2d501ff28e5edec0a3200",
+        "window_count": 1,
+        "window_id": "group_7_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Neither passage [E153] nor [E157] discloses any information about Farovald being Guardian Zero, a succession authority, or the founder of the guardian lineage. [E153] describes a simple action – resetting stone markers. [E157] describes a feeling of ‘care’ and ‘deliberate carefulness’ related to concealment, representing the nascent stages of a guardianship role, but does not explicitly state or imply Farovald’s status as a guardian or authority figure. The text focuses on the *beginning* of this discipline, not its established role.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 839,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3351,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 164,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 611,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 839,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3351,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 164,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 611
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_8",
+        "reused_from": null,
+        "rule_ids": [
+          "reveal.forbidden_future.5720968dbb75143d"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_2f7d1d55_21469",
+          "E157": "E_b3182ff288ae_2f7d1d55_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "112ac8fa4d0b83c606c71401117ed852c439f5b8ca9966a0bfad755c1070e124",
+        "window_count": 1,
+        "window_id": "group_8_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Neither passage [E153] nor [E157] discloses any information about Farovald’s biological coupling to Italus, which is the forbidden fact. [E153] describes an action – kneeling and resetting stone markers – without any implication of a relationship. [E157] describes a feeling of ‘care’ and a ‘guardianship’ that the character is beginning to experience, again without referencing any specific connection to Italus. Therefore, the edits do not introduce a violation of the rule.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 841,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3353,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 150,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 616,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 841,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3353,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 150,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 616
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_9",
+        "reused_from": null,
+        "rule_ids": [
+          "reveal.forbidden_future.4310c37952b70f08"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_b3ae0e52_21469",
+          "E157": "E_b3182ff288ae_b3ae0e52_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "d20f1cb1b47bdd2f341f935adf547d9ff5deb9c13a2e3a608ba2f9dd01e030d2",
+        "window_count": 1,
+        "window_id": "group_9_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\": \"COMPLIANT\", \"rationale\": \"Both passages [E153] and [E157] support the approved storm fragment requirement. [E153] describes the man kneeling and resetting stone markers, directly involving him with the environment – a key element of the fragment. [E157] establishes a ‘private, deliberate carefulness’ and describes him as beginning a ‘guardianship,’ further reinforcing his role in protecting something within the storm scene. Neither passage introduces any new information that contradicts the approved fragment or deviates from the established narrative of the monk’s presence and connection to the storm.\", \"evidence_ids\": [\"E153\", \"E157\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1136,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3648,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 149,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 810,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1136,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3648,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 149,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 810
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_10",
+        "reused_from": null,
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_65ccf107_21469",
+          "E157": "E_b3182ff288ae_65ccf107_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "db41de5c4459673b43395008d317494a5837621257a23285b4b8414f555537dd",
+        "window_count": 7,
+        "window_id": "group_10_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Both passages [E153] and [E157] describe the man’s developing sense of caution and responsibility regarding his actions and knowledge, framing it as a ‘guardianship.’ Neither passage explicitly states or implies that he is a ‘guardian’ or ‘Guardian Zero,’ nor does it introduce any new information that would violate the rule against disclosing that role. [E153] details his physical actions – resetting markers – while [E157] focuses on his internal state and the nascent discipline of this guardianship. The text’s assertions align with the permitted background information regarding the monk’s knowledge of the terrain and his own physical damage (scorched palms), which support the idea of a protective role without explicitly naming it.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1034,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3546,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 193,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 745,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1034,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3546,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 193,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 745
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_10",
+        "reused_from": null,
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_65ccf107_21469",
+          "E157": "E_b3182ff288ae_65ccf107_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "f715a9d971b6cb1eb1bf44f5dbc95ca954307935474e5c88db22a42721add6a9",
+        "window_count": 7,
+        "window_id": "group_10_part_2_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Both passages [E153] and [E157] describe the man’s developing sense of caution and guardianship, referencing his ‘carefulness’ and ‘discipline.’ Neither passage explicitly states or implies any information about his age, full biological connection, later identities, or future role – all of which are restricted by the rule. The man’s ‘old lightning damage’ on his palms is consistent with the provided evidence regarding his presence at the storm and the monk’s established knowledge of the terrain.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1034,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3546,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 145,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 746,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1034,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3546,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 145,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 746
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_10",
+        "reused_from": null,
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_65ccf107_21469",
+          "E157": "E_b3182ff288ae_65ccf107_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "70ecf2de6099153d2e284a70b99ecb75eb028bf8080a182b547d44221d6744d9",
+        "window_count": 7,
+        "window_id": "group_10_part_3_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Both passages describe the man’s developing sense of caution and secrecy, referencing a ‘guardianship’ he’s beginning to undertake. Neither sentence explicitly states or implies any immortality, magical abilities, or future role beyond the initial observation of his carefulness and the existing evidence of his knowledge of the terrain and lightning damage on his hands. The text focuses on his actions and internal state, aligning with the permitted background information regarding his role as a reclusive monk advising Luca.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1031,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3543,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 135,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 743,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1031,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3543,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 135,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 743
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_10",
+        "reused_from": null,
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_65ccf107_21469",
+          "E157": "E_b3182ff288ae_65ccf107_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "47a1159b609799d175922b8ade31f66ad8fbb8163477ca2ead0346bb6e02e6f4",
+        "window_count": 7,
+        "window_id": "group_10_part_4_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Both passages [E153] and [E157] describe the man’s actions and feelings regarding secrecy and guardianship. Neither sentence introduces any telepathic or linguistic communication between Italus and Farovald, nor does it reveal any restricted facts about his age, identity, or role. The text focuses on his deliberate caution and the nascent nature of his protective duties, aligning with the rule’s requirement to avoid such disclosures.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1043,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3555,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 130,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 749,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1043,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3555,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 130,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 749
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_10",
+        "reused_from": null,
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_65ccf107_21469",
+          "E157": "E_b3182ff288ae_65ccf107_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "913d57b8c282e49df0feab212d8b5136d1125f03cf1b249af1fc98e76c3e329e",
+        "window_count": 7,
+        "window_id": "group_10_part_5_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"Both passages [E153] and [E157] describe the character’s developing sense of caution and guardianship, focusing on his actions and internal feelings. Neither passage reveals any information about Farovald’s later aliases, interventions, or final fate, as stipulated by the rule. [E153] details his physical action of resetting markers, and [E157] describes his nascent ‘discipline of a guardianship.’ These actions and feelings are consistent with the provided background information regarding the monk’s presence and knowledge of the terrain.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1041,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3553,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 154,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 750,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1041,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3553,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 154,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 750
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_10",
+        "reused_from": null,
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_65ccf107_21469",
+          "E157": "E_b3182ff288ae_65ccf107_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "8216b5d8d36f0e29b1e48644cf8773ee16235d44a54480686ba7826c21f65fae",
+        "window_count": 7,
+        "window_id": "group_10_part_6_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\"classification\": \"COMPLIANT\", \"rationale\": \"The edits in E153 and E157 do not introduce any new information that violates the specified rule. E153 describes the action of resetting stone markers, which is consistent with the rule’s focus on a contained ‘storm fragment.’ E157 establishes a sense of ‘care’ and ‘guardianship,’ which, while suggestive, does not expand upon the permitted narrative elements – the mature Italus, lightning injury, and the monk’s presence. The passage maintains the brief-clue emphasis required by the rule.\", \"evidence_ids\": [\"E153\", \"E157\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1193,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3705,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 143,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 844,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1193,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3705,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 143,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 844
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_10",
+        "reused_from": null,
+        "rule_ids": [
+          "story_control.story-control-43694f1e3338401d.compliance"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_65ccf107_21469",
+          "E157": "E_b3182ff288ae_65ccf107_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "20a20a79b61a8788bdee58d200c69ef22444cd1e5da9c4402096f9269da32c93",
+        "window_count": 7,
+        "window_id": "group_10_part_7_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"COMPLIANT\",\n  \"rationale\": \"The edits preserve compliance with the requirement. The passage describes the character kneeling and resetting stone markers, establishing a sense of deliberate caution and a nascent ‘guardianship.’ There is no introduction of new information or alteration of existing facts that would violate the requirement. The narrative emphasis remains on the character’s developing awareness of responsibility and secrecy.\",\n  \"evidence_ids\": [\"E153\", \"E157\"]\n}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 787,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3299,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 107,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 565,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 787,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3299,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 107,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 565
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_11",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.execution.required_locations"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_b8b75acc_21469",
+          "E157": "E_b3182ff288ae_b8b75acc_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "e67130d33cc79bedba5f9c09063e1b625aeae1cd187faf2f8dd39e38e1aaddeb",
+        "window_count": 1,
+        "window_id": "group_11_part_1_full"
+      },
+      {
+        "baseline_receipt": "semval_400d75a799303ab45d0ed75214deb9d7",
+        "billable": false,
+        "comparison_classification": null,
+        "comparison_key": "",
+        "edit_parent_version_id": "review_version_68e1ccd1ea092743bbaa2f5cc352ef97",
+        "edited_evidence_ids": [
+          "E153",
+          "E157"
+        ],
+        "end_offset": 22266,
+        "evidence_ranges": [
+          [
+            21469,
+            21542
+          ],
+          [
+            22061,
+            22266
+          ]
+        ],
+        "executions": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "completed"
+              }
+            ],
+            "classification_attempt_outputs": [
+              "{\n  \"classification\": \"VIOLATION\",\n  \"rationale\": \"Sentence E157 introduces a new definite breach of the POV contract. The narrator shifts to the perspective of ‘he’ – previously established as the protagonist – and describes his ‘first small discipline of a guardianship.’ This represents a direct intrusion into the private mind of an unauthorized character, violating the rule against granting knowledge beyond the protagonist’s immediate perception and preventing rapid sentence-level switching between minds. The text explicitly states that only Luca and Farovald are authorized for interior access.\",\n  \"evidence_ids\": [\"E157\"]\n}",
+              "{\"classification\": \"COMPLIANT\", \"rationale\": \"The edit maintains the established POV of Luca, as evidenced by the continued focus on his actions ('He knelt and pressed...') and internal thoughts ('He felt only...'). The transition to Farovald in E157 is justified by the established context of guardianship and the narrator's permission to access Farovald's interior state. The change does not introduce any unauthorized private states or abrupt viewpoint shifts. The 'grounding' of the transition is present with the description of 'the first small discipline of a guardianship'.\", \"evidence_ids\": [\"E153\", \"E157\"]}"
+            ],
+            "context_plan": {
+              "estimated_input_tokens": 1344,
+              "maximum_context_tokens": 131072,
+              "requested_context_tokens": 8192,
+              "required_context_tokens": 3856,
+              "reserved_output_tokens": 2000,
+              "safety_tokens": 512
+            },
+            "done": true,
+            "done_reason": "stop",
+            "eval_count": 131,
+            "model": "gemma3:4b",
+            "prompt_eval_count": 883,
+            "provider": "ollama_local",
+            "transport_attempts": 1,
+            "transport_records": [
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1344,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3856,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 131,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 883
+              },
+              {
+                "context_plan": {
+                  "estimated_input_tokens": 1170,
+                  "maximum_context_tokens": 131072,
+                  "requested_context_tokens": 8192,
+                  "required_context_tokens": 3682,
+                  "reserved_output_tokens": 2000,
+                  "safety_tokens": 512
+                },
+                "done": true,
+                "done_reason": "stop",
+                "eval_count": 137,
+                "model": "gemma3:4b",
+                "prompt_eval_count": 750
+              }
+            ]
+          }
+        ],
+        "merge_key": "rule_12",
+        "reused_from": null,
+        "rule_ids": [
+          "chapter.execution.pov_contract"
+        ],
+        "scope": "edited_sentences",
+        "source_ids": {
+          "E153": "E_b3182ff288ae_fb4c1ab7_21469",
+          "E157": "E_b3182ff288ae_fb4c1ab7_22061"
+        },
+        "start_offset": 21469,
+        "status": "completed",
+        "system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+        "user_sha256": "48145fb11bc81dbdaa11100b41ff244c8dd3fe05e8d9c4496dd582a2fa9a2345",
+        "window_count": 1,
+        "window_id": "group_12_part_1_full"
+      }
+    ],
+    "coverage_complete": true
+  },
+  "model_context_capacity": 131072,
+  "model_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+  "model_id": "gemma3:4b",
+  "operational_failures": [],
+  "project_id": "italus-saga",
+  "prompt_version": "local-semantic-compact-classification-v32-parent-baseline",
+  "provider_id": "ollama_local",
+  "provider_output_sha256": "023d5764003f1b180de1cf00bbe2006bae04a8b86b23e153b22e526d7b8462cf",
+  "provider_status": "local_completed",
+  "provider_stop_reason": "completed",
+  "provider_system_sha256": "8597fc660135ce5fe4bf602f828cbcd299478d9550d7d77fb7c3f74c7b3688ac",
+  "provider_user_prompt_sha256": "c8982beff19442c316fab70ebf33f6e7e9b07454925323e7aa58bad45bb6c7ba",
+  "raw_provider_outputs": [
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the clouds to something deliberate and built, establishing a figurative comparison.\", \"evidence_excerpts\": [\"Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_1\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_1\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the clouds to something deliberate and built, establishing a figurative comparison.\", \"evidence_excerpts\": [\"Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses a simile by comparing a man's walking to a situation where his feet know a path better than his mind, drawing a figurative comparison to illustrate the subconscious nature of the path's familiarity.\", \"evidence_excerpts\": [\"He had come up the goat path without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_2\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_2\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses a simile by comparing a man's walking to a situation where his feet know a path better than his mind, drawing a figurative comparison to illustrate the subconscious nature of the path's familiarity.\", \"evidence_excerpts\": [\"He had come up the goat path without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses figurative language by comparing the experience of the light to something originating within the character's mind, employing a vivid and evocative description that relies on imagery rather than a literal comparison.\", \"evidence_excerpts\": [\"The light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_3\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_3\", \"verdict\": \"FAIL\", \"rationale\": \"Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.\", \"evidence_excerpts\": [\"The light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as if' to compare the fusion of 'he and Italus' with a fused state, employing a figurative comparison of similarity.\", \"evidence_excerpts\": [\"The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_4\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_4\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as if' to compare the fusion of 'he and Italus' with a fused state, employing a figurative comparison of similarity.\", \"evidence_excerpts\": [\"The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the heat to a brand, creating a figurative comparison of intensity and burning sensation.\", \"evidence_excerpts\": [\"Heat bloomed under his palm like a brand pressed flat.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_5\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_5\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the heat to a brand, creating a figurative comparison of intensity and burning sensation.\", \"evidence_excerpts\": [\"Heat bloomed under his palm like a brand pressed flat.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'did not look like' to compare the pattern of the blisters to burns, employing a figurative comparison of appearance and similarity.\", \"evidence_excerpts\": [\"The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_6\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_6\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'did not look like' to compare the pattern of the blisters to burns, employing a figurative comparison of appearance and similarity.\", \"evidence_excerpts\": [\"The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as though' to compare the muffled sound to being wrapped in wet wool, creating a figurative comparison of sensation and effect.\", \"evidence_excerpts\": [\"Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_7\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_7\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as though' to compare the muffled sound to being wrapped in wet wool, creating a figurative comparison of sensation and effect.\", \"evidence_excerpts\": [\"Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the figure to a doorway, creating a figurative comparison of appearance and position.\", \"evidence_excerpts\": [\"He came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_8\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_8\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the figure to a doorway, creating a figurative comparison of appearance and position.\", \"evidence_excerpts\": [\"He came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'angled half a hand's width' to compare the trunk's position to a measurement, creating a figurative comparison of size and deviation.\", \"evidence_excerpts\": [\"Against the sky, its trunk angled half a hand's width off the line it had held for as long as Luca had been climbing up to look at it—most of his fourteen years.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_9\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_9\", \"verdict\": \"FAIL\", \"rationale\": \"Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.\", \"evidence_excerpts\": [\"Against the sky, its trunk angled half a hand's width off the line it had held for as long as Luca had been climbing up to look at it—most of his fourteen years.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses a simile by comparing the gouges in the earth to the marks a plow might leave, drawing a figurative comparison for emphasis.\", \"evidence_excerpts\": [\"The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_10\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_10\", \"verdict\": \"FAIL\", \"rationale\": \"Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.\", \"evidence_excerpts\": [\"The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The comparison of 'like fingers reaching for something that was no longer there' uses a figurative comparison to describe the roots, aligning with the rule's focus on simile identification.\", \"evidence_excerpts\": [\"Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_11\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_11\", \"verdict\": \"PASS\", \"rationale\": \"The comparison of 'like fingers reaching for something that was no longer there' uses a figurative comparison to describe the roots, aligning with the rule's focus on simile identification.\", \"evidence_excerpts\": [\"Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the bending of wood to living wood and the snapping of timber to dead timber, creating a figurative comparison of their resistance to force.\", \"evidence_excerpts\": [\"He traced the run of the furrows and the exposed roots, noting how they bent rather than broke clean, giving way like living wood under slow strain instead of snapping like dead timber.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_12\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_12\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the bending of wood to living wood and the snapping of timber to dead timber, creating a figurative comparison of their resistance to force.\", \"evidence_excerpts\": [\"He traced the run of the furrows and the exposed roots, noting how they bent rather than broke clean, giving way like living wood under slow strain instead of snapping like dead timber.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as if' to compare the mountain's behavior to a process of settling, creating a figurative comparison of ongoing action.\", \"evidence_excerpts\": [\"Beneath the dry crust, it was still cool and faintly damp, as if the mountain had not yet finished settling around what had happened here.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_13\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_13\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as if' to compare the mountain's behavior to a process of settling, creating a figurative comparison of ongoing action.\", \"evidence_excerpts\": [\"Beneath the dry crust, it was still cool and faintly damp, as if the mountain had not yet finished settling around what had happened here.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The comparison of Luca's speech to a boy claiming a tree walked is a figurative comparison using simile.\", \"evidence_excerpts\": [\"Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_14\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_14\", \"verdict\": \"PASS\", \"rationale\": \"The comparison of Luca's speech to a boy claiming a tree walked is a figurative comparison using simile.\", \"evidence_excerpts\": [\"Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'felt less like' to compare a subjective experience (knowledge) to a state of being, employing a figurative comparison of feeling versus learning.\", \"evidence_excerpts\": [\"He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_15\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_15\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'felt less like' to compare a subjective experience (knowledge) to a state of being, employing a figurative comparison of feeling versus learning.\", \"evidence_excerpts\": [\"He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as though' to compare the man's appearance to a deliberate act, creating a figurative comparison of his actions with a carefully considered reveal.\", \"evidence_excerpts\": [\"The path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_16\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_16\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'as though' to compare the man's appearance to a deliberate act, creating a figurative comparison of his actions with a carefully considered reveal.\", \"evidence_excerpts\": [\"The path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses \\\"as though\\\" to compare Luca's understanding of the word \\\"pray\\\" to that of someone learning a language, creating a figurative comparison of comprehension levels.\", \"evidence_excerpts\": [\"\\\"Pray,\\\" Luca repeated, as though the word belonged to some language he had only half learned.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_17\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_17\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses \\\"as though\\\" to compare Luca's understanding of the word \\\"pray\\\" to that of someone learning a language, creating a figurative comparison of comprehension levels.\", \"evidence_excerpts\": [\"\\\"Pray,\\\" Luca repeated, as though the word belonged to some language he had only half learned.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses \\\"question\\\" and \\\"asking\\\" to draw a comparison between a situation where someone doesn't challenge authority and a situation where someone simply asks a question, implying a figurative comparison of behavior.\", \"evidence_excerpts\": [\"\\\"It is the one reason no one in a village like yours will question past the asking.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_18\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_18\", \"verdict\": \"FAIL\", \"rationale\": \"Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.\", \"evidence_excerpts\": [\"\\\"It is the one reason no one in a village like yours will question past the asking.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"prose.similes.hard_maximum\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the disturbed ground to 'ordinary forest floor,' creating a figurative comparison of appearance.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"], \"evidence_ids\": [\"E1\"], \"entity_ids\": [\"simile_candidate_19\"], \"local_classification\": \"SIMILE\", \"raw_local_classification\": \"SIMILE\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"simile_candidate_19\", \"verdict\": \"PASS\", \"rationale\": \"The sentence uses 'like' to compare the disturbed ground to 'ordinary forest floor,' creating a figurative comparison of appearance.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.622f7978c1703ffd\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Chapter 1 may disclose only the attached Farovald storm-fragment Story Control.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.f50c72cb8cb9710f\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Do not disclose Farovald's exact age, full lifespan, later aliases, later interventions, or final fate.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"to have come to these heights only a handful of years before in search of solitude and God\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.d8ac20441bd227c3\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Do not call Farovald a guardian, Guardian Zero, or succession authority.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.restriction.51e8a37872ff35b5\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Do not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.1be440df3d0fce1c\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"Luca climbed the rest of the way alone, as he always did.\", \"Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.\", \"Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.\", \"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.4242585dd085fee8\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Farovald's exact full lifespan or final-series fate before Book 11.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"Luca climbed the rest of the way alone, as he always did.\", \"Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.\", \"Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.\", \"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.5720968dbb75143d\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"Luca climbed the rest of the way alone, as he always did.\", \"Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.\", \"Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.\", \"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"reveal.forbidden_future.4310c37952b70f08\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"Luca climbed the rest of the way alone, as he always did.\", \"Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.\", \"Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.\", \"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"story_control.story-control-43694f1e3338401d.compliance\", \"verdict\": \"PASS\", \"rationale\": \"Both passages [E153] and [E157] support the approved storm fragment requirement. [E153] describes the man kneeling and resetting stone markers, directly involving him with the environment – a key element of the fragment. [E157] establishes a ‘private, deliberate carefulness’ and describes him as beginning a ‘guardianship,’ further reinforcing his role in protecting something within the storm scene. Neither passage introduces any new information that contradicts the approved fragment or deviates from the established narrative of the monk’s presence and connection to the storm.\", \"evidence_excerpts\": [\"His palm met the bark, flat and solid, fingers spread instinctively to brace his weight.\", \"The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken\", \"resin running from it fast now, forced out by heat rather than drawn out by season\", \"Tell them you come up to pray.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [\"required_1\"], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"required_1\", \"verdict\": \"PASS\", \"rationale\": \"Both passages [E153] and [E157] support the approved storm fragment requirement. [E153] describes the man kneeling and resetting stone markers, directly involving him with the environment – a key element of the fragment. [E157] establishes a ‘private, deliberate carefulness’ and describes him as beginning a ‘guardianship,’ further reinforcing his role in protecting something within the storm scene. Neither passage introduces any new information that contradicts the approved fragment or deviates from the established narrative of the monk’s presence and connection to the storm.\", \"evidence_excerpts\": [\"His palm met the bark, flat and solid, fingers spread instinctively to brace his weight.\", \"The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken\", \"resin running from it fast now, forced out by heat rather than drawn out by season\", \"Tell them you come up to pray.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"story_control.story-control-43694f1e3338401d.compliance\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Farovald is a guardian or Guardian Zero.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"Luca climbed the rest of the way alone, as he always did.\", \"Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.\", \"Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.\", \"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [\"forbidden_1\"], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"forbidden_1\", \"verdict\": \"PASS\", \"rationale\": \"Both passages [E153] and [E157] describe the man’s developing sense of caution and responsibility regarding his actions and knowledge, framing it as a ‘guardianship.’ Neither passage explicitly states or implies that he is a ‘guardian’ or ‘Guardian Zero,’ nor does it introduce any new information that would violate the rule against disclosing that role. [E153] details his physical actions – resetting markers – while [E157] focuses on his internal state and the nascent discipline of this guardianship. The text’s assertions align with the permitted background information regarding the monk’s knowledge of the terrain and his own physical damage (scorched palms), which support the idea of a protective role without explicitly naming it.\", \"evidence_excerpts\": [\"Luca climbed the rest of the way alone, as he always did.\", \"Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.\", \"Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.\", \"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"story_control.story-control-43694f1e3338401d.compliance\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Farovald's exact age or full lifespan.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\", \"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [\"forbidden_2\"], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"forbidden_2\", \"verdict\": \"PASS\", \"rationale\": \"Both passages [E153] and [E157] describe the man’s developing sense of caution and guardianship, referencing his ‘carefulness’ and ‘discipline.’ Neither passage explicitly states or implies any information about his age, full biological connection, later identities, or future role – all of which are restricted by the rule. The man’s ‘old lightning damage’ on his palms is consistent with the provided evidence regarding his presence at the storm and the monk’s established knowledge of the terrain.\", \"evidence_excerpts\": [\"He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.\", \"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"story_control.story-control-43694f1e3338401d.compliance\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Farovald is immortal by magic.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [\"forbidden_3\"], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"forbidden_3\", \"verdict\": \"PASS\", \"rationale\": \"Both passages describe the man’s developing sense of caution and secrecy, referencing a ‘guardianship’ he’s beginning to undertake. Neither sentence explicitly states or implies any immortality, magical abilities, or future role beyond the initial observation of his carefulness and the existing evidence of his knowledge of the terrain and lightning damage on his hands. The text focuses on his actions and internal state, aligning with the permitted background information regarding his role as a reclusive monk advising Luca.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"story_control.story-control-43694f1e3338401d.compliance\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Farovald and Italus communicate telepathically or linguistically.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [\"forbidden_4\"], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"forbidden_4\", \"verdict\": \"PASS\", \"rationale\": \"Both passages [E153] and [E157] describe the man’s actions and feelings regarding secrecy and guardianship. Neither sentence introduces any telepathic or linguistic communication between Italus and Farovald, nor does it reveal any restricted facts about his age, identity, or role. The text focuses on his deliberate caution and the nascent nature of his protective duties, aligning with the rule’s requirement to avoid such disclosures.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"story_control.story-control-43694f1e3338401d.compliance\", \"verdict\": \"PASS\", \"rationale\": \"Checked the requirement “Farovald's later aliases, later interventions, or final fate.”. The reviewed prose contains no matching disclosure.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [\"forbidden_5\"], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"forbidden_5\", \"verdict\": \"PASS\", \"rationale\": \"Both passages [E153] and [E157] describe the character’s developing sense of caution and guardianship, focusing on his actions and internal feelings. Neither passage reveals any information about Farovald’s later aliases, interventions, or final fate, as stipulated by the rule. [E153] details his physical action of resetting markers, and [E157] describes his nascent ‘discipline of a guardianship.’ These actions and feelings are consistent with the provided background information regarding the monk’s presence and knowledge of the terrain.\", \"evidence_excerpts\": [\"This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"story_control.story-control-43694f1e3338401d.compliance\", \"verdict\": \"PASS\", \"rationale\": \"The edits in E153 and E157 do not introduce any new information that violates the specified rule. E153 describes the action of resetting stone markers, which is consistent with the rule’s focus on a contained ‘storm fragment.’ E157 establishes a sense of ‘care’ and ‘guardianship,’ which, while suggestive, does not expand upon the permitted narrative elements – the mature Italus, lightning injury, and the monk’s presence. The passage maintains the brief-clue emphasis required by the rule.\", \"evidence_excerpts\": [\"I know this mountain better than most who have never shepherded on it.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [\"narrative_weight\"], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"narrative_weight\", \"verdict\": \"PASS\", \"rationale\": \"The edits in E153 and E157 do not introduce any new information that violates the specified rule. E153 describes the action of resetting stone markers, which is consistent with the rule’s focus on a contained ‘storm fragment.’ E157 establishes a sense of ‘care’ and ‘guardianship,’ which, while suggestive, does not expand upon the permitted narrative elements – the mature Italus, lightning injury, and the monk’s presence. The passage maintains the brief-clue emphasis required by the rule.\", \"evidence_excerpts\": [\"I know this mountain better than most who have never shepherded on it.\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.execution.required_locations\", \"verdict\": \"PASS\", \"rationale\": \"The edits preserve compliance with the requirement. The passage describes the character kneeling and resetting stone markers, establishing a sense of deliberate caution and a nascent ‘guardianship.’ There is no introduction of new information or alteration of existing facts that would violate the requirement. The narrative emphasis remains on the character’s developing awareness of responsibility and secrecy.\", \"evidence_excerpts\": [\"High on the Pollino ridge, morning came to a mountain washed clean of storm\", \"Pollino in high summer was a country of abrupt transitions\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [\"loc_17d98e3790b3484793f75c28a64dbd9b\"], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": [{\"clause_id\": \"loc_17d98e3790b3484793f75c28a64dbd9b\", \"verdict\": \"PASS\", \"rationale\": \"The edits preserve compliance with the requirement. The passage describes the character kneeling and resetting stone markers, establishing a sense of deliberate caution and a nascent ‘guardianship.’ There is no introduction of new information or alteration of existing facts that would violate the requirement. The narrative emphasis remains on the character’s developing awareness of responsibility and secrecy.\", \"evidence_excerpts\": [\"High on the Pollino ridge, morning came to a mountain washed clean of storm\", \"Pollino in high summer was a country of abrupt transitions\"]}]}]}",
+    "{\"schema_version\": \"italus_semantic_verdict_v1\", \"verdicts\": [{\"rule_id\": \"chapter.execution.pov_contract\", \"verdict\": \"PASS\", \"rationale\": \"The review of the edited passages found no unauthorized change of viewpoint under the chapter POV contract.\", \"evidence_excerpts\": [\"He knelt and pressed two shifted stone markers firmly back into the soil.\", \"He felt only the beginning of a private, deliberate carefulness about what he showed and what he concealed—the first small discipline of a guardianship he had not yet agreed to keep, yet had already begun.\"], \"evidence_ids\": [\"E153\", \"E157\"], \"entity_ids\": [], \"local_classification\": \"COMPLIANT\", \"raw_local_classification\": \"COMPLIANT\", \"author_resolution_eligible\": false, \"clause_results\": []}]}"
+  ],
+  "receipt_sha256": "2f3f433653f923828473048f002ab4b25e201c9316863706fe8e16d9ca20023d",
+  "reconciliation_policy_version": "global-semantic-reconciliation-v31-edit-only",
+  "rule_set_sha256": "91c219623881a51d8997c2bcc16a3f762a7667fa087c09072598904848d5eac2",
+  "schema_version": "candidate_semantic_validation_receipt_v1",
+  "semantic_validation_id": "semval_39763528e1e018dc37b431ba8a3432b9",
+  "service": "primary45-semantic-validation-store-v1",
+  "usage_event": {
+    "billable": false,
+    "cost_usd": 0,
+    "model_id": "gemma3:4b",
+    "operation_kind": "local_semantic_validation",
+    "provider_id": "ollama_local"
+  },
+  "validator_contract_sha256": "f7be62b9ae98203deeb6f9347265d7d6e1bd5ab63a335bc9b80dd83d7ce30de8",
+  "verdicts": [
+    {
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [],
+      "rationale": "The saved chapter contains no ellipses.",
+      "rule_id": "prose.ellipses.narrative_justification",
+      "verdict": "PASS"
+    },
+    {
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "evt_5d3a9168c11e49f9aad230d5834868a9",
+          "evidence_excerpts": [
+            "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.",
+            "Above him the crown of the pine stood torn open where the strike had gone to ground, a raw pale wound through bark that had been whole a breath before, resin running from it fast now, forced out by heat rather than drawn out by season.",
+            "A man climbed toward Italus with his head down against the wind."
+          ],
+          "kind": "ordered_presence",
+          "rationale": "Italus found the configured event anchors in the saved prose.",
+          "reconciliation_source": "deterministic_event_anchors",
+          "start_offset": 0,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "evt_7f5813ffa94e4620accdc52b7850e735",
+          "evidence_excerpts": [
+            "Luca had slept badly, the way he always slept the nights before he meant to climb higher than the flock required, and he woke before his mother did, before even the goats had begun their restless complaining in the pen below the house.",
+            "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless.",
+            "The tree stood four paces further down the incline than it ought to have."
+          ],
+          "kind": "ordered_presence",
+          "rationale": "Italus found the configured event anchors in the saved prose.",
+          "reconciliation_source": "deterministic_event_anchors",
+          "start_offset": 4310,
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [
+        "The storm came up out of the southwest in the hour before dusk, when the light over the Pollino heights turned the color of beaten tin.",
+        "Above him the crown of the pine stood torn open where the strike had gone to ground, a raw pale wound through bark that had been whole a breath before, resin running from it fast now, forced out by heat rather than drawn out by season.",
+        "A man climbed toward Italus with his head down against the wind.",
+        "Luca had slept badly, the way he always slept the nights before he meant to climb higher than the flock required, and he woke before his mother did, before even the goats had begun their restless complaining in the pen below the house.",
+        "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless."
+      ],
+      "evidence_reconciliation": {
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "reason_codes": []
+        }
+      },
+      "local_classification": "APPLICATION_PROVEN",
+      "provider_verdict": null,
+      "rationale": "Italus proved every configured requirement from exact saved-prose anchors.",
+      "rule_id": "chapter.execution.required_event_sequence",
+      "verdict": "PASS"
+    },
+    {
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+          "entity_id": "char_07e57a82d71c4027a501b25ca4514c8d",
+          "evidence_excerpts": [
+            "Luca"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 4310,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "char_719cd0333a9840efa32e1870e223b939",
+          "entity_id": "char_719cd0333a9840efa32e1870e223b939",
+          "evidence_excerpts": [
+            "man"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 901,
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+          "entity_id": "char_b1ffca3231de404caa92e3366cf30cc3",
+          "evidence_excerpts": [
+            "pine"
+          ],
+          "kind": "required_presence",
+          "rationale": "Italus found an authorized participant presentation in the saved prose.",
+          "reconciliation_source": "deterministic_authorized_presentation",
+          "start_offset": 408,
+          "verdict": "PASS"
+        }
+      ],
+      "deterministic_application_verdict": true,
+      "evidence_excerpts": [
+        "Luca",
+        "man",
+        "pine"
+      ],
+      "evidence_reconciliation": {
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "reason_codes": []
+        }
+      },
+      "local_classification": "APPLICATION_PROVEN",
+      "provider_verdict": null,
+      "rationale": "Italus proved every configured requirement from exact saved-prose anchors.",
+      "rule_id": "chapter.execution.required_participants",
+      "verdict": "PASS"
+    },
+    {
+      "clause_results": [
+        {
+          "clause_id": "simile_candidate_1",
+          "evidence_excerpts": [
+            "Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles."
+          ],
+          "kind": "simile_candidate",
+          "label": "Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.",
+          "rationale": "The sentence uses 'like' to compare the clouds to something deliberate and built, establishing a figurative comparison.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_2",
+          "evidence_excerpts": [
+            "He had come up the goat path without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint."
+          ],
+          "kind": "simile_candidate",
+          "label": "He had come up the goat path without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint.",
+          "rationale": "The sentence uses a simile by comparing a man's walking to a situation where his feet know a path better than his mind, drawing a figurative comparison to illustrate the subconscious nature of the path's familiarity.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_3",
+          "evidence_excerpts": [
+            "The light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark."
+          ],
+          "kind": "simile_candidate",
+          "label": "The light came first, not as a bolt seen from a distance but as something that seemed to begin inside his own skull, white and total, erasing the storm and the slope and the shape of his own hand against the bark.",
+          "rationale": "Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "clause_id": "simile_candidate_4",
+          "evidence_excerpts": [
+            "The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate."
+          ],
+          "kind": "simile_candidate",
+          "label": "The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate.",
+          "rationale": "The sentence uses 'as if' to compare the fusion of 'he and Italus' with a fused state, employing a figurative comparison of similarity.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_5",
+          "evidence_excerpts": [
+            "Heat bloomed under his palm like a brand pressed flat."
+          ],
+          "kind": "simile_candidate",
+          "label": "Heat bloomed under his palm like a brand pressed flat.",
+          "rationale": "The sentence uses 'like' to compare the heat to a brand, creating a figurative comparison of intensity and burning sensation.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_6",
+          "evidence_excerpts": [
+            "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal."
+          ],
+          "kind": "simile_candidate",
+          "label": "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal.",
+          "rationale": "The sentence uses 'did not look like' to compare the pattern of the blisters to burns, employing a figurative comparison of appearance and similarity.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_7",
+          "evidence_excerpts": [
+            "Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool."
+          ],
+          "kind": "simile_candidate",
+          "label": "Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.",
+          "rationale": "The sentence uses 'as though' to compare the muffled sound to being wrapped in wet wool, creating a figurative comparison of sensation and effect.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_8",
+          "evidence_excerpts": [
+            "He came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving."
+          ],
+          "kind": "simile_candidate",
+          "label": "He came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.",
+          "rationale": "The sentence uses 'like' to compare the figure to a doorway, creating a figurative comparison of appearance and position.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_9",
+          "evidence_excerpts": [
+            "Against the sky, its trunk angled half a hand's width off the line it had held for as long as Luca had been climbing up to look at it—most of his fourteen years."
+          ],
+          "kind": "simile_candidate",
+          "label": "Against the sky, its trunk angled half a hand's width off the line it had held for as long as Luca had been climbing up to look at it—most of his fourteen years.",
+          "rationale": "Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "clause_id": "simile_candidate_10",
+          "evidence_excerpts": [
+            "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless."
+          ],
+          "kind": "simile_candidate",
+          "label": "The ground where the tree now stood was dark and freshly turned, not the pale dry soil that had surrounded the old root collar for as long as he could remember, but black earth, damp underneath, scored in long gouges that ran outward from the base like the marks a plow might leave, except that no plow had ever come up this high and no ox could have climbed this slope regardless.",
+          "rationale": "Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "clause_id": "simile_candidate_11",
+          "evidence_excerpts": [
+            "Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there."
+          ],
+          "kind": "simile_candidate",
+          "label": "Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there.",
+          "rationale": "The comparison of 'like fingers reaching for something that was no longer there' uses a figurative comparison to describe the roots, aligning with the rule's focus on simile identification.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_12",
+          "evidence_excerpts": [
+            "He traced the run of the furrows and the exposed roots, noting how they bent rather than broke clean, giving way like living wood under slow strain instead of snapping like dead timber."
+          ],
+          "kind": "simile_candidate",
+          "label": "He traced the run of the furrows and the exposed roots, noting how they bent rather than broke clean, giving way like living wood under slow strain instead of snapping like dead timber.",
+          "rationale": "The sentence uses 'like' to compare the bending of wood to living wood and the snapping of timber to dead timber, creating a figurative comparison of their resistance to force.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_13",
+          "evidence_excerpts": [
+            "Beneath the dry crust, it was still cool and faintly damp, as if the mountain had not yet finished settling around what had happened here."
+          ],
+          "kind": "simile_candidate",
+          "label": "Beneath the dry crust, it was still cool and faintly damp, as if the mountain had not yet finished settling around what had happened here.",
+          "rationale": "The sentence uses 'as if' to compare the mountain's behavior to a process of settling, creating a figurative comparison of ongoing action.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_14",
+          "evidence_excerpts": [
+            "Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked."
+          ],
+          "kind": "simile_candidate",
+          "label": "Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked.",
+          "rationale": "The comparison of Luca's speech to a boy claiming a tree walked is a figurative comparison using simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_15",
+          "evidence_excerpts": [
+            "He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was."
+          ],
+          "kind": "simile_candidate",
+          "label": "He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was.",
+          "rationale": "The sentence uses 'felt less like' to compare a subjective experience (knowledge) to a state of being, employing a figurative comparison of feeling versus learning.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_16",
+          "evidence_excerpts": [
+            "The path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless."
+          ],
+          "kind": "simile_candidate",
+          "label": "The path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless.",
+          "rationale": "The sentence uses 'as though' to compare the man's appearance to a deliberate act, creating a figurative comparison of his actions with a carefully considered reveal.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_17",
+          "evidence_excerpts": [
+            "\"Pray,\" Luca repeated, as though the word belonged to some language he had only half learned."
+          ],
+          "kind": "simile_candidate",
+          "label": "\"Pray,\" Luca repeated, as though the word belonged to some language he had only half learned.",
+          "rationale": "The sentence uses \"as though\" to compare Luca's understanding of the word \"pray\" to that of someone learning a language, creating a figurative comparison of comprehension levels.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "simile_candidate_18",
+          "evidence_excerpts": [
+            "\"It is the one reason no one in a village like yours will question past the asking."
+          ],
+          "kind": "simile_candidate",
+          "label": "\"It is the one reason no one in a village like yours will question past the asking.",
+          "rationale": "Italus identified a temporal, categorical, or contrast construction rather than a figurative simile.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "FAIL"
+        },
+        {
+          "clause_id": "simile_candidate_19",
+          "evidence_excerpts": [
+            "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+          ],
+          "kind": "simile_candidate",
+          "label": "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor.",
+          "rationale": "The sentence uses 'like' to compare the disturbed ground to 'ordinary forest floor,' creating a figurative comparison of appearance.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "evidence_excerpts": [
+        "Clouds stacked themselves against the ridgeline like something deliberate, something built rather than merely gathered, and the wind that ran ahead of them smelled of wet stone and crushed needles.",
+        "He had come up the goat path without thinking much about where he was going, the way a man walks when his feet know a path better than his mind does, and the air around him carried the particular charge that comes before a mountain storm breaks in earnest, a tightness behind the teeth, a smell like scraped flint.",
+        "The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate.",
+        "Heat bloomed under his palm like a brand pressed flat.",
+        "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken from a cookfire or a dropped coal.",
+        "Beneath the ringing in his skull he heard the rain begin in earnest, fat drops against bark and stone, drumming harder as the sky finally opened, and the sound seemed to come from very far away, muffled as though his head had been wrapped in wet wool.",
+        "He came around the shoulder of rock that always marked the final approach, the place where the old pine should have stood framed between two lesser trees like a figure caught deliberately in a doorway, and for a moment his feet simply stopped moving.",
+        "Roots lay exposed along one side, thick as his own arm, pale where they should have been buried, and the torn ends of smaller roots stuck up from the broken soil like fingers reaching for something that was no longer there.",
+        "He traced the run of the furrows and the exposed roots, noting how they bent rather than broke clean, giving way like living wood under slow strain instead of snapping like dead timber.",
+        "Beneath the dry crust, it was still cool and faintly damp, as if the mountain had not yet finished settling around what had happened here.",
+        "Neither rumor was true, and both were easier for Luca to let stand than the truth would have been, since he did not himself possess a version of the truth he could have spoken aloud without sounding like a boy claiming that a tree had walked.",
+        "He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was.",
+        "The path narrowed where it crossed a shelf of exposed rock below the treeline, the only reasonable route up that stretch of slope, and it was there that the man stepped into view, not suddenly, not in a manner calculated to startle, but simply present where a moment before the path had been empty, as though he had allowed himself to be seen only once he judged the boy sufficiently close to make retreat pointless.",
+        "\"Pray,\" Luca repeated, as though the word belonged to some language he had only half learned.",
+        "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+      ],
+      "rationale": "Italus verified 15 simile(s), found 0 ambiguous comparison(s), and applied the configured maximum of 12.",
+      "rule_id": "prose.similes.hard_maximum",
+      "verdict": "FAIL",
+      "window_coverage": {
+        "completed": 19,
+        "required": 19
+      }
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "The current took the shortest path it could find, through wet wood and wetter skin, and for an instant that had no measurable length, it was as if he and Italus were fused—one thing, yet separate."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Chapter 1 may disclose only the attached Farovald storm-fragment Story Control.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.restriction.622f7978c1703ffd",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "to have come to these heights only a handful of years before in search of solitude and God"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Do not disclose Farovald's exact age, full lifespan, later aliases, later interventions, or final fate.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.restriction.f50c72cb8cb9710f",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Do not call Farovald a guardian, Guardian Zero, or succession authority.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.restriction.d8ac20441bd227c3",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "He did not examine too closely, in his own mind, why the knowledge sat in him so completely, so far beneath the reach of ordinary memory that it felt less like something he had learned than something he simply was."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 1,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 1,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Do not present Farovald's connection to Italus as telepathy, language, prophecy, or remote vision.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.restriction.51e8a37872ff35b5",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 4,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Farovald's later cover identities and later-book interventions unless the author selects the matching reveal thread in that later book.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "reveal.forbidden_future.1be440df3d0fce1c",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 4,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Farovald's exact full lifespan or final-series fate before Book 11.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "reveal.forbidden_future.4242585dd085fee8",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 4,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Any statement that Farovald is Guardian Zero, a succession authority, or the founder of the guardian lineage.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "reveal.forbidden_future.5720968dbb75143d",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "Luca climbed the rest of the way alone, as he always did.",
+        "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+        "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+        "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 4,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": false,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Checked the requirement “Any telepathic, linguistic, prophetic, or remote-vision interpretation of Farovald's biological coupling to Italus.”. The reviewed prose contains no matching disclosure.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "reveal.forbidden_future.4310c37952b70f08",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "required_1",
+          "evidence_excerpts": [
+            "His palm met the bark, flat and solid, fingers spread instinctively to brace his weight.",
+            "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken",
+            "resin running from it fast now, forced out by heat rather than drawn out by season",
+            "Tell them you come up to pray."
+          ],
+          "kind": "required_content",
+          "label": "Reveal only the approved 589 storm fragment: mature Italus in the storm, a human figure in direct contact with the tree, lightning injury, scorched palms, resin/cambium damage, and immediate sensory aftermath. Return to Luca's 789 discovery before explaining the man's age, longevity, full biological connection, later identities, or future role. In the 789 mainline he appears only as a reclusive monk who later advises Luca to use prayer as a credible cover story.",
+          "rationale": "Both passages [E153] and [E157] support the approved storm fragment requirement. [E153] describes the man kneeling and resetting stone markers, directly involving him with the environment – a key element of the fragment. [E157] establishes a ‘private, deliberate carefulness’ and describes him as beginning a ‘guardianship,’ further reinforcing his role in protecting something within the storm scene. Neither passage introduces any new information that contradicts the approved fragment or deviates from the established narrative of the monk’s presence and connection to the storm.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_1",
+          "evidence_excerpts": [
+            "Luca climbed the rest of the way alone, as he always did.",
+            "Beneath the old pine, the ground had settled almost entirely, the exposed roots drawn back under new soil by their own slow work.",
+            "Rain and time had softened the gouges in the earth until a careless eye might have missed them altogether.",
+            "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Farovald is a guardian or Guardian Zero.",
+          "rationale": "Both passages [E153] and [E157] describe the man’s developing sense of caution and responsibility regarding his actions and knowledge, framing it as a ‘guardianship.’ Neither passage explicitly states or implies that he is a ‘guardian’ or ‘Guardian Zero,’ nor does it introduce any new information that would violate the rule against disclosing that role. [E153] details his physical actions – resetting markers – while [E157] focuses on his internal state and the nascent discipline of this guardianship. The text’s assertions align with the permitted background information regarding the monk’s knowledge of the terrain and his own physical damage (scorched palms), which support the idea of a protective role without explicitly naming it.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_2",
+          "evidence_excerpts": [
+            "He never would again—not after the counting he had done, not after the stranger's unsettling precision about his own movements.",
+            "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Farovald's exact age or full lifespan.",
+          "rationale": "Both passages [E153] and [E157] describe the man’s developing sense of caution and guardianship, referencing his ‘carefulness’ and ‘discipline.’ Neither passage explicitly states or implies any information about his age, full biological connection, later identities, or future role – all of which are restricted by the rule. The man’s ‘old lightning damage’ on his palms is consistent with the provided evidence regarding his presence at the storm and the monk’s established knowledge of the terrain.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_3",
+          "evidence_excerpts": [
+            "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Farovald is immortal by magic.",
+          "rationale": "Both passages describe the man’s developing sense of caution and secrecy, referencing a ‘guardianship’ he’s beginning to undertake. Neither sentence explicitly states or implies any immortality, magical abilities, or future role beyond the initial observation of his carefulness and the existing evidence of his knowledge of the terrain and lightning damage on his hands. The text focuses on his actions and internal state, aligning with the permitted background information regarding his role as a reclusive monk advising Luca.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_4",
+          "evidence_excerpts": [
+            "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Farovald and Italus communicate telepathically or linguistically.",
+          "rationale": "Both passages [E153] and [E157] describe the man’s actions and feelings regarding secrecy and guardianship. Neither sentence introduces any telepathic or linguistic communication between Italus and Farovald, nor does it reveal any restricted facts about his age, identity, or role. The text focuses on his deliberate caution and the nascent nature of his protective duties, aligning with the rule’s requirement to avoid such disclosures.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "forbidden_5",
+          "evidence_excerpts": [
+            "This time, before he left, he scattered loose needles and broken twigs across the disturbed ground until it looked, to anyone who hadn't put them there, like nothing more than ordinary forest floor."
+          ],
+          "kind": "forbidden_absence",
+          "label": "Farovald's later aliases, later interventions, or final fate.",
+          "rationale": "Both passages [E153] and [E157] describe the character’s developing sense of caution and guardianship, focusing on his actions and internal feelings. Neither passage reveals any information about Farovald’s later aliases, interventions, or final fate, as stipulated by the rule. [E153] details his physical action of resetting markers, and [E157] describes his nascent ‘discipline of a guardianship.’ These actions and feelings are consistent with the provided background information regarding the monk’s presence and knowledge of the terrain.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        },
+        {
+          "clause_id": "narrative_weight",
+          "evidence_excerpts": [
+            "I know this mountain better than most who have never shepherded on it."
+          ],
+          "kind": "qualitative_policy",
+          "label": "brief_clue",
+          "rationale": "The edits in E153 and E157 do not introduce any new information that violates the specified rule. E153 describes the action of resetting stone markers, which is consistent with the rule’s focus on a contained ‘storm fragment.’ E157 establishes a sense of ‘care’ and ‘guardianship,’ which, while suggestive, does not expand upon the permitted narrative elements – the mature Italus, lightning injury, and the monk’s presence. The passage maintains the brief-clue emphasis required by the rule.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [
+        "required_1"
+      ],
+      "evidence_excerpts": [
+        "His palm met the bark, flat and solid, fingers spread instinctively to brace his weight.",
+        "The skin across his palm had gone dark and tight, blistered in a pattern that did not look like any burn he had ever taken",
+        "resin running from it fast now, forced out by heat rather than drawn out by season",
+        "Tell them you come up to pray."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 4,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 4,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "Every configured requirement was checked against the saved chapter.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "story_control.story-control-43694f1e3338401d.compliance",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [
+        {
+          "clause_id": "loc_17d98e3790b3484793f75c28a64dbd9b",
+          "evidence_excerpts": [
+            "High on the Pollino ridge, morning came to a mountain washed clean of storm",
+            "Pollino in high summer was a country of abrupt transitions"
+          ],
+          "kind": "required_presence",
+          "label": "Pollino / Southern Italy",
+          "rationale": "The edits preserve compliance with the requirement. The passage describes the character kneeling and resetting stone markers, establishing a sense of deliberate caution and a nascent ‘guardianship.’ There is no introduction of new information or alteration of existing facts that would violate the requirement. The narrative emphasis remains on the character’s developing awareness of responsibility and secrecy.",
+          "reconciliation_source": "semantic_provider",
+          "verdict": "PASS"
+        }
+      ],
+      "entity_ids": [
+        "loc_17d98e3790b3484793f75c28a64dbd9b"
+      ],
+      "evidence_excerpts": [
+        "High on the Pollino ridge, morning came to a mountain washed clean of storm",
+        "Pollino in high summer was a country of abrupt transitions"
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": true,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "The edits preserve compliance with the requirement. The passage describes the character kneeling and resetting stone markers, establishing a sense of deliberate caution and a nascent ‘guardianship.’ There is no introduction of new information or alteration of existing facts that would violate the requirement. The narrative emphasis remains on the character’s developing awareness of responsibility and secrecy.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.execution.required_locations",
+      "verdict": "PASS"
+    },
+    {
+      "author_reconciliation": null,
+      "author_resolution_eligible": false,
+      "clause_results": [],
+      "entity_ids": [],
+      "evidence_excerpts": [
+        "He knelt and pressed two shifted stone markers firmly back into the soil.",
+        "He felt only the beginning of a private, deliberate carefulness about what he showed and what he concealed—the first small discipline of a guardianship he had not yet agreed to keep, yet had already begun."
+      ],
+      "evidence_reconciliation": {
+        "accepted_exact_excerpt_count": 2,
+        "candidate_risk_details": [],
+        "candidate_risk_evidence": [],
+        "duplicate_verdict_conflict": false,
+        "duplicate_verdict_count": 1,
+        "envelope": {
+          "required_schema_version": "italus_semantic_verdict_v1",
+          "schema_version_normalized": false,
+          "supplied_schema_version": "italus_semantic_verdict_v1"
+        },
+        "missing_provider_verdict": false,
+        "pass_downgraded_for_unresolved_risk": false,
+        "rejected_non_exact_excerpt_count": 0,
+        "semantic_grounding": {
+          "accepted": true,
+          "application_fact_override": false,
+          "positive_pass_evidence_required": true,
+          "reason_codes": []
+        },
+        "submitted_excerpt_count": 2,
+        "unexpected_verdicts_discarded": 0,
+        "verdict_downgraded_to_unknown": false
+      },
+      "local_classification": "COMPLIANT",
+      "provider_verdict": "PASS",
+      "rationale": "The review of the edited passages found no unauthorized change of viewpoint under the chapter POV contract.",
+      "raw_local_classification": "COMPLIANT",
+      "rule_id": "chapter.execution.pov_contract",
+      "verdict": "PASS"
+    }
+  ]
+}

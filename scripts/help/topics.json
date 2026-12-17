@@ -1,0 +1,152 @@
+[
+  [
+    "Introduction & Interface Overview",
+    [
+      [
+        "architecture",
+        "Application architecture",
+        "Start in the Project Explorer on the left. Dashboard summarizes the open project. The center of the workspace shows the planner, draft, or ledger you select. Workspace Activity below it reports the most recent action. On a narrow display, the navigation wraps; section names stay the same. Home returns to the project picker and application-wide settings.",
+        "The figures follow a fictional mystery, The Lantern Atlas. Mara is trying to locate a missing river crossing. The prose, account examples and review results are demonstration records. Select any figure to inspect the full-resolution screen."
+      ],
+      [
+        "themes",
+        "Customizing themes & visual comfort",
+        "From Home, open Settings → Themes. Choose Original, Sci-Fi, Mystery or Fantasy, then close the picker. You can also use the theme cards in workspace Settings → Project Settings. The change applies immediately. Your browser remembers the choice on this site across workspace visits and server restarts. A different browser profile or address can have a different preference.",
+        "Compare the same Dashboard and Project Settings below. Browser zoom can enlarge both the text and controls. The manual also follows the active theme."
+      ]
+    ]
+  ],
+  [
+    "Connecting AI Providers & Local Ollama",
+    [
+      [
+        "cloud",
+        "Configuring cloud AI providers",
+        "A provider profile holds a default model and credential for future bindings. The open project can have its own bound model. Check the project association before generating, especially after changing a profile.",
+        "1|From Home, open Settings → Provider Settings. In Provider Configuration select the provider and model, review any service tier and inference scope, then choose Save Provider Profile.|Enter the API key using Save API Key Securely. Use the separate key-removal control when retiring a credential. Keep keys out of canon, drafts and disclosure reports.|In the Provider Pricing Registry, select the exact model and applicable pricing options. Check the provider’s official pricing and effective date before saving a price version. The Budget Ledger uses the price recorded for each call.|Associate the provider with the intended project. For an existing binding, inspect workspace Settings → Project Settings for the model migration controls. Earlier usage remains tied to its original model and price.|To check access before starting a project, open New Project → Test a model for this chapter length → Check with provider. This uses the saved key for a model lookup and generates no prose.",
+        "The provider profile inventory shows associated projects. Disassociate only after checking the project binding and usage lock. Removing a stored key can interrupt later calls. Changing a price creates an effective pricing record; earlier spending uses its recorded price version."
+      ],
+      [
+        "ollama",
+        "Setting up local Ollama",
+        "Open workspace Settings → Engine before a local revalidation. Read Overall Status, Ollama Reachable, Configured Model and Model Installed separately. A reachable service can still be missing the selected model.",
+        "1|On the server computer, run ollama list and copy the full installed model tag. For example, use gemma3:4b only when that tag appears in the list.|Set ITALUS_SEMANTIC_VALIDATION_MODEL in the environment of the process that starts Italus. The default local generation endpoint is http://127.0.0.1:11434/api/generate. For a different supported loopback endpoint, set ITALUS_SEMANTIC_VALIDATION_ENDPOINT.|Restart the Italus server after an environment change. Open Engine and choose Recheck Status. If the service is stopped, choose Start Ollama & Verify Model and check again. Install a missing model in Ollama before retrying.|Save & Revalidate runs local checks on a saved draft. If the engine reports unavailable, restore readiness and repeat the check before treating a result as current.",
+        "Installers can configure the local context allowance through ITALUS_SEMANTIC_VALIDATION_CONTEXT_TOKENS. The adapter budgets input, output and safety space. The author’s chapter word target is a separate setting."
+      ],
+      [
+        "parameters",
+        "Managing prompts, personas & generation parameters",
+        "Give the writer direction through Author Canon, Book Planner, Chapter Planner, and the prose rulebook. For example, put Mara’s identity in canon, the discovery order in the chapter plan, and a forbidden early reveal in Story Control. That division helps Italus supply the right constraint to each chapter.",
+        "The new-project chapter target and token budgets guide the composition and editorial allowances. The Generate screen supplies the current readiness decision. This release builds prompts from project records. The author workspace has no free-form system-prompt, persona, temperature or streaming editor."
+      ]
+    ]
+  ],
+  [
+    "End-to-End Workflow: Starting a New Project",
+    [
+      [
+        "wizard",
+        "The New Project setup wizard",
+        "1|From Home choose Project → New Project. Enter Book Name, Project Type, Book Count, Chapters Per Book, Target Words Per Chapter and Genre. For a series, plan the number of books before budgeting.|Expand Test a model for this chapter length. Check published limit compares against the stored catalog. Check with provider also verifies account access and uses provider-reported limits when available. Either check can return the same capacity result.|Set Total Token Budget and Token Budget Per Generation. A chapter can fit the model while the planned book exceeds the project budget. Use the amount shown by the estimate to revise the plan.|Choose Save Draft to return later, or Continue to Canon Setup to proceed. Italus stores the project under its own data/projects directory on the server. The wizard does not ask the author to choose a database file."
+      ],
+      [
+        "canon",
+        "Building the story bible",
+        "Confirm the genre template, then open and complete its required canon sections. Return to the setup summary to check readiness and complete canon setup. In the workspace, Author Canon shows the sources and their status. Library organizes available reference material by record type. The collections depend on the project template.",
+        "Keep enduring facts in canon. A novelist might record which witness actually saw the missing boat. A nonfiction author can use the corresponding records for people, places, chronology and source boundaries. Use Project Context to review the compiled material and its approval state before relying on it downstream.",
+        "In the Canon Workbook, open a section, fill its fields and repeatable records, and save the draft. Expand a long field for more room. Return to Canon brings its text back into the form. Mark the section complete when its required entries are ready, then review validation and rendered sources before finishing setup."
+      ],
+      [
+        "outline",
+        "Outlining books, parts & chapters",
+        "1|Open Manuscript Plan to check the book and chapter structure. Choose the intended book in Book Planner and define its scope, material and intended progression.|Approve the book plan and scope when they are ready. Review Book Knowledge and the displayed readiness gates. An amendment upstream can require a downstream review.|In Chapter Planner select the book and chapter. Set the chapter’s purpose and execution requirements. Establish required participants, event order, point of view, permitted knowledge, story controls and reveal boundaries where applicable. Save before switching chapters and use the approval controls when ready.",
+        "Library → Scenes is a record view. The chapter, within a book, is the generation unit. Plan subdivisions using the controls offered by your template.",
+        "Story Controls distinguish the next permitted reveal from facts to withhold. In Mara’s chapter, she may discover that the bridge is gone while the identity of the person who removed it remains protected. If you edit an opening instruction, save the chapter plan before preparing new Chapter Knowledge."
+      ]
+    ]
+  ],
+  [
+    "Daily Writing Chores & Working in Existing Projects",
+    [
+      [
+        "existing",
+        "Opening & navigating existing projects",
+        "Choose Home → Project → Existing Project and select the project by name. An unfinished project resumes setup. A workspace-ready project opens its Dashboard. An archived project is opened from Archived Project and can be restored there.",
+        "Use the Library’s Books, Chapters and Scenes views to inspect recorded material. In the planners use the book/chapter selectors and the available catalog searches and filters to narrow records. Opening another plan changes what you are inspecting; it does not revise the saved prose."
+      ],
+      [
+        "editor",
+        "The chapter workspace & editor tools",
+        "Open Validation & Review and choose a Recent provider generation. Confirm Book / Chapter and Provider / Model before editing the Generated Draft. The text area is a plain prose editor. Browser and operating-system editing shortcuts work here. The word-count card belongs to the last evaluated text.",
+        "Save current text records changed wording. Previous results can still describe an earlier version until the edited draft is checked. Save & Revalidate saves and runs the local route. A saved edit and an evaluated edit answer different questions. If a check is running, watch the progress message and wait for the cards for that exact version.",
+        "Open Validation Report to inspect the rule behind a result. Use Locate in Draft when an exact passage is available. REVIEW or UNKNOWN calls for inspection. An operational failure means the check could not finish. Use an editorial resolution only where the interface offers one and record why you accept the wording."
+      ],
+      [
+        "submit",
+        "Submitting chapters to AI & checking revisions",
+        "1|Open Generate and select the book and chapter. Review readiness and the provider binding. Confirming generation starts billable work. The composition pass drafts the chapter and the editorial pass revises it before the final candidate reaches review.|For a changed sentence, choose Save & Revalidate to run Italus and the configured local validator. Italus can reuse eligible evidence and recheck affected rules. Read the result for the saved version.|For eligible unresolved narrative checks, open Escalate to Provider. The estimate names the bound provider, model, number of calls and maximum estimated cost. Continue Editing cancels. Confirming submits the checks in bounded batches. An unchanged draft with no eligible checks needs no escalation.|To ask for new prose, reject the current candidate and use Generate Replacement Draft. Review the new candidate separately. Escalation assesses existing wording; a replacement creates another generation."
+      ],
+      [
+        "versions",
+        "Version history, snapshots & backups",
+        "The Generated Draft selector switches between provider generations. A save creates revision evidence for the selected candidate when its wording changes. Book Ledger → Chapter history follows generation, edits, validation and acceptance. Expand a draft, then an action to inspect the recorded changes and evidence.",
+        "Use the report controls for a dated ledger snapshot. Deleting a saved report removes its download entry; it does not undo the chapter edit. Archive retains a project for later restoration. For an installation backup, preserve the project data using your deployment’s backup procedure. The draft selector is not a backup browser.",
+        "In Chapter history, a generation action can expand into its composition and editorial passes. A saved revision can show before-and-after passages. A validation action can distinguish local model executions from reused evidence. A semantic check contributes zero manuscript words."
+      ]
+    ]
+  ],
+  [
+    "Complete Reference Guide: Every Menu, Modal & Tool",
+    [
+      [
+        "file",
+        "File & Project menu",
+        "On Home, File offers Home and Exit Italus Studio. Project offers New Project, Existing Project and Archived Project. Check the project’s name before restoring an archive or deleting an incomplete setup. On the workspace top row Home returns to the landing page and Dashboard returns to the current project overview.",
+        "Home → Settings contains Application Settings, Themes and Provider Settings. Home → Help offers Documentation, About Italus and API Health. API Health shows the backend response and local validator status. About Italus opens introductory reading."
+      ],
+      [
+        "edit",
+        "Editing & manuscript commands",
+        "Use Project Explorer → Manuscript Plan for structure and Validation & Review for prose. To revise, select the generation, change the passage and choose Save current text. To compare recorded wording, open the same chapter in Book Ledger → Chapter history.",
+        "Writing Memory shows the project’s storage and record status. The workspace does not provide a separate Edit menu, rich-text formatting toolbar, split-pane prose editor or global find-and-replace. Use the report’s passage locator to jump to supported evidence."
+      ],
+      [
+        "ai",
+        "AI & generation commands",
+        "Generate prepares the chapter from the current project records. Missing approvals, unavailable credentials and stale knowledge can block a request. Open the readiness details and correct the named dependency. Validation & Review provides Save current text, Save & Revalidate, Accept Draft, Reject Draft and context-dependent actions such as Generate Replacement Draft.",
+        "Escalate to Provider opens an estimate before any billed review. Review the maximum for this request. Budget Ledger records individual completed calls, including composition, editorial and escalation batches when applicable. Engine checks local model readiness. Selecting a planner layout or opening a ledger report does not start a writing pass."
+      ],
+      [
+        "layout",
+        "View, window & workspace layouts",
+        "In the workspace open Settings → View. Book Planner, Chapter Planner and Library each offer Default, Collapse All and Expand All. A preference is remembered by this browser. It changes how panels open, leaving their stored contents intact.",
+        "On Home, Settings → Application Settings → View controls the landing tiles and Learn More link. Settings → Themes changes the color theme. The detailed validation report opens a companion browser window; permit pop-ups for the local Italus address if that window is blocked."
+      ],
+      [
+        "utilities",
+        "Tools, modals & utilities",
+        "Settings → Project Settings shows the open project’s binding and project configuration. Settings → Engine provides local readiness and recovery. Ledger opens Book Ledger or Budget Ledger. Help opens this manual. In the Explorer, Project Context, Book Knowledge and Writing Memory expose different levels of material that underlie planning.",
+        "Home → Settings → Application Settings → Author Profile holds identity, writing, biography, contact and platform information. Save Profile commits your changes. If prompted about unsaved work, choose whether to discard it or keep editing. Home → Learn More opens About Italus.",
+        "The provider dialog also contains actions for project binding, credential removal, profile disassociation, deletion and effective pricing dates. Check the scope before confirming a removal. In Chapter Planner, the unsaved-plan dialog protects work when changing context. Generation, acceptance, rejection, archive, and report deletion have consequences specific to the displayed record; read their confirmations before continuing."
+      ]
+    ]
+  ],
+  [
+    "Completing & Exporting Your Finished Book",
+    [
+      [
+        "final-review",
+        "Final manuscript review & continuity checks",
+        "1|Check book order, chapter order and approval status in the planners. In Validation & Review select the intended generation and check the saved version, word count, required events, participants, point of view and reveal boundaries.|Open Validation Report. Correct hard failures and revalidate edited text. For an eligible editorial judgment, select the rule, enter a resolution note and confirm. A failed service call supplies no editorial evidence.|Accept the exact candidate when it is ready. Review the separate Approved Continuity step to commit the accepted material for future chapters. Return to Book Ledger to verify which versions represent the book.",
+        "When Approved Continuity is ready, review which event and reveal records the chapter actually establishes. Commit the correct selection for the accepted version. A passing validation card alone does not establish an event for the next chapter."
+      ],
+      [
+        "export",
+        "Compiling & exporting",
+        "1|For a publishing record, open Ledger → Book Ledger, choose the book and chapter scope, then Publisher report. Check the selected versions, recipient and disclosure questions. Include private history only when intended. Save the report to expose its Word, PDF, Markdown and copy controls.|For costs, open Ledger → Budget Ledger. Select the project, book or chapter scope, review Cost Breakdown by Model, and expand Individual calls for supporting details. Save budget report to see its download controls, including Excel. The spending record remains when a saved report is deleted.",
+        "The Advanced → Export entry is readiness-only or locked in this release. Italus does not currently compile a finished manuscript into EPUB, DOCX or PDF or lay out front and back matter. The downloadable Word and PDF files described here are ledger reports. For a submission, assemble the accepted chapter text in your manuscript or typesetting workflow.",
+        "Book Ledger supports General, KDP, Wiley Books, IngramSpark and Draft2Digital report profiles. Select the actual recipient and review its questions. Budget reports provide Word, PDF, Excel, CSV, Markdown and Copy plain text. An individual call shows its operation, model, recorded charge and running total. A report is scoped to the selection shown when you save it."
+      ]
+    ]
+  ]
+]
