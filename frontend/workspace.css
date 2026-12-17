@@ -318,6 +318,89 @@
   }
 }
 
+/* Chapter Planning vNext: author-confirmed direction and optional beats. */
+.chapter-direction-help {
+  margin: .35rem 0 1rem;
+  color: var(--muted, currentColor);
+  line-height: 1.55;
+}
+.chapter-direction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem;
+}
+.chapter-direction-grid label,
+.chapter-beat-row label {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+}
+.chapter-direction-grid textarea,
+.chapter-beat-row textarea,
+.chapter-beat-row input[type="text"],
+.chapter-beat-row input:not([type]) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.chapter-direction-confirmation,
+.chapter-beats-master {
+  display: flex;
+  gap: .6rem;
+  align-items: flex-start;
+  margin: 1rem 0;
+  font-weight: 700;
+}
+.chapter-direction-status {
+  padding: .75rem .9rem;
+  border: 1px solid var(--border, var(--border-color, currentColor));
+  border-radius: var(--radius-md, .65rem);
+  background: var(--panel-muted, var(--surface-soft, transparent));
+}
+.chapter-beat-list {
+  display: grid;
+  gap: .85rem;
+}
+.chapter-beat-row {
+  display: grid;
+  grid-template-columns: auto minmax(10rem, .7fr) minmax(15rem, 1.3fr);
+  gap: .8rem;
+  align-items: start;
+  padding: .9rem;
+  border: 1px solid var(--border, var(--border-color, currentColor));
+  border-radius: var(--radius-md, .65rem);
+  background: var(--panel-muted, var(--surface-soft, transparent));
+}
+.chapter-beat-order,
+.chapter-beat-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.chapter-beat-order { flex-direction: column; }
+.chapter-beat-options { grid-column: 2 / -1; }
+.chapter-beat-options label { display: flex; flex-direction: row; align-items: center; }
+.chapter-beat-row.is-stale { border-style: dashed; }
+.chapter-beat-row.is-conflict { border-width: 2px; }
+
+@media (max-width: 760px) {
+  .chapter-direction-grid,
+  .chapter-beat-row {
+    grid-template-columns: 1fr;
+  }
+  .chapter-beat-order {
+    flex-direction: row;
+  }
+  .chapter-beat-options {
+    grid-column: auto;
+    display: grid;
+  }
+  .chapter-beat-order button,
+  #chapter-beat-add {
+    min-height: 44px;
+  }
+}
+
 .workspace-definition-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(180px, 1fr));

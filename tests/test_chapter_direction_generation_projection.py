@@ -35,6 +35,7 @@ class ChapterDirectionGenerationProjectionTests(unittest.TestCase):
                 "policy_version": "chapter_direction_policy_v1",
             },
             "optional_beats": beats or [],
+            "include_approved_beats": bool(beats),
             "event_placements": events or [],
         }
 
@@ -106,6 +107,34 @@ class ChapterDirectionGenerationProjectionTests(unittest.TestCase):
         self.assertEqual([b["beat_id"] for b in projected["required_beats"]], ["beat-required"])
         self.assertEqual([b["beat_id"] for b in projected["advisory_beats"]], ["beat-advisory"])
         self.assertNotIn("beat-disabled", str(projected))
+
+    def test_master_switch_excludes_individually_enabled_beats(self) -> None:
+        beat = {
+            "beat_id": "beat-enabled",
+            "title": "Authorized encounter",
+            "instruction": "Luca hears the travelers before seeing them.",
+            "origin": "author",
+            "approved": True,
+            "enabled": True,
+            "required_in_prose": True,
+            "source_refs": ["chapter_objective"],
+            "dependencies": [],
+            "ordinal": 1,
+            "source_plan_sha256": "plan-1",
+            "source_continuity_sha256": "continuity-1",
+            "dependency_hash": "enabled-hash",
+        }
+        chapter = self._chapter(beats=[beat])
+        chapter["include_approved_beats"] = False
+
+        projected = chapter_knowledge_pack_service.build_chapter_direction_authority(
+            chapter,
+            source_plan_sha256="plan-1",
+            source_continuity_sha256="continuity-1",
+        )
+
+        self.assertEqual(projected["required_beats"], [])
+        self.assertEqual(projected["advisory_beats"], [])
 
     def test_event_driven_direction_keeps_event_dependency(self) -> None:
         event = {"event_ref": {"record_id": "evt-1", "label": "Roadside news"}}

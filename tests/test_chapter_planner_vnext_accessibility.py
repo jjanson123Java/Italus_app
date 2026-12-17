@@ -1,0 +1,40 @@
+from __future__ import annotations
+
+from pathlib import Path
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKSPACE = (ROOT / "frontend" / "workspace.js").read_text(encoding="utf-8")
+CSS = (ROOT / "frontend" / "workspace.css").read_text(encoding="utf-8")
+THEMES = (ROOT / "frontend" / "assets" / "themes" / "themes.css").read_text(encoding="utf-8")
+
+
+class ChapterPlannerVNextAccessibilityTests(unittest.TestCase):
+    def test_beat_ordering_has_keyboard_and_touch_controls(self) -> None:
+        for expected in (
+            'data-chapter-beat-move="earlier"',
+            'data-chapter-beat-move="later"',
+            'aria-label="Move beat earlier"',
+            'aria-label="Move beat later"',
+            "moveChapterBeat",
+        ):
+            self.assertIn(expected, WORKSPACE)
+
+    def test_help_and_status_are_not_hover_only(self) -> None:
+        self.assertIn('class="chapter-direction-help"', WORKSPACE)
+        self.assertIn('role="status"', WORKSPACE)
+        self.assertIn('aria-live="polite"', WORKSPACE)
+
+    def test_theme_safe_and_narrow_viewport_styles_exist(self) -> None:
+        self.assertIn(".chapter-direction-grid", CSS)
+        self.assertIn(".chapter-beat-row", CSS)
+        self.assertIn("@media (max-width: 760px)", CSS)
+        self.assertIn("var(--", CSS)
+        self.assertIn("--sci-fi-panel", THEMES)
+        self.assertIn("--mystery-", THEMES)
+        self.assertIn("--fantasy-", THEMES)
+
+
+if __name__ == "__main__":
+    unittest.main()

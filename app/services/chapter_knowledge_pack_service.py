@@ -107,6 +107,8 @@ def build_chapter_direction_authority(
 
     eligible: list[dict[str, Any]] = []
     for beat in chapter.get("optional_beats") or []:
+        if chapter.get("include_approved_beats") is not True:
+            continue
         if not isinstance(beat, dict) or beat.get("approved") is not True or beat.get("enabled") is not True:
             continue
         if str(beat.get("source_plan_sha256") or "") != str(source_plan_sha256 or ""):
