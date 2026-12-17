@@ -45,6 +45,10 @@
     };
   }
 
+  function reopenDisabled({ busy, readOnly, upstreamCorrectionLocked, reopening } = {}) {
+    return Boolean(busy || readOnly || upstreamCorrectionLocked || reopening);
+  }
+
   function downstreamRefreshPresentation(refresh) {
     const value = refresh && typeof refresh === 'object' ? refresh : {};
     const status = String(value.status || '').toLowerCase();
@@ -77,6 +81,12 @@
     return null;
   }
 
-  return { defaultSelection, missingRequired, acceptedPresentation, downstreamRefreshPresentation };
+  return {
+    defaultSelection,
+    missingRequired,
+    acceptedPresentation,
+    reopenDisabled,
+    downstreamRefreshPresentation
+  };
 });
 

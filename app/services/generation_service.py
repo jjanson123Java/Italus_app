@@ -93,6 +93,17 @@ class GenerationRequestBuildError(RuntimeError):
         }
 
 
+def chapter_direction_authority_sha256_from_prompt(prompt: dict[str, Any]) -> str:
+    """Return the exact provider-projected Chapter Direction authority identity."""
+
+    return str(
+        (
+            ((prompt.get("generation_task") or {}).get("authority_dependencies") or {})
+        ).get("authority_sha256")
+        or ""
+    )
+
+
 def build_generation_request_envelope(
     project_id: str,
     *,
@@ -609,12 +620,8 @@ def build_generation_request_envelope(
         "approved_continuity_sha256": hashlib.sha256(
             _canonical_json((projection_result["projection"].get("approved_continuity") or {})).encode("utf-8")
         ).hexdigest(),
-        "chapter_direction_authority_sha256": str(
-            (
-                (prompt.get("generation_task") or {}).get("authority_dependencies")
-                or {}
-            ).get("authority_sha256")
-            or ""
+        "chapter_direction_authority_sha256": chapter_direction_authority_sha256_from_prompt(
+            prompt
         ),
         "provider_system_sha256": hashlib.sha256(provider_system_bytes).hexdigest(),
         "provider_user_sha256": hashlib.sha256(provider_user_bytes).hexdigest(),

@@ -2323,6 +2323,22 @@ def get_project_provider_generation_progress(project_id: str, http_request: Requ
                 "overall_percent": min(99, 82 + round(local_fraction * 17)),
                 "workflow_phase": "local_validation", "billable": False,
             }
+    semantic_receipts = candidate_semantic_validation_store_service.receipts_for_generation(
+        project_id, generation_id
+    )
+    if not semantic_receipts:
+        return {
+            "status": "running", "generation_id": generation_id, "billable": False,
+            "overall_percent": 82,
+            "workflow_phase": "validation_handoff",
+            "progress": {
+                "phase": "validation_handoff", "phase_index": 6, "phase_total": 8,
+                "author_message": (
+                    "The provider draft and immutable usage receipt are complete. "
+                    "Italus is starting exact checks and local validation."
+                ),
+            },
+        }
     return {
         "status": "completed", "generation_id": generation_id, "billable": True,
         "overall_percent": 100,

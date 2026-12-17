@@ -28,6 +28,20 @@ process.stdout.write(JSON.stringify(result));
 
 
 class GenerationProgressUiTests(unittest.TestCase):
+    def test_validation_handoff_remains_in_progress_below_one_hundred(self) -> None:
+        view = run_progress_view_model({
+            "status": "running",
+            "overall_percent": 82,
+            "progress": {
+                "phase": "validation_handoff",
+                "author_message": "Italus is starting exact checks and local validation.",
+            },
+        })
+
+        self.assertTrue(view["visible"])
+        self.assertEqual(view["percent"], 82)
+        self.assertEqual(view["phase_label"], "Starting validation")
+
     def test_bounded_repair_progress_is_visible_with_author_message(self) -> None:
         view = run_progress_view_model({
             "status": "running",

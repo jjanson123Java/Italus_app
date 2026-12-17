@@ -53,6 +53,40 @@ assert.strictEqual(presentation.buttonLabel, 'Draft Accepted');
 assert.match(presentation.instruction, /Commit Approved Continuity/);
 assert.strictEqual(state.acceptedPresentation('candidate_ready'), null);
 
+assert.strictEqual(
+  state.reopenDisabled({
+    busy: false,
+    readOnly: false,
+    continuityLocked: true,
+    upstreamCorrectionLocked: false,
+    reopening: false
+  }),
+  false,
+  'the latest committed chapter must remain reopenable even though continuity locks ordinary editing'
+);
+assert.strictEqual(
+  state.reopenDisabled({
+    busy: false,
+    readOnly: false,
+    continuityLocked: true,
+    upstreamCorrectionLocked: true,
+    reopening: false
+  }),
+  true,
+  'an active upstream correction must prevent a conflicting reopen cycle'
+);
+assert.strictEqual(
+  state.reopenDisabled({
+    busy: false,
+    readOnly: true,
+    continuityLocked: true,
+    upstreamCorrectionLocked: false,
+    reopening: false
+  }),
+  true,
+  'a read-only workspace must not offer a mutating reopen action'
+);
+
 const refreshed = state.downstreamRefreshPresentation({
   status: 'compiled',
   refreshed_chapters: [{ book_number: 1, chapter_number: 2 }]

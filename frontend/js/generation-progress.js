@@ -12,6 +12,7 @@
     bounded_repair_started: 'Bounded prose repair',
     bounded_repair_completed: 'Checking bounded repair',
     committing_provider_receipt: 'Recording provider receipt',
+    validation_handoff: 'Starting validation',
     semantic_review: 'Local validation',
     completed: 'Completed'
   });

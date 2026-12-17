@@ -8316,7 +8316,13 @@
                 <div class="workspace-author-review-actions">
                   <button type="button" id="approved-continuity-reopen" class="secondary-action"
                     data-tooltip="Reopen only this latest committed chapter for a documented correction. Prior acceptance and continuity remain in the ledger as superseded history."
-                    ${busy || authorReviewReadOnly || state.approvedContinuityReopening ? 'disabled' : ''}>
+                    ${approvedContinuityState.reopenDisabled({
+                      busy,
+                      readOnly,
+                      continuityLocked,
+                      upstreamCorrectionLocked,
+                      reopening: state.approvedContinuityReopening
+                    }) ? 'disabled' : ''}>
                     ${state.approvedContinuityReopening ? 'Reopening…' : 'Reopen Latest Chapter'}
                   </button>
                 </div>

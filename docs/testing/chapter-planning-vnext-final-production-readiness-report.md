@@ -1,5 +1,8 @@
 # Chapter Planning vNext Final Production-Readiness Report
 
+> Superseded by `chapter-planning-vnext-production-readiness-final.md`, which records
+> the completed Task 11/12 evidence and controlled-promotion decision.
+
 Date: 2026-12-17
 
 Branch: `codex/chapter-planning-vnext`

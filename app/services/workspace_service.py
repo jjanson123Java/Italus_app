@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import json
 import os
+import threading
+import time
 import uuid
 from copy import deepcopy
 from typing import Any
@@ -43,6 +45,16 @@ from app.projects.project_manifest import (
 
 class WorkspaceAccessConflictError(RuntimeError):
     """Raised when a project cannot enter the workspace shell."""
+
+
+_POSITION_WRITE_LOCKS_GUARD = threading.Lock()
+_POSITION_WRITE_LOCKS: dict[str, threading.RLock] = {}
+
+
+def _position_write_lock(path: Path) -> threading.RLock:
+    key = str(path.resolve())
+    with _POSITION_WRITE_LOCKS_GUARD:
+        return _POSITION_WRITE_LOCKS.setdefault(key, threading.RLock())
 
 
 def get_workspace_bootstrap(project_id: str) -> dict[str, Any]:
@@ -342,18 +354,26 @@ def save_workspace_position(project_id: str, book_number: int, chapter_number: i
 
     context = build_project_context(manifest)
     path = context.runtime_data_dir / "session_state.json"
-    session = _read_project_json(path, {})
-    session = dict(session) if isinstance(session, dict) else {}
-    session["active_book_number"] = book_number
-    session["active_chapter_number"] = chapter_number
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp")
-    try:
-        temporary.write_text(json.dumps(session, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        os.replace(temporary, path)
-    finally:
-        if temporary.exists():
-            temporary.unlink()
+    with _position_write_lock(path):
+        session = _read_project_json(path, {})
+        session = dict(session) if isinstance(session, dict) else {}
+        session["active_book_number"] = book_number
+        session["active_chapter_number"] = chapter_number
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp")
+        try:
+            temporary.write_text(json.dumps(session, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            for attempt in range(6):
+                try:
+                    os.replace(temporary, path)
+                    break
+                except PermissionError:
+                    if attempt == 5:
+                        raise
+                    time.sleep(0.025 * (2 ** attempt))
+        finally:
+            if temporary.exists():
+                temporary.unlink()
     return {"book_number": book_number, "chapter_number": chapter_number}
 
 

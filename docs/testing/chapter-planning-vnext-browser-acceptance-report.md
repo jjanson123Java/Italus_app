@@ -1,5 +1,8 @@
 # Chapter Planning vNext Task 11 Acceptance Report
 
+> Superseded by `chapter-planning-vnext-browser-acceptance-final.md`, which contains
+> the completed real-Edge acceptance run and final PASS decision.
+
 Date: 2026-12-17
 
 Branch: `codex/chapter-planning-vnext`
