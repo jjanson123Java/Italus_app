@@ -105,6 +105,201 @@ def beat_dependency_hash(*, beat: dict[str, Any], authority: dict[str, Any]) -> 
     return hashlib.sha256(encoded).hexdigest()
 
 
+def extract_candidate_beats(
+    *,
+    direction: dict[str, Any],
+    authority: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Extract exact approved direction text; never invent new story content."""
+
+    if not isinstance(direction, dict):
+        raise ChapterBeatContractError("direction must be an object.")
+    candidates: list[dict[str, Any]] = []
+    seen_instructions: set[str] = set()
+    sections = (
+        ("progression_obligation", "Advance the chapter development"),
+        ("ending_condition", "Reach the intended chapter ending"),
+    )
+    for ordinal, (section_name, title) in enumerate(sections, start=1):
+        section = direction.get(section_name) or {}
+        if not isinstance(section, dict):
+            continue
+        instruction = _clean(section.get("summary"))
+        sources = _clean_list(section.get("source_refs"))
+        identity = instruction.casefold()
+        if not instruction or not sources or identity in seen_instructions:
+            continue
+        seen_instructions.add(identity)
+        candidates.append(
+            {
+                "parent_direction_item_id": section_name,
+                "title": title,
+                "instruction": instruction,
+                "origin": "extracted",
+                "source_refs": sources,
+                "approved": False,
+                "required_in_prose": False,
+                "pinned": False,
+                "dependencies": [],
+                "ordinal": ordinal,
+            }
+        )
+    return normalize_beats(candidates, authority=authority)
+
+
+def preflight_beats(
+    *,
+    beats: list[dict[str, Any]],
+    authority: dict[str, Any],
+) -> dict[str, Any]:
+    """Check beat provenance and structured authority before author approval."""
+
+    if not isinstance(beats, list):
+        raise ChapterBeatContractError("beats must be an array.")
+    authority = authority if isinstance(authority, dict) else {}
+    beat_ids = {
+        _clean(beat.get("beat_id"))
+        for beat in beats
+        if isinstance(beat, dict) and _clean(beat.get("beat_id"))
+    }
+    results: list[dict[str, Any]] = []
+    for beat in beats:
+        if not isinstance(beat, dict):
+            results.append(
+                {"beat_id": "", "status": "FAIL", "reasons": ["Beat data is invalid."]}
+            )
+            continue
+        beat_id = _clean(beat.get("beat_id"))
+        stale: list[str] = []
+        failures: list[str] = []
+        reviews: list[str] = []
+        for field, label in (
+            ("source_plan_sha256", "Chapter Plan"),
+            ("source_continuity_sha256", "Approved Continuity"),
+        ):
+            expected = _clean(authority.get(field))
+            if expected and _clean(beat.get(field)) != expected:
+                stale.append(f"{label} authority changed after this beat was created.")
+
+        _check_allowed_refs(
+            failures,
+            beat=beat,
+            beat_field="source_refs",
+            authority=authority,
+            authority_field="allowed_source_refs",
+            label="planning source",
+        )
+        for beat_field, authority_field, label in (
+            ("participant_refs", "allowed_participant_ids", "participant"),
+            ("location_refs", "allowed_location_ids", "location"),
+            ("reveal_refs", "allowed_reveal_ids", "reveal"),
+            ("event_refs", "allowed_event_ids", "event"),
+        ):
+            _check_allowed_refs(
+                failures,
+                beat=beat,
+                beat_field=beat_field,
+                authority=authority,
+                authority_field=authority_field,
+                label=label,
+            )
+
+        missing_dependencies = [
+            dependency
+            for dependency in _clean_list(beat.get("dependencies"))
+            if dependency not in beat_ids
+        ]
+        if missing_dependencies:
+            failures.append(
+                "Beat dependencies are missing: " + ", ".join(missing_dependencies) + "."
+            )
+        if beat_id in set(_clean_list(authority.get("conflicting_beat_ids"))):
+            failures.append("The beat conflicts with higher planning authority.")
+        if beat.get("approved") is not True:
+            reviews.append("The beat has not been approved by the author.")
+        if _clean(beat.get("origin")) == "suggested":
+            reviews.append("A suggested beat requires explicit author review.")
+
+        if failures:
+            status, reasons = "FAIL", failures
+        elif stale:
+            status, reasons = "STALE", stale
+        elif reviews:
+            status, reasons = "REVIEW", list(dict.fromkeys(reviews))
+        else:
+            status, reasons = "PASS", ["The beat is current, authorized, and approved."]
+        results.append({"beat_id": beat_id, "status": status, "reasons": reasons})
+
+    precedence = {"PASS": 0, "REVIEW": 1, "STALE": 2, "FAIL": 3}
+    overall = max(
+        (result["status"] for result in results),
+        key=lambda status: precedence[status],
+        default="PASS",
+    )
+    return {"status": overall, "beats": results, "policy_version": BEAT_POLICY_VERSION}
+
+
+def reorder_beat(
+    *,
+    beats: list[dict[str, Any]],
+    beat_id: str,
+    target_index: int,
+) -> list[dict[str, Any]]:
+    """Reorder within one parent while preserving pinned and dependency constraints."""
+
+    if not isinstance(beats, list):
+        raise ChapterBeatContractError("beats must be an array.")
+    ordered = deepcopy(beats)
+    if not 0 <= int(target_index) < len(ordered):
+        raise ChapterBeatContractError("Beat target index is outside the available order.")
+    current_index = next(
+        (index for index, beat in enumerate(ordered) if _clean(beat.get("beat_id")) == _clean(beat_id)),
+        None,
+    )
+    if current_index is None:
+        raise ChapterBeatContractError("Beat was not found.")
+    moving = ordered[current_index]
+    if moving.get("pinned") is True and current_index != int(target_index):
+        raise ChapterBeatContractError("Pinned beats cannot be reordered.")
+    target = ordered[int(target_index)]
+    if _clean(moving.get("parent_direction_item_id")) != _clean(
+        target.get("parent_direction_item_id")
+    ):
+        raise ChapterBeatContractError("Beats may only move within the same Chapter Direction item.")
+    item = ordered.pop(current_index)
+    ordered.insert(int(target_index), item)
+    positions = {_clean(beat.get("beat_id")): index for index, beat in enumerate(ordered)}
+    for beat in ordered:
+        current_position = positions.get(_clean(beat.get("beat_id")), -1)
+        for dependency in _clean_list(beat.get("dependencies")):
+            if dependency not in positions:
+                raise ChapterBeatContractError(f"Missing beat dependency: {dependency}.")
+            if positions[dependency] >= current_position:
+                raise ChapterBeatContractError("A beat cannot move before a required dependency.")
+    for index, beat in enumerate(ordered, start=1):
+        beat["ordinal"] = index
+    return ordered
+
+
+def _check_allowed_refs(
+    failures: list[str],
+    *,
+    beat: dict[str, Any],
+    beat_field: str,
+    authority: dict[str, Any],
+    authority_field: str,
+    label: str,
+) -> None:
+    if authority_field not in authority:
+        return
+    allowed = set(_clean_list(authority.get(authority_field)))
+    unauthorized = [value for value in _clean_list(beat.get(beat_field)) if value not in allowed]
+    if unauthorized:
+        failures.append(
+            f"Unauthorized {label} reference: " + ", ".join(unauthorized) + "."
+        )
+
+
 def _derived_beat_id(beat: dict[str, Any], authority: dict[str, Any]) -> str:
     payload = {
         "parent": _clean(beat.get("parent_direction_item_id")),

@@ -1474,6 +1474,10 @@ def _decorate_chapter(
                 book_plan={},
             )
         )
+        vnext_metadata["beat_preflight"] = chapter_beat_service.preflight_beats(
+            beats=list(chapter.get("optional_beats") or []),
+            authority=_chapter_beat_authority(chapter),
+        )
 
     return {
         **deepcopy(chapter),
@@ -2028,6 +2032,43 @@ def _normalize_chapter_development(raw: Any) -> dict[str, Any]:
         }
     )
     return normalized
+
+
+def _chapter_beat_authority(chapter: dict[str, Any]) -> dict[str, Any]:
+    direction = chapter.get("chapter_direction") or {}
+    selected = list(chapter.get("selected_canon_refs") or [])
+    return {
+        "source_plan_sha256": str(direction.get("source_plan_sha256") or ""),
+        "source_continuity_sha256": str(
+            direction.get("source_continuity_sha256") or ""
+        ),
+        "allowed_source_refs": [
+            "generation_kickoff",
+            "chapter_objective",
+            "ending_condition",
+            *[
+                f"event_placements[{index}].objective"
+                for index, item in enumerate(chapter.get("event_placements") or [])
+                if isinstance(item, dict) and str(item.get("objective") or "").strip()
+            ],
+        ],
+        "allowed_participant_ids": [
+            str(item.get("record_id") or "")
+            for item in selected
+            if str(item.get("record_type") or "") == "character"
+        ],
+        "allowed_location_ids": [
+            str(item.get("record_id") or "")
+            for item in selected
+            if str(item.get("record_type") or "") == "location"
+        ],
+        "allowed_event_ids": [
+            str(item.get("record_id") or "")
+            for item in chapter.get("assigned_event_refs") or []
+            if str(item.get("record_id") or "")
+        ],
+        "allowed_reveal_ids": list(chapter.get("story_control_refs") or []),
+    }
 
 
 def _normalize_chapter_direction(
