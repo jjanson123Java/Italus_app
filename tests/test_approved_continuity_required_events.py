@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import pytest
+import unittest
 
 from app.services import approved_continuity_integration_service as service
 
@@ -54,16 +54,22 @@ def test_allowed_establishments_marks_only_required_sequence_events_required() -
 def test_commit_rejects_omitted_required_event() -> None:
     allowed = service._allowed_establishments(_validator_sidecar())
 
-    with pytest.raises(service.ApprovedContinuityIntegrationError) as raised:
+    captured = None
+    try:
         service._validate_requested_establishments(
             [],
             allowed=allowed,
             book_number=1,
             chapter_number=3,
         )
+    except service.ApprovedContinuityIntegrationError as raised:
+        captured = raised
+    else:  # pragma: no cover - assertion guard
+        raise AssertionError("Expected required-establishment validation to fail")
 
-    assert raised.value.code == "APPROVED_CONTINUITY_REQUIRED_ESTABLISHMENT_MISSING"
-    assert raised.value.details["missing"] == [
+    assert captured is not None
+    assert captured.code == "APPROVED_CONTINUITY_REQUIRED_ESTABLISHMENT_MISSING"
+    assert captured.details["missing"] == [
         {
             "type": "event_established",
             "target_ref": REQUIRED_EVENT_ID,
@@ -103,4 +109,22 @@ def test_chapter_without_required_events_can_commit_empty_establishments() -> No
         book_number=1,
         chapter_number=4,
     ) == []
+
+
+class ApprovedContinuityRequiredEventsTests(unittest.TestCase):
+    def test_allowed_establishments(self) -> None:
+        test_allowed_establishments_marks_only_required_sequence_events_required()
+
+    def test_required_event_cannot_be_omitted(self) -> None:
+        test_commit_rejects_omitted_required_event()
+
+    def test_required_event_commit(self) -> None:
+        test_commit_accepts_required_event_and_keeps_optional_reveal_optional()
+
+    def test_empty_establishments_when_none_required(self) -> None:
+        test_chapter_without_required_events_can_commit_empty_establishments()
+
+
+if __name__ == "__main__":
+    unittest.main()
 

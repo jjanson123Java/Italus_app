@@ -28,7 +28,7 @@ from app.services import (
 
 MARKER = "candidate-local-semantic-validation-v1"
 IDEMPOTENCY_KEY = "automatic-local-semantic-v1"
-RECONCILIATION_POLICY_VERSION = "global-semantic-reconciliation-v142-predicate-anchor-veto"
+RECONCILIATION_POLICY_VERSION = "global-semantic-reconciliation-v143-stable-state-compound"
 LOCAL_PROMPT_VERSION = "local-semantic-scene-presence-subject-binding-v114"
 
 

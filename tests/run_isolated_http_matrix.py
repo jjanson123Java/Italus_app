@@ -29,6 +29,7 @@ def main() -> None:
         "ITALUS_SEMANTIC_VALIDATION_MODEL": "gemma3:4b",
         "ITALUS_SEMANTIC_EMBEDDING_MODEL": "nomic-embed-text",
     })
+    environment.setdefault("ITALUS_CHAPTER_PLANNING_VNEXT", "on")
     server = subprocess.Popen(
         [
             sys.executable, "-m", "tests.http_isolated_server",

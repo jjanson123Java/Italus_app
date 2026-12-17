@@ -12,6 +12,50 @@ from app.services import two_pass_editorial_service
 
 
 class PlannerRestrictionNormalizationTests(unittest.TestCase):
+    def test_stability_restriction_compiles_positive_and_prohibited_assertions(self) -> None:
+        instruction = (
+            "Italus and the stone markers remain physically stable during this chapter. "
+            "Do not create a second movement event."
+        )
+        validation = {
+            "candidate": {
+                "text": (
+                    "Italus stood motionless above the ridge. "
+                    "Luca found every concealed stone exactly where he had placed it."
+                )
+            },
+            "validator_context": {},
+            "semantic_authority": {
+                "available": True,
+                "typed_authorized_facts": {"claims": []},
+                "chapter_execution_contract": {"required_participant_refs": []},
+                "chapter_narrative_source": {},
+                "story_controls": [],
+            },
+            "content_rules": [{
+                "rule_id": "chapter.restriction.stability",
+                "rule_type": "CHAPTER_RESTRICTION",
+                "evaluation_mode": "MANUAL",
+                "status": "UNKNOWN",
+                "instruction": instruction,
+                "parameters": {},
+                "details": {},
+            }],
+        }
+
+        rule = semantic_execution.build_semantic_provider_input(
+            validation,
+            include_local_resolved=True,
+        )["rules"][0]
+        clauses = rule["grounding_contract"]["clauses"]
+
+        self.assertEqual(
+            [item["kind"] for item in clauses],
+            ["required_content", "forbidden_absence"],
+        )
+        self.assertIn("remain physically stable", clauses[0]["label"])
+        self.assertIn("Do not create a second movement event", clauses[1]["label"])
+
     def test_planner_explains_that_visual_wrapping_is_not_a_new_rule(self) -> None:
         workspace = Path("frontend/workspace.js").read_text(encoding="utf-8")
 
@@ -24,7 +68,7 @@ class PlannerRestrictionNormalizationTests(unittest.TestCase):
     def test_rule_compiler_change_invalidates_older_reconciliation_receipts(self) -> None:
         self.assertEqual(
             local_semantic.RECONCILIATION_POLICY_VERSION,
-            "global-semantic-reconciliation-v142-predicate-anchor-veto",
+            "global-semantic-reconciliation-v143-stable-state-compound",
         )
 
 

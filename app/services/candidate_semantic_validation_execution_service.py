@@ -1076,6 +1076,14 @@ def build_semantic_provider_input(
             )
             if compound is None:
                 compound = positive_then_negative
+            stable_state_then_negative = re.match(
+                r"^(?P<required>.+?\bremain(?:s|ed)?\b.+?)[.!]\s*"
+                r"(?P<forbidden>(?:do\s+not|never|avoid|no)\b.+?)[.!]?\s*$",
+                instruction,
+                re.I | re.S,
+            )
+            if compound is None:
+                compound = stable_state_then_negative
             if knowledge_boundary or knowledge_boundary_candidate or anti_replay:
                 pass
             elif compound:
