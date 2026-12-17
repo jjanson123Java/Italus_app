@@ -28,8 +28,53 @@ from app.services import (
 
 MARKER = "candidate-local-semantic-validation-v1"
 IDEMPOTENCY_KEY = "automatic-local-semantic-v1"
-RECONCILIATION_POLICY_VERSION = "global-semantic-reconciliation-v141-sibling-contrast-veto"
-LOCAL_PROMPT_VERSION = "local-semantic-scene-presence-subject-binding-v113"
+RECONCILIATION_POLICY_VERSION = "global-semantic-reconciliation-v142-predicate-anchor-veto"
+LOCAL_PROMPT_VERSION = "local-semantic-scene-presence-subject-binding-v114"
+
+
+def _rule_derived_predicate_anchor_present(
+    predicate_text: str,
+    category: str,
+    governed_entity_labels: list[str],
+) -> bool:
+    """Require direct rule-derived wording before overriding decisive NLI.
+
+    This is deliberately not a genre vocabulary or synonym table. It uses
+    only the current project's compiled proposition/category and removes the
+    governed entity's own name. The guard applies solely to the exceptional
+    consensus path that may override a strongly neutral NLI result. Ordinary
+    semantic entailment remains able to recognize paraphrases and synonyms.
+    """
+    low_information = {
+        "about", "after", "again", "against", "before", "being", "book",
+        "chapter", "could", "does", "during", "early", "exact", "final",
+        "from", "full", "into", "later", "must", "never", "only", "series",
+        "should", "state", "statement", "text", "that", "their", "there",
+        "these", "this", "those", "through", "under", "until", "what",
+        "when", "where", "which", "while", "with", "would",
+    }
+
+    def normalized_tokens(value: str) -> set[str]:
+        tokens: set[str] = set()
+        for raw in re.findall(r"[A-Za-z][A-Za-z'-]*", value.casefold()):
+            token = raw.strip("'-")
+            if len(token) < 4 or token in low_information:
+                continue
+            tokens.add(token)
+            if len(token) > 5 and token.endswith("ing"):
+                tokens.add(token[:-3])
+            elif len(token) > 4 and token.endswith("ed"):
+                tokens.add(token[:-2])
+            elif len(token) > 4 and token.endswith("s"):
+                tokens.add(token[:-1])
+        return tokens
+
+    subject_tokens: set[str] = set()
+    for label in governed_entity_labels:
+        subject_tokens.update(normalized_tokens(str(label or "")))
+    rule_tokens = normalized_tokens(category) - subject_tokens
+    predicate_tokens = normalized_tokens(predicate_text) - subject_tokens
+    return bool(rule_tokens.intersection(predicate_tokens))
 
 
 def _entity_audit_batch_size() -> int:
@@ -2266,6 +2311,15 @@ def _execute_entity_routing_matrix(
                                     "supporting_text"
                                 ) or ""
                             ) in exact_predicate
+                            and _rule_derived_predicate_anchor_present(
+                                exact_predicate,
+                                category,
+                                list(
+                                    (plan.get("assertion") or {}).get(
+                                        "governed_entity_labels"
+                                    ) or []
+                                ),
+                            )
                         )
                     )
                     and (

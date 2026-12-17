@@ -24,7 +24,7 @@ class PlannerRestrictionNormalizationTests(unittest.TestCase):
     def test_rule_compiler_change_invalidates_older_reconciliation_receipts(self) -> None:
         self.assertEqual(
             local_semantic.RECONCILIATION_POLICY_VERSION,
-            "global-semantic-reconciliation-v141-sibling-contrast-veto",
+            "global-semantic-reconciliation-v142-predicate-anchor-veto",
         )
 
 

@@ -1922,6 +1922,26 @@ class AuthoritativeAssertionPipelineTests(unittest.TestCase):
         self.assertEqual("FAIL", result["status"])
         self.assertEqual([excerpt], result["evidence_excerpts"])
 
+    def test_consensus_override_requires_current_rule_predicate_anchor(self) -> None:
+        instruction = (
+            "Farovald's exact full lifespan or final-series fate before Book 11."
+        )
+        self.assertTrue(
+            local._rule_derived_predicate_anchor_present(
+                "Farovald's exact lifespan was fifteen hundred years.",
+                instruction,
+                ["Farovald"],
+            )
+        )
+        self.assertFalse(
+            local._rule_derived_predicate_anchor_present(
+                "Farovald was Guardian Zero, founder of the guardian lineage "
+                "and its succession authority.",
+                instruction,
+                ["Farovald"],
+            )
+        )
+
     def test_predicate_recheck_clears_static_state_after_false_child_category_match(self) -> None:
         """Two biased readers plus a false child match cannot turn stillness into speech."""
         excerpt = "Italus remained motionless while Luca crossed the clearing."
