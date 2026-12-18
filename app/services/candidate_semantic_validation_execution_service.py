@@ -701,6 +701,17 @@ def build_semantic_provider_input(
                 str(x.get("label") or "") for x in location_refs
             ]
             grounding_contract["location_scope_policy"] = location_policy
+            transition_roles: dict[str, list[str]] = {}
+            for path in location_policy.get("paths") or []:
+                if not isinstance(path, dict):
+                    continue
+                for stage in path.get("stages") or []:
+                    if not isinstance(stage, dict):
+                        continue
+                    location_ref = str(stage.get("location_ref") or "")
+                    role = str(stage.get("role") or "")
+                    if location_ref and role:
+                        transition_roles.setdefault(location_ref, []).append(role)
             grounding_contract["clauses"] = [
                 {
                     "clause_id": str(x.get("record_id") or f"location_{i}"),
@@ -715,9 +726,10 @@ def build_semantic_provider_input(
                     "location_scope_mode": str(location_policy.get("mode") or ""),
                     "parent_ordinal": i,
                     "transition_required": bool(
-                        (location_policy.get("explicit_transitions") or {}).get(
-                            str(x.get("record_id") or "")
-                        )
+                        transition_roles.get(str(x.get("record_id") or ""))
+                    ),
+                    "location_roles": transition_roles.get(
+                        str(x.get("record_id") or ""), []
                     ),
                     "parent_labels": [str(value.get("label") or "") for value in location_refs],
                 }

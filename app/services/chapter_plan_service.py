@@ -35,6 +35,7 @@ from app.services import (
     canon_index_service,
     chapter_beat_service,
     chapter_direction_service,
+    chapter_location_flow_service,
     pov_contract_service,
     story_eligibility_service,
     story_control_service,
@@ -358,6 +359,7 @@ def get_chapter_plan_contract() -> dict[str, Any]:
             "chapter_direction": "additive vNext positive chapter direction",
             "optional_beats": "optional author-reviewed beat drafts; disabled by default",
             "include_approved_beats": "default-off inclusion control for approved beats",
+            "location_flow": "optional author-confirmed location use and ordered movement",
         },
         "placement_positions": sorted(PLACEMENT_POSITIONS),
         "event_relationship_types": sorted(EVENT_RELATIONSHIP_TYPES),
@@ -402,6 +404,11 @@ def get_chapter_plan_for_context(
     else:
         document = _default_document(context, manifest)
 
+    from app.services import approved_continuity_service
+    continuity_document = approved_continuity_service.read_approved_continuity_document(
+        context.project_id
+    )["document"]
+
     decorated_books = []
     for book in document["books"]:
         decorated_chapters = [
@@ -411,6 +418,7 @@ def get_chapter_plan_for_context(
                 book_number=int(book["book_number"]),
                 chapter=chapter,
                 exists=exists,
+                continuity=continuity_document,
             )
             for chapter in book["chapters"]
         ]
@@ -520,12 +528,18 @@ def get_chapter_for_context(
     if chapter is None:
         chapter = _empty_chapter(book_number, chapter_number)
 
+    from app.services import approved_continuity_service
+    continuity_document = approved_continuity_service.read_approved_continuity_document(
+        context.project_id
+    )["document"]
+
     decorated = _decorate_chapter(
         context,
         manifest,
         book_number=book_number,
         chapter=chapter,
         exists=exists,
+        continuity=continuity_document,
     )
     return {
         "status": "ok",
@@ -783,6 +797,29 @@ def save_chapter_draft_for_context(
         requested=include_approved_beats_requested,
         beats=optional_beats,
     )
+    location_flow = _normalize_location_flow(
+        payload.get("location_flow")
+        if "location_flow" in payload
+        else current.get("location_flow") or {},
+        authority={
+            "allowed_location_ids": [
+                str(item.get("record_id") or "")
+                for item in selected_canon_refs
+                if str(item.get("record_type") or "") == "location"
+            ],
+            "allowed_participant_ids": [
+                str(item.get("record_id") or "")
+                for item in selected_canon_refs
+                if str(item.get("record_type") or "") == "character"
+            ],
+            "source_plan_sha256": str(
+                ((payload.get("location_flow") or {}).get("source_plan_sha256"))
+                if isinstance(payload.get("location_flow"), dict)
+                else ""
+            ),
+            "source_continuity_sha256": continuity_sha256,
+        },
+    )
 
     candidate = {
         **deepcopy(current),
@@ -810,6 +847,7 @@ def save_chapter_draft_for_context(
         "chapter_direction": chapter_direction,
         "optional_beats": optional_beats,
         "include_approved_beats": include_approved_beats,
+        "location_flow": location_flow,
         "chapter_planning_vnext_schema": "chapter_plan_vnext_v1",
         "chapter_planning_vnext_policy": chapter_direction_service.DIRECTION_POLICY_VERSION,
     }
@@ -828,6 +866,9 @@ def save_chapter_draft_for_context(
                 beat=beat,
                 authority=beat_authority,
             )
+        if location_flow:
+            location_flow["source_plan_sha256"] = candidate_hash
+            location_flow["source_continuity_sha256"] = continuity_sha256
     revision = int(current.get("revision") or 0)
     if candidate_hash != str(current.get("content_hash") or ""):
         revision += 1
@@ -1103,6 +1144,7 @@ def _empty_chapter(book_number: int, chapter_number: int) -> dict[str, Any]:
         "chapter_direction": {},
         "optional_beats": [],
         "include_approved_beats": False,
+        "location_flow": {},
         "chapter_planning_vnext_schema": "chapter_plan_vnext_v1",
         "chapter_planning_vnext_policy": chapter_direction_service.DIRECTION_POLICY_VERSION,
         "created_at": "",
@@ -1260,6 +1302,21 @@ def _normalize_existing_document(
                         },
                     ),
                     "include_approved_beats": raw_chapter.get("include_approved_beats") is True,
+                    "location_flow": _normalize_location_flow(
+                        raw_chapter.get("location_flow") or {},
+                        authority={
+                            "source_plan_sha256": str(
+                                (raw_chapter.get("location_flow") or {}).get("source_plan_sha256")
+                                if isinstance(raw_chapter.get("location_flow"), dict)
+                                else ""
+                            ),
+                            "source_continuity_sha256": str(
+                                (raw_chapter.get("location_flow") or {}).get("source_continuity_sha256")
+                                if isinstance(raw_chapter.get("location_flow"), dict)
+                                else ""
+                            ),
+                        },
+                    ),
                     "chapter_planning_vnext_schema": str(
                         raw_chapter.get("chapter_planning_vnext_schema") or "chapter_plan_vnext_v1"
                     ),
@@ -1301,6 +1358,7 @@ def _decorate_chapter(
     book_number: int,
     chapter: dict[str, Any],
     exists: bool,
+    continuity: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     dependency = _dependency_snapshot(
         context,
@@ -1488,6 +1546,38 @@ def _decorate_chapter(
         vnext_metadata["beat_preflight"] = chapter_beat_service.preflight_beats(
             beats=list(chapter.get("optional_beats") or []),
             authority=_chapter_beat_authority(chapter),
+        )
+        vnext_metadata["suggested_beats"] = (
+            chapter_beat_service.extract_candidate_beats(
+                direction=chapter.get("chapter_direction") or {},
+                authority=_chapter_beat_authority(chapter),
+                plan={
+                    **chapter,
+                    "resolved_story_controls": list(
+                        control_validation.get("controls") or []
+                    ),
+                },
+            )
+            if (chapter.get("chapter_direction") or {}).get("author_confirmed") is True
+            else []
+        )
+        chapter_continuity = (
+            continuity
+            if int(chapter.get("chapter_number") or 1) > 1 and isinstance(continuity, dict)
+            else {}
+        )
+        location_flow = chapter_location_flow_service.derive_location_flow(
+            chapter=chapter,
+            continuity=chapter_continuity,
+            story_controls=list(control_validation.get("controls") or []),
+        )
+        vnext_metadata["location_flow"] = location_flow
+        vnext_metadata["plan_consistency"] = (
+            chapter_location_flow_service.check_plan_consistency(
+                chapter=chapter,
+                continuity=chapter_continuity,
+                story_controls=list(control_validation.get("controls") or []),
+            )
         )
 
     return {
@@ -1915,6 +2005,9 @@ def _content_hash(chapter: dict[str, Any]) -> str:
                 "include_approved_beats": chapter.get("include_approved_beats") is True,
             }
         )
+        location_flow_identity = _location_flow_identity(chapter.get("location_flow") or {})
+        if location_flow_identity:
+            payload["location_flow"] = location_flow_identity
     encoded = json.dumps(
         payload,
         sort_keys=True,
@@ -1951,12 +2044,27 @@ def _has_planning_content(chapter: dict[str, Any]) -> bool:
 
 
 def _has_vnext_content(chapter: dict[str, Any]) -> bool:
+    development = chapter.get("chapter_development") or {}
+    meaningful_development = bool(
+        isinstance(development, dict)
+        and (
+            str(development.get("selected_type") or "").strip()
+            or development.get("author_confirmed") is True
+        )
+    )
     direction = chapter.get("chapter_direction") or {}
+    primary_development = (
+        direction.get("primary_development_ref")
+        if isinstance(direction, dict)
+        and isinstance(direction.get("primary_development_ref"), dict)
+        else {}
+    )
     meaningful_direction = bool(
         isinstance(direction, dict)
         and (
             direction.get("development_type")
-            or direction.get("primary_development_ref")
+            or primary_development.get("kind")
+            or primary_development.get("development_id")
             or direction.get("secondary_development_refs")
             or (direction.get("starting_state") or {}).get("summary")
             or (direction.get("progression_obligation") or {}).get("summary")
@@ -1967,10 +2075,11 @@ def _has_vnext_content(chapter: dict[str, Any]) -> bool:
         )
     )
     return bool(
-        chapter.get("chapter_development")
+        meaningful_development
         or meaningful_direction
         or chapter.get("optional_beats")
         or chapter.get("include_approved_beats") is True
+        or chapter.get("location_flow")
     )
 
 
@@ -2010,6 +2119,7 @@ def _stored_document(document: dict[str, Any]) -> dict[str, Any]:
                         "chapter_direction",
                         "optional_beats",
                         "include_approved_beats",
+                        "location_flow",
                         "chapter_planning_vnext_schema",
                         "chapter_planning_vnext_policy",
                         "created_at",
@@ -2065,6 +2175,13 @@ def _chapter_beat_authority(chapter: dict[str, Any]) -> dict[str, Any]:
             "generation_kickoff",
             "chapter_objective",
             "ending_condition",
+            "chapter_direction.progression_obligation",
+            "chapter_direction.ending_condition",
+            *[
+                f"story_control:{control_id}"
+                for control_id in chapter.get("story_control_refs") or []
+                if str(control_id or "").strip()
+            ],
             *[
                 f"event_placements[{index}].objective"
                 for index, item in enumerate(chapter.get("event_placements") or [])
@@ -2116,6 +2233,34 @@ def _normalize_optional_beats(
         )
     except chapter_beat_service.ChapterBeatContractError as exc:
         raise ChapterPlanContractError(str(exc)) from exc
+
+
+def _normalize_location_flow(
+    raw: Any,
+    *,
+    authority: dict[str, Any],
+) -> dict[str, Any]:
+    if raw in (None, "", {}):
+        return {}
+    if isinstance(raw, dict) and str(raw.get("mode") or "").strip() and raw.get("author_confirmed") is not True:
+        raise ChapterPlanContractError(
+            "Confirm the Location Flow before saving the Chapter Plan."
+        )
+    try:
+        return chapter_location_flow_service.normalize_location_flow(
+            raw,
+            authority=authority,
+        )
+    except chapter_location_flow_service.ChapterLocationFlowContractError as exc:
+        raise ChapterPlanContractError(str(exc)) from exc
+
+
+def _location_flow_identity(raw: Any) -> dict[str, Any]:
+    if not isinstance(raw, dict) or not raw:
+        return {}
+    identity = deepcopy(raw)
+    identity.pop("source_plan_sha256", None)
+    return identity
 
 
 def _book_by_number(
@@ -2258,16 +2403,34 @@ def _relative(path: Path, root: Path) -> str:
 
 
 def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
+    """Write a Chapter Plan atomically with bounded Windows lock retry."""
+
     path.parent.mkdir(parents=True, exist_ok=True)
     temp_path = path.with_name(
         f".{path.name}.{os.getpid()}.{time.time_ns()}.tmp"
     )
-    with temp_path.open("w", encoding="utf-8", newline="\n") as handle:
-        json.dump(payload, handle, indent=2, ensure_ascii=False)
-        handle.write("\n")
-        handle.flush()
-        os.fsync(handle.fileno())
-    os.replace(temp_path, path)
+    try:
+        with temp_path.open("w", encoding="utf-8", newline="\n") as handle:
+            json.dump(payload, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+
+        last_error: PermissionError | None = None
+        for attempt in range(6):
+            try:
+                os.replace(temp_path, path)
+                return
+            except PermissionError as exc:
+                last_error = exc
+                if attempt == 5:
+                    break
+                time.sleep(0.05 * (attempt + 1))
+        assert last_error is not None
+        raise last_error
+    finally:
+        if temp_path.exists():
+            temp_path.unlink()
 
 
 def _execution_locks() -> dict[str, bool]:

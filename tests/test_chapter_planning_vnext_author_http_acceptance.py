@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from app.services import candidate_semantic_validation_store_service as store
 from app.services import chapter_direction_service
+from app.services import chapter_plan_service
 
 
 class WindowsSemanticStoreContentionTests(unittest.TestCase):
@@ -30,6 +31,26 @@ class WindowsSemanticStoreContentionTests(unittest.TestCase):
 
             self.assertEqual(attempts, 2)
             self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["sequence"], 1)
+            self.assertEqual(list(path.parent.glob("*.tmp")), [])
+
+    def test_chapter_plan_atomic_write_retries_transient_windows_permission_error(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "chapter_plan.json"
+            real_replace = chapter_plan_service.os.replace
+            attempts = 0
+
+            def transient_replace(source: Path, destination: Path) -> None:
+                nonlocal attempts
+                attempts += 1
+                if attempts == 1:
+                    raise PermissionError(5, "simulated Windows scanner lock")
+                real_replace(source, destination)
+
+            with patch.object(chapter_plan_service.os, "replace", side_effect=transient_replace):
+                chapter_plan_service._write_json_atomic(path, {"revision": 7})
+
+            self.assertEqual(attempts, 2)
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["revision"], 7)
             self.assertEqual(list(path.parent.glob("*.tmp")), [])
 
     def test_two_tab_style_concurrent_writes_leave_one_valid_document(self) -> None:

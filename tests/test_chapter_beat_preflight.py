@@ -61,6 +61,82 @@ class ChapterBeatPreflightTests(unittest.TestCase):
         self.assertEqual(thin, [])
         self.assertEqual(len(duplicate), 1)
 
+    def test_confirmed_direction_can_suggest_beats_without_embedded_source_refs(self) -> None:
+        beats = chapter_beat_service.extract_candidate_beats(
+            direction={
+                "author_confirmed": True,
+                "progression_obligation": {
+                    "summary": "Luca tests whether the longer route appears ordinary.",
+                },
+                "ending_condition": {
+                    "summary": "Luca identifies one practical limitation that remains.",
+                },
+            },
+            authority=self.authority,
+        )
+
+        self.assertEqual(len(beats), 2)
+        self.assertEqual(
+            beats[0]["source_refs"],
+            ["chapter_direction.progression_obligation"],
+        )
+        self.assertEqual(
+            beats[1]["source_refs"],
+            ["chapter_direction.ending_condition"],
+        )
+        self.assertTrue(all(beat["approved"] is False for beat in beats))
+
+    def test_suggestions_compile_actionable_plan_sources_but_not_restrictions(self) -> None:
+        beats = chapter_beat_service.extract_candidate_beats(
+            direction={
+                "author_confirmed": True,
+                "progression_obligation": {"summary": "Luca tests the longer route."},
+                "ending_condition": {"summary": "Luca chooses the next careful action."},
+            },
+            plan={
+                "generation_kickoff": "Open with Luca moving the flock onto the longer circuit.",
+                "chapter_objective": "Make the grazing circuit a credible concealment routine.",
+                "event_placements": [
+                    {"objective": "Let roadside news interrupt the ordinary work."}
+                ],
+                "restrictions": ["Do not let Italus speak."],
+                "resolved_story_controls": [
+                    {
+                        "control_id": "control-1",
+                        "control_type": "knowledge_change",
+                        "instruction": "Luca recognizes that the public news changes his practical choices.",
+                    }
+                ],
+            },
+            authority={
+                **self.authority,
+                "allowed_source_refs": [
+                    *self.authority["allowed_source_refs"],
+                    "chapter_direction.progression_obligation",
+                    "chapter_direction.ending_condition",
+                    "event_placements[0].objective",
+                    "story_control:control-1",
+                ],
+            },
+        )
+
+        self.assertEqual(len(beats), 6)
+        self.assertEqual(
+            [beat["source_refs"][0] for beat in beats],
+            [
+                "generation_kickoff",
+                "event_placements[0].objective",
+                "chapter_objective",
+                "chapter_direction.progression_obligation",
+                "story_control:control-1",
+                "chapter_direction.ending_condition",
+            ],
+        )
+        self.assertFalse(
+            any("Italus speak" in beat["instruction"] for beat in beats),
+            "Restrictions must constrain suggestions rather than become action beats.",
+        )
+
     def test_preflight_pass_review_fail_and_stale(self) -> None:
         base = {
             "title": "Test the route",

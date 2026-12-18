@@ -228,6 +228,7 @@ class ChapterPlanDraftRequest(BaseModel):
     chapter_direction: dict[str, Any] = Field(default_factory=dict)
     optional_beats: list[dict[str, Any]] = Field(default_factory=list)
     include_approved_beats: bool = Field(default=False)
+    location_flow: dict[str, Any] = Field(default_factory=dict)
 
 
 _CHAPTER_PLAN_VNEXT_REQUEST_FIELDS = frozenset(
@@ -236,6 +237,7 @@ _CHAPTER_PLAN_VNEXT_REQUEST_FIELDS = frozenset(
         "chapter_direction",
         "optional_beats",
         "include_approved_beats",
+        "location_flow",
     }
 )
 

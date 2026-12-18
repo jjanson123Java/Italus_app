@@ -2460,7 +2460,7 @@ def _location_exact_excerpt(text: str, terms: list[str], *, require_presence: bo
                 continue
             if require_presence and not re.search(
                 r"(?:arriv(?:e|ed|ing)\s+in|enter(?:ed|ing)?|reach(?:ed|ing)?|remain(?:ed|ing)?\s+in|"
-                r"stood\s+in|stayed\s+in|was\s+in|were\s+in|at|in|over|within|inside)\s+$",
+                r"stood\s+in|stayed\s+in|was\s+in|were\s+in|at|in|on|over|within|inside)\s+(?:the\s+)?$",
                 before, re.I,
             ):
                 continue
@@ -2473,11 +2473,66 @@ def _location_exact_excerpt(text: str, terms: list[str], *, require_presence: bo
     return best[1] if best else ""
 
 
+def _location_stage_matches(
+    text: str,
+    terms: list[str],
+    *,
+    role: str,
+    after_offset: int = -1,
+    intended_travelers: list[str] | None = None,
+    other_travelers: list[str] | None = None,
+) -> list[tuple[int, str]]:
+    """Return exact, role-aware sentence occurrences for one saved movement stage."""
+
+    intended = [item for item in (intended_travelers or []) if str(item).strip()]
+    others = [item for item in (other_travelers or []) if str(item).strip()]
+    role = str(role or "").strip().casefold()
+    matches: list[tuple[int, str]] = []
+    for sentence_offset, sentence in _sentence_spans(text):
+        if sentence_offset <= after_offset:
+            continue
+        location_match = next((
+            match
+            for term in sorted(terms, key=len, reverse=True)
+            if (match := re.search(rf"(?<!\w){re.escape(term)}(?!\w)", sentence, re.I))
+        ), None)
+        if location_match is None:
+            continue
+        before = sentence[max(0, location_match.start() - 120):location_match.start()]
+        whole = sentence.casefold()
+        if re.search(
+            r"(?:toward|towards|about|stories\s+about|heard\s+of|news\s+from)\s+(?:the\s+)?$",
+            before,
+            re.I,
+        ):
+            continue
+        intended_present = any(re.search(rf"(?<!\w){re.escape(name)}(?!\w)", sentence, re.I) for name in intended)
+        other_present = any(re.search(rf"(?<!\w){re.escape(name)}(?!\w)", sentence, re.I) for name in others)
+        if intended and other_present and not intended_present:
+            continue
+        if role == "depart_from":
+            role_ok = bool(re.search(r"\b(?:left|departed|exited|set\s+out\s+from|moved\s+away\s+from)\b", whole))
+        elif role in {"arrive_here", "arrive_and_end"}:
+            role_ok = bool(re.search(r"\b(?:arriv\w*|enter\w*|reach\w*|returned?\s+to|came\s+back\s+to)\b", whole))
+        elif role == "travel_through":
+            role_ok = bool(re.search(r"\b(?:travel\w*|cross\w*|follow\w*|passed?\s+through|along|through)\b", whole))
+        elif role == "stop_here":
+            role_ok = bool(re.search(r"\b(?:stop\w*|paus\w*|rest\w*|stay\w*|enter\w*|at|in|within|inside)\b", whole))
+        elif role == "end_here":
+            role_ok = bool(re.search(r"\b(?:arriv\w*|enter\w*|reach\w*|remain\w*|stay\w*|stood|was|were|returned?\s+to|came\s+back\s+to|at|in|within|inside)\b", whole))
+        else:  # start_here and legacy unspecified stages
+            role_ok = bool(re.search(r"\b(?:left|departed|remained|stayed|stood|was|were|at|in|within|inside)\b", whole))
+        if role_ok:
+            matches.append((sentence_offset + location_match.start(), sentence.strip()))
+    return matches
+
+
 def _resolve_location_continuity(
     clauses: list[dict[str, Any]],
     candidate_text: str,
     *,
     previous_accepted_text: str,
+    location_scope_policy: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
     """Resolve selected parent locations without asking the model to repeat a known parent.
 
@@ -2488,6 +2543,254 @@ def _resolve_location_continuity(
     required = [item for item in clauses if item.get("kind") == "required_presence"]
     if not required:
         return None
+    location_scope_policy = (
+        location_scope_policy if isinstance(location_scope_policy, dict) else {}
+    )
+    if location_scope_policy.get("mode") == "multiple_parent_explicit_transitions":
+        clause_by_id = {
+            str(item.get("entity_id") or item.get("clause_id") or ""): item
+            for item in required
+        }
+        destination_rows = [
+            item for item in location_scope_policy.get("destination_locations") or []
+            if isinstance(item, dict)
+            and str(item.get("status") or "") == "not_reached"
+        ]
+        for destination in destination_rows:
+            label = str(destination.get("label") or "").strip()
+            if not label:
+                continue
+            arrival = re.search(
+                rf"\b(?:arriv(?:e|ed|ing)\s+(?:at|in)|enter(?:ed|ing)?|reach(?:ed|ing)?)\s+"
+                rf"(?:the\s+)?{re.escape(label)}\b",
+                candidate_text,
+                re.I,
+            )
+            if arrival:
+                excerpt = next((
+                    sentence for start, sentence in _sentence_spans(candidate_text)
+                    if start <= arrival.start() < start + len(sentence)
+                ), arrival.group(0))
+                return {
+                    "verdict": "FAIL",
+                    "status": "FAIL",
+                    "clause_results": [],
+                    "evidence_excerpts": [excerpt],
+                    "rationale": f"The prose reaches {label}, which the Chapter Plan marks as not reached.",
+                    "reconciliation_source": "current_exact_forbidden_destination_arrival",
+                    "deterministic_application_verdict": True,
+                    "author_resolution_eligible": False,
+                }
+
+        clause_results: list[dict[str, Any]] = []
+        ordered_offsets: list[int] = []
+        paths = [path for path in location_scope_policy.get("paths") or [] if isinstance(path, dict)]
+        all_travelers = [
+            str(name)
+            for path in paths
+            for name in path.get("traveler_presentations") or []
+            if str(name).strip()
+        ]
+        for path in paths:
+            if not isinstance(path, dict):
+                continue
+            path_cursor = -1
+            intended_travelers = [str(name) for name in path.get("traveler_presentations") or []]
+            other_travelers = [name for name in all_travelers if name not in intended_travelers]
+            stages = sorted(
+                [item for item in path.get("stages") or [] if isinstance(item, dict)],
+                key=lambda item: int(item.get("ordinal") or 0),
+            )
+            for stage_index, stage in enumerate(stages):
+                location_ref = str(stage.get("location_ref") or "")
+                clause = clause_by_id.get(location_ref)
+                local_label = str(stage.get("chapter_local_label") or "").strip()
+                if clause is None and not local_label:
+                    continue
+                terms = _location_label_terms(clause) if clause is not None else [local_label]
+                role = str(stage.get("role") or "")
+                matches = _location_stage_matches(
+                    candidate_text,
+                    terms,
+                    role=role,
+                    after_offset=path_cursor,
+                    intended_travelers=intended_travelers,
+                    other_travelers=other_travelers,
+                )
+                matched = matches[0] if matches else None
+                excerpt = matched[1] if matched else ""
+                inherited = False
+                if not excerpt and stage_index == 0 and role in {"start_here", "depart_from"}:
+                    prior_excerpt = _location_exact_excerpt(
+                        previous_accepted_text,
+                        terms,
+                        require_presence=False,
+                    )
+                    inherited = bool(prior_excerpt)
+                if not excerpt and not inherited:
+                    # Ordered Location Flow is explicit saved authority, not a
+                    # request for the model to infer an itinerary.  Once the
+                    # author marks a later stage as travel-through, stop,
+                    # arrival, or chapter ending, a complete manuscript that
+                    # lacks an on-page presence anchor has failed that stage.
+                    # A bare mention ("toward Rome", "heard of Pollino") is
+                    # deliberately insufficient and must not remain UNKNOWN.
+                    earlier_matches = _location_stage_matches(
+                        candidate_text,
+                        terms,
+                        role=role,
+                        after_offset=-1,
+                        intended_travelers=intended_travelers,
+                        other_travelers=other_travelers,
+                    )
+                    mention_excerpt = earlier_matches[0][1] if earlier_matches else _location_exact_excerpt(
+                        candidate_text, terms, require_presence=False,
+                    )
+                    label = local_label or str((clause or {}).get("label") or "the required location")
+                    if earlier_matches and earlier_matches[0][0] <= path_cursor:
+                        return {
+                            "verdict": "FAIL",
+                            "status": "FAIL",
+                            "clause_results": clause_results,
+                            "evidence_excerpts": [row["evidence_excerpts"][0] for row in clause_results if row.get("evidence_excerpts")],
+                            "rationale": "The required on-page location stages appear out of the author-confirmed order.",
+                            "reconciliation_source": "current_exact_location_order_conflict",
+                            "deterministic_application_verdict": True,
+                            "author_resolution_eligible": False,
+                        }
+                    failure_row = {
+                        "clause_id": str((clause or {}).get("clause_id") or f"chapter_local:{local_label}"),
+                        "kind": "required_presence",
+                        "verdict": "FAIL",
+                        "evidence_excerpts": [mention_excerpt] if mention_excerpt else [],
+                        "entity_ids": list((clause or {}).get("entity_ids") or []),
+                        "rationale": (
+                            f"The prose mentions {label} but does not establish the "
+                            f"required {role.replace('_', ' ')} stage."
+                            if mention_excerpt
+                            else f"The prose does not establish the required {role.replace('_', ' ')} stage at {label}."
+                        ),
+                    }
+                    return {
+                        "verdict": "FAIL",
+                        "status": "FAIL",
+                        "clause_results": [*clause_results, failure_row],
+                        "evidence_excerpts": (
+                            [quote for row in clause_results for quote in row["evidence_excerpts"]]
+                            + ([mention_excerpt] if mention_excerpt else [])
+                        ),
+                        "rationale": failure_row["rationale"],
+                        "reconciliation_source": "current_exact_ordered_location_stage_missing",
+                        "deterministic_application_verdict": True,
+                        "author_resolution_eligible": False,
+                    }
+                offset = matched[0] if matched else -1
+                if offset >= 0:
+                    ordered_offsets.append(offset)
+                    path_cursor = offset
+                clause_results.append({
+                    "clause_id": str((clause or {}).get("clause_id") or f"chapter_local:{local_label}"),
+                    "kind": "required_presence",
+                    "verdict": "PASS",
+                    "evidence_excerpts": [excerpt] if excerpt else [],
+                    "entity_ids": list((clause or {}).get("entity_ids") or []),
+                    "rationale": (
+                        "The starting location is inherited from the immediately preceding accepted chapter."
+                        if inherited
+                        else f"The prose establishes the {role.replace('_', ' ')} location stage."
+                    ),
+                })
+        if not clause_results:
+            return None
+        if ordered_offsets != sorted(ordered_offsets):
+            return {
+                "verdict": "FAIL",
+                "status": "FAIL",
+                "clause_results": clause_results,
+                "evidence_excerpts": [quote for row in clause_results for quote in row["evidence_excerpts"]],
+                "rationale": "The required on-page location stages appear out of the author-confirmed order.",
+                "reconciliation_source": "current_exact_location_order_conflict",
+                "deterministic_application_verdict": True,
+                "author_resolution_eligible": False,
+            }
+        return {
+            "verdict": "PASS",
+            "status": "PASS",
+            "clause_results": clause_results,
+            "evidence_excerpts": [quote for row in clause_results for quote in row["evidence_excerpts"]],
+            "rationale": "The prose follows the author-confirmed on-page location order.",
+            "reconciliation_source": "current_exact_ordered_location_flow",
+            "deterministic_application_verdict": True,
+            "author_resolution_eligible": False,
+        }
+    if (
+        location_scope_policy.get("mode") == "multiple_parent_presence_without_inferred_order"
+        and location_scope_policy.get("separate_scenes") is True
+    ):
+        clause_results: list[dict[str, Any]] = []
+        scene_paragraphs = [
+            paragraph.strip()
+            for paragraph in re.split(r"\n\s*\n", str(candidate_text or ""))
+            if paragraph.strip()
+        ]
+        scene_paragraph_indexes: list[int] = []
+        for clause in required:
+            terms = _location_label_terms(clause)
+            scene_match = next((
+                (index, excerpt)
+                for index, paragraph in enumerate(scene_paragraphs)
+                if (excerpt := _location_exact_excerpt(paragraph, terms, require_presence=True))
+            ), None)
+            if scene_match is None:
+                label = str(clause.get("label") or "the required scene location")
+                return {
+                    "verdict": "FAIL",
+                    "status": "FAIL",
+                    "clause_results": clause_results,
+                    "evidence_excerpts": [],
+                    "rationale": f"The prose does not establish an on-page scene in {label}.",
+                    "reconciliation_source": "current_exact_separate_scene_missing",
+                    "deterministic_application_verdict": True,
+                    "author_resolution_eligible": False,
+                }
+            scene_index, excerpt = scene_match
+            scene_paragraph_indexes.append(scene_index)
+            clause_results.append({
+                "clause_id": str(clause.get("clause_id") or ""),
+                "kind": "required_presence",
+                "verdict": "PASS",
+                "evidence_excerpts": [excerpt],
+                "entity_ids": list(clause.get("entity_ids") or []),
+                "rationale": "The prose establishes an on-page scene at the selected location.",
+            })
+        if len(set(scene_paragraph_indexes)) != len(scene_paragraph_indexes):
+            return {
+                "verdict": "FAIL",
+                "status": "FAIL",
+                "clause_results": clause_results,
+                "evidence_excerpts": [
+                    quote
+                    for row in clause_results
+                    for quote in row["evidence_excerpts"]
+                ],
+                "rationale": (
+                    "The selected locations are named in the same prose paragraph; "
+                    "the saved plan requires distinct on-page scenes without an inferred move."
+                ),
+                "reconciliation_source": "current_exact_separate_scene_overlap",
+                "deterministic_application_verdict": True,
+                "author_resolution_eligible": False,
+            }
+        return {
+            "verdict": "PASS",
+            "status": "PASS",
+            "clause_results": clause_results,
+            "evidence_excerpts": [quote for row in clause_results for quote in row["evidence_excerpts"]],
+            "rationale": "Every selected separate-scene location is established on page.",
+            "reconciliation_source": "current_exact_separate_scene_locations",
+            "deterministic_application_verdict": True,
+            "author_resolution_eligible": False,
+        }
     inherited_parent_terms = [
         term
         for clause in required[:1]
@@ -2889,7 +3192,17 @@ def resolve_deterministic_execution_rules(
                     "start_offset": found[0],
                     "reconciliation_source": "deterministic_authorized_presentation",
                 })
-        elif rule_type == "REQUIRED_LOCATIONS" and clauses:
+        elif (
+            rule_type == "REQUIRED_LOCATIONS"
+            and clauses
+            and str(
+                ((rule.get("grounding_contract") or {}).get("location_scope_policy") or {}).get("mode")
+                or ""
+            ) != "multiple_parent_explicit_transitions"
+            and not bool(
+                ((rule.get("grounding_contract") or {}).get("location_scope_policy") or {}).get("separate_scenes")
+            )
+        ):
             for clause in clauses:
                 terms = _presentation_terms([
                     clause.get("label"), *(clause.get("authorized_presentations") or [])
@@ -3504,10 +3817,23 @@ def build_local_semantic_batches(provider_input: dict[str, Any]) -> list[dict[st
                     "not need to repeat its proper name. Return VIOLATION only if the prose explicitly "
                     "moves the scene outside that parent; otherwise return COMPLIANT with exact setting evidence."
                 )
+            elif location_policy.get("mode") == "multiple_parent_explicit_transitions":
+                destination_labels = [
+                    str(item.get("label") or "").strip()
+                    for item in location_policy.get("destination_locations") or []
+                    if isinstance(item, dict) and str(item.get("label") or "").strip()
+                ]
+                payload["decision_policy"]["location_instruction"] = (
+                    "Evaluate the author-confirmed ordered location path. On-page stages must be "
+                    "represented in their stated order. A planned destination marked not reached "
+                    "may be mentioned but must not be treated as a required on-page location or as "
+                    "an arrival. Reference-only locations are permitted mentions, not scene anchors."
+                    + (" Destinations not reached: " + ", ".join(destination_labels) + "." if destination_labels else "")
+                )
             else:
                 payload["decision_policy"]["location_instruction"] = (
                     "Multiple parent locations are selected. Each parent must be explicitly anchored by "
-                    "name or authorized presentation, and the prose must evidence the move between them."
+                    "name or authorized presentation. Do not infer a move between separate scenes."
                 )
         payload["local_output_contract"] = {
             "single_classification_object": True,
@@ -7321,6 +7647,9 @@ def execute_local_semantic_validation(
             clauses,
             candidate_text,
             previous_accepted_text=previous_accepted_text,
+            location_scope_policy=(rule.get("grounding_contract") or {}).get(
+                "location_scope_policy"
+            ) or {},
         )
         if resolved_location is None:
             continue

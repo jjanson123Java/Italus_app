@@ -40,6 +40,7 @@ from app.services import (
     canon_index_service,
     chapter_beat_service,
     chapter_direction_service,
+    chapter_location_flow_service,
     chapter_plan_service,
     pov_contract_service,
     progression_override_service,
@@ -571,17 +572,21 @@ def build_candidate_validation_rules(
 
     required_locations = execution.get("required_location_refs")
     if isinstance(required_locations, list) and required_locations:
-        location_scope_policy = {
-            "mode": (
-                "single_parent_inherited_sublocations"
-                if len(required_locations) == 1
-                else "multiple_parent_presence_without_inferred_order"
-            ),
-            "selected_parent_count": len(required_locations),
-            "inherit_unnamed_sublocations": len(required_locations) == 1,
-            "explicit_parent_anchors_required": False,
-            "transition_evidence_required": False,
-        }
+        location_scope_policy = deepcopy(
+            execution.get("location_scope_policy") or {}
+        )
+        if not location_scope_policy:
+            location_scope_policy = {
+                "mode": (
+                    "single_parent_inherited_sublocations"
+                    if len(required_locations) == 1
+                    else "multiple_parent_presence_without_inferred_order"
+                ),
+                "selected_parent_count": len(required_locations),
+                "inherit_unnamed_sublocations": len(required_locations) == 1,
+                "explicit_parent_anchors_required": False,
+                "transition_evidence_required": False,
+            }
         rules.append(
             {
                 "rule_id": "chapter.execution.required_locations",
@@ -591,12 +596,17 @@ def build_candidate_validation_rules(
                 "severity": VALIDATION_SEVERITY_BLOCKER,
                 "evaluation_mode": VALIDATION_MODE_MANUAL,
                 "instruction": (
-                    "Confirm the chapter remains within the selected parent location; "
-                    "surrounding settings inherit that parent unless the prose explicitly moves elsewhere."
-                    if len(required_locations) == 1
-                    else
-                    "Confirm every selected parent location is represented where the chapter uses it. "
-                    "Selection order does not create a travel sequence or require a transition."
+                    "Confirm the prose follows the author-confirmed ordered movement, including "
+                    "on-page stages and any destination explicitly marked not reached."
+                    if location_scope_policy.get("mode") == "multiple_parent_explicit_transitions"
+                    else (
+                        "Confirm the chapter remains within the selected parent location; "
+                        "surrounding settings inherit that parent unless the prose explicitly moves elsewhere."
+                        if len(required_locations) == 1
+                        else
+                        "Confirm every selected parent location is represented where the chapter uses it. "
+                        "Selection order does not create a travel sequence or require a transition."
+                    )
                 ),
                 "parameters": {
                     "required_location_refs": deepcopy(required_locations),
@@ -759,6 +769,21 @@ def get_chapter_knowledge_pack_status_for_context(
                     "Save a lightweight Chapter Plan before compiling the Chapter Knowledge Pack. "
                     "A rigid beat sheet is not required."
                 ),
+            }
+        )
+    consistency = ((chapter.get("chapter_planning_vnext") or {}).get("plan_consistency") or {})
+    consistency_status = str(consistency.get("status") or "PASS").upper()
+    if consistency_status != "PASS":
+        cards = consistency.get("cards") or []
+        blockers.append(
+            {
+                "code": "chapter_plan_consistency_not_resolved",
+                "message": (
+                    str((cards[0] if cards else {}).get("message") or "").strip()
+                    or "Resolve the Chapter Plan Consistency Check before preparing Chapter Knowledge."
+                ),
+                "consistency_status": consistency_status,
+                "navigation_targets": list((cards[0] if cards else {}).get("navigation_targets") or []),
             }
         )
 
@@ -1851,9 +1876,83 @@ def _build_chapter_execution_contract(chapter: dict[str, Any]) -> dict[str, Any]
     except pov_contract_service.PovContractError as exc:
         raise ChapterKnowledgePackError(str(exc)) from exc
 
-    locations = _dedupe_refs(
+    all_locations = _dedupe_refs(
         [ref for ref in selected_refs if ref.get("record_type") == "location"]
     )
+    location_by_id = {str(ref.get("record_id") or ""): ref for ref in all_locations}
+    location_flow = chapter.get("location_flow") or {}
+    flow_projection = (
+        chapter_location_flow_service.execution_projection(location_flow)
+        if isinstance(location_flow, dict)
+        and location_flow.get("author_confirmed") is True
+        and str(location_flow.get("mode") or "").strip()
+        else {}
+    )
+    if flow_projection:
+        locations = [
+            deepcopy(location_by_id[record_id])
+            for record_id in flow_projection.get("required_location_ids") or []
+            if record_id in location_by_id
+        ]
+        destination_locations = []
+        for destination in flow_projection.get("destination_locations") or []:
+            record_id = str(destination.get("location_ref") or "")
+            if record_id not in location_by_id:
+                continue
+            destination_locations.append({
+                **deepcopy(location_by_id[record_id]),
+                "status": str(destination.get("status") or ""),
+            })
+        reference_locations = [
+            deepcopy(location_by_id[record_id])
+            for record_id in flow_projection.get("reference_location_ids") or []
+            if record_id in location_by_id
+        ]
+        participant_by_id = {
+            str(ref.get("record_id") or ""): str(ref.get("label") or "")
+            for ref in participants
+        }
+        projected_paths = deepcopy(flow_projection.get("paths") or [])
+        for path in projected_paths:
+            path["traveler_presentations"] = [
+                participant_by_id[record_id]
+                for record_id in path.get("traveler_refs") or []
+                if record_id in participant_by_id
+            ]
+        location_scope_policy = {
+            "mode": str(flow_projection.get("policy_mode") or ""),
+            "selected_parent_count": len(all_locations),
+            "inherit_unnamed_sublocations": False,
+            "explicit_parent_anchors_required": True,
+            "transition_evidence_required": flow_projection.get("travel_implied") is True,
+            "paths": projected_paths,
+            "separate_scenes": str(flow_projection.get("policy_mode") or "")
+            == "multiple_parent_presence_without_inferred_order",
+            "scene_location_ids": list(flow_projection.get("scene_location_ids") or []),
+            "destination_location_ids": list(
+                flow_projection.get("destination_location_ids") or []
+            ),
+            "reference_location_ids": list(
+                flow_projection.get("reference_location_ids") or []
+            ),
+            "destination_locations": deepcopy(destination_locations),
+            "reference_only_locations": deepcopy(reference_locations),
+        }
+    else:
+        locations = all_locations
+        destination_locations = []
+        reference_locations = []
+        location_scope_policy = {
+            "mode": (
+                "single_parent_inherited_sublocations"
+                if len(locations) == 1
+                else "multiple_parent_presence_without_inferred_order"
+            ),
+            "selected_parent_count": len(locations),
+            "inherit_unnamed_sublocations": len(locations) == 1,
+            "explicit_parent_anchors_required": False,
+            "transition_evidence_required": False,
+        }
 
     placed_events: list[dict[str, Any]] = []
     placed_ids: set[str] = set()
@@ -1934,6 +2033,9 @@ def _build_chapter_execution_contract(chapter: dict[str, Any]) -> dict[str, Any]
         },
         "required_participant_refs": participants,
         "required_location_refs": locations,
+        "destination_location_refs": destination_locations,
+        "reference_only_location_refs": reference_locations,
+        "location_scope_policy": location_scope_policy,
         "required_event_sequence": placed_events,
         "required_additional_canon_refs": additional,
         "pov_refs": _dedupe_refs(pov_refs),
@@ -2031,6 +2133,20 @@ def _render_chapter_body(
     required_locations = chapter_execution_contract.get("required_location_refs") or []
     if required_locations:
         lines.extend([f"- {ref.get('label') or ref.get('record_id')}" for ref in required_locations])
+    else:
+        lines.append("- None")
+
+    lines.extend(["", "### Planned Destinations Not Reached"])
+    destinations = chapter_execution_contract.get("destination_location_refs") or []
+    if destinations:
+        lines.extend([f"- {ref.get('label') or ref.get('record_id')}" for ref in destinations])
+    else:
+        lines.append("- None")
+
+    lines.extend(["", "### Reference-Only Locations"])
+    reference_locations = chapter_execution_contract.get("reference_only_location_refs") or []
+    if reference_locations:
+        lines.extend([f"- {ref.get('label') or ref.get('record_id')}" for ref in reference_locations])
     else:
         lines.append("- None")
 

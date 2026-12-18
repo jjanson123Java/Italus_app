@@ -924,6 +924,210 @@ class QualitativeReviewReconciliationTests(unittest.TestCase):
 
 
 class LocationContinuityReconciliationTests(unittest.TestCase):
+    @staticmethod
+    def _ordered_clauses() -> list[dict]:
+        return [
+            {
+                "clause_id": "calabria",
+                "entity_id": "calabria",
+                "kind": "required_presence",
+                "label": "Calabria uplands",
+                "authorized_presentations": [],
+            },
+            {
+                "clause_id": "road",
+                "entity_id": "road",
+                "kind": "required_presence",
+                "label": "market road",
+                "authorized_presentations": [],
+            },
+        ]
+
+    @staticmethod
+    def _ordered_policy(*, destination: bool = False) -> dict:
+        return {
+            "mode": "multiple_parent_explicit_transitions",
+            "paths": [{
+                "path_id": "main",
+                "stages": [
+                    {"location_ref": "calabria", "role": "depart_from", "ordinal": 1},
+                    {"location_ref": "road", "role": "end_here", "ordinal": 2},
+                ],
+            }],
+            "destination_locations": (
+                [{"location_ref": "rome", "label": "Rome", "status": "not_reached"}]
+                if destination else []
+            ),
+        }
+
+    def test_ordered_flow_requires_presence_not_a_future_mention(self) -> None:
+        resolved = local_semantic._resolve_location_continuity(
+            self._ordered_clauses(),
+            "Luca left the Calabria uplands and followed the path toward the market road.",
+            previous_accepted_text="",
+            location_scope_policy=self._ordered_policy(),
+        )
+        self.assertEqual(resolved["verdict"], "FAIL")
+        self.assertEqual(
+            resolved["reconciliation_source"],
+            "current_exact_ordered_location_stage_missing",
+        )
+        self.assertIn("end here", resolved["rationale"])
+
+    def test_ordered_flow_fails_when_end_location_is_only_referenced(self) -> None:
+        resolved = local_semantic._resolve_location_continuity(
+            self._ordered_clauses(),
+            (
+                "Luca left the Calabria uplands at dawn. An old shepherd told "
+                "him stories about the market road, but Luca stayed on the ridge."
+            ),
+            previous_accepted_text="",
+            location_scope_policy=self._ordered_policy(),
+        )
+        self.assertEqual(resolved["verdict"], "FAIL")
+        self.assertEqual(
+            resolved["reconciliation_source"],
+            "current_exact_ordered_location_stage_missing",
+        )
+
+    def test_ordered_flow_passes_exact_departure_then_arrival(self) -> None:
+        resolved = local_semantic._resolve_location_continuity(
+            self._ordered_clauses(),
+            "Luca left the Calabria uplands at dawn. By noon he reached market road.",
+            previous_accepted_text="",
+            location_scope_policy=self._ordered_policy(),
+        )
+        self.assertEqual(resolved["verdict"], "PASS")
+        self.assertEqual(resolved["reconciliation_source"], "current_exact_ordered_location_flow")
+
+    def test_ordered_flow_fails_when_not_reached_destination_is_reached(self) -> None:
+        resolved = local_semantic._resolve_location_continuity(
+            self._ordered_clauses(),
+            "Luca left the Calabria uplands. He reached market road, then entered Rome before dusk.",
+            previous_accepted_text="",
+            location_scope_policy=self._ordered_policy(destination=True),
+        )
+        self.assertEqual(resolved["verdict"], "FAIL")
+        self.assertEqual(
+            resolved["reconciliation_source"],
+            "current_exact_forbidden_destination_arrival",
+        )
+
+    def test_ordered_flow_allows_not_reached_destination_as_reference(self) -> None:
+        resolved = local_semantic._resolve_location_continuity(
+            self._ordered_clauses(),
+            "Luca left the Calabria uplands. He reached market road. Rome remained days ahead.",
+            previous_accepted_text="",
+            location_scope_policy=self._ordered_policy(destination=True),
+        )
+        self.assertEqual(resolved["verdict"], "PASS")
+
+    def test_ordered_flow_rejects_out_of_order_locations_in_one_paragraph(self) -> None:
+        resolved = local_semantic._resolve_location_continuity(
+            self._ordered_clauses(),
+            "Luca stood in market road. He then left the Calabria uplands.",
+            previous_accepted_text="",
+            location_scope_policy=self._ordered_policy(),
+        )
+        self.assertEqual(resolved["verdict"], "FAIL")
+        self.assertEqual(resolved["reconciliation_source"], "current_exact_location_order_conflict")
+
+    def test_ordered_flow_requires_chapter_local_stop(self) -> None:
+        policy = self._ordered_policy()
+        policy["paths"][0]["stages"].insert(1, {
+            "chapter_local_label": "Roadside shrine",
+            "parent_location_ref": "calabria",
+            "role": "stop_here",
+            "ordinal": 2,
+        })
+        policy["paths"][0]["stages"][2]["ordinal"] = 3
+        resolved = local_semantic._resolve_location_continuity(
+            self._ordered_clauses(),
+            "Luca left the Calabria uplands. He reached market road.",
+            previous_accepted_text="",
+            location_scope_policy=policy,
+        )
+        self.assertEqual(resolved["verdict"], "FAIL")
+        self.assertIn("Roadside shrine", resolved["rationale"])
+
+    def test_parallel_paths_bind_locations_to_their_travelers(self) -> None:
+        clauses = [
+            {"clause_id": "road", "entity_id": "road", "kind": "required_presence", "label": "market road", "authorized_presentations": []},
+            {"clause_id": "grove", "entity_id": "grove", "kind": "required_presence", "label": "olive grove", "authorized_presentations": []},
+        ]
+        policy = {
+            "mode": "multiple_parent_explicit_transitions",
+            "paths": [
+                {"path_id": "luca", "traveler_refs": ["luca"], "traveler_presentations": ["Luca"], "stages": [{"location_ref": "road", "role": "end_here", "ordinal": 1}]},
+                {"path_id": "farovald", "traveler_refs": ["farovald"], "traveler_presentations": ["Farovald"], "stages": [{"location_ref": "grove", "role": "end_here", "ordinal": 1}]},
+            ],
+        }
+        resolved = local_semantic._resolve_location_continuity(
+            clauses,
+            "Farovald stood on market road. Luca remained in the olive grove.",
+            previous_accepted_text="",
+            location_scope_policy=policy,
+        )
+        self.assertEqual(resolved["verdict"], "FAIL")
+        self.assertEqual(resolved["reconciliation_source"], "current_exact_ordered_location_stage_missing")
+
+    def test_repeated_location_route_uses_distinct_occurrences(self) -> None:
+        clauses = [
+            {"clause_id": "pollino", "entity_id": "pollino", "kind": "required_presence", "label": "Pollino", "authorized_presentations": []},
+            {"clause_id": "rome", "entity_id": "rome", "kind": "required_presence", "label": "Rome", "authorized_presentations": []},
+        ]
+        policy = {
+            "mode": "multiple_parent_explicit_transitions",
+            "paths": [{"path_id": "main", "traveler_presentations": ["Luca"], "stages": [
+                {"location_ref": "pollino", "role": "depart_from", "ordinal": 1},
+                {"location_ref": "rome", "role": "arrive_here", "ordinal": 2},
+                {"location_ref": "pollino", "role": "end_here", "ordinal": 3},
+            ]}],
+        }
+        resolved = local_semantic._resolve_location_continuity(
+            clauses,
+            "Luca left Pollino. He reached Rome. At dusk Luca returned to Pollino.",
+            previous_accepted_text="",
+            location_scope_policy=policy,
+        )
+        self.assertEqual(resolved["verdict"], "PASS")
+
+    def test_separate_scenes_rejects_locations_that_are_only_referenced(self) -> None:
+        resolved = local_semantic._resolve_location_continuity(
+            self._ordered_clauses(),
+            "Luca stayed in his village and heard old stories about the Calabria uplands and market road.",
+            previous_accepted_text="",
+            location_scope_policy={"mode": "multiple_parent_presence_without_inferred_order", "separate_scenes": True},
+        )
+        self.assertEqual(resolved["verdict"], "FAIL")
+        self.assertEqual(resolved["reconciliation_source"], "current_exact_separate_scene_missing")
+
+    def test_separate_scenes_rejects_two_locations_in_one_scene_paragraph(self) -> None:
+        resolved = local_semantic._resolve_location_continuity(
+            self._ordered_clauses(),
+            (
+                "Luca stood in the Calabria uplands while Farovald waited on the "
+                "market road in the same uninterrupted scene paragraph."
+            ),
+            previous_accepted_text="",
+            location_scope_policy={"mode": "multiple_parent_presence_without_inferred_order", "separate_scenes": True},
+        )
+        self.assertEqual(resolved["verdict"], "FAIL")
+        self.assertEqual(resolved["reconciliation_source"], "current_exact_separate_scene_overlap")
+
+    def test_separate_scenes_accepts_distinct_on_page_scene_paragraphs(self) -> None:
+        resolved = local_semantic._resolve_location_continuity(
+            self._ordered_clauses(),
+            (
+                "Luca stood in the Calabria uplands and watched the flock.\n\n"
+                "Elsewhere, Farovald waited on the market road beneath the rain."
+            ),
+            previous_accepted_text="",
+            location_scope_policy={"mode": "multiple_parent_presence_without_inferred_order", "separate_scenes": True},
+        )
+        self.assertEqual(resolved["verdict"], "PASS")
+        self.assertEqual(resolved["reconciliation_source"], "current_exact_separate_scene_locations")
+
     def test_explicit_departure_cannot_inherit_required_parent_location(self) -> None:
         clauses = [{
             "clause_id": "calabria",

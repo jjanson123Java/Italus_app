@@ -78,8 +78,10 @@ class ChapterDirectionContractTests(unittest.TestCase):
         self.assertFalse(recommendation["persisted"])
         self.assertEqual(recommendation["method"], "deterministic")
 
-    def test_feature_state_defaults_off_and_accepts_shadow_or_on(self) -> None:
+    def test_promoted_feature_defaults_on_and_accepts_explicit_rollback_modes(self) -> None:
         with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(chapter_direction_service.chapter_planning_vnext_state()["mode"], "on")
+        with patch.dict(os.environ, {chapter_direction_service.ENV_FEATURE_MODE: "off"}, clear=True):
             self.assertEqual(chapter_direction_service.chapter_planning_vnext_state()["mode"], "off")
         with patch.dict(os.environ, {chapter_direction_service.ENV_FEATURE_MODE: "shadow"}, clear=True):
             self.assertEqual(chapter_direction_service.chapter_planning_vnext_state()["mode"], "shadow")

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 import unittest
 
 
@@ -11,7 +12,7 @@ THEMES = (ROOT / "frontend" / "assets" / "themes" / "themes.css").read_text(enco
 
 
 class ChapterPlannerVNextAccessibilityTests(unittest.TestCase):
-    def test_beat_ordering_has_keyboard_and_touch_controls(self) -> None:
+    def test_legal_beat_ordering_has_keyboard_and_touch_controls(self) -> None:
         for expected in (
             'data-chapter-beat-move="earlier"',
             'data-chapter-beat-move="later"',
@@ -21,10 +22,34 @@ class ChapterPlannerVNextAccessibilityTests(unittest.TestCase):
         ):
             self.assertIn(expected, WORKSPACE)
 
+        self.assertIn("chapter-beat-position", WORKSPACE)
+
     def test_help_and_status_are_not_hover_only(self) -> None:
         self.assertIn('class="chapter-direction-help"', WORKSPACE)
         self.assertIn('role="status"', WORKSPACE)
         self.assertIn('aria-live="polite"', WORKSPACE)
+
+    def test_beat_buttons_explain_their_actions_on_hover_and_keyboard_focus(self) -> None:
+        for expected in (
+            'data-tooltip="Moves this beat earlier',
+            'data-tooltip="Moves this beat later',
+            'data-tooltip="Removes this beat',
+            'data-tooltip="Creates editable suggestions',
+            'data-tooltip="Adds one blank, editable beat',
+        ):
+            self.assertIn(expected, WORKSPACE)
+        self.assertIn('.chapter-beat-action[data-tooltip]', CSS)
+        self.assertIn('.chapter-beat-action[data-tooltip]:focus-visible::after', CSS)
+
+    def test_beat_buttons_do_not_trigger_a_second_native_title_tooltip(self) -> None:
+        beat_buttons = re.findall(
+            r'<button[^>]*class="[^"]*chapter-beat-action[^"]*"[^>]*>',
+            WORKSPACE,
+        )
+        self.assertGreaterEqual(len(beat_buttons), 3)
+        for button in beat_buttons:
+            self.assertIn("data-tooltip=", button)
+            self.assertNotIn(" title=", button)
 
     def test_theme_safe_and_narrow_viewport_styles_exist(self) -> None:
         self.assertIn(".chapter-direction-grid", CSS)
@@ -34,6 +59,9 @@ class ChapterPlannerVNextAccessibilityTests(unittest.TestCase):
         self.assertIn("--sci-fi-panel", THEMES)
         self.assertIn("--mystery-", THEMES)
         self.assertIn("--fantasy-", THEMES)
+        self.assertIn(".chapter-beat-action", CSS)
+        self.assertIn(".chapter-beat-use", CSS)
+        self.assertIn('html[data-theme="sci-fi"] .chapter-beat-action', THEMES)
 
     def test_new_selectors_and_master_checkboxes_are_readable_in_every_theme(self) -> None:
         self.assertIn("#chapter-development-type", CSS)
@@ -45,6 +73,10 @@ class ChapterPlannerVNextAccessibilityTests(unittest.TestCase):
         for theme in ("sci-fi", "mystery", "fantasy"):
             self.assertIn(
                 f'html[data-theme="{theme}"] .chapter-development-card select',
+                THEMES,
+            )
+            self.assertIn(
+                f'html[data-theme="{theme}"] .chapter-location-flow-card select',
                 THEMES,
             )
 

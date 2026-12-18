@@ -45,9 +45,9 @@ class ChapterDirectionContractError(ValueError):
 
 
 def chapter_planning_vnext_state() -> dict[str, Any]:
-    """Return the provider-inert capability state; absent configuration is off."""
+    """Return the promoted capability state; explicit ``off`` remains rollback."""
 
-    requested = str(os.getenv(ENV_FEATURE_MODE, "off") or "off").strip().casefold()
+    requested = str(os.getenv(ENV_FEATURE_MODE, "on") or "on").strip().casefold()
     mode = requested if requested in {"off", "shadow", "on"} else "off"
     return {
         "mode": mode,

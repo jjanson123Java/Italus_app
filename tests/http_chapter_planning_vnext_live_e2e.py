@@ -49,6 +49,7 @@ def main() -> None:
     parser.add_argument("--max-cost-usd", type=Decimal, required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--scenario", default="")
+    parser.add_argument("--replacement-for", default="")
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
 
@@ -62,6 +63,7 @@ def main() -> None:
         "execute_authorized": bool(args.execute),
         "progress": [],
         "scenario": args.scenario or "existing_saved_plan",
+        "replacement_for_generation_id": args.replacement_for or "",
     }
 
     if args.scenario:
@@ -182,10 +184,13 @@ def main() -> None:
     result_box: dict = {}
 
     def execute() -> None:
+        execution_payload = {"book_number": args.book, "chapter_number": args.chapter}
+        if args.replacement_for:
+            execution_payload["replacement_for_generation_id"] = args.replacement_for
         status_code, response = request_json(
             endpoint,
             method="POST",
-            payload={"book_number": args.book, "chapter_number": args.chapter},
+            payload=execution_payload,
             headers={"Idempotency-Key": idempotency_key},
             timeout=1800,
         )

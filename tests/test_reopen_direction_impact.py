@@ -132,6 +132,20 @@ class ReopenDirectionImpactTests(unittest.TestCase):
         self.assertEqual("STALE", result["status"])
         self.assertFalse(result["automatic_refresh_allowed"])
 
+    def test_location_flow_continuity_dependency_is_not_ignored(self) -> None:
+        downstream = plan(continuity_hash="")
+        downstream["location_flow"] = {
+            "mode": "ordered_travel",
+            "source_continuity_sha256": "unrelated",
+        }
+        result = service.assess_downstream_impact(
+            prior_commit={**commit(content="before"), "document_content_hash": "old"},
+            new_commit={**commit(content="after", commit_id="ac_2"), "document_content_hash": "new"},
+            downstream_plan=downstream,
+            downstream_draft=None,
+        )
+        self.assertEqual("STALE", result["status"])
+
     def test_accepted_downstream_chapter_is_never_silently_rewritten(self) -> None:
         result = service.assess_downstream_impact(
             prior_commit=commit(content="before"),

@@ -12,6 +12,9 @@ import os
 from pathlib import Path
 
 from http_chapter2_author_workflow_e2e import request_json, require, verdicts
+from app.services.candidate_local_semantic_validation_service import (
+    RECONCILIATION_POLICY_VERSION,
+)
 
 
 SPEECH_RULE = "chapter.restriction.a76d9acf97a832f5"
@@ -40,7 +43,22 @@ def main() -> None:
     review_url = generation + "/review"
     revalidate_url = review_url + "/revalidate"
     validation_url = generation + "/validation"
-    ledger_url = f"{args.base_url.rstrip('/')}/api/project/{args.project}/book-ledger?number=1&chapter=3"
+    projects_root = Path(os.environ["ITALUS_TEST_PROJECTS_ROOT"])
+    generation_receipt_path = (
+        projects_root
+        / args.project
+        / "usage"
+        / "provider_generation_receipts"
+        / f"{args.generation}.json"
+    )
+    generation_receipt = json.loads(generation_receipt_path.read_text(encoding="utf-8"))
+    book_number = int(generation_receipt.get("book_number") or 0)
+    chapter_number = int(generation_receipt.get("chapter_number") or 0)
+    require(book_number > 0 and chapter_number > 0, "Generation receipt lacked its book/chapter identity")
+    ledger_url = (
+        f"{args.base_url.rstrip('/')}/api/project/{args.project}/book-ledger"
+        f"?number={book_number}&chapter={chapter_number}"
+    )
 
     status, initial = request_json(review_url)
     require(status == 200, f"Initial review failed: HTTP {status}: {initial}")
@@ -104,12 +122,11 @@ def main() -> None:
     require(new_titles.count("Revalidated saved draft") >= 3, f"Ledger missed revalidations: {new_titles}")
 
     receipt_id = (cleaned_result.get("local_semantic_validation") or {}).get("semantic_validation_id")
-    projects_root = Path(os.environ["ITALUS_TEST_PROJECTS_ROOT"])
     receipt_path = projects_root / args.project / "usage" / "semantic_validation_receipts" / f"{receipt_id}.json"
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     require(
         receipt.get("reconciliation_policy_version")
-        == "global-semantic-reconciliation-v141-sibling-contrast-veto",
+        == RECONCILIATION_POLICY_VERSION,
         "The HTTP receipt did not use the v2 subject-binding policy",
     )
     audit = receipt.get("subject_binding_reconciliation") or {}

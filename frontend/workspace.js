@@ -54,6 +54,9 @@
     chapterKnowledgePackError: '',
     chapterPlanDraft: null,
     chapterPlanDirectionsLoading: false,
+    chapterPlanBeatSuggestionsLoading: false,
+    chapterPlanBeatSuggestionsMessage: '',
+    chapterPlanOptionalBeatsOpen: false,
     chapterPlanDirectionsQueried: false,
     chapterPlanAmendLoading: false,
     chapterPlanAmendQueried: false,
@@ -3676,15 +3679,18 @@
 
   function renderChapterPlannerPreservingUi(anchorId = '') {
     const disclosureState = captureChapterPlannerDisclosureState();
+    if (Object.prototype.hasOwnProperty.call(disclosureState, 'chapter-optional-beats-section')) {
+      state.chapterPlanOptionalBeatsOpen = disclosureState['chapter-optional-beats-section'] === true;
+    }
+    if (anchorId === 'chapter-optional-beats-section') {
+      disclosureState['chapter-optional-beats-section'] = true;
+      state.chapterPlanOptionalBeatsOpen = true;
+    }
     const currentAnchor = anchorId ? document.getElementById(anchorId) : null;
     const anchorTop = currentAnchor ? currentAnchor.getBoundingClientRect().top : null;
 
     renderChapterPlanner(state.bootstrap);
-    if (String((state.plannerViewModes || {}).chapter_planner || 'default') === 'default') {
-      restoreChapterPlannerDisclosureState(disclosureState);
-    } else {
-      applyPlannerViewMode('chapter_planner');
-    }
+    restoreChapterPlannerDisclosureState(disclosureState);
 
     if (anchorTop !== null && Number.isFinite(anchorTop)) {
       const nextAnchor = document.getElementById(anchorId);
@@ -3694,6 +3700,107 @@
         if (Math.abs(delta) > 1) window.scrollBy(0, delta);
       }
     }
+  }
+
+  function applyChapterPlannerAuthorOrder() {
+    const orderedIds = [
+      'chapter-selected-section',
+      'chapter-available-canon-section',
+      'chapter-pov-settings-section',
+      'chapter-available-events-section',
+      'chapter-event-sequence-section',
+      'chapter-story-controls-section',
+      'chapter-generation-kickoff-section',
+      'chapter-development-section',
+      'chapter-location-use',
+      'chapter-optional-beats-section',
+      'chapter-related-directions-section',
+      'chapter-find-more-canon-section',
+      'chapter-unsaved-reminder',
+      'chapter-plan-save-actions',
+      'chapter-knowledge-pack-section',
+      'chapter-plan-status',
+      'chapter-plan-help'
+    ];
+    orderedIds.forEach((id) => {
+      const node = document.getElementById(id);
+      if (node && node.parentElement === mainPanel.firstElementChild) {
+        node.parentElement.appendChild(node);
+      }
+    });
+  }
+
+  function captureChapterLocationFlow(current = {}) {
+    const mode = String(document.getElementById('chapter-location-mode')?.value || '').trim();
+    if (!mode) return {};
+    const pathRows = Array.from(mainPanel.querySelectorAll('[data-chapter-location-path]'));
+    if (mode === 'ordered_travel' && pathRows.length) {
+      const paths = pathRows.map((pathRow, pathIndex) => {
+        const pathId = String(pathRow.dataset.chapterLocationPath || `path_${pathIndex + 1}`);
+        const stages = Array.from(pathRow.querySelectorAll('[data-chapter-location-stage]')).map((stageRow, stageIndex) => {
+          const place = String(stageRow.querySelector('[data-chapter-location-stage-place]')?.value || '');
+          const local = place === '__chapter_local__';
+          return {
+            location_ref: local ? '' : place,
+            chapter_local_label: local ? String(stageRow.querySelector('[data-chapter-location-local-label]')?.value || '').trim() : '',
+            parent_location_ref: local ? String(stageRow.querySelector('[data-chapter-location-parent]')?.value || '') : '',
+            role: String(stageRow.querySelector('[data-chapter-location-stage-role]')?.value || ''),
+            ordinal: stageIndex + 1
+          };
+        }).filter((stage) => (stage.location_ref || stage.chapter_local_label) && stage.role);
+        const destinationId = String(pathRow.querySelector('[data-chapter-location-destination]')?.value || '');
+        return {
+          path_id: pathId,
+          traveler_refs: Array.from(pathRow.querySelectorAll('[data-chapter-location-traveler]:checked')).map((node) => String(node.value || '')).filter(Boolean),
+          stages,
+          destination: destinationId ? { location_ref: destinationId, status: 'not_reached' } : { location_ref: '', status: '' }
+        };
+      });
+      return {
+        ...(current.location_flow || {}),
+        mode,
+        author_confirmed: document.getElementById('chapter-location-confirmed')?.checked === true,
+        paths,
+        scene_locations: [],
+        reference_location_ids: Array.from(mainPanel.querySelectorAll('[data-chapter-location-reference]:checked')).map((node) => String(node.value || '')).filter(Boolean),
+        derivation_sources: []
+      };
+    }
+    const roles = Array.from(mainPanel.querySelectorAll('[data-chapter-location-role]'))
+      .map((node) => ({ recordId: String(node.dataset.chapterLocationRole || ''), role: String(node.value || '') }))
+      .filter((item) => item.recordId && item.role);
+    const referenceIds = roles.filter((item) => item.role === 'reference_only').map((item) => item.recordId);
+    const destination = roles.find((item) => item.role === 'destination_not_reached');
+    const stageRoles = new Set(['start_here', 'depart_from', 'travel_through', 'stop_here', 'end_here', 'arrive_here', 'arrive_and_end']);
+    const sceneLocations = roles.filter((item) => item.role === 'scene_location').map((item) => item.recordId);
+    const existing = current.location_flow || {};
+    return {
+      ...existing,
+      mode,
+      author_confirmed: document.getElementById('chapter-location-confirmed')?.checked === true,
+      paths: mode === 'ordered_travel' ? [{
+        path_id: 'main',
+        traveler_refs: [],
+        stages: roles.filter((item) => stageRoles.has(item.role)).map((item, index) => ({
+          location_ref: item.recordId,
+          chapter_local_label: '',
+          parent_location_ref: '',
+          role: item.role,
+          ordinal: index + 1
+        })),
+        destination: destination
+          ? { location_ref: destination.recordId, status: 'not_reached' }
+          : { location_ref: '', status: '' }
+      }] : [],
+      scene_locations: mode === 'separate_scenes' ? sceneLocations : [],
+      reference_location_ids: referenceIds,
+      derivation_sources: [
+        { section: 'Chapter Development', field: 'Starting state', text: String(document.getElementById('chapter-direction-starting-state')?.value || '').trim() },
+        { section: 'Chapter Development', field: 'What must advance', text: String(document.getElementById('chapter-direction-progression')?.value || '').trim() },
+        { section: 'Chapter Development', field: 'Ending condition', text: String(document.getElementById('chapter-direction-ending')?.value || '').trim() },
+        { section: 'Generation Kickoff', field: 'Small starting instruction', text: String(document.getElementById('chapter-plan-kickoff')?.value || '').trim() }
+      ].filter((item) => item.text)
+    };
   }
 
   function captureChapterPlannerDraft() {
@@ -3750,17 +3857,22 @@
       : '';
     const developmentType = String(document.getElementById('chapter-development-type')?.value || current.chapter_development?.selected_type || '');
     const directionConfirmed = document.getElementById('chapter-direction-confirmed')?.checked === true;
+    const priorDraft = state.chapterPlanDraft && state.chapterPlanDraft.key === chapterDraftKey()
+      ? state.chapterPlanDraft
+      : null;
+    const priorBeats = priorDraft?.optional_beats || current.optional_beats || [];
     const optionalBeats = Array.from(mainPanel.querySelectorAll('[data-chapter-beat-row]')).map((row, index) => {
       const beatId = String(row.dataset.chapterBeatRow || '');
+      const useBeat = row.querySelector('[data-chapter-beat-use]')?.checked === true;
       return {
-        ...((current.optional_beats || []).find((beat) => String(beat.beat_id || '') === beatId) || {}),
+        ...(priorBeats.find((beat) => String(beat.beat_id || '') === beatId) || {}),
         beat_id: beatId,
         title: String(row.querySelector('[data-chapter-beat-title]')?.value || '').trim(),
         instruction: String(row.querySelector('[data-chapter-beat-instruction]')?.value || '').trim(),
         origin: String(row.dataset.chapterBeatOrigin || 'author'),
-        approved: row.querySelector('[data-chapter-beat-approved]')?.checked === true,
-        enabled: row.querySelector('[data-chapter-beat-enabled]')?.checked === true,
-        required_in_prose: row.querySelector('[data-chapter-beat-required]')?.checked === true,
+        approved: useBeat,
+        enabled: useBeat,
+        required_in_prose: useBeat,
         ordinal: index + 1
       };
     }).filter((beat) => beat.beat_id && beat.title && beat.instruction);
@@ -3801,6 +3913,7 @@
         chapter_shape: String(document.getElementById('chapter-direction-shape')?.value || existingDirection.chapter_shape || ''),
         author_confirmed: directionConfirmed
       },
+      location_flow: captureChapterLocationFlow(current),
       optional_beats: optionalBeats,
       include_approved_beats: optionalBeats.length > 0
         && document.getElementById('chapter-beats-enabled')?.checked === true,
@@ -3814,6 +3927,59 @@
         narrative_weight: String(document.getElementById('story-control-weight')?.value || '')
       }
     };
+  }
+
+  function updateChapterLocationFlow(mutator) {
+    captureChapterPlannerDraft();
+    const draft = state.chapterPlanDraft || {};
+    const flow = JSON.parse(JSON.stringify(draft.location_flow || {}));
+    mutator(flow);
+    draft.location_flow = flow;
+    state.chapterPlanDraft = draft;
+    state.chapterPlanDraftDirty = true;
+    state.chapterPlannerDraftVersion = Number(state.chapterPlannerDraftVersion || 0) + 1;
+    state.chapterPlanSavedNotice = '';
+    renderChapterPlannerPreservingUi('chapter-location-use');
+  }
+
+  function addChapterLocationPath() {
+    updateChapterLocationFlow((flow) => {
+      flow.mode = 'ordered_travel';
+      flow.author_confirmed = false;
+      flow.paths = Array.isArray(flow.paths) ? flow.paths : [];
+      flow.paths.push({
+        path_id: `path_${Date.now()}_${flow.paths.length + 1}`,
+        traveler_refs: [],
+        stages: [],
+        destination: { location_ref: '', status: '' }
+      });
+    });
+  }
+
+  function addChapterLocationStage(pathId) {
+    updateChapterLocationFlow((flow) => {
+      const path = (flow.paths || []).find((item) => String(item.path_id || '') === String(pathId || ''));
+      if (!path) return;
+      path.stages = Array.isArray(path.stages) ? path.stages : [];
+      path.stages.push({ location_ref: '', chapter_local_label: '', parent_location_ref: '', role: 'travel_through', ordinal: path.stages.length + 1 });
+      flow.author_confirmed = false;
+    });
+  }
+
+  function removeChapterLocationStage(pathId, index) {
+    updateChapterLocationFlow((flow) => {
+      const path = (flow.paths || []).find((item) => String(item.path_id || '') === String(pathId || ''));
+      if (!path) return;
+      path.stages = (path.stages || []).filter((_, stageIndex) => stageIndex !== Number(index));
+      flow.author_confirmed = false;
+    });
+  }
+
+  function removeChapterLocationPath(pathId) {
+    updateChapterLocationFlow((flow) => {
+      flow.paths = (flow.paths || []).filter((item) => String(item.path_id || '') !== String(pathId || ''));
+      flow.author_confirmed = false;
+    });
   }
 
   function chapterForRender(savedChapter) {
@@ -3834,6 +4000,7 @@
       restrictions: draft.restrictions || savedChapter.restrictions || [],
       chapter_development: draft.chapter_development || savedChapter.chapter_development || {},
       chapter_direction: draft.chapter_direction || savedChapter.chapter_direction || {},
+      location_flow: draft.location_flow || savedChapter.location_flow || {},
       optional_beats: draft.optional_beats || savedChapter.optional_beats || [],
       include_approved_beats: Object.prototype.hasOwnProperty.call(draft, 'include_approved_beats')
         ? draft.include_approved_beats === true
@@ -3845,6 +4012,8 @@
   function clearChapterPlannerDraft() {
     state.chapterPlanDraft = null;
     state.chapterPlanDraftDirty = false;
+    state.chapterPlanBeatSuggestionsMessage = '';
+    state.chapterPlanOptionalBeatsOpen = false;
   }
 
   function markChapterPlannerDraftDirty() {
@@ -3854,6 +4023,26 @@
     state.chapterPlanSavedNotice = '';
     const reminder = document.getElementById('chapter-unsaved-reminder');
     if (reminder) reminder.hidden = false;
+  }
+
+  function chapterBeatCanMove(beats, index, delta) {
+    const target = Number(index) + Number(delta || 0);
+    if (index < 0 || target < 0 || target >= beats.length) return false;
+    const moving = beats[index] || {};
+    const targetBeat = beats[target] || {};
+    if (moving.pinned === true || targetBeat.pinned === true) return false;
+    if (String(moving.parent_direction_item_id || '') !== String(targetBeat.parent_direction_item_id || '')) return false;
+    const reordered = [...beats];
+    reordered.splice(index, 1);
+    reordered.splice(target, 0, moving);
+    return reordered.every((beat, position) =>
+      (beat.dependencies || []).every((dependencyId) => {
+        const dependencyPosition = reordered.findIndex(
+          (candidate) => String(candidate.beat_id || '') === String(dependencyId || '')
+        );
+        return dependencyPosition < 0 || dependencyPosition < position;
+      })
+    );
   }
 
   function moveChapterBeat(beatId, delta) {
@@ -3883,14 +4072,7 @@
     const reordered = [...beats];
     reordered.splice(index, 1);
     reordered.splice(target, 0, moving);
-    const dependencyOrderIsValid = reordered.every((beat, position) =>
-      (beat.dependencies || []).every((dependencyId) => {
-        const dependencyPosition = reordered.findIndex(
-          (candidate) => String(candidate.beat_id || '') === String(dependencyId || '')
-        );
-        return dependencyPosition < 0 || dependencyPosition < position;
-      })
-    );
+    const dependencyOrderIsValid = chapterBeatCanMove(beats, index, delta);
     if (!dependencyOrderIsValid) {
       setLog('This beat depends on another beat that must remain earlier. The order was not changed.');
       return;
@@ -3924,7 +4106,102 @@
     draft.optional_beats = beats;
     state.chapterPlanDraft = draft;
     state.chapterPlanDraftDirty = true;
+    state.chapterPlanOptionalBeatsOpen = true;
+    state.chapterPlanBeatSuggestionsMessage = 'A new editable beat was added to this unsaved Chapter Plan. Complete it, choose Use this beat if wanted, then save the Chapter Plan once.';
     renderChapterPlannerPreservingUi('chapter-optional-beats-section');
+  }
+
+  function removeChapterBeat(beatId) {
+    captureChapterPlannerDraft();
+    const draft = state.chapterPlanDraft || {};
+    const beats = [...(draft.optional_beats || [])];
+    const removing = beats.find((beat) => String(beat.beat_id || '') === String(beatId || ''));
+    if (!removing) return;
+    draft.optional_beats = beats
+      .filter((beat) => String(beat.beat_id || '') !== String(beatId || ''))
+      .map((beat, index) => ({
+        ...beat,
+        dependencies: (beat.dependencies || []).filter(
+          (dependencyId) => String(dependencyId || '') !== String(beatId || '')
+        ),
+        ordinal: index + 1
+      }));
+    if (draft.optional_beats.length === 0) {
+      draft.include_approved_beats = false;
+    }
+    state.chapterPlanDraft = draft;
+    state.chapterPlanDraftDirty = true;
+    state.chapterPlanOptionalBeatsOpen = true;
+    state.chapterPlanBeatSuggestionsMessage = 'Suggestion removed from this unsaved Chapter Plan. Save the Chapter Plan once when you finish reviewing the remaining beats.';
+    renderChapterPlannerPreservingUi('chapter-optional-beats-section');
+    setLog('Suggestion removed from this unsaved Chapter Plan. Save the Chapter Plan when your beat choices are complete.');
+  }
+
+  async function suggestChapterBeats() {
+    if (!projectId || state.chapterPlanBeatSuggestionsLoading || state.bootstrap.read_only === true) return;
+    const requestedDraftKey = chapterDraftKey();
+    captureChapterPlannerDraft();
+    if (state.chapterPlanDraftDirty === true) {
+      setLog('Save the confirmed Chapter Direction before asking Italus to suggest optional beats.');
+      return;
+    }
+    const savedDraft = state.chapterPlanDraft;
+    state.chapterPlanBeatSuggestionsLoading = true;
+    state.chapterPlanOptionalBeatsOpen = true;
+    state.chapterPlanBeatSuggestionsMessage = 'Building optional beats from the saved Chapter Direction…';
+    renderChapterPlannerPreservingUi('chapter-optional-beats-section');
+    try {
+      const response = await apiFetch(
+        `/api/project/${encodeURIComponent(projectId)}/chapter-plan/${state.chapterPlanBookNumber}/${state.chapterPlanChapterNumber}`
+      );
+      const candidates = ((response.chapter || {}).chapter_planning_vnext || {}).suggested_beats
+        || (response.chapter_planning_vnext || {}).suggested_beats
+        || [];
+      if (chapterDraftKey() !== requestedDraftKey) return;
+      const draft = state.chapterPlanDraft?.key === requestedDraftKey
+        ? state.chapterPlanDraft
+        : savedDraft;
+      const beats = [...(draft.optional_beats || [])];
+      const existingIds = new Set(beats.map((beat) => String(beat.beat_id || '')));
+      const additions = candidates.filter((beat) => !existingIds.has(String(beat.beat_id || '')));
+      additions.forEach((beat) => beats.push({ ...beat, approved: false, enabled: false }));
+      beats.forEach((beat, index) => { beat.ordinal = index + 1; });
+      draft.optional_beats = beats;
+      state.chapterPlanDraft = draft;
+      if (additions.length > 0) {
+        state.chapterPlanDraftDirty = true;
+        state.chapterPlanBeatSuggestionsMessage = `Italus added ${additions.length} editable suggestions to this unsaved Chapter Plan. Choose Use this beat for the ones you want, remove the others, then save the Chapter Plan once.`;
+        setLog(`Italus added ${additions.length} optional beat suggestions to the unsaved plan. Review your choices, then save once.`);
+      } else {
+        state.chapterPlanBeatSuggestionsMessage = candidates.length
+          ? 'All current suggestions are already listed below.'
+          : 'No suggestions were returned. The saved direction remains valid; add an optional beat manually only if the chapter needs more scene direction.';
+        setLog(candidates.length
+          ? 'All current beat suggestions are already listed.'
+          : 'No beats could be suggested from the saved Chapter Direction. Add more detail to What must advance or Ending condition, then save the plan.');
+      }
+    } catch (error) {
+      state.chapterPlanBeatSuggestionsMessage = `Suggestions could not be loaded: ${error.message}`;
+      setLog(`Optional beat suggestions could not be loaded: ${error.message}`);
+    } finally {
+      state.chapterPlanBeatSuggestionsLoading = false;
+      renderChapterPlannerPreservingUi('chapter-optional-beats-section');
+    }
+  }
+
+  function updateChapterDirectionNextStep() {
+    const status = document.getElementById('chapter-direction-status');
+    const confirmed = document.getElementById('chapter-direction-confirmed')?.checked === true;
+    const suggestButton = document.getElementById('chapter-beat-suggest');
+    if (status) {
+      status.textContent = confirmed
+        ? 'Direction confirmed in this draft. Save Chapter Plan, then open Optional Chapter Beats and choose Suggest Optional Beats.'
+        : 'Choose and confirm the chapter direction before enabling required beats.';
+    }
+    if (suggestButton && confirmed) {
+      suggestButton.disabled = true;
+      suggestButton.title = 'Save the confirmed Chapter Direction before asking Italus to suggest optional beats.';
+    }
   }
 
   function recoverChapterPlannerFromPreviousPack() {
@@ -4225,11 +4502,68 @@
     const chapterDirection = chapter.chapter_direction || {};
     const chapterBeats = chapter.optional_beats || [];
     const beatMasterDisabled = chapterBeats.length === 0;
-    const vnext = response.chapter_planning_vnext || {};
+    const vnext = chapter.chapter_planning_vnext || response.chapter_planning_vnext || {};
     const directionRecommendation = chapterDirection.recommendation || vnext.recommendation || {};
     const selectedDevelopmentType = String(chapterDevelopment.selected_type || chapterDirection.development_type || '');
     const directionConfirmed = chapterDirection.author_confirmed === true || chapterDevelopment.author_confirmed === true;
     const directionStatus = String((vnext.direction_validation || {}).status || '');
+    const savedLocationFlow = chapter.location_flow || {};
+    const derivedLocationFlow = vnext.location_flow || {};
+    const planConsistency = vnext.plan_consistency || { status: 'PASS', cards: [] };
+    const locationMode = String(savedLocationFlow.mode || '');
+    const selectedLocationItems = allCatalogItems.filter((item) =>
+      selectedIds.has(String(item.record_id || ''))
+      && (String(item.record_type || '').toLowerCase() === 'location'
+        || String(item.record_group_id || '').toLowerCase() === 'locations')
+    );
+    const locationRoleById = {};
+    (savedLocationFlow.reference_location_ids || []).forEach((id) => { locationRoleById[String(id)] = 'reference_only'; });
+    (savedLocationFlow.scene_locations || []).forEach((id) => { locationRoleById[String(id)] = 'scene_location'; });
+    (savedLocationFlow.paths || []).forEach((path) => {
+      (path.stages || []).forEach((stage) => { if (stage.location_ref) locationRoleById[String(stage.location_ref)] = String(stage.role || ''); });
+      const destination = path.destination || {};
+      if (destination.location_ref && destination.status === 'not_reached') locationRoleById[String(destination.location_ref)] = 'destination_not_reached';
+    });
+    const locationRoleOptions = locationMode === 'separate_scenes'
+      ? [['', 'Choose how this location is used'], ['scene_location', 'Appears in a separate on-page scene'], ['reference_only', 'Reference only—not visited']]
+      : [['', 'Choose how this location is used'], ['start_here', 'Start here'], ['depart_from', 'Depart from'], ['travel_through', 'Travel through'], ['stop_here', 'Stop here'], ['arrive_here', 'Arrive here'], ['end_here', 'End here'], ['arrive_and_end', 'Arrive and end here'], ['destination_not_reached', 'Planned destination—not reached'], ['reference_only', 'Reference only—not visited']];
+    const locationFlowRows = selectedLocationItems.map((item) => {
+      const recordId = String(item.record_id || '');
+      return `<label class="chapter-location-use-row"><span>${escapeHtml(item.label || recordId)}</span><select data-chapter-location-role="${escapeHtml(recordId)}" ${readOnly || loading || !locationMode ? 'disabled' : ''}>${locationRoleOptions.map(([value, label]) => `<option value="${value}" ${locationRoleById[recordId] === value ? 'selected' : ''}>${escapeHtml(label)}</option>`).join('')}</select></label>`;
+    }).join('');
+    const selectedParticipantItems = allCatalogItems.filter((item) =>
+      selectedIds.has(String(item.record_id || ''))
+      && (String(item.record_type || '').toLowerCase() === 'character'
+        || String(item.record_group_id || '').toLowerCase() === 'characters')
+    );
+    const orderedLocationPathRows = (savedLocationFlow.paths || []).map((path, pathIndex) => {
+      const pathId = String(path.path_id || `path_${pathIndex + 1}`);
+      const travelerIds = new Set((path.traveler_refs || []).map((value) => String(value || '')));
+      const stages = (path.stages || []).map((stage, stageIndex) => {
+        const isLocal = !String(stage.location_ref || '') && Boolean(String(stage.chapter_local_label || ''));
+        const placeValue = isLocal ? '__chapter_local__' : String(stage.location_ref || '');
+        return `<div class="chapter-location-stage" data-chapter-location-stage="${stageIndex}">
+          <label>Stage ${stageIndex + 1}<select data-chapter-location-stage-place ${readOnly || loading ? 'disabled' : ''}>
+            <option value="">Choose a selected location</option>
+            ${selectedLocationItems.map((item) => `<option value="${escapeHtml(item.record_id || '')}" ${placeValue === String(item.record_id || '') ? 'selected' : ''}>${escapeHtml(item.label || item.record_id || '')}</option>`).join('')}
+            <option value="__chapter_local__" ${isLocal ? 'selected' : ''}>Chapter-local stop or sublocation</option>
+          </select></label>
+          <label>Use<select data-chapter-location-stage-role ${readOnly || loading ? 'disabled' : ''}>${[['start_here', 'Start here'], ['depart_from', 'Depart from'], ['travel_through', 'Travel through'], ['stop_here', 'Stop here'], ['arrive_here', 'Arrive here'], ['end_here', 'End here'], ['arrive_and_end', 'Arrive and end here']].map(([value, label]) => `<option value="${value}" ${String(stage.role || '') === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+          <label class="chapter-location-local-field" ${isLocal ? '' : 'hidden'}>Local setting name<input data-chapter-location-local-label value="${escapeHtml(stage.chapter_local_label || '')}" placeholder="Example: roadside village" ${readOnly || loading ? 'disabled' : ''}></label>
+          <label class="chapter-location-local-field" ${isLocal ? '' : 'hidden'}>Parent selected location<select data-chapter-location-parent ${readOnly || loading ? 'disabled' : ''}><option value="">Choose parent</option>${selectedLocationItems.map((item) => `<option value="${escapeHtml(item.record_id || '')}" ${String(stage.parent_location_ref || '') === String(item.record_id || '') ? 'selected' : ''}>${escapeHtml(item.label || item.record_id || '')}</option>`).join('')}</select></label>
+          <button type="button" class="secondary-action compact-action" data-chapter-location-stage-remove data-path-id="${escapeHtml(pathId)}" data-stage-index="${stageIndex}" ${readOnly || loading ? 'disabled' : ''}>Remove Stage</button>
+        </div>`;
+      }).join('');
+      const destinationId = String((path.destination || {}).status || '') === 'not_reached' ? String((path.destination || {}).location_ref || '') : '';
+      return `<article class="chapter-location-path" data-chapter-location-path="${escapeHtml(pathId)}">
+        <div class="chapter-location-path-heading"><strong>Movement path ${pathIndex + 1}</strong><button type="button" class="secondary-action compact-action" data-chapter-location-path-remove data-path-id="${escapeHtml(pathId)}" ${readOnly || loading ? 'disabled' : ''}>Remove Path</button></div>
+        <fieldset><legend>Travelling characters</legend><div class="chapter-location-travelers">${selectedParticipantItems.map((item) => `<label><input type="checkbox" data-chapter-location-traveler value="${escapeHtml(item.record_id || '')}" ${travelerIds.has(String(item.record_id || '')) ? 'checked' : ''} ${readOnly || loading ? 'disabled' : ''}> ${escapeHtml(item.label || item.record_id || '')}</label>`).join('') || '<span class="placeholder">No selected characters.</span>'}</div></fieldset>
+        <div class="chapter-location-stage-list">${stages || '<div class="workspace-disabled-note">No stages yet. Add the on-page locations in narrative order.</div>'}</div>
+        <div class="chapter-location-path-actions"><button type="button" class="secondary-action compact-action" data-chapter-location-stage-add data-path-id="${escapeHtml(pathId)}" ${readOnly || loading ? 'disabled' : ''}>Add Movement Stage</button></div>
+        <label>Planned destination not reached (optional)<select data-chapter-location-destination ${readOnly || loading ? 'disabled' : ''}><option value="">None</option>${selectedLocationItems.map((item) => `<option value="${escapeHtml(item.record_id || '')}" ${destinationId === String(item.record_id || '') ? 'selected' : ''}>${escapeHtml(item.label || item.record_id || '')}</option>`).join('')}</select></label>
+      </article>`;
+    }).join('');
+    const consistencyCards = (planConsistency.cards || []).map((card) => `<article class="chapter-consistency-card is-${escapeHtml(String(planConsistency.status || 'review').toLowerCase())}"><strong>${escapeHtml(card.section || 'Planning conflict')}</strong><p>${escapeHtml(card.message || '')}</p><p><strong>What to do:</strong> ${escapeHtml(card.author_action || '')}</p><div class="chapter-consistency-actions">${(card.navigation_targets || []).map((target) => `<button type="button" class="secondary-action compact-action" data-chapter-consistency-target="${escapeHtml(target)}">Go to ${escapeHtml(target === 'chapter-direction-ending' ? 'Ending condition' : target === 'chapter-generation-kickoff-section' ? 'Generation Kickoff' : target === 'chapter-development-section' ? 'Chapter Development' : 'Location Flow')}</button>`).join('')}</div></article>`).join('');
     const developmentDefinitions = [
       ['introduce', 'Introduce — begin a development'],
       ['continue', 'Continue — carry an active development forward'],
@@ -4243,17 +4577,21 @@
       const beatId = String(beat.beat_id || `beat-${index + 1}`);
       const stale = String(beat.source_plan_sha256 || '') && String(beat.source_plan_sha256 || '') !== String(chapterDirection.source_plan_sha256 || '');
       const conflict = (beat.preflight || {}).status === 'FAIL';
+      const canMoveEarlier = chapterBeatCanMove(chapterBeats, index, -1);
+      const canMoveLater = chapterBeatCanMove(chapterBeats, index, 1);
+      const orderControls = canMoveEarlier || canMoveLater
+        ? `<div class="chapter-beat-order" aria-label="Beat order controls">
+            ${canMoveEarlier ? `<button type="button" class="secondary-action compact-action chapter-beat-action" data-chapter-beat-move="earlier" data-beat-id="${escapeHtml(beatId)}" aria-label="Move beat earlier" data-tooltip="Moves this beat earlier within its current Chapter Development group. Canon-authority boundaries and dependencies remain fixed." ${readOnly || loading ? 'disabled' : ''}>Earlier</button>` : ''}
+            ${canMoveLater ? `<button type="button" class="secondary-action compact-action chapter-beat-action" data-chapter-beat-move="later" data-beat-id="${escapeHtml(beatId)}" aria-label="Move beat later" data-tooltip="Moves this beat later within its current Chapter Development group. Canon-authority boundaries and dependencies remain fixed." ${readOnly || loading ? 'disabled' : ''}>Later</button>` : ''}
+          </div>`
+        : `<div class="chapter-beat-position" title="This order is fixed by the Chapter Plan authority.">Beat ${index + 1} of ${chapterBeats.length}</div>`;
       return `<article class="chapter-beat-row ${stale ? 'is-stale' : ''} ${conflict ? 'is-conflict' : ''}" data-chapter-beat-row="${escapeHtml(beatId)}" data-chapter-beat-origin="${escapeHtml(beat.origin || 'author')}">
-        <div class="chapter-beat-order" aria-label="Beat order controls">
-          <button type="button" class="secondary-action compact-action" data-chapter-beat-move="earlier" data-beat-id="${escapeHtml(beatId)}" aria-label="Move beat earlier" ${readOnly || loading || index === 0 ? 'disabled' : ''}>Earlier</button>
-          <button type="button" class="secondary-action compact-action" data-chapter-beat-move="later" data-beat-id="${escapeHtml(beatId)}" aria-label="Move beat later" ${readOnly || loading || index === chapterBeats.length - 1 ? 'disabled' : ''}>Later</button>
-        </div>
+        ${orderControls}
         <label>Beat title<input data-chapter-beat-title maxlength="160" value="${escapeHtml(beat.title || '')}" ${readOnly || loading ? 'disabled' : ''}></label>
         <label>What should happen?<textarea data-chapter-beat-instruction ${readOnly || loading ? 'disabled' : ''}>${escapeHtml(beat.instruction || '')}</textarea></label>
         <div class="chapter-beat-options">
-          <label><input type="checkbox" data-chapter-beat-enabled ${beat.enabled === true ? 'checked' : ''} ${readOnly || loading ? 'disabled' : ''}> Include this beat</label>
-          <label><input type="checkbox" data-chapter-beat-approved ${beat.approved === true ? 'checked' : ''} ${readOnly || loading ? 'disabled' : ''}> I approve this beat</label>
-          <label><input type="checkbox" data-chapter-beat-required ${beat.required_in_prose === true ? 'checked' : ''} ${readOnly || loading ? 'disabled' : ''}> Require it in prose</label>
+          <label class="chapter-beat-use"><input type="checkbox" data-chapter-beat-use ${beat.enabled === true ? 'checked' : ''} ${readOnly || loading ? 'disabled' : ''}> <span><strong>Use this beat</strong><small>Approves it, includes it in Chapter Knowledge, and requires it in the prose.</small></span></label>
+          <button type="button" class="secondary-action compact-action chapter-beat-action" data-chapter-beat-remove data-beat-id="${escapeHtml(beatId)}" data-tooltip="Removes this beat from the unsaved Chapter Plan draft. Save the Chapter Plan once after all beat choices are complete." ${readOnly || loading ? 'disabled' : ''}>Remove Beat</button>
         </div>
         ${stale ? '<p class="workspace-warning-note">This direction changed after the chapter was prepared. Review this beat before using it.</p>' : ''}
         ${conflict ? '<p class="workspace-error-note">This beat conflicts with current chapter authority. Edit or disable it before preparing Chapter Knowledge.</p>' : ''}
@@ -4686,7 +5024,7 @@
 
         <details id="chapter-selected-section" class="chapter-planner-card planner-selected-summary" open>
           <summary>
-            <strong>Selected for This Chapter</strong>
+            <strong>Chapter Selection Summary</strong>
             <span id="chapter-selected-summary-count">${number(selectedIds.size)} Canon · ${number(assignedEventIds.size)} sequenced events</span>
           </summary>
           <div class="chapter-batch-toolbar">
@@ -4775,7 +5113,7 @@
           <summary>
             <strong>Chapter Event Sequence</strong>
           </summary>
-          <p class="placeholder">This is the event order Italus will use when preparing Chapter Knowledge. Use Earlier/Later to arrange the chapter’s narrative beats.</p>
+          <p class="placeholder">This is the Canon event order Italus will use when preparing Chapter Knowledge. Use Earlier/Later to arrange selected Canon events. Canon Event Sequence orders selected Canon events; it does not define travel or replace Chapter Development and Location Flow.</p>
           <div class="chapter-batch-toolbar">
             <button type="button" class="secondary-action compact-action" data-chapter-event-batch-action="return_selected" title="Returns the checked events from this chapter only. They remain available to later chapters and books. Save the Chapter Plan to keep the change." ${readOnly || loading ? 'disabled' : ''}>Return Selected</button>
           </div>
@@ -4808,24 +5146,61 @@
             </select></label>
           </div>
           <label class="chapter-direction-confirmation"><input type="checkbox" id="chapter-direction-confirmed" ${directionConfirmed ? 'checked' : ''} ${readOnly || loading ? 'disabled' : ''}> I confirm this is the intended direction for the chapter.</label>
-          <div class="chapter-direction-status" role="status" aria-live="polite">
-            ${directionStatus === 'STALE' ? 'This direction changed after the chapter was prepared. Review and save it again.' : directionConfirmed ? 'Chapter Direction is author-confirmed.' : 'Choose and confirm the chapter direction before enabling required beats.'}
+          <div id="chapter-direction-status" class="chapter-direction-status" role="status" aria-live="polite">
+            ${directionStatus === 'STALE'
+              ? 'This direction changed after the chapter was prepared. Review and save it again.'
+              : directionConfirmed
+                ? (state.chapterPlanDraftDirty
+                  ? 'Direction confirmed in this draft. Save Chapter Plan, then open Optional Chapter Beats and choose Suggest Optional Beats.'
+                  : 'Chapter Direction is saved and confirmed. Open Optional Chapter Beats and choose Suggest Optional Beats.')
+                : 'Choose and confirm the chapter direction before enabling required beats.'}
           </div>
         </details>
 
-        <details id="chapter-optional-beats-section" class="chapter-planner-card chapter-optional-beats-card">
+        <details id="chapter-location-use" class="chapter-planner-card chapter-location-flow-card" open>
+          <summary><strong>Chapter Plan Consistency Check</strong> — ${escapeHtml(labelFor(planConsistency.status || derivedLocationFlow.status || 'Pass'))}</summary>
+          <p class="chapter-direction-help">
+            Italus checks Chapter Development, Generation Kickoff, selected Canon, Story Controls, restrictions, and location use before Chapter Knowledge is prepared.
+            Canon Event Sequence orders selected Canon events; it does not define travel.
+          </p>
+          ${consistencyCards || `<div class="workspace-success-note"><strong>No planning conflicts found.</strong> ${escapeHtml(derivedLocationFlow.explanation || 'The current Chapter Plan authorities agree.')}</div>`}
+          ${selectedLocationItems.length > 1 ? `
+            <div class="chapter-location-flow-editor">
+              <label class="chapter-planner-field">How are the selected locations used?
+                <select id="chapter-location-mode" ${readOnly || loading ? 'disabled' : ''}>
+                  <option value="" ${!locationMode ? 'selected' : ''}>More information needed</option>
+                  <option value="ordered_travel" ${locationMode === 'ordered_travel' ? 'selected' : ''}>One ordered journey or movement path</option>
+                  <option value="separate_scenes" ${locationMode === 'separate_scenes' ? 'selected' : ''}>Separate scenes—do not infer travel order</option>
+                </select>
+              </label>
+              ${locationMode === 'ordered_travel' ? `
+                <div class="chapter-location-path-list">${orderedLocationPathRows || '<div class="workspace-disabled-note">No movement paths added yet.</div>'}</div>
+                <div class="chapter-planner-actions"><button type="button" class="secondary-action compact-action" data-chapter-location-path-add ${readOnly || loading ? 'disabled' : ''}>Add Traveller Path</button></div>
+                <fieldset><legend>Reference-only locations (optional)</legend><div class="chapter-location-travelers">${selectedLocationItems.map((item) => `<label><input type="checkbox" data-chapter-location-reference value="${escapeHtml(item.record_id || '')}" ${(savedLocationFlow.reference_location_ids || []).map(String).includes(String(item.record_id || '')) ? 'checked' : ''} ${readOnly || loading ? 'disabled' : ''}> ${escapeHtml(item.label || item.record_id || '')}</label>`).join('')}</div></fieldset>
+              ` : `<div class="chapter-location-use-list">${locationFlowRows}</div>`}
+              <label class="chapter-location-confirmation"><input type="checkbox" id="chapter-location-confirmed" ${savedLocationFlow.author_confirmed === true ? 'checked' : ''} ${readOnly || loading || !locationMode ? 'disabled' : ''}> I confirm this is how locations are used in this chapter.</label>
+              <div class="workspace-disabled-note">Save Chapter Plan, then update Chapter Knowledge. A destination marked “not reached” may be mentioned but is not required to appear on page.</div>
+            </div>` : '<div class="workspace-disabled-note">The selected location authority does not require an additional Location Flow.</div>'}
+        </details>
+
+        <details id="chapter-optional-beats-section" class="chapter-planner-card chapter-optional-beats-card" ${state.chapterPlanOptionalBeatsOpen ? 'open' : ''}>
           <summary><strong>Optional Chapter Beats</strong> — ${chapterBeats.length ? number(chapterBeats.length) : 'No beats added'}</summary>
           <p class="chapter-direction-help">Detailed beats are optional and remain off until you enable them. They divide the confirmed direction into smaller actions; they do not replace Canon, events, Story Controls, POV, kickoff, objective, or restrictions.</p>
-          <label class="chapter-beats-master"><input type="checkbox" id="chapter-beats-enabled" ${chapterBeats.length > 0 && chapter.include_approved_beats === true ? 'checked' : ''} ${readOnly || loading || beatMasterDisabled ? 'disabled' : ''}><span>Enable approved beats for this chapter</span></label>
+          <label class="chapter-beats-master"><input type="checkbox" id="chapter-beats-enabled" ${chapterBeats.length > 0 && chapter.include_approved_beats === true ? 'checked' : ''} ${readOnly || loading || beatMasterDisabled ? 'disabled' : ''}><span>Use selected beats for this chapter</span></label>
           <div class="chapter-beat-list">${beatRows || '<div class="workspace-disabled-note">No optional beats added. This is valid. Add a beat before enabling beat guidance, and only when extra scene direction would help.</div>'}</div>
-          <div class="chapter-planner-actions"><button type="button" id="chapter-beat-add" class="secondary-action" ${readOnly || loading ? 'disabled' : ''}>Add Optional Beat</button></div>
+          <div class="chapter-planner-actions">
+            <button type="button" id="chapter-beat-suggest" class="secondary-action chapter-beat-action" data-tooltip="Creates editable suggestions only from the saved, confirmed Chapter Direction. Suggestions remain off until you choose Use this beat and enable selected beats for the chapter." ${readOnly || loading || !directionConfirmed || state.chapterPlanDraftDirty || state.chapterPlanBeatSuggestionsLoading ? 'disabled' : ''}>${state.chapterPlanBeatSuggestionsLoading ? 'Suggesting…' : 'Suggest Optional Beats'}</button>
+            <button type="button" id="chapter-beat-add" class="secondary-action chapter-beat-action" data-tooltip="Adds one blank, editable beat to the unsaved Chapter Plan. It remains unused until you choose Use this beat." ${readOnly || loading ? 'disabled' : ''}>Add Optional Beat</button>
+          </div>
+          ${state.chapterPlanBeatSuggestionsMessage ? `<div class="chapter-direction-status" role="status" aria-live="polite">${escapeHtml(state.chapterPlanBeatSuggestionsMessage)}</div>` : ''}
         </details>
 
         <details id="chapter-related-directions-section" class="chapter-planner-card">
-          <summary><strong>Related Events / Possible Next Directions</strong></summary>
+          <summary><strong>Related Canon Events / Possible Next Directions</strong></summary>
           <p class="placeholder">
             Use this when you want help spotting Canon-supported events that could logically follow,
-            react to, or connect with an event anchor. You do not need to add an event to this chapter first:
+            react to, or connect with an event anchor. This does not set Chapter Development or create Optional Chapter Beats.
+            You do not need to add an event to this chapter first:
             choose a <strong>Related-event anchor</strong> at the top of Chapter Planner, or leave that selector
             blank to use events already sequenced in this chapter. If neither exists, Italus has no event anchor
             to evaluate. Suggestions are optional; you decide whether any belong in this chapter.
@@ -5171,7 +5546,7 @@
           </div>
         </details>
 
-        <div class="chapter-planner-status">
+        <div id="chapter-plan-status" class="chapter-planner-status">
           ${(chapter.validation || {}).valid === false
             ? `<strong>Reconciliation required.</strong><ul>${issues}</ul>`
             : (chapter.freshness || {}).fresh === false
@@ -5179,19 +5554,21 @@
               : 'Chapter Plan is current and ready for the next planning step.'}
         </div>
 
-        <div class="chapter-planner-actions">
+        <div id="chapter-plan-save-actions" class="chapter-planner-actions">
           <button type="button" id="chapter-plan-save"
             title="Saves this chapter’s current Canon selections, event order, POV, instructions, restrictions, and Story Control choices. It does not prepare Chapter Knowledge or generate prose."
             ${readOnly || loading ? 'disabled' : ''}>${state.chapterPlanSaving ? 'Saving…' : 'Save Chapter Plan'}</button>
           ${state.chapterPlanSavedNotice ? `<span class="chapter-save-confirmation">✓ ${escapeHtml(state.chapterPlanSavedNotice)}</span>` : ''}
         </div>
 
-        <div class="workspace-disabled-note">
+        <div id="chapter-plan-help" class="workspace-disabled-note">
           Chapter planning controls what this chapter must use and accomplish. Preparing Chapter Knowledge
           readies the saved plan for later writing. It does not generate prose or mark story events as accepted continuity.
         </div>
       </div>
     `;
+
+    applyChapterPlannerAuthorOrder();
 
     const disclosureDefaultKey = chapterDraftKey();
     if (state.chapterEventSequenceDefaultAppliedKey !== disclosureDefaultKey) {
@@ -5260,10 +5637,15 @@
       void loadPossibleNextDirections();
     });
     document.getElementById('chapter-beat-add')?.addEventListener('click', () => addChapterBeat());
+    document.getElementById('chapter-beat-suggest')?.addEventListener('click', () => void suggestChapterBeats());
+    document.getElementById('chapter-optional-beats-section')?.addEventListener('toggle', (event) => {
+      state.chapterPlanOptionalBeatsOpen = event.currentTarget.open === true;
+    });
+    document.getElementById('chapter-direction-confirmed')?.addEventListener('change', updateChapterDirectionNextStep);
     document.getElementById('chapter-beats-enabled')?.addEventListener('change', (event) => {
       const enabled = event.target.checked === true;
       markChapterPlannerDraftDirty();
-      setLog(enabled ? 'Approved beats can now be included after you review them.' : 'Optional beats are disabled; existing beat drafts remain saved for later review.');
+      setLog(enabled ? 'Selected beats will be included in Chapter Knowledge after you save the Chapter Plan.' : 'Optional beats are disabled; existing beat drafts remain saved for later review.');
     });
     mainPanel.querySelectorAll('[data-chapter-beat-move]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -5272,6 +5654,9 @@
           button.dataset.chapterBeatMove === 'earlier' ? -1 : 1
         );
       });
+    });
+    mainPanel.querySelectorAll('[data-chapter-beat-remove]').forEach((button) => {
+      button.addEventListener('click', () => removeChapterBeat(button.dataset.beatId));
     });
     document.getElementById('chapter-plan-amend-load')?.addEventListener('click', () => {
       const input = document.getElementById('chapter-plan-amend-query');
@@ -5414,6 +5799,40 @@
     document.getElementById('chapter-open-book-knowledge')?.addEventListener('click', () => renderSection('book_runtime_context'));
     document.getElementById('chapter-recover-previous-pack')?.addEventListener('click', () => recoverChapterPlannerFromPreviousPack());
     document.getElementById('chapter-plan-save')?.addEventListener('click', () => void saveChapterPlanner());
+    mainPanel.querySelectorAll('[data-chapter-consistency-target]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const target = document.getElementById(String(button.dataset.chapterConsistencyTarget || ''));
+        if (!target) return;
+        if (target.tagName === 'DETAILS') target.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.focus?.({ preventScroll: true });
+      });
+    });
+    document.getElementById('chapter-location-mode')?.addEventListener('change', () => {
+      markChapterPlannerDraftDirty();
+      renderChapterPlannerPreservingUi('chapter-location-use');
+    });
+    mainPanel.querySelectorAll('[data-chapter-location-path-add]').forEach((button) => {
+      button.addEventListener('click', () => addChapterLocationPath());
+    });
+    mainPanel.querySelectorAll('[data-chapter-location-stage-add]').forEach((button) => {
+      button.addEventListener('click', () => addChapterLocationStage(String(button.dataset.pathId || '')));
+    });
+    mainPanel.querySelectorAll('[data-chapter-location-stage-remove]').forEach((button) => {
+      button.addEventListener('click', () => removeChapterLocationStage(String(button.dataset.pathId || ''), Number(button.dataset.stageIndex || 0)));
+    });
+    mainPanel.querySelectorAll('[data-chapter-location-path-remove]').forEach((button) => {
+      button.addEventListener('click', () => removeChapterLocationPath(String(button.dataset.pathId || '')));
+    });
+    mainPanel.querySelectorAll('[data-chapter-location-stage-place]').forEach((select) => {
+      select.addEventListener('change', () => {
+        const stage = select.closest('[data-chapter-location-stage]');
+        stage?.querySelectorAll('.chapter-location-local-field').forEach((field) => {
+          field.hidden = select.value !== '__chapter_local__';
+        });
+        markChapterPlannerDraftDirty();
+      });
+    });
 
     document.getElementById('chapter-pov-type')?.addEventListener('change', (event) => {
       const nextType = String(event.target.value || '');
@@ -5446,7 +5865,7 @@
       });
     });
 
-    mainPanel.querySelectorAll('#chapter-plan-title, #chapter-plan-decorator, #chapter-plan-kickoff, #chapter-plan-objective, #chapter-plan-restrictions, #chapter-pov-omniscient-style, #chapter-development-type, #chapter-direction-starting-state, #chapter-direction-progression, #chapter-direction-ending, #chapter-direction-shape, #chapter-direction-confirmed, [data-chapter-beat-title], [data-chapter-beat-instruction], [data-chapter-beat-enabled], [data-chapter-beat-approved], [data-chapter-beat-required], [data-chapter-event-position], [data-chapter-event-role], [data-chapter-event-relationship], [data-chapter-event-anchor], [data-chapter-event-objective], [data-chapter-hide-name], [data-chapter-presentation-name], [data-chapter-event-presentation], [data-story-control-ref], #story-control-type, #story-control-subject, #story-control-instruction, #story-control-certainty, #story-control-presentation, #story-control-weight').forEach((node) => {
+    mainPanel.querySelectorAll('#chapter-plan-title, #chapter-plan-decorator, #chapter-plan-kickoff, #chapter-plan-objective, #chapter-plan-restrictions, #chapter-pov-omniscient-style, #chapter-development-type, #chapter-direction-starting-state, #chapter-direction-progression, #chapter-direction-ending, #chapter-direction-shape, #chapter-direction-confirmed, #chapter-location-confirmed, [data-chapter-location-role], [data-chapter-location-stage-role], [data-chapter-location-local-label], [data-chapter-location-parent], [data-chapter-location-traveler], [data-chapter-location-destination], [data-chapter-location-reference], [data-chapter-beat-title], [data-chapter-beat-instruction], [data-chapter-beat-use], [data-chapter-event-position], [data-chapter-event-role], [data-chapter-event-relationship], [data-chapter-event-anchor], [data-chapter-event-objective], [data-chapter-hide-name], [data-chapter-presentation-name], [data-chapter-event-presentation], [data-story-control-ref], #story-control-type, #story-control-subject, #story-control-instruction, #story-control-certainty, #story-control-presentation, #story-control-weight').forEach((node) => {
       node.addEventListener(node.tagName === 'TEXTAREA' || node.tagName === 'INPUT' ? 'input' : 'change', () => markChapterPlannerDraftDirty());
       if (node.tagName === 'SELECT' || node.type === 'checkbox') node.addEventListener('change', () => markChapterPlannerDraftDirty());
     });
@@ -6087,6 +6506,7 @@
             restrictions,
             chapter_development: draft.chapter_development || current.chapter_development || {},
             chapter_direction: draft.chapter_direction || current.chapter_direction || {},
+            location_flow: draft.location_flow || current.location_flow || {},
             optional_beats: draft.optional_beats || current.optional_beats || [],
             include_approved_beats: draft.include_approved_beats === true,
             story_control_refs: draft.story_control_refs || [],

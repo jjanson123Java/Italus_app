@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 import hashlib
+import json
 from typing import Any
 
 
@@ -27,6 +28,8 @@ def validate_request_authority(envelope: dict[str, Any], scenario: str) -> dict[
         "escalation": ("escalate", "continuous_scene"),
         "location_transition": ("transition", "transition"),
         "resolution": ("resolve", "continuous_scene"),
+        "stationary_location": ("continue", "continuous_scene"),
+        "ordered_location_travel": ("transition", "transition"),
     }
     if scenario in expected:
         expected_type, expected_shape = expected[scenario]
@@ -60,6 +63,35 @@ def validate_request_authority(envelope: dict[str, Any], scenario: str) -> dict[
         errors.append("The no-event beats-off scenario projected an event or required beat.")
     if scenario == "location_transition" and len(locations) < 2:
         errors.append("The location transition did not project both authorized locations.")
+    projected_execution: dict[str, Any] = {}
+    projected_text = str(
+        (((prompt.get("reference_context") or {}).get("chapter_knowledge") or {}).get("text"))
+        or ""
+    )
+    if projected_text:
+        try:
+            projected_execution = dict((json.loads(projected_text).get("chapter_execution") or {}))
+        except (TypeError, ValueError, json.JSONDecodeError):
+            errors.append("Projected Chapter Knowledge is not valid JSON.")
+    location_policy = dict(
+        task.get("location_scope_policy")
+        or projected_execution.get("location_scope_policy")
+        or {}
+    )
+    if scenario == "stationary_location":
+        if len(locations) != 1:
+            errors.append("The stationary scenario did not project exactly one selected parent location.")
+        if location_policy.get("mode") != "single_parent_inherited_sublocations":
+            errors.append("The stationary scenario did not project the single-parent location policy.")
+    if scenario == "ordered_location_travel":
+        if len(locations) < 2:
+            errors.append("The ordered-travel scenario did not project both authorized locations.")
+        if location_policy.get("mode") != "multiple_parent_explicit_transitions":
+            errors.append("The ordered-travel scenario did not project explicit transitions.")
+        paths = list(location_policy.get("paths") or [])
+        stages = list((paths[0] if paths else {}).get("stages") or [])
+        if [item.get("role") for item in stages] != ["depart_from", "end_here"]:
+            errors.append("The ordered-travel stage roles were not projected in author-confirmed order.")
 
     return {
         "passed": not errors,
@@ -73,6 +105,7 @@ def validate_request_authority(envelope: dict[str, Any], scenario: str) -> dict[
         "participant_labels": [item.get("label") for item in participants],
         "location_labels": [item.get("label") for item in locations],
         "pov_type": pov.get("pov_type"),
+        "location_policy_mode": location_policy.get("mode"),
     }
 
 

@@ -43,15 +43,15 @@ def assess_downstream_impact(
     accepted_downstream = _downstream_is_accepted(plan, draft)
     draft_lookup_unavailable = bool(draft and draft.get("lookup_unavailable") is True)
 
-    dependency = _downstream_continuity_dependency(plan)
+    dependencies = _downstream_continuity_dependencies(plan)
     prior_identity = _explicit_continuity_identity(prior)
     current_identity = _explicit_continuity_identity(current)
     known_identities = {value for value in (prior_identity, current_identity) if value}
     dependency_is_unrelated = bool(
-        dependency
+        dependencies
         and prior_identity
         and current_identity
-        and dependency not in known_identities
+        and any(dependency not in known_identities for dependency in dependencies)
     )
 
     if dependency_is_unrelated:
@@ -154,11 +154,17 @@ def _downstream_authority_refs(plan: dict[str, Any]) -> set[str]:
     return refs
 
 
-def _downstream_continuity_dependency(plan: dict[str, Any]) -> str:
+def _downstream_continuity_dependencies(plan: dict[str, Any]) -> set[str]:
     direction = plan.get("chapter_direction") or {}
-    if not isinstance(direction, dict):
-        return ""
-    return _clean(direction.get("source_continuity_sha256"))
+    location_flow = plan.get("location_flow") or {}
+    return {
+        dependency
+        for dependency in (
+            _clean(direction.get("source_continuity_sha256")) if isinstance(direction, dict) else "",
+            _clean(location_flow.get("source_continuity_sha256")) if isinstance(location_flow, dict) else "",
+        )
+        if dependency
+    }
 
 
 def _explicit_continuity_identity(commit: dict[str, Any]) -> str:

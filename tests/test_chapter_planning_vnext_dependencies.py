@@ -123,6 +123,38 @@ class ChapterPlanningVNextDependencyTests(unittest.TestCase):
                         "project-one", book_number=1, chapter_number=4
                     )
 
+    def test_location_flow_transition_is_recorded_exactly_in_immutable_ledger(self) -> None:
+        before = self._before()
+        after = self._after()
+        before["chapter"]["location_flow"] = {
+            "mode": "separate_scenes",
+            "scene_locations": ["pollino", "rome"],
+            "author_confirmed": True,
+        }
+        after["chapter"]["location_flow"] = {
+            "mode": "ordered_travel",
+            "paths": [{
+                "path_id": "main",
+                "traveler_refs": ["luca"],
+                "stages": [
+                    {"location_ref": "pollino", "role": "depart_from", "ordinal": 1},
+                    {"location_ref": "rome", "role": "arrive_and_end", "ordinal": 2},
+                ],
+            }],
+            "author_confirmed": True,
+        }
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            with mock.patch.object(book_ledger_service.project_loader, "project_dir", return_value=root):
+                result = book_ledger_service.capture_chapter_plan_save(
+                    "project-one", book_number=1, chapter_number=4,
+                    before=before, after=after,
+                )
+            stored = json.loads((root / "chapter_planning_ledger" / f"{result['event_key']}.json").read_text(encoding="utf-8"))
+        self.assertIn("Location Flow", stored["changes"])
+        self.assertEqual(stored["previous_location_flow"]["mode"], "separate_scenes")
+        self.assertEqual(stored["location_flow"]["paths"][0]["traveler_refs"], ["luca"])
+
     def test_continuity_projection_records_effect_without_internal_refs(self) -> None:
         with TemporaryDirectory() as temp:
             root = Path(temp)

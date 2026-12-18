@@ -24,6 +24,7 @@ REQUEST_FIELDS = (
     "chapter_direction",
     "optional_beats",
     "include_approved_beats",
+    "location_flow",
 )
 
 
@@ -77,6 +78,20 @@ def build_scenario_payload(
             "Luca adopts the route as a workable cover while leaving the tree mystery unresolved.",
             "resolved",
         ),
+        "stationary_location": (
+            "continue",
+            "continuous_scene",
+            "Keep Luca within the selected Calabria uplands location while he tests the ordinary grazing circuit.",
+            "Luca completes the circuit without leaving the selected parent location.",
+            "continuing",
+        ),
+        "ordered_location_travel": (
+            "transition",
+            "transition",
+            "Move Luca from the Calabria uplands to the selected mountain road in explicit physical order.",
+            "Luca reaches the mountain road without an unexplained location jump.",
+            "continuing",
+        ),
     }
     if scenario not in definitions:
         raise ValueError(f"Unknown live Chapter Planning scenario: {scenario}")
@@ -114,6 +129,19 @@ def build_scenario_payload(
     payload["chapter_objective"] = obligation
     payload["generation_kickoff"] = "Open in immediate action. " + obligation
 
+    selected_locations = [
+        item for item in payload["selected_canon_refs"]
+        if str(item.get("kind") or item.get("record_type") or "").lower() == "location"
+    ]
+    if scenario == "stationary_location" and selected_locations:
+        keep_id = str(selected_locations[0].get("record_id") or "")
+        payload["selected_canon_refs"] = [
+            item for item in payload["selected_canon_refs"]
+            if str(item.get("kind") or item.get("record_type") or "").lower() != "location"
+            or str(item.get("record_id") or "") == keep_id
+        ]
+        payload["location_flow"] = {}
+
     if scenario == "new_reveal_beats_on":
         if not event_ref:
             raise ValueError("new_reveal_beats_on requires an authorized event_ref")
@@ -148,10 +176,42 @@ def build_scenario_payload(
         ]
         payload["include_approved_beats"] = True
 
-    if scenario == "location_transition":
+    if scenario in {"location_transition", "ordered_location_travel"}:
         if not second_location_ref:
-            raise ValueError("location_transition requires an authorized second_location_ref")
-        if second_location_ref not in payload["selected_canon_refs"]:
-            payload["selected_canon_refs"].append(deepcopy(second_location_ref))
+            raise ValueError(f"{scenario} requires an authorized second_location_ref")
+        second_id = str(second_location_ref.get("record_id") or "")
+        payload["selected_canon_refs"] = [
+            item for item in payload["selected_canon_refs"]
+            if str(item.get("record_id") or "") != second_id
+        ]
+        payload["selected_canon_refs"].append(deepcopy(second_location_ref))
+        if scenario == "ordered_location_travel":
+            all_locations = [
+                item for item in payload["selected_canon_refs"]
+                if str(item.get("kind") or item.get("record_type") or "").lower() == "location"
+            ]
+            if len(all_locations) < 2:
+                raise ValueError("ordered_location_travel requires two selected locations")
+            origin = next(
+                (item for item in all_locations if str(item.get("record_id") or "") != second_id),
+                None,
+            )
+            if origin is None:
+                raise ValueError("ordered_location_travel requires a distinct origin location")
+            payload["location_flow"] = {
+                "mode": "ordered_travel",
+                "author_confirmed": True,
+                "paths": [{
+                    "path_id": "main",
+                    "traveler_refs": [],
+                    "stages": [
+                        {"location_ref": origin["record_id"], "role": "depart_from", "ordinal": 1},
+                        {"location_ref": second_id, "role": "end_here", "ordinal": 2},
+                    ],
+                    "destination": {"location_ref": "", "status": ""},
+                }],
+                "scene_locations": [],
+                "reference_location_ids": [],
+            }
 
     return payload

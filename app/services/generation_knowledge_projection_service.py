@@ -451,6 +451,9 @@ def build_projection(
         "chapter_execution": {
             "required_participants": _safe_refs(execution.get("required_participant_refs") or []),
             "required_locations": _safe_refs(execution.get("required_location_refs") or []),
+            "destination_locations": _safe_refs(execution.get("destination_location_refs") or []),
+            "reference_only_locations": _safe_refs(execution.get("reference_only_location_refs") or []),
+            "location_scope_policy": deepcopy(execution.get("location_scope_policy") or {}),
             "required_event_sequence": _safe_event_sequence(execution.get("required_event_sequence") or []),
             "pov_contract": _safe_pov(execution.get("pov_contract") or {}),
         },

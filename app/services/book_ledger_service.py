@@ -113,6 +113,8 @@ def capture_chapter_plan_save(
     previous_beats = [
         deepcopy(item) for item in before_chapter.get("optional_beats") or []
     ]
+    location_flow = deepcopy(after_chapter.get("location_flow") or {})
+    previous_location_flow = deepcopy(before_chapter.get("location_flow") or {})
     changes = []
     for label, old, new in (
         ("Chapter development", previous_development, development),
@@ -123,6 +125,7 @@ def capture_chapter_plan_save(
             before_chapter.get("include_approved_beats") is True,
             after_chapter.get("include_approved_beats") is True,
         ),
+        ("Location Flow", previous_location_flow, location_flow),
     ):
         if old != new:
             changes.append(label)
@@ -166,6 +169,8 @@ def capture_chapter_plan_save(
         "previous_chapter_development": previous_development,
         "previous_direction": previous_direction,
         "previous_optional_beats": previous_beats,
+        "location_flow": location_flow,
+        "previous_location_flow": previous_location_flow,
         "changes": changes,
         "authority": {
             "source_plan_sha256": str(direction.get("source_plan_sha256") or ""),

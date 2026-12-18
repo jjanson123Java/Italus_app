@@ -119,23 +119,100 @@ def extract_candidate_beats(
     *,
     direction: dict[str, Any],
     authority: dict[str, Any],
+    plan: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
-    """Extract exact approved direction text; never invent new story content."""
+    """Extract actionable saved planning text; never invent new story content."""
 
     if not isinstance(direction, dict):
         raise ChapterBeatContractError("direction must be an object.")
+    plan = plan if isinstance(plan, dict) else {}
     candidates: list[dict[str, Any]] = []
     seen_instructions: set[str] = set()
-    sections = (
-        ("progression_obligation", "Advance the chapter development"),
-        ("ending_condition", "Reach the intended chapter ending"),
+    sections: list[tuple[str, str, str, str, list[str]]] = []
+
+    kickoff = _clean(plan.get("generation_kickoff"))
+    if kickoff:
+        sections.append(
+            (
+                "generation_kickoff",
+                "Open the chapter as planned",
+                kickoff,
+                "generation_kickoff",
+                ["generation_kickoff"],
+            )
+        )
+    for index, placement in enumerate(plan.get("event_placements") or []):
+        if not isinstance(placement, dict):
+            continue
+        objective = _clean(placement.get("objective"))
+        if objective:
+            source_ref = f"event_placements[{index}].objective"
+            sections.append(
+                (
+                    source_ref,
+                    "Advance the planned event",
+                    objective,
+                    source_ref,
+                    [source_ref],
+                )
+            )
+    objective = _clean(plan.get("chapter_objective"))
+    if objective:
+        sections.append(
+            (
+                "chapter_objective",
+                "Advance the chapter objective",
+                objective,
+                "chapter_objective",
+                ["chapter_objective"],
+            )
+        )
+
+    direction_sections = (
+        (
+            "progression_obligation",
+            "Advance the chapter development",
+            "chapter_direction.progression_obligation",
+        ),
+        (
+            "ending_condition",
+            "Reach the intended chapter ending",
+            "chapter_direction.ending_condition",
+        ),
     )
-    for ordinal, (section_name, title) in enumerate(sections, start=1):
+    for section_name, title, intrinsic_source_ref in direction_sections:
         section = direction.get(section_name) or {}
         if not isinstance(section, dict):
             continue
         instruction = _clean(section.get("summary"))
-        sources = _clean_list(section.get("source_refs"))
+        sources = _clean_list(section.get("source_refs")) or [intrinsic_source_ref]
+        if instruction:
+            sections.append(
+                (section_name, title, instruction, intrinsic_source_ref, sources)
+            )
+        if section_name == "progression_obligation":
+            for control in plan.get("resolved_story_controls") or []:
+                if not isinstance(control, dict):
+                    continue
+                control_id = _clean(control.get("control_id"))
+                control_instruction = _clean(control.get("instruction"))
+                if not control_id or not control_instruction:
+                    continue
+                control_type = _clean(control.get("control_type")).replace("_", " ")
+                sections.append(
+                    (
+                        f"story_control:{control_id}",
+                        "Advance the selected Story Control"
+                        + (f" — {control_type}" if control_type else ""),
+                        control_instruction,
+                        f"story_control:{control_id}",
+                        [f"story_control:{control_id}"],
+                    )
+                )
+
+    for ordinal, (section_name, title, instruction, _source_ref, sources) in enumerate(
+        sections, start=1
+    ):
         identity = instruction.casefold()
         if not instruction or not sources or identity in seen_instructions:
             continue
